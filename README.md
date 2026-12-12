@@ -1,6 +1,8 @@
 Here we work on some of the Erdős problems. Each problem has its own folder, called ProblemXXX,
 and the table below says where each one stands.
 
+[`Progress report.docx`](Progress%20report.docx) is a plain-language summary of where each problem stands (13 December 2026).
+
 | Problem | Category | Verification | Summary |
 |---|---|---|---|
 | [111](Problem111) | Exposition | Lean (complete) | Human-readable proof of Plasma AI's Lean solution (answer: yes), with a Lean bridge between the two statements |
