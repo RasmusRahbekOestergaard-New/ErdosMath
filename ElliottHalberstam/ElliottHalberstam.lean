@@ -16,3 +16,4 @@ import ElliottHalberstam.PrimitiveReduction
 import ElliottHalberstam.TypeI
 import ElliottHalberstam.TypeII
 import ElliottHalberstam.Decoupling
+import ElliottHalberstam.DyadicBlock

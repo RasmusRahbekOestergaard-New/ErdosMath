@@ -193,8 +193,11 @@ Bombieri–Vinogradov itself is not proved here. Two of its opening steps are:
   ≤ (2 + log P) · √(4D + 5Q² + 4) · √(4P + 5Q² + 4) · ‖a‖₂ ‖b‖₂
   (the constant is `decoupleConst P`, bounded by `decoupleConst_le`). The proof expands the
   indicator of k ≤ K in additive characters mod P, so it is finite and uses no integrals.
+* [`ElliottHalberstam/DyadicBlock.lean`](ElliottHalberstam/DyadicBlock.lean): the same inequality
+  on a dyadic block M < d ≤ 2M with 1 ≤ k ≤ N/d (`bilinear_largeSieve_block`), with constant
+  (2 + log(N/M + 1)) · √(4(2M + 1) + 5Q² + 4) · √(4(N/M + 1) + 5Q² + 4).
 
-Still missing for the theorem: applying this to the type II sums with a dyadic decomposition,
+Still missing for the theorem: summing the dyadic blocks to bound the type II sums,
 grouping the characters mod q by their conductor, and the final assembly with Siegel–Walfisz
 for the small moduli.
 
