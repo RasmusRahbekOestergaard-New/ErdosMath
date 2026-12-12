@@ -180,10 +180,11 @@ Bombieri–Vinogradov itself is not proved here. Two of its opening steps are:
 * [`ElliottHalberstam/TypeI.lean`](ElliottHalberstam/TypeI.lean): twisting by a character is
   multiplicative for Dirichlet convolution (`twist_mul`), and the type I term of Vaughan's identity
   satisfies |∑_{n ≤ N} (μ_{≤U} ∗ log)(n) χ(n)| ≤ U q log N for non-principal χ mod q
-  (`norm_sum_typeI_le`).
+  (`norm_sum_typeI_le`). The second type I term satisfies
+  |∑_{n ≤ N} (μ_{≤U} ∗ Λ_{≤V} ∗ ζ)(n) χ(n)| ≤ U q ψ(V) (`norm_sum_typeI'_le`).
 
 Still missing for the theorem: grouping the characters mod q by their conductor, the estimates
-of the second type I sum and the type II sums (bilinear large sieve with a dyadic
+of the type II sums (bilinear large sieve with a dyadic
 decomposition), and the final assembly with Siegel–Walfisz for the small moduli.
 
 ## The endpoint is elementary in the form usually written down
