@@ -32,6 +32,18 @@ small blow-up templates. No counterexample and no proof of the full conjecture i
 | `blowup_arith` | the numerical core: 50·t·a₁ ≤ n² |
 | `induce_edgeSet_ncard_le_mul` | if all edges in S go between T and Y, then S spans at most \|T\|·\|Y\| edges |
 
+`Erdos128/Slab.lean` (no `sorry`, no `native_decide`; same three axioms): **the C₅ slab
+lemma** for weighted templates (see `proof/README.md` §4).
+
+| Declaration | Content |
+|---|---|
+| `Slab.exists_half_le` | triangle-free `G`, induced 5-cycle `c`, weights `x` ⇒ a half `y` (`0 ≤ y ≤ x`, `∑ y = 1/2`) with `edgeW G y ≤ max 0 (1/50 − 3ε/100) + B` |
+| `Slab.exists_half_le_of_offCycle_le` | **if at most 3/100 of the weight lies off the cycle, some half has edge weight ≤ 1/50** |
+| `Slab.c5_lemma` | the weighted C₅ lemma: `m i + m (i+2) ≥ Q` ⇒ a half `z` with `e5 z ≤ max 0 (1/50 − 3/20·(Q − 2/5))` |
+| `Slab.adj_cases` | after folding onto C₅, every edge maps to a C₅ edge or joins `U` to a vertex off the cycle |
+| `Slab.exists_good_target` | the averaging step: some target `i` has `m i + m (i+2) ≥ (2 + ε)/5` |
+| `Slab.pullback` | a half of the folded C₅ pulls back to a half of `G` with at most `B` extra edge weight |
+
 This case is already known on paper. Bedenknecht, Mota, Reiher and Schacht
 ([arXiv:1609.05712](https://arxiv.org/abs/1609.05712), Thm 1.2) prove the conjecture for all graphs
 homomorphic to an Andrásfai graph, and C₅ is the smallest of these. The Lean proof here is a
