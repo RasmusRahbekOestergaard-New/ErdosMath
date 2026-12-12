@@ -82,3 +82,18 @@ A direct certificate by subdivision, like §3, does not scale. In 10 dimensions 
 half certifies cells only up to a radius of about 0.03–0.05, which would need ~10¹³ cells.
 A proof of the general case needs a structural reduction first, for example local optimality
 conditions at a maximiser, or a reduction to the symmetric case.
+
+**Symmetrization does not reduce the general case to §3.** One might hope that f(x) ≤ f(x̄),
+where x̄ is the average of x over the 10 automorphisms (D₅). That is false.
+`symmetrization_test.py` finds x = (u: 0, 0, .044, .199, .155; w: 0, 0, .041, .200, .159;
+z: .201) with 50·f(x) = 0.994 but 50·f(x̄) = 0.795. That x is close to the balanced blow-up of
+the induced 5-cycle z–w₄–u₃–u₄–w₃. The 16 induced C₅'s of the Grötzsch graph fall into 4 orbits
+under D₅:
+
+* the outer cycle (1);
+* one u_i swapped for w_i (5);
+* two non-adjacent swaps (5);
+* cycles through z (5).
+
+Each of them is tight, and averaging spreads any face except the outer cycle away from 1/50.
+The symmetric triangle only passes through the outer-cycle face.
