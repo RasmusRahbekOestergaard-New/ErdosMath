@@ -1,0 +1,25 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Command: lean Parity.lean
+Exit status: 0
+'Erdos307Parity.numerator_odd_for_odd_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos307Parity.no_two_when_both_sizes_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Command: lean FiniteBounds.lean
+Exit status: 0
+'Erdos307Case125.prime_product_correct' does not depend on any axioms
+'Erdos307Case125.prime_numerator_correct' does not depend on any axioms
+'Erdos307Case125.prime_mass_lt_1764_over_1000' does not depend on any axioms
+'Erdos307Case125.wheel_prefix_complete' does not depend on any axioms
+'Erdos307Case125.wheel_product_correct' does not depend on any axioms
+'Erdos307Case125.wheel_numerator_correct' does not depend on any axioms
+'Erdos307Case125.wheel_mass_lt_39_over_20' does not depend on any axioms
+
+Command: python verify_bounds.py
+Exit status: 0
+First 250 odd primes end at 1597
+Their reciprocal sum: 1.7633447482188447 (display approximation)
+Exact bound verified: sum < 1764/1000 < 2
+Independent sieve bound: 1.9496650321538525 (display approximation)
+Exact bound verified: sieve sum < 39/20 < 2
+See PROOF.md for why these finite bounds exclude all 125/125 prime pairs.

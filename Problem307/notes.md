@@ -83,12 +83,26 @@ if and only if
 
     (Dp − bX₀)(Dq − aY₀) = (X₀Y₀)².
 
-So every two-element completion comes from a divisor u of (X₀Y₀)², with u ≡ −bX₀ (mod D). The
-factorisation of (X₀Y₀)² is known, so nothing needs to be factored. But a solution needs some u to
-satisfy a congruence mod D, and D = X₀Y₀(1 − A₀B₀) is huge unless A₀B₀ is already extremely close to 1.
-Adding one element p to P changes D to pD − bX₀, and adding q to Q changes D to qD − aY₀. Keeping D
-small means choosing elements greedily, as in Sylvester's sequence. The examples with 1 work this way:
-P₀ = Q₀ = ∅ has D = 1. Without 1, the first 59+ elements push D up to about X₀Y₀ ≥ 10¹¹⁰.
+This uses only A·B = 1. The structure theorem forces more (`earlier_runs/Erdos307_Tail_Completion`):
+num P = ∏Q and num Q = ∏P read ap + X₀ = Y₀q and bq + Y₀ = X₀p, so
+
+    Dp = bX₀ + Y₀²,   Dq = aY₀ + X₀².
+
+So the two factors above are exactly Y₀² and X₀². **Each core pair (P₀, Q₀) has at most one completion**,
+and one divisibility test decides it, however large p and q are. (Check: P₀ = {1}, Q₀ = {2} gives
+D = 1, p = 5, q = 3.) A solution needs D | bX₀ + Y₀², where D = X₀Y₀(1 − A₀B₀) is huge unless A₀B₀ is
+already extremely close to 1. Adding one element p to P changes D to pD − bX₀, and adding q to Q
+changes D to qD − aY₀. Keeping D small means choosing elements greedily, as in Sylvester's sequence.
+The examples with 1 work this way: P₀ = Q₀ = ∅ has D = 1. Without 1, the first 59+ elements push D
+up to about X₀Y₀ ≥ 10¹¹⁰.
+
+**Parity.** If 2 ∉ P ∪ Q, every term of num P is odd, so num P ≡ |P| (mod 2). Since num P = Y is
+odd, |P| is odd, and likewise |Q|. If 2 ∈ P, then num Q = X is even, so |Q| is even. Hence either
+(i) |P| and |Q| are both odd and 2 ∉ P ∪ Q, or (ii) 2 lies in one set and the other set has even size.
+In case (i), P ∪ Q consists of odd primes with Σ 1/p > 2, and that needs **at least 1412 primes**:
+the first 1,411 odd primes sum to less than 2; the first 1,412, up to 11789, sum to more. For
+example, |P| = |Q| = 125 is impossible (`earlier_runs/Erdos307_125_Per_Side`, the same argument with
+250 odd primes summing to 1.763). These are easy consequences of standard facts, not new results.
 
 **|Q| = 2.** Q = {q, X − q} with A = q − q²/X, where gcd(q, X) = 1 and q ≥ 2. For q = 2 this means:
 P is a set of odd pairwise coprime integers with Σ_P 1/p + 4/∏P = 2. That needs ≥ 1412 elements (odd
@@ -179,6 +193,11 @@ For the 1,051 open bases (`data/case2_ecm60_open.txt`) the range of r is split a
   * The chunked `mitm2.c` agrees with the heap-based `mitm.c`, except for subsets whose exact sum lies
     within 2.6·10⁻¹⁶ of a window edge. That is double rounding, far inside the 10⁻¹³ margin.
 
+Results for the 1,051 open bases:
+
+* **r ≤ 2.2·10¹²:** done. 369,383,422,881 wheel candidates, **0 survivors**
+  (`data/qsieve_2.2e12_part*.txt`).
+* **r > 2.2·10¹² (Stage A):** running; results will be added here (`data/stageA_2.2e12_part*.txt`).
 Status: the sieve to 2.2·10¹² and Stage A for the 1,051 open bases are running; results will be added here.
 
 Compared with Bonfioli: the same reduction, but independent code, an ECM step (1,051 open bases instead of

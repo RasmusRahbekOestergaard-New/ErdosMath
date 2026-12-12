@@ -1,0 +1,68 @@
+[
+  {
+    "left_size": 29,
+    "right_size": 30,
+    "max_prime": 293,
+    "qualifying_supports": 701,
+    "omission_seconds": 9.5261e-05,
+    "reference_seconds": 0.000854982,
+    "matched": true
+  },
+  {
+    "left_size": 30,
+    "right_size": 30,
+    "max_prime": 313,
+    "qualifying_supports": 77036,
+    "omission_seconds": 0.005196078,
+    "reference_seconds": 0.050340848,
+    "matched": true
+  },
+  {
+    "left_size": 30,
+    "right_size": 31,
+    "max_prime": 313,
+    "qualifying_supports": 54200,
+    "omission_seconds": 0.003188315,
+    "reference_seconds": 0.052409356,
+    "matched": true
+  },
+  {
+    "left_size": 31,
+    "right_size": 31,
+    "max_prime": 313,
+    "qualifying_supports": 11523,
+    "omission_seconds": 0.001213561,
+    "reference_seconds": 0.01930411,
+    "matched": true
+  },
+  {
+    "left_size": 125,
+    "right_size": 126,
+    "max_prime": 1607,
+    "qualifying_supports": 31372,
+    "omission_seconds": 0.004153139,
+    "reference_seconds": 0.074770977,
+    "matched": true
+  },
+  {
+    "left_size": 125,
+    "right_size": 126,
+    "max_prime": 1609,
+    "qualifying_supports": 2634696,
+    "omission_seconds": 0.204202047,
+    "reference_seconds": 3.10325448,
+    "matched": true
+  },
+  {
+    "test": "required largest prime equals difference of full searches",
+    "matched": true
+  },
+  {
+    "test": "first-omission pieces partition a complete nontrivial scope",
+    "matched": true
+  },
+  {
+    "test": "scaled square identities vs direct subset products",
+    "matched": true
+  }
+]

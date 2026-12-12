@@ -1,0 +1,7 @@
+{
+  "native_small_sample_completed": true,
+  "native_proposals": 256,
+  "independent_fraction_witnesses_checked": 7,
+  "exact_formula_sanity_check": true,
+  "overlaps_main_run": true
+}

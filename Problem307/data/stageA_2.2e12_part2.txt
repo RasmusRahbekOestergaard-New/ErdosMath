@@ -1,0 +1,2 @@
+BASE 0 candidates 33565145 hits 0 maxchunkA 8496152 maxchunkB 34770514
+BASE 1 candidates 10468807 hits 0 maxchunkA 8496152 maxchunkB 34728098

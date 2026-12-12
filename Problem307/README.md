@@ -25,6 +25,7 @@ re-derivation and cross-check, documented as such.
 | Square test: with S = P ∪ Q, M = ∏S, N = Σ_S M/s, we have N > 2M and N ± 2M = (∏Q ± ∏P)² | `square_test` | proved |
 | **\|P ∪ Q\| ≥ 60** | `Erdos307/Bound.lean`, `card_ge_60`, `card_add_ge_60` | proved (one `native_decide` computation) |
 | The weakened version without 1 also needs ≥ 60 elements | `scripts/weak59.py` + `notes.md` §3 | computer check (Python) |
+| Parity: if \|P\| and \|Q\| are both odd then 2 ∉ P ∪ Q and \|P ∪ Q\| ≥ 1412; otherwise 2 is in one set and the other set has even size | `notes.md` §4 (from `earlier_runs/Erdos307_125_Per_Side`) | proof on paper |
 | Level-60 lemmas: Jacobi kill, tail bound r ≤ num P | `Erdos307/Sixty.lean` | proved |
 | No solution with exactly 60 primes (independent replication of Bonfioli) | `search/`, `scripts/*case2*`, `notes.md` §7 | in progress (1,051 bases being run) |
 
@@ -69,5 +70,11 @@ Run them from inside `scripts/` (`modkill.py` and `structure59.py` load `check59
 
 ## Earlier runs
 
+`earlier_runs/` has seven earlier packages: see `earlier_runs/README.md`.
+- Exact bounded searches: every set size with every prime ≤ 359; 60 primes, all ≤ 1000; sizes 125/126, all ≤ 1613.
+- A proof that |P| = |Q| = 125 is impossible.
+- The unique completion of fixed cores.
+- Completions with a huge missing prime, sampled.
+- An incomplete nonexistence attempt.
 `earlier_runs/` has three earlier packages: exact bounded searches (every prime ≤ 359 for all sizes, and
 60 primes all ≤ 1000) and an incomplete nonexistence attempt. See `earlier_runs/README.md`.

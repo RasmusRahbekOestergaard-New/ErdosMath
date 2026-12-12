@@ -1,0 +1,17 @@
+{
+  "matched": true,
+  "reference": "data/complete_or_partial_125_126_max1613.json",
+  "optimized": "data/fast_complete_125_126_max1613.json",
+  "fields": [
+    "possible_supports_before_pruning",
+    "supports_rejected_by_exact_mass_bound",
+    "supports_with_reciprocal_sum_gt_2",
+    "nodes",
+    "pruned_prefixes",
+    "passed_both_square_tests",
+    "solutions",
+    "other_cardinality_solutions"
+  ],
+  "earlier_seconds": 8.89267852,
+  "optimized_seconds": 2.9850095
+}
