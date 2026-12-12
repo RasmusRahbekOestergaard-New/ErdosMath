@@ -71,6 +71,9 @@ for any apex weight, has a half spanning at most n²/50 edges.
 
 ## 4. Local lemma: within 3/100 of any C₅ face (all triangle-free templates)
 
+Formalised in Lean: `../Erdos128/Slab.lean` (`Erdos128.Slab.exists_half_le` and
+`exists_half_le_of_offCycle_le`), with no `sorry` and only the standard axioms.
+
 **Lemma (C₅ slab).** Let H be any triangle-free template, C = v₀v₁v₂v₃v₄ an induced 5-cycle in H,
 and x any weighting. Every vertex outside C has 0, 1 or 2 neighbours on C. Two neighbours
 cannot be adjacent on C, which would form a triangle, and three would contain two adjacent ones.
