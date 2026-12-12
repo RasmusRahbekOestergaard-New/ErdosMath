@@ -13,7 +13,7 @@ and the table below says where each one stands.
 | [910](Problem910) | Exposition | Lean (some `sorry`) | Formalising Rudin's CH counterexample; some results of §1–2 are still `sorry` |
 | [995](Problem995) | Exposition | Lean (complete) | Solved by Ho (answer: no); copy of Sigurd Høystad's Lean proof (Apache 2.0) of the disproof and the sharp N√(log N) growth scale |
 | [1056](Problem1056) | Computation | Computer check | A060427 a(15) = 34614961 |
-| [Elliott–Halberstam](ElliottHalberstam) | Statement | Lean (complete) | Not an Erdős problem: Lean statement of the open Elliott–Halberstam conjecture (π and ψ forms, level θ, Bombieri–Vinogradov), with the elementary structural lemmas proved, and a proof that the bound fails when summed over all q ≤ x |
+| [Elliott–Halberstam](ElliottHalberstam) | Statement | Lean (complete) | Not an Erdős problem: Lean statement of the open Elliott–Halberstam conjecture (π and ψ forms, level θ, Bombieri–Vinogradov), with the elementary structural lemmas proved, a proof that the bound fails when summed over all q ≤ x, and the equivalence of the ψ and ϑ forms |
 
 ## Categories
 

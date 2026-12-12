@@ -44,8 +44,32 @@ Proved, with no `sorry`:
 'ElliottHalberstam.friedlanderGranvilleStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-(The other theorems listed give the same three axioms.) The π and ψ forms are classically
-equivalent by partial summation; that equivalence is not formalised here.
+(The other theorems listed give the same three axioms.)
+
+## The ψ form and the ϑ form are equivalent
+
+`ElliottHalberstam/ThetaForm.lean` adds the form with ϑ(x; q, a) = ∑_{p ≤ x, p ≡ a} log p
+(`EHLevelTheta θ`, `ElliottHalberstamConjectureTheta`) and proves, with no `sorry`,
+
+| Theorem | Statement |
+|---|---|
+| `ehLevelPsi_iff_ehLevelTheta` | For every θ < 1, EH(θ) in the ψ form ⇔ EH(θ) in the ϑ form |
+| `elliottHalberstamConjecturePsi_iff_theta` | The conjecture in the ψ form ⇔ the conjecture in the ϑ form |
+| `sum_abs_EPsi_sub_ETheta_le` | ∑_{q ≤ Q} \|E_ψ(x; q) − E_ϑ(x; q)\| ≤ 2ℓ²(Q(T+1) + 8xℓ²/T) + 2√x log x (log₂Q + 1)(1 + log Q), ℓ = 2 + log x, any T > 0 |
+| `sum_card_classes_le` | Pair counting: ∑_{q ≤ Q} #{m ∈ M : f(m) ≡ a_q (q)} ≤ Q(T+1) + (2/T)∑_{m,m′} d(f(m′) − f(m)) |
+| `le_totient_mul`, `sum_inv_totient_le` | q ≤ φ(q)(log₂q + 1), and ∑_{q ≤ Q} 1/φ(q) ≤ (log₂Q + 1)(1 + log Q) |
+| `card_divisors_le_two_mul_sqrt`, `sum_card_divisors_le` | d(n) ≤ 2√n, and ∑_{u ≤ N} d(u) ≤ N(1 + log N) |
+
+The two error terms differ by the proper prime powers p^k, k ≥ 2. There are about √x of them, and
+the trivial bound (each modulus sees all of them) gives x^{θ + 1/2}, which is useless for
+θ ≥ 1/2. The proof instead shows that a residue class mod q contains few k-th powers on average
+over q: if a class holds c of the m^k, then q divides c(c − 1) differences m′^k − m^k, and
+c ≤ T + 1 + c(c − 1)/T. Summing over q turns the count into a divisor sum over the differences,
+which factor as (m′ − m)·(…), and that is bounded with d(n) ≤ 2√n and ∑ d(u) ≤ N(1 + log N).
+(`ElliottHalberstam/PowerClasses.lean`, `ElliottHalberstam/DivisorBounds.lean`.)
+
+The remaining half of the classical equivalence, ϑ form ⇔ π form by partial summation, is not
+formalised yet.
 
 ## The endpoint is elementary in the form usually written down
 
@@ -80,8 +104,8 @@ methods stop:
 * **θ near 1.** Nothing is known. Friedlander–Granville shows the statement cannot be pushed to
   q ≤ x/(log x)^B, so any proof has to use the x^θ cutoff.
 
-What can realistically be formalised next, in order of size: the equivalence of the π and ψ
-forms of the conjecture (partial summation plus a bound for prime powers in progressions), the
+What can realistically be formalised next, in order of size: the equivalence of the ϑ and π
+forms of the conjecture (partial summation; the ψ ⇔ ϑ half is done above), the
 large sieve inequality, and then Bombieri–Vinogradov conditional on Siegel–Walfisz (which is not
 in Mathlib). Each is a substantial project; none of them proves the conjecture.
 
