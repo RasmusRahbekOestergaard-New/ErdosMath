@@ -32,6 +32,11 @@ small blow-up templates. No counterexample and no proof of the full conjecture i
 | `blowup_arith` | the numerical core: 50·t·a₁ ≤ n² |
 | `induce_edgeSet_ncard_le_mul` | if all edges in S go between T and Y, then S spans at most \|T\|·\|Y\| edges |
 
+This case is already known on paper. Bedenknecht, Mota, Reiher and Schacht
+([arXiv:1609.05712](https://arxiv.org/abs/1609.05712), Thm 1.2) prove the conjecture for all graphs
+homomorphic to an Andrásfai graph, and C₅ is the smallest of these. The Lean proof here is a
+short self-contained argument for the C₅ case.
+
 "Homomorphism to C₅" means a subgraph of a blow-up of C₅ with arbitrary, possibly empty, class
 sizes, so this covers unbalanced blow-ups and every n, not only the balanced extremal examples.
 Proof: let a₀,…,a₄ be the class sizes (indices mod 5). Rotate so that a₄ + a₁ is the largest of
