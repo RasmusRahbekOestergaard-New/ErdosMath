@@ -256,6 +256,14 @@ All compile with `lake build` in /home/user/erdos910, with no `sorry`.
   contains a whole arc. `exists_strip_disjoint_component`: take a piece section avoiding the
   finitely many heights at which the component meets U. Both fully proved; Lemma 1 and Lemma 2
   now rest only on 1.5 (a)–(d).
+* `StripG.lean`: 1.5 (c), first part (`strip_mem_G`), fully proved and without the hypothesis
+  that S separates I. By S1 a strip V of U is a union of whole arcs of U, and each arc has one
+  endpoint in each end of V (`strip_arc`). The arcs whose left endpoint is in the left end of V
+  form V⁺, the others V⁻; both are open in I (their sets of heights are closed and complementary
+  in the heights of V, which are open in the heights of U). A splitting U \ S = A ∪ B gives the
+  splitting (A ∩ V⁺ ∪ B ∩ V⁻) ∪ (B ∩ V⁺ ∪ A ∩ V⁻) of V \ S; near an end point of V, the points
+  of U lie in V⁺ (or V⁻), which gives the closure conditions.
+* Lemma 2 no longer assumes that S is a separating set (the proof never used it).
 
 ### Still to do: the rest of §1–2 (build a `RudinContinuum` in the plane)
 1. (done above)

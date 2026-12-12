@@ -52,11 +52,6 @@ theorem composant_inter_section {p : E} (hp : p ∈ Q.I) (U : Section Q) :
       composant Q.I p ∩ U.carrier = ⋃₀ 𝒞 := by
   sorry
 
-/-- **1.5 (c), first part.** Strips of a member of `G(S)` belong to `G(S)`. -/
-theorem strip_mem_G {S : Set E} (hS : IsSeparator Q.I S) {U V : Section Q} (hU : U ∈ Q.G S)
-    (hV : V.IsStrip U) : V ∈ Q.G S := by
-  sorry
-
 /-- **1.5 (c), second part.** If `U ∈ G(S)` is a block of `V`, then `V ∈ G(S ∩ U)`. -/
 theorem mem_G_of_isBlock {S : Set E} (hS : IsSeparator Q.I S) {U V : Section Q}
     (hU : U ∈ Q.G S) (hUV : U.IsBlock V) : V ∈ Q.G (S ∩ U.carrier) := by
