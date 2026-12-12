@@ -44,6 +44,31 @@ lemma** for weighted templates (see `proof/README.md` §4).
 | `Slab.exists_good_target` | the averaging step: some target `i` has `m i + m (i+2) ≥ (2 + ε)/5` |
 | `Slab.pullback` | a half of the folded C₅ pulls back to a half of `G` with at most `B` extra edge weight |
 
+`Erdos128/StrongSlab.lean` (no `sorry`, no `native_decide`; same three axioms): **the fold lemma
+and the strengthened slab lemma** (see `proof/README.md` §6–§7).
+
+| Declaration | Content |
+|---|---|
+| `Slab.exists_half_fold` | **fold lemma**: for any map `f : V → Fin 5` and any class pair `i, i+2` with weight ≥ `Q`, some half has `edgeW G y ≤ max 0 (1/50 − 3/20·(Q − 2/5)) + badIn G f {…} x`, where only bad edges inside the classes the half uses are counted |
+| `Slab.exists_half_le_of_hom` | weighted form of the C₅ case: if `G` maps homomorphically to C₅, every weighting has a half with `edgeW ≤ 1/50` |
+| `Slab.exists_half_le_strong` | **strengthened slab lemma**: triangle-free `G`, induced 5-cycle, any choice of leans `σ`, the feasibility condition (F) ⇒ a half with `edgeW ≤ 1/50 − 3ε*/100 − ε*²/50 + B̄` |
+| `Slab.exists_half_avg_le` | the averaging over the ten halves together with the Jensen step |
+| `Slab.lfold_count` / `Slab.sum_pairW_ge` | the counting `∑ᵢ (mᵢ(i) + mᵢ(i+2)) ≥ 2 + ε*` for the per-target folds `π_i` |
+
+`Erdos128/Grotzsch.lean` (no `sorry`, no `native_decide`; same three axioms): **the Grötzsch
+graph** (see `proof/README.md` §2–§3).
+
+| Declaration | Content |
+|---|---|
+| `Slab.grotzsch_cliqueFree`, `Slab.outer_isInducedC5` | the Grötzsch graph is triangle-free and its outer cycle is an induced C₅ |
+| `Slab.grotzsch_apex_zero` | **apex weight 0**: if the apex has weight 0, some half has `edgeW ≤ 1/50` |
+| `Slab.grotzsch_Hstar` | the explicit half H* for D₅-symmetric weights with `c ≤ 1/6` and `2b + 3c/25 ≤ 7/50` |
+
+**Not formalised.** Two parts are computational and are checked only by the Python scripts in
+`proof/`: the 93-cell exact Bernstein certificate for D₅-symmetric Grötzsch weights (§3), and the
+numerical studies (§5–§7: away-region scans, adversarial tests and coverage of the strengthened
+lemma).
+
 This case is already known on paper. Bedenknecht, Mota, Reiher and Schacht
 ([arXiv:1609.05712](https://arxiv.org/abs/1609.05712), Thm 1.2) prove the conjecture for all graphs
 homomorphic to an Andrásfai graph, and C₅ is the smallest of these. The Lean proof here is a
