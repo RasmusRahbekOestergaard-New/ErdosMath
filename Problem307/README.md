@@ -6,8 +6,15 @@ are there finite sets of primes P, Q with
     (Σ_{p∈P} 1/p) · (Σ_{q∈Q} 1/q) = 1 ?
 
 The problem is still **open**. This folder has a Lean 4 + Mathlib formalisation of the known reductions,
-a machine-checked proof that a solution needs **at least 60 primes**, and notes on the weakened
-(pairwise-coprime) version. `notes.md` has the mathematics.
+a machine-checked proof that a solution needs **at least 60 primes**, notes on the weakened
+(pairwise-coprime) version, and an independent replication of the computation showing that a
+solution cannot have exactly 60 primes. `notes.md` has the mathematics.
+
+**Prior work.** Almost all of this was found independently, but it is not new. V. Bonfioli
+([github.com/ElVec1o/erdos307](https://github.com/ElVec1o/erdos307), Zenodo DOI 10.5281/zenodo.20684626)
+already proves ≥ 60 in Lean, the coprime version, and **level 60 empty (≥ 61)**, computer-assisted
+and formalised modulo one statement. See the top of `notes.md`. This folder is an independent
+re-derivation and cross-check, documented as such.
 
 ## Results
 
@@ -18,6 +25,8 @@ a machine-checked proof that a solution needs **at least 60 primes**, and notes 
 | Square test: with S = P ∪ Q, M = ∏S, N = Σ_S M/s, we have N > 2M and N ± 2M = (∏Q ± ∏P)² | `square_test` | proved |
 | **\|P ∪ Q\| ≥ 60** | `Erdos307/Bound.lean`, `card_ge_60`, `card_add_ge_60` | proved (one `native_decide` computation) |
 | The weakened version without 1 also needs ≥ 60 elements | `scripts/weak59.py` + `notes.md` §3 | computer check (Python) |
+| Level-60 lemmas: Jacobi kill, tail bound r ≤ num P | `Erdos307/Sixty.lean` | proved |
+| No solution with exactly 60 primes (independent replication of Bonfioli) | `search/`, `scripts/*case2*`, `notes.md` §7 | in progress (1,051 bases being run) |
 
 `card_ge_60` uses the axioms `propext`, `Classical.choice`, `Quot.sound` and the `native_decide`
 evaluation of `check_59`, which is a depth-first search of about 3·10⁷ nodes, proved sound in Lean
@@ -47,4 +56,18 @@ lake build
 - `weak59.py`: the 59-element case of the weakened version: no composite element fits, so it reduces to the prime case.
 - `reformulations.py`: checks the identities of `notes.md` on the known examples (which use 1).
 
+- `kill_case2.py`, `ecm_case2.py` (needs `python-flint`), `roots_case2.py`, `window_prep.py` (needs `mpmath`): the level-60 Case 2 pipeline of `notes.md` §7.
+
 Run them from inside `scripts/` (`modkill.py` and `structure59.py` load `check59.py`).
+
+## Level-60 search (`search/`, C, `gcc -O3 -march=native`)
+
+- `sixty.c`: Case 1 (mode 1), plus sieves of every prime r up to a bound (modes 2 and 4); `test_filter.py` checks it against Python.
+- `qsieve.c`: Legendre wheel sieve of r ≤ B for the open Case 2 bases.
+- `mitm.c`, `mitm2.c`: Stage A, the meet in the middle for r > B (`mitm2.c` is the fast chunked version).
+- `../data/`: the bases left open after each step, and the logs of the runs.
+
+## Earlier runs
+
+`earlier_runs/` has three earlier packages: exact bounded searches (every prime ≤ 359 for all sizes, and
+60 primes all ≤ 1000) and an incomplete nonexistence attempt. See `earlier_runs/README.md`.

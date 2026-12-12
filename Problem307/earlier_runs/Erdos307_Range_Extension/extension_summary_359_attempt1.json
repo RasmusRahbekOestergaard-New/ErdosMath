@@ -1,0 +1,1170 @@
+{
+  "target_prime_ceiling": 359,
+  "baseline_complete_prime_ceiling": 349,
+  "largest_completed_all_size_prime_ceiling": 353,
+  "workers": 4,
+  "pieces_total": 144,
+  "pieces_complete": 142,
+  "pieces_partial": 2,
+  "pieces_not_started": 0,
+  "pieces_reused": 0,
+  "qualifying_supports_in_complete_pieces": 870986854,
+  "qualifying_supports_in_partial_pieces": 272843524,
+  "elapsed_seconds": 197.762499,
+  "solutions": [],
+  "piece_manifest": [
+    {
+      "size": 61,
+      "largest": 353,
+      "second_largest": 281,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r353_q281.json"
+    },
+    {
+      "size": 61,
+      "largest": 353,
+      "second_largest": 283,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r353_q283.json"
+    },
+    {
+      "size": 61,
+      "largest": 353,
+      "second_largest": 293,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r353_q293.json"
+    },
+    {
+      "size": 61,
+      "largest": 353,
+      "second_largest": 307,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r353_q307.json"
+    },
+    {
+      "size": 61,
+      "largest": 353,
+      "second_largest": 311,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r353_q311.json"
+    },
+    {
+      "size": 61,
+      "largest": 353,
+      "second_largest": 313,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r353_q313.json"
+    },
+    {
+      "size": 61,
+      "largest": 353,
+      "second_largest": 317,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r353_q317.json"
+    },
+    {
+      "size": 61,
+      "largest": 353,
+      "second_largest": 331,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r353_q331.json"
+    },
+    {
+      "size": 61,
+      "largest": 353,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r353_q337.json"
+    },
+    {
+      "size": 61,
+      "largest": 353,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r353_q347.json"
+    },
+    {
+      "size": 61,
+      "largest": 353,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r353_q349.json"
+    },
+    {
+      "size": 62,
+      "largest": 353,
+      "second_largest": 283,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r353_q283.json"
+    },
+    {
+      "size": 62,
+      "largest": 353,
+      "second_largest": 293,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r353_q293.json"
+    },
+    {
+      "size": 62,
+      "largest": 353,
+      "second_largest": 307,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r353_q307.json"
+    },
+    {
+      "size": 62,
+      "largest": 353,
+      "second_largest": 311,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r353_q311.json"
+    },
+    {
+      "size": 62,
+      "largest": 353,
+      "second_largest": 313,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r353_q313.json"
+    },
+    {
+      "size": 62,
+      "largest": 353,
+      "second_largest": 317,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r353_q317.json"
+    },
+    {
+      "size": 62,
+      "largest": 353,
+      "second_largest": 331,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r353_q331.json"
+    },
+    {
+      "size": 62,
+      "largest": 353,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r353_q337.json"
+    },
+    {
+      "size": 62,
+      "largest": 353,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r353_q347.json"
+    },
+    {
+      "size": 62,
+      "largest": 353,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r353_q349.json"
+    },
+    {
+      "size": 63,
+      "largest": 353,
+      "second_largest": 293,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r353_q293.json"
+    },
+    {
+      "size": 63,
+      "largest": 353,
+      "second_largest": 307,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r353_q307.json"
+    },
+    {
+      "size": 63,
+      "largest": 353,
+      "second_largest": 311,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r353_q311.json"
+    },
+    {
+      "size": 63,
+      "largest": 353,
+      "second_largest": 313,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r353_q313.json"
+    },
+    {
+      "size": 63,
+      "largest": 353,
+      "second_largest": 317,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r353_q317.json"
+    },
+    {
+      "size": 63,
+      "largest": 353,
+      "second_largest": 331,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r353_q331.json"
+    },
+    {
+      "size": 63,
+      "largest": 353,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r353_q337.json"
+    },
+    {
+      "size": 63,
+      "largest": 353,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r353_q347.json"
+    },
+    {
+      "size": 63,
+      "largest": 353,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r353_q349.json"
+    },
+    {
+      "size": 64,
+      "largest": 353,
+      "second_largest": 307,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k64_r353_q307.json"
+    },
+    {
+      "size": 64,
+      "largest": 353,
+      "second_largest": 311,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k64_r353_q311.json"
+    },
+    {
+      "size": 64,
+      "largest": 353,
+      "second_largest": 313,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k64_r353_q313.json"
+    },
+    {
+      "size": 64,
+      "largest": 353,
+      "second_largest": 317,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k64_r353_q317.json"
+    },
+    {
+      "size": 64,
+      "largest": 353,
+      "second_largest": 331,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k64_r353_q331.json"
+    },
+    {
+      "size": 64,
+      "largest": 353,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k64_r353_q337.json"
+    },
+    {
+      "size": 64,
+      "largest": 353,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k64_r353_q347.json"
+    },
+    {
+      "size": 64,
+      "largest": 353,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k64_r353_q349.json"
+    },
+    {
+      "size": 65,
+      "largest": 353,
+      "second_largest": 311,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k65_r353_q311.json"
+    },
+    {
+      "size": 65,
+      "largest": 353,
+      "second_largest": 313,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k65_r353_q313.json"
+    },
+    {
+      "size": 65,
+      "largest": 353,
+      "second_largest": 317,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k65_r353_q317.json"
+    },
+    {
+      "size": 65,
+      "largest": 353,
+      "second_largest": 331,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k65_r353_q331.json"
+    },
+    {
+      "size": 65,
+      "largest": 353,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k65_r353_q337.json"
+    },
+    {
+      "size": 65,
+      "largest": 353,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k65_r353_q347.json"
+    },
+    {
+      "size": 65,
+      "largest": 353,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k65_r353_q349.json"
+    },
+    {
+      "size": 66,
+      "largest": 353,
+      "second_largest": 313,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k66_r353_q313.json"
+    },
+    {
+      "size": 66,
+      "largest": 353,
+      "second_largest": 317,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k66_r353_q317.json"
+    },
+    {
+      "size": 66,
+      "largest": 353,
+      "second_largest": 331,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k66_r353_q331.json"
+    },
+    {
+      "size": 66,
+      "largest": 353,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k66_r353_q337.json"
+    },
+    {
+      "size": 66,
+      "largest": 353,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k66_r353_q347.json"
+    },
+    {
+      "size": 66,
+      "largest": 353,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k66_r353_q349.json"
+    },
+    {
+      "size": 67,
+      "largest": 353,
+      "second_largest": 317,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k67_r353_q317.json"
+    },
+    {
+      "size": 67,
+      "largest": 353,
+      "second_largest": 331,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k67_r353_q331.json"
+    },
+    {
+      "size": 67,
+      "largest": 353,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k67_r353_q337.json"
+    },
+    {
+      "size": 67,
+      "largest": 353,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k67_r353_q347.json"
+    },
+    {
+      "size": 67,
+      "largest": 353,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k67_r353_q349.json"
+    },
+    {
+      "size": 68,
+      "largest": 353,
+      "second_largest": 331,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k68_r353_q331.json"
+    },
+    {
+      "size": 68,
+      "largest": 353,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k68_r353_q337.json"
+    },
+    {
+      "size": 68,
+      "largest": 353,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k68_r353_q347.json"
+    },
+    {
+      "size": 68,
+      "largest": 353,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k68_r353_q349.json"
+    },
+    {
+      "size": 69,
+      "largest": 353,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k69_r353_q337.json"
+    },
+    {
+      "size": 69,
+      "largest": 353,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k69_r353_q347.json"
+    },
+    {
+      "size": 69,
+      "largest": 353,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k69_r353_q349.json"
+    },
+    {
+      "size": 70,
+      "largest": 353,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k70_r353_q347.json"
+    },
+    {
+      "size": 70,
+      "largest": 353,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k70_r353_q349.json"
+    },
+    {
+      "size": 71,
+      "largest": 353,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k71_r353_q349.json"
+    },
+    {
+      "size": 61,
+      "largest": 359,
+      "second_largest": 281,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r359_q281.json"
+    },
+    {
+      "size": 61,
+      "largest": 359,
+      "second_largest": 283,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r359_q283.json"
+    },
+    {
+      "size": 61,
+      "largest": 359,
+      "second_largest": 293,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r359_q293.json"
+    },
+    {
+      "size": 61,
+      "largest": 359,
+      "second_largest": 307,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r359_q307.json"
+    },
+    {
+      "size": 61,
+      "largest": 359,
+      "second_largest": 311,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r359_q311.json"
+    },
+    {
+      "size": 61,
+      "largest": 359,
+      "second_largest": 313,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r359_q313.json"
+    },
+    {
+      "size": 61,
+      "largest": 359,
+      "second_largest": 317,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r359_q317.json"
+    },
+    {
+      "size": 61,
+      "largest": 359,
+      "second_largest": 331,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r359_q331.json"
+    },
+    {
+      "size": 61,
+      "largest": 359,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r359_q337.json"
+    },
+    {
+      "size": 61,
+      "largest": 359,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r359_q347.json"
+    },
+    {
+      "size": 61,
+      "largest": 359,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r359_q349.json"
+    },
+    {
+      "size": 61,
+      "largest": 359,
+      "second_largest": 353,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k61_r359_q353.json"
+    },
+    {
+      "size": 62,
+      "largest": 359,
+      "second_largest": 283,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r359_q283.json"
+    },
+    {
+      "size": 62,
+      "largest": 359,
+      "second_largest": 293,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r359_q293.json"
+    },
+    {
+      "size": 62,
+      "largest": 359,
+      "second_largest": 307,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r359_q307.json"
+    },
+    {
+      "size": 62,
+      "largest": 359,
+      "second_largest": 311,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r359_q311.json"
+    },
+    {
+      "size": 62,
+      "largest": 359,
+      "second_largest": 313,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r359_q313.json"
+    },
+    {
+      "size": 62,
+      "largest": 359,
+      "second_largest": 317,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r359_q317.json"
+    },
+    {
+      "size": 62,
+      "largest": 359,
+      "second_largest": 331,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r359_q331.json"
+    },
+    {
+      "size": 62,
+      "largest": 359,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r359_q337.json"
+    },
+    {
+      "size": 62,
+      "largest": 359,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r359_q347.json"
+    },
+    {
+      "size": 62,
+      "largest": 359,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r359_q349.json"
+    },
+    {
+      "size": 62,
+      "largest": 359,
+      "second_largest": 353,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k62_r359_q353.json"
+    },
+    {
+      "size": 63,
+      "largest": 359,
+      "second_largest": 293,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r359_q293.json"
+    },
+    {
+      "size": 63,
+      "largest": 359,
+      "second_largest": 307,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r359_q307.json"
+    },
+    {
+      "size": 63,
+      "largest": 359,
+      "second_largest": 311,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r359_q311.json"
+    },
+    {
+      "size": 63,
+      "largest": 359,
+      "second_largest": 313,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r359_q313.json"
+    },
+    {
+      "size": 63,
+      "largest": 359,
+      "second_largest": 317,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r359_q317.json"
+    },
+    {
+      "size": 63,
+      "largest": 359,
+      "second_largest": 331,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r359_q331.json"
+    },
+    {
+      "size": 63,
+      "largest": 359,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r359_q337.json"
+    },
+    {
+      "size": 63,
+      "largest": 359,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r359_q347.json"
+    },
+    {
+      "size": 63,
+      "largest": 359,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k63_r359_q349.json"
+    },
+    {
+      "size": 63,
+      "largest": 359,
+      "second_largest": 353,
+      "status": "ran",
+      "complete": false,
+      "file": "shard_k63_r359_q353.json"
+    },
+    {
+      "size": 64,
+      "largest": 359,
+      "second_largest": 307,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k64_r359_q307.json"
+    },
+    {
+      "size": 64,
+      "largest": 359,
+      "second_largest": 311,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k64_r359_q311.json"
+    },
+    {
+      "size": 64,
+      "largest": 359,
+      "second_largest": 313,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k64_r359_q313.json"
+    },
+    {
+      "size": 64,
+      "largest": 359,
+      "second_largest": 317,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k64_r359_q317.json"
+    },
+    {
+      "size": 64,
+      "largest": 359,
+      "second_largest": 331,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k64_r359_q331.json"
+    },
+    {
+      "size": 64,
+      "largest": 359,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k64_r359_q337.json"
+    },
+    {
+      "size": 64,
+      "largest": 359,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k64_r359_q347.json"
+    },
+    {
+      "size": 64,
+      "largest": 359,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k64_r359_q349.json"
+    },
+    {
+      "size": 64,
+      "largest": 359,
+      "second_largest": 353,
+      "status": "ran",
+      "complete": false,
+      "file": "shard_k64_r359_q353.json"
+    },
+    {
+      "size": 65,
+      "largest": 359,
+      "second_largest": 311,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k65_r359_q311.json"
+    },
+    {
+      "size": 65,
+      "largest": 359,
+      "second_largest": 313,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k65_r359_q313.json"
+    },
+    {
+      "size": 65,
+      "largest": 359,
+      "second_largest": 317,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k65_r359_q317.json"
+    },
+    {
+      "size": 65,
+      "largest": 359,
+      "second_largest": 331,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k65_r359_q331.json"
+    },
+    {
+      "size": 65,
+      "largest": 359,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k65_r359_q337.json"
+    },
+    {
+      "size": 65,
+      "largest": 359,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k65_r359_q347.json"
+    },
+    {
+      "size": 65,
+      "largest": 359,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k65_r359_q349.json"
+    },
+    {
+      "size": 65,
+      "largest": 359,
+      "second_largest": 353,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k65_r359_q353.json"
+    },
+    {
+      "size": 66,
+      "largest": 359,
+      "second_largest": 313,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k66_r359_q313.json"
+    },
+    {
+      "size": 66,
+      "largest": 359,
+      "second_largest": 317,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k66_r359_q317.json"
+    },
+    {
+      "size": 66,
+      "largest": 359,
+      "second_largest": 331,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k66_r359_q331.json"
+    },
+    {
+      "size": 66,
+      "largest": 359,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k66_r359_q337.json"
+    },
+    {
+      "size": 66,
+      "largest": 359,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k66_r359_q347.json"
+    },
+    {
+      "size": 66,
+      "largest": 359,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k66_r359_q349.json"
+    },
+    {
+      "size": 66,
+      "largest": 359,
+      "second_largest": 353,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k66_r359_q353.json"
+    },
+    {
+      "size": 67,
+      "largest": 359,
+      "second_largest": 317,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k67_r359_q317.json"
+    },
+    {
+      "size": 67,
+      "largest": 359,
+      "second_largest": 331,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k67_r359_q331.json"
+    },
+    {
+      "size": 67,
+      "largest": 359,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k67_r359_q337.json"
+    },
+    {
+      "size": 67,
+      "largest": 359,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k67_r359_q347.json"
+    },
+    {
+      "size": 67,
+      "largest": 359,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k67_r359_q349.json"
+    },
+    {
+      "size": 67,
+      "largest": 359,
+      "second_largest": 353,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k67_r359_q353.json"
+    },
+    {
+      "size": 68,
+      "largest": 359,
+      "second_largest": 331,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k68_r359_q331.json"
+    },
+    {
+      "size": 68,
+      "largest": 359,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k68_r359_q337.json"
+    },
+    {
+      "size": 68,
+      "largest": 359,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k68_r359_q347.json"
+    },
+    {
+      "size": 68,
+      "largest": 359,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k68_r359_q349.json"
+    },
+    {
+      "size": 68,
+      "largest": 359,
+      "second_largest": 353,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k68_r359_q353.json"
+    },
+    {
+      "size": 69,
+      "largest": 359,
+      "second_largest": 337,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k69_r359_q337.json"
+    },
+    {
+      "size": 69,
+      "largest": 359,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k69_r359_q347.json"
+    },
+    {
+      "size": 69,
+      "largest": 359,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k69_r359_q349.json"
+    },
+    {
+      "size": 69,
+      "largest": 359,
+      "second_largest": 353,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k69_r359_q353.json"
+    },
+    {
+      "size": 70,
+      "largest": 359,
+      "second_largest": 347,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k70_r359_q347.json"
+    },
+    {
+      "size": 70,
+      "largest": 359,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k70_r359_q349.json"
+    },
+    {
+      "size": 70,
+      "largest": 359,
+      "second_largest": 353,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k70_r359_q353.json"
+    },
+    {
+      "size": 71,
+      "largest": 359,
+      "second_largest": 349,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k71_r359_q349.json"
+    },
+    {
+      "size": 71,
+      "largest": 359,
+      "second_largest": 353,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k71_r359_q353.json"
+    },
+    {
+      "size": 72,
+      "largest": 359,
+      "second_largest": 353,
+      "status": "ran",
+      "complete": true,
+      "file": "shard_k72_r359_q353.json"
+    }
+  ],
+  "scope_note": "Disjoint pieces cover new largest primes above 349. Uses retained complete results for smaller cases and the 60-prime ceiling 1000. Exact computation, not a Lean proof."
+}

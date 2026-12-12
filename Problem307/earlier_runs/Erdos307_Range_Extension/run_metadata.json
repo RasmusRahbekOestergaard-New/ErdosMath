@@ -1,0 +1,24 @@
+{
+  "run_date": "2026-12-11",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python_version": "3.12.16",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "gmp_header_present": true,
+  "counter_consistency_files_checked": 41,
+  "cpp_build_command": "g++ -O3 -std=c++17 -Wall -Wextra exact_search_gmp.cpp -lgmpxx -lgmp -o exact_search_gmp",
+  "cpp_compile_warnings": 0,
+  "mathlib_or_lean_verification": false,
+  "largest_complete_all_size_prime_ceiling": 359,
+  "complete_size60_prime_ceiling": 1000,
+  "size61_ceiling1000_complete": false,
+  "size61_ceiling1000_qualifying_supports_visited": 506768350,
+  "completed_extension_pieces": 144,
+  "qualifying_supports_in_disjoint_extension_pieces": 1275767820,
+  "resume_reuse_test_complete_pieces": 144,
+  "native_source_sha256": "6e858ebabd8c71dac2ffb2f893838b3abbd22b3f26613a31ddc2a23da13f398c",
+  "engine_updates": [
+    "fixed-largest-prime pieces",
+    "exact mass-satisfied modular traversal"
+  ],
+  "lean_certified_search": false
+}

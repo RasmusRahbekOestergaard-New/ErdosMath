@@ -1,0 +1,69 @@
+[
+  {
+    "test": "unrestricted regression",
+    "size": 59,
+    "ceiling": 793,
+    "passed": true
+  },
+  {
+    "test": "unrestricted regression",
+    "size": 64,
+    "ceiling": 337,
+    "passed": true
+  },
+  {
+    "test": "largest-prime shard equals difference of complete unrestricted runs",
+    "size": 61,
+    "ceiling": 337,
+    "qualifying_supports": 2870915,
+    "passed": true
+  },
+  {
+    "test": "two-largest-prime shards partition one-largest-prime shard",
+    "size": 61,
+    "ceiling": 337,
+    "parts": [
+      {
+        "largest": 337,
+        "second_largest": 281,
+        "qualifying_supports": 1
+      },
+      {
+        "largest": 337,
+        "second_largest": 283,
+        "qualifying_supports": 38
+      },
+      {
+        "largest": 337,
+        "second_largest": 293,
+        "qualifying_supports": 626
+      },
+      {
+        "largest": 337,
+        "second_largest": 307,
+        "qualifying_supports": 5938
+      },
+      {
+        "largest": 337,
+        "second_largest": 311,
+        "qualifying_supports": 37905
+      },
+      {
+        "largest": 337,
+        "second_largest": 313,
+        "qualifying_supports": 179570
+      },
+      {
+        "largest": 337,
+        "second_largest": 317,
+        "qualifying_supports": 669843
+      },
+      {
+        "largest": 337,
+        "second_largest": 331,
+        "qualifying_supports": 1976994
+      }
+    ],
+    "passed": true
+  }
+]
