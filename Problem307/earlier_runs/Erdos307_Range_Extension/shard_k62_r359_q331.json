@@ -1,0 +1,21 @@
+{
+  "engine": "C++17 with GMP exact integers",
+  "support_size": 62,
+  "max_prime": 359,
+  "available_primes": 72,
+  "eligible_unfixed_primes": 66,
+  "fixed_largest_primes": [359,331],
+  "possible_supports_before_pruning": 90858768,
+  "supports_with_reciprocal_sum_gt_2": 1988810,
+  "rejected_by_modular_square_test": 1973354,
+  "rejected_by_integer_square_test": 15456,
+  "passed_both_square_tests": 0,
+  "rejected_by_original_identity": 0,
+  "largest_prime_in_visited_qualifying_support": 359,
+  "nodes": 8221502,
+  "pruned_prefixes": 155354,
+  "complete_for_stated_size_and_prime_ceiling": true,
+  "elapsed_seconds": 1.68838682,
+  "scope_note": "Exact bounded computation, not a Lean proof. Any fixed_largest_primes restrict the scope to precisely those largest primes, in descending order. Partial runs do not exclude their full scope.",
+  "solutions": []
+}

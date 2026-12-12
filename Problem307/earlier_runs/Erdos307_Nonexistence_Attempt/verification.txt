@@ -1,0 +1,22 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Command: lean FailedContraction.lean
+Exit status: 0
+'Erdos307ProofAttempt.factor_trial_primes' does not depend on any axioms
+'Erdos307ProofAttempt.factor_distinct' does not depend on any axioms
+'Erdos307ProofAttempt.first_numerator' does not depend on any axioms
+'Erdos307ProofAttempt.second_step_lower_bound' does not depend on any axioms
+'Erdos307ProofAttempt.two_steps_grow_at_witness' depends on axioms: [propext, Quot.sound]
+'Erdos307ProofAttempt.thirty_two_steps_decrease' does not depend on any axioms
+'Erdos307ProofAttempt.both_two_step_directions' depends on axioms: [propext, Quot.sound]
+'Erdos307ProofAttempt.divisibility_only_relaxation_has_solution' depends on axioms: [propext]
+
+Command: lean TailCompletion.lean
+Exit status: 0
+'Erdos307TailCompletion.first_elimination' depends on axioms: [propext]
+'Erdos307TailCompletion.second_elimination' depends on axioms: [propext]
+'Erdos307TailCompletion.determinant_positive' depends on axioms: [propext, Quot.sound]
+'Erdos307TailCompletion.completion_products' depends on axioms: [propext, Quot.sound]
+'Erdos307TailCompletion.no_completion_of_nondivisibility' depends on axioms: [propext, Quot.sound]
+'Erdos307TailCompletion.completion_unique' depends on axioms: [propext, Quot.sound]
+'Erdos307TailCompletion.no_smaller_first_tail' depends on axioms: [propext, Quot.sound]

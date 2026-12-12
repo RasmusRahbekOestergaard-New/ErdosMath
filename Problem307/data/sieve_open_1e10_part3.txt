@@ -1,0 +1,1 @@
+MODE4 part 3/4 r in (0, 10000000000] bases 1051 pairs 118396750673 stage1-survivors 226402
