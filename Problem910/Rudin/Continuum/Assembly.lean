@@ -45,8 +45,14 @@ theorem bad_subset_I : Q.bad ⊆ Q.I := by
   rintro x (rfl | rfl | rfl) <;> refine mem_iInter.2 fun n => ?_
   exacts [(Q.abc_mem_star n).1, (Q.abc_mem_star n).2.1, (Q.abc_mem_star n).2.2]
 
+end RudinSeq
+
+namespace Plane
+
+open RudinSeq (Section)
+
 /-- Rudin's continuum, packaged with Lemmas 1, 3, 4 and the Case 2(ii) claim. -/
-noncomputable def toRudinContinuum : RudinContinuum E where
+noncomputable def rudinContinuum : RudinContinuum Plane.E where
   I := Q.I
   indec := Q.isIndecomposable_I
   nontrivial := Q.nontrivial_I
@@ -58,28 +64,28 @@ noncomputable def toRudinContinuum : RudinContinuum E where
   sec_open U := ⟨interior U.links, isOpen_interior, rfl⟩
   IsStrip := Section.IsStrip
   G := Q.G
-  𝒮 := Classical.choose Q.lemma4
-  𝒮_sep := (Classical.choose_spec Q.lemma4).1
-  𝒮_cofinal := (Classical.choose_spec Q.lemma4).2.1
-  two_disjoint := Q.exists_disjoint_separators
-  lemma1 := fun _ hS _ h𝒦 hK => Q.lemma1 hS h𝒦 hK
+  𝒮 := Classical.choose lemma4
+  𝒮_sep := (Classical.choose_spec lemma4).1
+  𝒮_cofinal := (Classical.choose_spec lemma4).2.1
+  two_disjoint := exists_disjoint_separators
+  lemma1 := fun _ hS _ h𝒦 hK => lemma1 hS h𝒦 hK
   lemma3 := by
     intro A B hA hB hAB hcomp hc hbad h2
-    obtain ⟨T, hT, hTA, hTS⟩ := Q.lemma3 hA hB hAB hcomp hc hbad h2
+    obtain ⟨T, hT, hTA, hTS⟩ := lemma3 hA hB hAB hcomp hc hbad h2
     refine ⟨T, hT, hTA, fun S hS hSB U hU => ?_⟩
     obtain ⟨V, hV, hVU, hVST⟩ := hTS S hS hSB U hU
     refine ⟨V, hV, hVU, ?_⟩
     rw [← hVST, inter_comm S]
   lemma5 := fun _ _ W hWB hW S hS hSA =>
-    Q.case2ii W hWB hW ((Classical.choose_spec Q.lemma4).1 S hS)
-      ((Classical.choose_spec Q.lemma4).2.2 S hS) hSA
+    case2ii W hWB hW ((Classical.choose_spec lemma4).1 S hS)
+      ((Classical.choose_spec lemma4).2.2 S hS) hSA
 
-end RudinSeq
+end Plane
 
 /-- **Rudin's theorem** (`erdos_910.variants.rudin_CH`), modulo the statements of §1–2 in
 `Statements.lean`. -/
 theorem rudin_CH : ((ℵ₁ : Cardinal.{0}) = 𝔠) → ∃ M : Set (EuclideanSpace ℝ (Fin 2)),
     IsConnected M ∧ M.Nontrivial ∧ ∀ N ⊆ M, IsConnected N → N.Nontrivial → (M \ N).Countable :=
-  rudin_CH_of_rudinContinuum (Classical.choice exists_rudinSeq).toRudinContinuum
+  rudin_CH_of_rudinContinuum Plane.rudinContinuum
 
 end Erdos910.Rudin

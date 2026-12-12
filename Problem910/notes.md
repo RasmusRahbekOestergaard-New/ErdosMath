@@ -180,6 +180,20 @@ All compile with `lake build` in /home/user/erdos910, with no `sorry`.
   The points are distinct because each pair lies in the two disjoint end links at some level.
   So I is nontrivial.
 
+### Done: specialise to the concrete sequence, and two disjoint separators
+* `Existence.lean` now defines the sequence explicitly (`Chains.seqOf`, `rudinSeq`), with
+  `Plane.Q := rudinSeq` and `Plane.stage n`, the stage whose chain is `Γ n`. The remaining
+  statements in `Statements.lean` are about `Plane.Q`. The reason: from properties (1)–(5)
+  alone, the section structure of 1.4–1.5 would need plane topology (Schoenflies-type
+  theorems). The concrete chains have coordinates in which every fold sits in a link containing
+  a, b or c. Elsewhere each step is affine, so in coordinates I ∩ section should be
+  interval × (compact set of heights).
+* Only `lemma1`, `lemma3`, `lemma4`, `case2ii` and `exists_disjoint_separators` are used by
+  `Assembly.lean`. The other statements are stepping stones and can be replaced.
+* `Separation.lean`: in the coordinates of Γ₀ the cut {x₀} × [0, 1] with 1 < x₀ < L - 1 splits
+  the strip. I has a and c in the two end links, so I ∩ cut separates I. Two cuts at
+  x₀ = 5/4 and 7/4 are disjoint (`exists_disjoint_separators`).
+
 ### Still to do: the rest of §1–2 (build a `RudinContinuum` in the plane)
 1. (done above)
 2. Sections, strips and blocks (1.4), and the facts in 1.5: (a) G(S) ≠ ∅; (b) composant ∩
