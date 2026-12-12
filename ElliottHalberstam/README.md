@@ -172,10 +172,18 @@ Bombieri–Vinogradov itself is not proved here. Two of its opening steps are:
 
 * [`ElliottHalberstam/CharacterSums.lean`](ElliottHalberstam/CharacterSums.lean): a non-principal
   character mod q sums to zero over q consecutive integers, so its sum over any interval is at
-  most q in absolute value (`norm_sum_char_Ico_le`). This is the input for the type I sums.
+  most q in absolute value (`norm_sum_char_Ico_le`), and by Abel summation
+  |∑_{m ≤ Y} χ(m) log m| ≤ q log Y (`norm_sum_char_mul_log_le`). This is the input for the type I sums.
+* [`ElliottHalberstam/PrimitiveReduction.lean`](ElliottHalberstam/PrimitiveReduction.lean): if χ*
+  is the primitive character inducing χ mod q, then
+  |ψ(x, χ) − ψ(x, χ*)| ≤ ∑_{n ≤ x, (n, q) > 1} Λ(n) (`norm_psiChar_sub_primitive_le`).
+* [`ElliottHalberstam/TypeI.lean`](ElliottHalberstam/TypeI.lean): twisting by a character is
+  multiplicative for Dirichlet convolution (`twist_mul`), and the type I term of Vaughan's identity
+  satisfies |∑_{n ≤ N} (μ_{≤U} ∗ log)(n) χ(n)| ≤ U q log N for non-principal χ mod q
+  (`norm_sum_typeI_le`).
 
-Still missing for the theorem: the passage from all characters to primitive ones, the estimates
-of the type I sums and type II sums (bilinear large sieve with a dyadic
+Still missing for the theorem: grouping the characters mod q by their conductor, the estimates
+of the second type I sum and the type II sums (bilinear large sieve with a dyadic
 decomposition), and the final assembly with Siegel–Walfisz for the small moduli.
 
 ## The endpoint is elementary in the form usually written down

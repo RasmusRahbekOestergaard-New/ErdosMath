@@ -71,4 +71,58 @@ theorem norm_sum_char_Ico_le {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) (a
   · rw [Ico_eq_empty (by omega), sum_empty, norm_zero]
     exact Nat.cast_nonneg q
 
+omit [NeZero q] in
+/-- Abel summation as an inequality: if all the tail sums `∑_{k ≤ n < N} c_n` are at most `B` in
+absolute value and `f` is monotone with `f a ≥ 0`, then
+`|∑_{a ≤ n < N} c_n f(n)| ≤ B f(N − 1)`. -/
+theorem norm_sum_mul_le_of_tail (c : ℕ → ℂ) (B : ℝ) (N : ℕ)
+    (hB : ∀ k, ‖∑ n ∈ Ico k N, c n‖ ≤ B) :
+    ∀ (L a : ℕ) (f : ℕ → ℝ), Monotone f → 0 ≤ f a → a + L + 1 = N →
+      ‖∑ n ∈ Ico a N, c n * (f n : ℂ)‖ ≤ B * f (N - 1) := by
+  intro L
+  induction L with
+  | zero =>
+    intro a f _ hfa haN
+    have h := hB a
+    rw [show N = a + 1 by omega, Nat.Ico_succ_singleton, sum_singleton] at h ⊢
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hfa,
+      Nat.add_sub_cancel]
+    exact mul_le_mul_of_nonneg_right h hfa
+  | succ L ih =>
+    intro a f hf hfa haN
+    have hsplit : ∑ n ∈ Ico a N, c n * (f n : ℂ) =
+        (∑ n ∈ Ico a N, c n) * (f a : ℂ) +
+          ∑ n ∈ Ico (a + 1) N, c n * ((f n - f a : ℝ) : ℂ) := by
+      have h1 : ∑ n ∈ Ico a N, c n * ((f n - f a : ℝ) : ℂ) =
+          ∑ n ∈ Ico (a + 1) N, c n * ((f n - f a : ℝ) : ℂ) := by
+        rw [sum_eq_sum_Ico_succ_bot (by omega : a < N)]
+        simp
+      rw [← h1, sum_mul, ← sum_add_distrib]
+      refine sum_congr rfl fun n _ ↦ ?_
+      push_cast; ring
+    have h2 := ih (a + 1) (fun n ↦ f n - f a) (fun m n hmn ↦ sub_le_sub_right (hf hmn) _)
+      (sub_nonneg.2 (hf (Nat.le_succ a))) (by omega)
+    rw [hsplit]
+    refine (norm_add_le _ _).trans ?_
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hfa]
+    have h3 := mul_le_mul_of_nonneg_right (hB a) hfa
+    have h4 : B * f (N - 1) = B * f a + B * (f (N - 1) - f a) := by ring
+    rw [h4]
+    exact add_le_add h3 h2
+
+/-- `|∑_{1 ≤ m ≤ Y} χ(m) log m| ≤ q log Y` for a non-principal character `χ` mod `q`. -/
+theorem norm_sum_char_mul_log_le {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) (Y : ℕ) :
+    ‖∑ m ∈ Ico 1 (Y + 1), χ (m : ZMod q) * (Real.log m : ℂ)‖ ≤ q * Real.log Y := by
+  rcases Nat.eq_zero_or_pos Y with rfl | hY
+  · simp
+  have hmono : Monotone fun n : ℕ ↦ Real.log n := by
+    intro m n hmn
+    rcases Nat.eq_zero_or_pos m with rfl | hm
+    · simpa using Real.log_natCast_nonneg n
+    · exact Real.log_le_log (by exact_mod_cast hm) (by exact_mod_cast hmn)
+  have h := norm_sum_mul_le_of_tail (fun n ↦ χ (n : ZMod q)) q (Y + 1)
+    (fun k ↦ norm_sum_char_Ico_le hχ k (Y + 1)) (Y - 1) 1 (fun n : ℕ ↦ Real.log n) hmono
+    (by simp) (by omega)
+  simpa using h
+
 end ElliottHalberstam
