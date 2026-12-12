@@ -1,0 +1,164 @@
+# Erdős Problem 910(i) — working notes
+
+**Question (i).** Let X ⊆ ℝⁿ be connected with at least two points. Must X contain a
+connected subset Y with at least two points and Y not homeomorphic to X?
+
+Call such a Y a *witness*. Call X a *counterexample* if it has no witness, so that every
+connected subset of X with at least two points is homeomorphic to X.
+
+## Status
+
+* erdosproblems.com marks #910 as answered "no" by Rudin [Ru58], assuming CH.
+  Rudin's paper was published in Fund. Math. 46 (1958); it was not rejected.
+* The formal-conjectures repository (`FormalConjectures/ErdosProblems/910.lean`)
+  states both parts strictly and marks them **open**:
+  - Rudin's set M has the property that M \ N is countable for every connected N ⊆ M
+    with at least two points. Nobody has shown that every such N is homeomorphic to M,
+    so M is not known to be a counterexample to (i).
+  - A result that needs CH cannot disprove the statement in ZFC.
+* Two recent Zenodo preprints claim partial results for plane sets under extra
+  hypotheses on their projection fibres. They are not peer-reviewed and not yet checked.
+
+## ZFC reductions: what a counterexample must look like
+
+Throughout, X ⊆ ℝⁿ is connected and has at least two points. B(p,r) is the open ball,
+B̄(p,r) the closed ball and S(p,r) the sphere.
+
+### Lemma 1 (bumping to the sphere)
+Let p ∈ X and r > 0. Suppose N := X ∩ B̄(p,r) is compact and some point of X lies at
+distance ≥ r from p. Then the connected component C of p in N meets S(p,r).
+
+*Proof.* N is compact Hausdorff, so components of N equal quasi-components. If C missed
+the compact set N ∩ S(p,r), compactness would give a set A that is clopen in N, contains p
+and misses S(p,r). Then A ⊆ B(p,r):
+* A is open in X, because it is open in N ∩ B(p,r), which is open in X.
+* A is closed in X, because it is closed in N, which is compact and hence closed.
+* A is not all of X, because the point at distance ≥ r is not in A.
+
+That contradicts the connectedness of X. ∎
+
+### Lemma 2 (X contains a nondegenerate continuum and is not compact)
+If X is not compact and contains a compact connected set K with at least two points,
+then K is a witness, since compactness is a topological invariant. ∎
+
+### Lemma 3 (X is compact)
+If X is compact, X has a witness that is not compact.
+
+*Proof.* Pick p ∈ X and 0 < r < max_{x∈X} |x − p|. Let K be the component of p in the
+open set U = X ∩ B(p,r). For every s < r, Lemma 1 applied with radius s gives a connected
+set that contains p, meets S(p,s) and lies in U. That set is contained in K. So
+sup_{x∈K} |x − p| = r, but this supremum is not attained, because K ⊆ B(p,r). Hence K is
+not compact. Also K ∋ p has at least two points. ∎
+
+### Lemma 4 (X is locally compact at some point)
+If X is locally compact at some point p, then X has a witness.
+
+*Proof.* Take r > 0 with X ∩ B̄(p,r) compact. If X ⊆ B(p,r), then X = X ∩ B̄(p,r) is
+compact, and Lemma 3 applies. Otherwise Lemma 1 gives a continuum through p that meets
+S(p,r), so it has at least two points. Lemma 3 (if X is compact) or Lemma 2 (if not)
+finishes. ∎
+
+### Corollary (shape of a counterexample)
+A counterexample X, if one exists, is:
+1. not compact;
+2. **punctiform**: it contains no compact connected set with more than one point;
+3. **nowhere locally compact**;
+4. of cardinality 𝔠;
+5. homeomorphic to each of its nondegenerate connected subsets. So every
+   homeomorphism-invariant property of X is inherited by those subsets.
+
+In particular n ≥ 2, and the case n = 1 is settled: every connected subset of ℝ with
+at least two points is an interval, so it is compact or contains a compact subinterval.
+
+### Observation 5 (dispersion points are hereditary)
+Suppose X has a dispersion point p, meaning X \ {p} is totally disconnected. Then every
+connected Y ⊆ X with at least two points contains p and has p as its dispersion point.
+A connected set has at most one dispersion point, so any homeomorphism Y → X sends p to p
+and restricts to Y \ {p} ≅ X \ {p}.
+
+So sets with a dispersion point, such as Knaster–Kuratowski fan variants, are natural
+candidates. For such an X, (i) reduces to a question about totally disconnected spaces:
+
+> Is there a connected set X with dispersion point p such that, for every connected
+> Y ∋ p in X, Y \ {p} ≅ X \ {p}?
+
+## Program B (CH construction)
+
+The goal is a counterexample under CH. Rudin's set M already gives property (★):
+every connected N ⊆ M with at least two points is M \ C for some countable C.
+To finish, one would have to arrange in addition:
+
+(★★) M \ C ≅ M for every countable C ⊆ M with M \ C connected.
+
+The idea is to interleave Rudin's transfinite induction of length ω₁ = 𝔠 with a
+bookkeeping of the 𝔠 many countable sets C. For each C, build a homeomorphism
+h_C : M → M \ C as a limit of homeomorphisms between Gδ supersets, using Lavrentiev
+extension. This is the standard technique for CH constructions of homogeneous or rigid
+sets. The hard part is keeping (★) true while adding the points that the maps h_C need.
+
+A simpler route to try first is to look for an X whose subsets X \ C are all homeomorphic
+to X. Examples would be X \ C ≅ X for all countable C, or the dispersion-point reduction
+of Observation 5. Then combine that X with a Rudin-type "connected subsets are
+co-countable" property.
+
+## Lean plan
+
+* Formalise Lemmas 1–4 and the corollary. This settles erdos_910.parts.i for n ≤ 1 and
+  for every X that is compact, locally compact somewhere, or contains a nondegenerate
+  continuum.
+* Mathlib has `connectedComponent_eq_iInter_isClopen` (components equal
+  quasi-components in compact Hausdorff spaces), which is the key input for Lemma 1.
+
+## Project A: formalising Rudin's theorem (`erdos_910.variants.rudin_CH`)
+
+### Facts any such M must satisfy (proved informally, ZFC)
+* M is **widely connected**: every connected N ⊆ M with ≥ 2 points is dense in M.
+  (A nonempty open subset of a connected metric space with ≥ 2 points has size 𝔠,
+  so co-countable subsets are dense.)
+* M has **no cut points**. If M \ {x} = A ⊔ B (separated), then A ∪ {x} is connected
+  and its complement B is uncountable, which contradicts Rudin's property.
+* Hence cl M is an **indecomposable continuum** (the closure of a widely connected set
+  is indecomposable). So any formal proof needs an indecomposable plane continuum.
+  Rudin builds one as ⋂ₙ Γₙ* for chains Γₙ of 2-cells with mesh < 1/n.
+* Separator criterion (formalised: `Rudin/Separators.lean`): for N dense in a closed
+  set K, N is connected iff N meets every separator of K. In an indecomposable K, every
+  separator meets every composant.
+
+### Formal pieces done
+* `Rudin/Separators.lean`: `IsSeparator`, and `isPreconnected_iff_forall_separator`
+  (compiles, no `sorry`).
+* `Rudin/Bumping.lean`: boundary bumping (general sublevel-set form and ball form).
+* `Rudin/Continua.lean`: `IsContinuum`, `composant`, `IsIndecomposable`. Composants are
+  connected and dense; in an indecomposable continuum they are equal or disjoint; every
+  separator meets every composant; if M meets each composant in a countable set, then
+  every nontrivial connected N ⊆ M is dense in K.
+* `Rudin/Indecomposable.lean`: proper subcontinua of an indecomposable continuum are
+  nowhere dense.
+* `Rudin/Composants.lean`: (Baire) a nondegenerate indecomposable continuum is not a
+  countable union of composants. Hence every separator has a point outside any countably
+  many given composants.
+
+All compile with `lake build` in /home/user/erdos910, with no `sorry`.
+
+* `Rudin/Interface.lean`: the structure `RudinContinuum`. It records exactly what §3–4 of
+  Rudin's paper use from §1–2: sections, strips, G(S), the family 𝒮, and Lemmas 1, 3 and 4,
+  plus the claim proved inside Case 2(ii) (`lemma5`). It also proves one induction step:
+  Cases 1, 2(i) and 2(ii) preserve H1–H5 (`exists_good`).
+* `Rudin/Construction.lean`: the transfinite recursion over ω₁ (limit stages are unions),
+  the CH enumeration of 𝔅 ⊕ 𝒮, and §4: M is connected and nontrivial, and M \ N is
+  countable for every nontrivial connected N ⊆ M (`exists_rudin_set`).
+* `Rudin/Main.lean`: `rudin_CH_of_rudinContinuum`. A `RudinContinuum` in ℝ² implies the exact
+  formal-conjectures statement `erdos_910.variants.rudin_CH`. Axioms used: propext,
+  Classical.choice, Quot.sound only.
+
+### Still to do: §1–2 (build a `RudinContinuum` in the plane)
+1. Rudin's continuum I = ⋂ Γₙ* (chains of 2-cells of type (a,b,c), cyclically permuted,
+   with mesh < 1/n), and its indecomposability (1.3).
+2. Sections, strips and blocks (1.4), and the facts in 1.5: (a) G(S) ≠ ∅; (b) composant ∩
+   section is a countable union of arc segments, and proper subcontinua are arcs;
+   (c) strips and blocks inherit G; (d) disjoint strips.
+3. Lemma 1, Lemma 2, Lemma 3 and Lemma 4, and the Case 2(ii) claim (`lemma5`).
+
+The remaining risk is that an interface field is stated slightly too strongly compared with
+what the paper actually proves. Formalising §1–2 will settle that, and the interface can be
+adjusted if needed.
