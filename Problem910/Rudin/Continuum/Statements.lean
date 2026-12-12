@@ -1,18 +1,15 @@
-import Rudin.Continuum.Sections
+import Rudin.Continuum.Subcontinua
 
 /-!
 # Rudin's continuum `I`: the statements of §1–2
 
-Every result of §1–2 of Rudin's paper that is used later, stated in Lean. The proofs are still
-`sorry`: this file is the to-do list for the rest of the formalisation.
+This file was the to-do list of the formalisation: every result of §1–2 of Rudin's paper that is
+used later, stated in Lean with `sorry`. All of them are now proved, and the file only records
+where each proof is.
 
-The statements are about the concrete sequence `rudinSeq` built in `Existence.lean`, not about
-an arbitrary sequence with properties (1)–(5). Rudin's §1.4–1.5 read the structure of `I` off the
+The proofs are about the concrete sequence `rudinSeq` built in `Existence.lean`, not about an
+arbitrary sequence with properties (1)–(5). Rudin's §1.4–1.5 read the structure of `I` off the
 picture. The concrete chains come with coordinates, in which that structure can be computed.
-
-Proved results are moved out of this file as they are completed. Of the two statements left,
-`composant_inter_section` is used by Lemma 1 (`Prep.lean`); `isArc_of_proper_subcontinuum` is not
-used.
 -/
 
 open Set Metric Topology
@@ -35,18 +32,10 @@ disconnected `H ⊆ (0, 1)`. -/
 
 /-! ### §1.5 -/
 
-/-- From the proof of **1.5 (b)**: every proper nondegenerate subcontinuum of `I` is an arc. -/
-theorem isArc_of_proper_subcontinuum {X : Set E} (hX : IsContinuum X) (hXI : X ⊆ Q.I)
-    (hne : X ≠ Q.I) (hnt : X.Nontrivial) : IsArc X := by
-  sorry
-
-/-- **1.5 (b).** The intersection of a composant and a section is the union of countably many
-of the arc segments which are the components of the section. -/
-theorem composant_inter_section {p : E} (hp : p ∈ Q.I) (U : Section Q) :
-    ∃ 𝒞 : Set (Set E), 𝒞.Countable ∧
-      (∀ J ∈ 𝒞, IsArcSegment J ∧ ∃ x ∈ U.carrier, J = connectedComponentIn U.carrier x) ∧
-      composant Q.I p ∩ U.carrier = ⋃₀ 𝒞 := by
-  sorry
+/-! **1.5 (b)** (`composant_inter_section`) is proved in `Subcontinua.lean`, in the form that
+Lemma 1 uses: the intersection of a composant and a section lies in the union of countably many
+components of the section. The paper's further statement that every proper nondegenerate
+subcontinuum of `I` is an arc is not needed and is not formalised. -/
 
 /-! **1.5 (c), second part** (`mem_G_of_isBlock`) is proved in `BlockG.lean`. -/
 

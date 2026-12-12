@@ -48,21 +48,30 @@ This folder formalises Rudin's theorem in Lean 4 + Mathlib. The target is
 | `Rudin/Continuum/Lemma4.lean` | Lemma 4 | done |
 | `Rudin/Continuum/Case2Tools.lean` | Case 2(ii): exit points of paths, crossings from D to F inside a section, blocks across a crossing, S ∩ V separates I | done |
 | `Rudin/Continuum/Case2ii.lean` | the claim of Case 2(ii) (`case2ii_proof`) | done |
-| `Rudin/Continuum/Statements.lean` | the remaining facts of §1–2 (1.5 (b)) | stated, proofs `sorry` |
-| `Rudin/Continuum/Prep.lean` | Lemma 2 (fully proved) and Lemma 1 (uses 1.5 (b)) | done |
+| `Rudin/Continuum/Subcontinua.lean` | 1.5 (b): a composant meets a section in countably many components of the section | done |
+| `Rudin/Continuum/Statements.lean` | index of where each fact of §1–2 is proved (formerly the list of `sorry`s) | done |
+| `Rudin/Continuum/Prep.lean` | Lemmas 1 and 2 | done |
 | `Rudin/Continuum/Assembly.lean` | Rudin's continuum is a `RudinContinuum`; the final theorem `rudin_CH` | done |
 
-`Erdos910.Rudin.rudin_CH` is the target statement. It is fully proved except for the 2
-statements in `Rudin/Continuum/Statements.lean`, which are the remaining work. The reduction
-`Erdos910.Rudin.rudin_CH_of_rudinContinuum` and the existence of the chains
-`Erdos910.Rudin.exists_rudinSeq`, 1.3 (`RudinSeq.isIndecomposable_I`),
-`Plane.exists_disjoint_separators`, 1.4 (`Plane.section_prod`), Lemma 3
-(`Plane.lemma3_proof`), Case 2(ii) (`Plane.case2ii_proof`) and Lemma 4 (`RudinSeq.lemma4`) use only the axioms `propext`, `Classical.choice` and
-`Quot.sound`.
+`Erdos910.Rudin.rudin_CH` is the target statement, and it is **fully proved**: there is no
+`sorry` left in the project, and
 
-The remaining statements are about the concrete sequence `Erdos910.Rudin.rudinSeq` built in
-`Existence.lean`, with its coordinates, not about an arbitrary sequence with properties (1)–(5).
-Rudin reads the structure of sections off the picture. In coordinates it can be computed.
+    #print axioms Erdos910.Rudin.rudin_CH
+    -- [propext, Classical.choice, Quot.sound]
+
+shows that it uses only the standard axioms of Lean and Mathlib. CH is a hypothesis of the
+theorem (`ℵ₁ = 𝔠`), not an axiom.
+
+The proof is about the concrete sequence `Erdos910.Rudin.rudinSeq` built in `Existence.lean`,
+with its coordinates, not about an arbitrary sequence with properties (1)–(5). Rudin reads the
+structure of sections off the picture. In coordinates it can be computed.
+
+Two statements are slightly different from the paper. Both are the forms the later proofs use.
+* 1.5 (b) is proved as an inclusion: a composant meets a section `U` inside countably many
+  components of `U`. The paper's claim that proper subcontinua of `I` are arcs is not needed and
+  is not formalised.
+* Lemma 2 is stated without the closure of `K`, and the Case 2(ii) interface field assumes
+  `B ⊆ I` (true where it is used).
 
 ### How the chains are built
 

@@ -9,8 +9,8 @@ import Rudin.Main
 /-!
 # Assembly: Rudin's continuum is a `RudinContinuum`, hence Rudin's theorem
 
-This file contains no `sorry` of its own. It depends on the statements in
-`Statements.lean`; once those are proved, `rudin_CH` is proved.
+The proof of `rudin_CH` is complete: it uses only the axioms `propext`, `Classical.choice` and
+`Quot.sound`.
 -/
 
 open Set Metric Topology Cardinal
@@ -85,8 +85,7 @@ noncomputable def rudinContinuum : RudinContinuum Plane.E where
 
 end Plane
 
-/-- **Rudin's theorem** (`erdos_910.variants.rudin_CH`), modulo the statements of §1–2 in
-`Statements.lean`. -/
+/-- **Rudin's theorem** (`erdos_910.variants.rudin_CH`). -/
 theorem rudin_CH : ((ℵ₁ : Cardinal.{0}) = 𝔠) → ∃ M : Set (EuclideanSpace ℝ (Fin 2)),
     IsConnected M ∧ M.Nontrivial ∧ ∀ N ⊆ M, IsConnected N → N.Nontrivial → (M \ N).Countable :=
   rudin_CH_of_rudinContinuum Plane.rudinContinuum
