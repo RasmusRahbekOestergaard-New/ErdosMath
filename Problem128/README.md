@@ -5,9 +5,9 @@ Erdős Problem 128 ([erdosproblems.com/128](https://www.erdosproblems.com/128)):
 Equivalently: does every triangle-free graph have a half spanning at most n²/50 edges? Balanced
 blow-ups of C₅ and of the Petersen graph show that 1/50 cannot be lowered. The problem is open.
 
-This folder has a Lean formalisation of the statement with the first reduction, and a
-computational search over *all* small blow-up templates. No counterexample and no proof of the
-conjecture is claimed.
+This folder has a Lean formalisation of the statement with the first reduction, a Lean proof of
+the conjecture for all blow-ups of C₅ (the extremal case), and a computational search over *all*
+small blow-up templates. No counterexample and no proof of the full conjecture is claimed.
 
 ## Lean (`Erdos128/`)
 
@@ -21,6 +21,25 @@ conjecture is claimed.
 | `statement_of_maximal` | **it suffices to prove the conjecture for maximal triangle-free graphs** |
 | `not_denseOnHalves_of_isIndepSet` | an independent set of at least ⌊n/2⌋ vertices refutes density on halves |
 | `degree_lt_of_denseOnHalves` | in a triangle-free counterexample, every degree is below ⌊n/2⌋ |
+
+`Erdos128/Blowup.lean` (no `sorry`; same three axioms): **the blow-up case**.
+
+| Declaration | Content |
+|---|---|
+| `not_denseOnHalves_of_hom_cycleGraph` | **every graph with a homomorphism to C₅ has a half with at most n²/50 edges** |
+| `not_denseOnHalves_of_colorable_two` | the same for bipartite graphs |
+| `statement_of_hom_cycleGraph_case` | a counterexample admits no homomorphism to C₅ |
+| `blowup_arith` | the numerical core: 50·t·a₁ ≤ n² |
+| `induce_edgeSet_ncard_le_mul` | if all edges in S go between T and Y, then S spans at most \|T\|·\|Y\| edges |
+
+"Homomorphism to C₅" means a subgraph of a blow-up of C₅ with arbitrary, possibly empty, class
+sizes, so this covers unbalanced blow-ups and every n, not only the balanced extremal examples.
+Proof: let a₀,…,a₄ be the class sizes (indices mod 5). Rotate so that a₄ + a₁ is the largest of
+the five sums a_{i−1} + a_{i+1}, and reflect so that a₁ ≤ a₄. Let s = a₁ + a₄. If s ≥ ⌊n/2⌋,
+the independent set A₄ ∪ A₁ is the half. Otherwise add t = ⌊n/2⌋ − s vertices of A₂. The only
+edges in the half go between those t vertices and A₁, so there are at most t·a₁. Maximality
+gives a₁ ≥ a₂ ≥ n − 2s ≥ 2t and a₄ ≥ a₁, so n ≥ 4a₁ + 2t, and
+(4a₁ + 2t)² − 50·t·a₁ = 2(8a₁ − t)(a₁ − 2t) ≥ 0.
 
 Build (the default Mathlib cache host may be blocked; `cache.mathlib.org` mirrors it):
 
