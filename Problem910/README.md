@@ -46,16 +46,18 @@ This folder formalises Rudin's theorem in Lean 4 + Mathlib. The target is
 | `Rudin/Continuum/L3Step.lean` | Lemma 3: the states of the construction and the A- and B-steps | done |
 | `Rudin/Continuum/Lemma3.lean` | Lemma 3 (`lemma3_proof`) | done |
 | `Rudin/Continuum/Lemma4.lean` | Lemma 4 | done |
-| `Rudin/Continuum/Statements.lean` | the remaining facts of §1–2 (1.5 (b), Case 2(ii)) | stated, proofs `sorry` |
+| `Rudin/Continuum/Case2Tools.lean` | Case 2(ii): exit points of paths, crossings from D to F inside a section, blocks across a crossing, S ∩ V separates I | done |
+| `Rudin/Continuum/Case2ii.lean` | the claim of Case 2(ii) (`case2ii_proof`) | done |
+| `Rudin/Continuum/Statements.lean` | the remaining facts of §1–2 (1.5 (b)) | stated, proofs `sorry` |
 | `Rudin/Continuum/Prep.lean` | Lemma 2 (fully proved) and Lemma 1 (uses 1.5 (b)) | done |
 | `Rudin/Continuum/Assembly.lean` | Rudin's continuum is a `RudinContinuum`; the final theorem `rudin_CH` | done |
 
-`Erdos910.Rudin.rudin_CH` is the target statement. It is fully proved except for the 3
+`Erdos910.Rudin.rudin_CH` is the target statement. It is fully proved except for the 2
 statements in `Rudin/Continuum/Statements.lean`, which are the remaining work. The reduction
 `Erdos910.Rudin.rudin_CH_of_rudinContinuum` and the existence of the chains
 `Erdos910.Rudin.exists_rudinSeq`, 1.3 (`RudinSeq.isIndecomposable_I`),
 `Plane.exists_disjoint_separators`, 1.4 (`Plane.section_prod`), Lemma 3
-(`Plane.lemma3_proof`) and Lemma 4 (`RudinSeq.lemma4`) use only the axioms `propext`, `Classical.choice` and
+(`Plane.lemma3_proof`), Case 2(ii) (`Plane.case2ii_proof`) and Lemma 4 (`RudinSeq.lemma4`) use only the axioms `propext`, `Classical.choice` and
 `Quot.sound`.
 
 The remaining statements are about the concrete sequence `Erdos910.Rudin.rudinSeq` built in

@@ -10,9 +10,9 @@ The statements are about the concrete sequence `rudinSeq` built in `Existence.le
 an arbitrary sequence with properties (1)–(5). Rudin's §1.4–1.5 read the structure of `I` off the
 picture. The concrete chains come with coordinates, in which that structure can be computed.
 
-Proved results are moved out of this file as they are completed. Of the statements here, only
-`case2ii` is used directly in `Assembly.lean`; the others are steps towards Case 2(ii), and may
-be replaced by more convenient statements.
+Proved results are moved out of this file as they are completed. Of the two statements left,
+`composant_inter_section` is used by Lemma 1 (`Prep.lean`); `isArc_of_proper_subcontinuum` is not
+used.
 -/
 
 open Set Metric Topology
@@ -59,13 +59,7 @@ Lemmas 1 and 2 are proved in `Prep.lean` from the statements above, and Lemma 4 
 
 /-! **Lemma 3** (`lemma3_proof`) is proved in `Lemma3.lean`. -/
 
-/-- **The claim of Case 2(ii) in §3** (proved there from Lemmas 2 and 4 and 1.5). -/
-theorem case2ii {A B : Set E} (W : Section Q) (hWB : (W.carrier ∩ B).Nonempty)
-    (hW : ∀ (X : Section Q) (S : Set E), X.IsStrip W → IsSeparator Q.I S → Disjoint S A →
-      X ∈ Q.G S → ∃ U ∈ Q.G S, Disjoint U.carrier B)
-    {S : Set E} (hS : IsSeparator Q.I S) (hS4 : Q.Lemma4Prop S) (hSA : Disjoint S A) :
-    Q.ShrinksAway S (W.carrier ∩ closure B) := by
-  sorry
+/-! **Case 2(ii)** (`case2ii_proof`) is proved in `Case2ii.lean`. -/
 
 end Plane
 

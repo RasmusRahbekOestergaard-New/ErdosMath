@@ -324,9 +324,34 @@ separating set S missing A with β ∈ GB(S) and every section of G(S) meeting B
   A, and every strip of U has a strip on which T stays within 1/(k + 1) of a chosen point of B;
   that gives the hypothesis of Lemma 2. Fully proved (no `sorry`).
 
+### Done: Case 2(ii)
+Rudin's argument (p. 23–24) has two gaps. It says "Q ⊂ U since the ends of Q are in U", which
+does not follow. It also applies 2(ii)(b) to S ∩ Q, which needs S ∩ Q to be a separating set.
+The proof in `Case2ii.lean` goes as follows. Fix U ∈ G(S) and let I \ S = D ∪ F be the
+splitting of Lemma 4.
+* If every strip of W has a strip missing S ∩ U ∩ closure B, then Lemma 2 gives V.
+* Otherwise some strip X of W has all its strips meeting S ∩ U.
+  * `cross_or_arc`: if a point of S ∩ U lies on an arc of a section Y, then either a
+    horizontal segment of Y inside U joins a point of D to a point of F, or the whole arc lies
+    in S. The proof follows the arc until it leaves S inside U (`exit_point`). It then puts a
+    small block around the starting point: the block meets S, so by Lemma 4 it meets both D
+    and F.
+  * Applied in W: otherwise every arc of X is in S (density of good heights, `exists_strip_near`),
+    so X ⊆ S, while X meets D.
+  * `block_cross`: a block P of a piece strip Z of W across the segment lies in U, with one end
+    in D and the other in F. So P ∈ G(S) (`mem_G_of_ends`), and S ∩ P separates I
+    (`isSeparator_inter`, using the part of I left of P and the part right of P).
+    `mem_G_of_isBlock` gives Z ∈ G(S ∩ P), and the hypothesis on W gives J ∈ G(S ∩ P) missing B.
+  * J meets S ∩ P ⊆ U. The arc of J through such a point is not inside S: its end is in S
+    but not in P (S ∩ P misses the ends of J), and `exit_point` would give a point of P \ S on
+    it. So `cross_or_arc` gives a segment of J inside U from D to F. A block V across it is in
+    G(S), lies in U ∩ J, and so misses closure B.
+
+The interface field `lemma5` now also assumes B ⊆ I. That holds where it is used, and the
+claim needs it: without it, points of B outside I could accumulate on V.
+
 ### Still to do: the rest of §1–2 (build a `RudinContinuum` in the plane)
-1. The Case 2(ii) claim (`case2ii`). Lemmas 1–4 are done (above).
-2. 1.5 (b): composant ∩ section is a countable union of arc segments, and proper
+1. 1.5 (b): composant ∩ section is a countable union of arc segments, and proper
    subcontinua are arcs. ((a), (c) and (d) are done.) Lemma 1 uses `composant_inter_section`;
    `isArc_of_proper_subcontinuum` is not used yet.
 
