@@ -1,5 +1,6 @@
 import Rudin.Continuum.Prep
 import Rudin.Continuum.Lemma3
+import Rudin.Continuum.Case2ii
 import Rudin.Continuum.Lemma4
 import Rudin.Continuum.Existence
 import Rudin.Continuum.Indec
@@ -78,8 +79,8 @@ noncomputable def rudinContinuum : RudinContinuum Plane.E where
     obtain ⟨V, hV, hVU, hVST⟩ := hTS S hS hSB U hU
     refine ⟨V, hV, hVU, ?_⟩
     rw [← hVST, inter_comm S]
-  lemma5 := fun _ _ W hWB hW S hS hSA =>
-    case2ii W hWB hW ((Classical.choose_spec Q.lemma4).1 S hS)
+  lemma5 := fun _ _ W hB _ hW S hS hSA =>
+    case2ii_proof hB W hW ((Classical.choose_spec Q.lemma4).1 S hS)
       ((Classical.choose_spec Q.lemma4).2.2 S hS) hSA
 
 end Plane
