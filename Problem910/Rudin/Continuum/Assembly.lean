@@ -1,4 +1,5 @@
 import Rudin.Continuum.Prep
+import Rudin.Continuum.Lemma3
 import Rudin.Continuum.Lemma4
 import Rudin.Continuum.Existence
 import Rudin.Continuum.Indec
@@ -72,7 +73,7 @@ noncomputable def rudinContinuum : RudinContinuum Plane.E where
   lemma1 := fun _ hS _ h𝒦 hK => lemma1 hS h𝒦 hK
   lemma3 := by
     intro A B hA hB hAB hcomp hc hbad h2
-    obtain ⟨T, hT, hTA, hTS⟩ := lemma3 hA hB hAB hcomp hc hbad h2
+    obtain ⟨T, hT, hTA, hTS⟩ := lemma3_proof hB hcomp hc hbad h2
     refine ⟨T, hT, hTA, fun S hS hSB U hU => ?_⟩
     obtain ⟨V, hV, hVU, hVST⟩ := hTS S hS hSB U hU
     refine ⟨V, hV, hVU, ?_⟩

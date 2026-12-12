@@ -11,8 +11,8 @@ an arbitrary sequence with properties (1)–(5). Rudin's §1.4–1.5 read the st
 picture. The concrete chains come with coordinates, in which that structure can be computed.
 
 Proved results are moved out of this file as they are completed. Of the statements here, only
-`lemma3` and `case2ii` are used directly in `Assembly.lean`; the others are steps towards Lemmas
-1–3 and Case 2(ii), and may be replaced by more convenient statements.
+`case2ii` is used directly in `Assembly.lean`; the others are steps towards Case 2(ii), and may
+be replaced by more convenient statements.
 -/
 
 open Set Metric Topology
@@ -57,17 +57,7 @@ theorem composant_inter_section {p : E} (hp : p ∈ Q.I) (U : Section Q) :
 Lemmas 1 and 2 are proved in `Prep.lean` from the statements above, and Lemma 4 in
 `Lemma4.lean`. -/
 
-/-- **Lemma 3.** -/
-theorem lemma3 {A B : Set E} (hA : A ⊆ Q.I) (hB : B ⊆ Q.I) (hAB : Disjoint A B)
-    (hcomp : ∀ p, ¬ ((composant Q.I p ∩ A).Nonempty ∧ (composant Q.I p ∩ B).Nonempty))
-    (hc : (A ∪ B).Countable) (hbad : (B \ Q.bad).Nonempty)
-    (h2 : ∀ W : Section Q, (W.carrier ∩ B).Nonempty → ∃ (X : Section Q) (S : Set E),
-      X.IsStrip W ∧ IsSeparator Q.I S ∧ Disjoint S A ∧ X ∈ Q.G S ∧
-      ∀ U ∈ Q.G S, (U.carrier ∩ B).Nonempty) :
-    ∃ T, IsSeparator Q.I T ∧ Disjoint T A ∧
-      ∀ S, IsSeparator Q.I S → Disjoint S B →
-        ∀ U ∈ Q.G S, ∃ V ∈ Q.G S, V.carrier ⊆ U.carrier ∧ V.carrier ∩ S ∩ T = ∅ := by
-  sorry
+/-! **Lemma 3** (`lemma3_proof`) is proved in `Lemma3.lean`. -/
 
 /-- **The claim of Case 2(ii) in §3** (proved there from Lemmas 2 and 4 and 1.5). -/
 theorem case2ii {A B : Set E} (W : Section Q) (hWB : (W.carrier ∩ B).Nonempty)

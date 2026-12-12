@@ -292,11 +292,43 @@ All compile with `lake build` in /home/user/erdos910, with no `sorry`.
   near its right end lies in B. Then A ∪ (V left of i + ε) and B ∪ (V right of j + 1 − ε) split
   V \ (S ∩ U). Fully proved (no `sorry`); it does not use that S separates I.
 
+### Done: Lemma 3
+Rudin's families Fₙ of sections, with Y(U), P(U), Q(U), are replaced by *boxes* in the
+coordinates of one section U with property λ: a box is (a, b) × C with i < a < b < j + 1 and
+C ⊆ H open in H. `GB S β` is G(S) for boxes, and property λ for boxes (`Lam`) asks for a
+separating set S missing A with β ∈ GB(S) and every section of G(S) meeting B.
+* `Boxes.lean`: `resolve` (Rudin's Y(U)). Given a box in GB(S) and a point q ∉ S over it, a
+  smaller box in GB(S) over a closed and open neighbourhood of the height of q, avoiding a given
+  finite set of heights, whose x-range misses q.
+* `BlockSec.lean`: `exists_block`. Blocks of links of a piece of the chart of U are sections;
+  in the coordinates of U they are (u, v) × g(H') with ends over u and v, and u, v can be put
+  near any two given positions.
+* `L3Tools.lean`:
+  * `exists_B_point` (density). In a box with property λ, a long block with ends in the two end
+    zones of the box lies in G(S), so it meets B.
+  * `exists_pbox` (Rudin's P(U)). Hypothesis (2), applied to a small block around a point of B,
+    gives a strip X with property λ. Its heights split into two closed classes by which end of X
+    each arc meets on the left (`strip_arc`), and one class gives a box with property λ.
+* `L3Root.lean`: the root box (i + r, j + 1 − r) × H of a section U ∈ G(S);
+  `exists_section_mem` (every point of I other than a, b, c lies in a section: the links have
+  small diameter); points of a section at the same height lie in one composant.
+* `L3Step.lean`, `Lemma3.lean`: the construction. A state is a set of leaves (boxes with
+  property λ whose heights partition H) and finitely many chosen points of B, one for each
+  rational interval Ω_m of heights. The even steps treat the points of A: the leaf over the
+  height of a point of A is split by `resolve`, so the new leaf lies to one side of the point.
+  The chosen heights are avoided, which is possible because a height with a point of A carries
+  no point of B (they would lie in one composant). The odd steps treat pairs (m, k): a point
+  of B over Ω_m is chosen once and for all, and a box of size < 1/(k + 1) next to it is split
+  off with `exists_pbox`. D is the part of I left of the leaves of all stages; it is open in I,
+  and T = closure D \ D. Over the heights of a leaf (a, b) × C, T lies in [a, b] × C. So T misses
+  A, and every strip of U has a strip on which T stays within 1/(k + 1) of a chosen point of B;
+  that gives the hypothesis of Lemma 2. Fully proved (no `sorry`).
+
 ### Still to do: the rest of §1–2 (build a `RudinContinuum` in the plane)
-1. (done above)
+1. The Case 2(ii) claim (`case2ii`). Lemmas 1–4 are done (above).
 2. 1.5 (b): composant ∩ section is a countable union of arc segments, and proper
-   subcontinua are arcs. ((a), (c) and (d) are done.)
-3. Lemma 3 and the Case 2(ii) claim (`case2ii`). Lemmas 1, 2 and 4 are done (above).
+   subcontinua are arcs. ((a), (c) and (d) are done.) Lemma 1 uses `composant_inter_section`;
+   `isArc_of_proper_subcontinuum` is not used yet.
 
 The remaining risk is that an interface field is stated slightly too strongly compared with
 what the paper actually proves. Formalising §1–2 will settle that, and the interface can be
