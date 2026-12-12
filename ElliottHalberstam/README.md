@@ -196,8 +196,13 @@ Bombieri–Vinogradov itself is not proved here. Two of its opening steps are:
 * [`ElliottHalberstam/DyadicBlock.lean`](ElliottHalberstam/DyadicBlock.lean): the same inequality
   on a dyadic block M < d ≤ 2M with 1 ≤ k ≤ N/d (`bilinear_largeSieve_block`), with constant
   (2 + log(N/M + 1)) · √(4(2M + 1) + 5Q² + 4) · √(4(N/M + 1) + 5Q² + 4).
+* [`ElliottHalberstam/TypeIIEstimate.lean`](ElliottHalberstam/TypeIIEstimate.lean): the type II
+  estimate (`typeII_le`), obtained by summing the dyadic blocks M = 2^j U: for U, V ≥ 1,
+  ∑_{q ≤ Q} q/φ(q) ∑_{χ primitive} |∑_{n ≤ N} (μ_{>U} ∗ Λ_{>V} ∗ ζ)(n) χ(n)|
+  ≤ (log₂ N + 1)(2 + log(N + 1)) log N · (14N + 9QN/√V + 8QN/√U + 5Q²√N).
 
-Still missing for the theorem: summing the dyadic blocks to bound the type II sums,
+Still missing for the theorem: combining the type I and type II estimates into a bound for
+∑ q/φ(q) ∑_{χ primitive} |ψ(x, χ)|,
 grouping the characters mod q by their conductor, and the final assembly with Siegel–Walfisz
 for the small moduli.
 
