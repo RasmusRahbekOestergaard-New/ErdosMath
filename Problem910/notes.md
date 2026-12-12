@@ -168,8 +168,20 @@ All compile with `lake build` in /home/user/erdos910, with no `sorry`.
   sequence of designated links (first, middle or last), with roles rotating mod 3. Result:
   `exists_rudinSeq` (no sorry).
 
+### Done: 1.3 (`Rudin/Continuum/Indec.lean`)
+* Each Γₙ* is compact and connected, and the Γₙ* decrease. A decreasing sequence of compact
+  connected sets has a connected intersection (`isPreconnected_iInter_of_antitone`, proved here
+  since Mathlib lacks it). So I is a continuum.
+* A connected subset of Γ* that meets links i and j meets every link between them.
+* Two of a, b, c lie in the end links of Γₙ, and which two rotates with n mod 3. So a closed
+  connected subset of I containing two of them meets every link of Γₙ for arbitrarily large n,
+  hence is I (mesh → 0).
+* If I = A ∪ B, then by pigeonhole A or B contains two of a, b, c. So I is indecomposable.
+  The points are distinct because each pair lies in the two disjoint end links at some level.
+  So I is nontrivial.
+
 ### Still to do: the rest of §1–2 (build a `RudinContinuum` in the plane)
-1. The indecomposability of I (1.3).
+1. (done above)
 2. Sections, strips and blocks (1.4), and the facts in 1.5: (a) G(S) ≠ ∅; (b) composant ∩
    section is a countable union of arc segments, and proper subcontinua are arcs;
    (c) strips and blocks inherit G; (d) disjoint strips.

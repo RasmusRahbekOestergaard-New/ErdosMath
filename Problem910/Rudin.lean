@@ -11,4 +11,5 @@ import Rudin.Continuum.Statements
 import Rudin.Continuum.Fold
 import Rudin.Continuum.Chains
 import Rudin.Continuum.Existence
+import Rudin.Continuum.Indec
 import Rudin.Continuum.Assembly

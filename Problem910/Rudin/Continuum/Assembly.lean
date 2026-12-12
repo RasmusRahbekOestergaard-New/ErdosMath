@@ -1,5 +1,6 @@
 import Rudin.Continuum.Statements
 import Rudin.Continuum.Existence
+import Rudin.Continuum.Indec
 import Rudin.Main
 
 /-!
