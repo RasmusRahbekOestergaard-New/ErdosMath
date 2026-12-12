@@ -28,6 +28,9 @@ adjacent to every w_i. In code they are indices 0–4, 5–9 and 10.
 **Apex weight c = 0.** w_i ↦ u_i is a homomorphism from G − z to C₅. A half in the merged C₅
 blow-up pulls back to a half of the same weight with no more edges. So by §1, f ≤ 1/50. ∎
 
+Formalised in Lean: `../Erdos128/Grotzsch.lean` (`grotzsch_apex_zero`, through the weighted
+fold lemma `exists_half_le_of_badIn_eq_zero` of `../Erdos128/StrongSlab.lean`).
+
 ## 3. Grötzsch graph, D₅-symmetric weights, apex weight c > 0 (exact certificate)
 
 Symmetric weights are a on every u_i, b on every w_i and c on z, with 5a + 5b + c = 1. They form
@@ -40,6 +43,8 @@ t = 1/10 − 3c/5 of U_3. It has 2bc + t(a + b) edges. Exactly,
 
 H\* is feasible when c ≤ 1/6 and b ≤ 1/10 + 2c/5. So f ≤ 1/50 in that region whenever
 2b + 3c/25 ≤ 7/50. This covers a neighbourhood of the tight point and the c = 0 edge.
+Formalised in Lean as `grotzsch_Hstar` in `../Erdos128/Grotzsch.lean`. There the condition
+b ≤ 1/10 + 2c/5 is dropped, because 2b + 3c/25 ≤ 7/50 already implies it.
 
 **Whole triangle.** `certify.py` subdivides the triangle in exact rational arithmetic. Each cell
 gets an explicit half y(x), an affine function of the weights. The half is one of two kinds:
@@ -222,10 +227,14 @@ edge) are not enough.
 2. *Middle region.* Certify fold bounds cell by cell. Each fold bound is a global quadratic upper
    bound, valid without feasibility side conditions, so cells can be large. The Lean
    pull-back and C₅ lemma of `Erdos128/Slab.lean` already contain the proof of the fold lemma.
+   The fold lemma itself is now formalised as `exists_half_fold` in `Erdos128/StrongSlab.lean`.
 3. *Central leftover.* Use direct halves with exact Bernstein cells (as in §3), using the ≥ 8%
    margin on a region about 0.1 wide in each coordinate.
 
 ## 7. Strengthened slab lemma (all triangle-free templates)
+
+Formalised in Lean: `../Erdos128/StrongSlab.lean`, theorem `Erdos128.Slab.exists_half_le_strong`.
+The folds π_i are `lfold G c σ i`, (F) is `Feasible`, ε* is `epsStar` and B̄ is `Bbar`.
 
 This strengthens §4 so that it covers the folded faces of §6, including the case of singles
 next to heavy shadows. At the point where §4 failed, the optimal half is the §4 half for one
