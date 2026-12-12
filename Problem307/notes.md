@@ -179,7 +179,11 @@ For the 1,051 open bases (`data/case2_ecm60_open.txt`) the range of r is split a
   * The chunked `mitm2.c` agrees with the heap-based `mitm.c`, except for subsets whose exact sum lies
     within 2.6·10⁻¹⁶ of a window edge. That is double rounding, far inside the 10⁻¹³ margin.
 
-Status: the sieve to 2.2·10¹² and Stage A for the 1,051 open bases are running; results will be added here.
+Results for the 1,051 open bases:
+
+* **r ≤ 2.2·10¹²:** done. 369,383,423,881 wheel candidates, **0 survivors**
+  (`data/qsieve_2.2e12_part*.txt`).
+* **r > 2.2·10¹² (Stage A):** running; results will be added here (`data/stageA_2.2e12_part*.txt`).
 
 Compared with Bonfioli: the same reduction, but independent code, an ECM step (1,051 open bases instead of
 3,698), a Legendre wheel sieve instead of a q-sieve, and a 4-way meet in the middle at ρ ≤ Σ'/2.2·10¹²
