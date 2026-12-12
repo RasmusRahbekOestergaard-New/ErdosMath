@@ -19,15 +19,7 @@ namespace RudinSeq
 
 variable {E : Type} [MetricSpace E] (Q : RudinSeq E)
 
-/-! ### §1.3 -/
-
-/-- **1.3.** `I` is an indecomposable continuum. -/
-theorem isIndecomposable_I : IsIndecomposable Q.I := by
-  sorry
-
-/-- `I` has more than one point. -/
-theorem nontrivial_I : Q.I.Nontrivial := by
-  sorry
+/-! §1.3 (`isIndecomposable_I`, `nontrivial_I`) is proved in `Indec.lean`. -/
 
 /-! ### §1.4 -/
 
