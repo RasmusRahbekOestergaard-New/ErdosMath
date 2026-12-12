@@ -32,3 +32,9 @@ and the table below says where each one stands.
 
 When a problem changes status, update its row here. Folder names stay ProblemXXX, so links and
 Lean project paths do not break.
+
+## License
+
+This repository is licensed under the [Apache License 2.0](LICENSE), the same license as Mathlib.
+Copyright 2026 Rasmus Rahbek Oestergaard and contributors. Folders that name other authors keep
+their own copyright notices.
