@@ -39,17 +39,23 @@ This folder formalises Rudin's theorem in Lean 4 + Mathlib. The target is
 | `Rudin/Continuum/DisjointStrips.lean` | 1.5 (d): disjoint strips | done |
 | `Rudin/Continuum/GNonempty.lean` | 1.5 (a): G(S) ≠ ∅ for a separating set S | done |
 | `Rudin/Continuum/BlockG.lean` | 1.5 (c), second part: if U ∈ G(S) is a block of V, then V ∈ G(S ∩ U) | done |
+| `Rudin/Continuum/Boxes.lean` | boxes (a, b) × C in the coordinates of a section; G(S) for boxes; `resolve`, the box form of Rudin's Y(U) | done |
+| `Rudin/Continuum/BlockSec.lean` | blocks of piece sections: small sections with ends near two given positions | done |
+| `Rudin/Continuum/L3Tools.lean` | density of B in boxes with property λ; small boxes with property λ next to a point of B (Rudin's P(U)) | done |
+| `Rudin/Continuum/L3Root.lean` | the root box; every point of I other than a, b, c lies in a section; points at the same height lie in one composant | done |
+| `Rudin/Continuum/L3Step.lean` | Lemma 3: the states of the construction and the A- and B-steps | done |
+| `Rudin/Continuum/Lemma3.lean` | Lemma 3 (`lemma3_proof`) | done |
 | `Rudin/Continuum/Lemma4.lean` | Lemma 4 | done |
-| `Rudin/Continuum/Statements.lean` | the remaining facts of §1–2 (1.5 (b), Lemma 3, Case 2(ii)) | stated, proofs `sorry` |
+| `Rudin/Continuum/Statements.lean` | the remaining facts of §1–2 (1.5 (b), Case 2(ii)) | stated, proofs `sorry` |
 | `Rudin/Continuum/Prep.lean` | Lemma 2 (fully proved) and Lemma 1 (uses 1.5 (b)) | done |
 | `Rudin/Continuum/Assembly.lean` | Rudin's continuum is a `RudinContinuum`; the final theorem `rudin_CH` | done |
 
-`Erdos910.Rudin.rudin_CH` is the target statement. It is fully proved except for the 4
+`Erdos910.Rudin.rudin_CH` is the target statement. It is fully proved except for the 3
 statements in `Rudin/Continuum/Statements.lean`, which are the remaining work. The reduction
 `Erdos910.Rudin.rudin_CH_of_rudinContinuum` and the existence of the chains
 `Erdos910.Rudin.exists_rudinSeq`, 1.3 (`RudinSeq.isIndecomposable_I`),
-`Plane.exists_disjoint_separators`, 1.4 (`Plane.section_prod`) and Lemma 4
-(`RudinSeq.lemma4`) use only the axioms `propext`, `Classical.choice` and
+`Plane.exists_disjoint_separators`, 1.4 (`Plane.section_prod`), Lemma 3
+(`Plane.lemma3_proof`) and Lemma 4 (`RudinSeq.lemma4`) use only the axioms `propext`, `Classical.choice` and
 `Quot.sound`.
 
 The remaining statements are about the concrete sequence `Erdos910.Rudin.rudinSeq` built in

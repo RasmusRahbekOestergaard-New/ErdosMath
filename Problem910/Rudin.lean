@@ -21,6 +21,12 @@ import Rudin.Continuum.StripG
 import Rudin.Continuum.DisjointStrips
 import Rudin.Continuum.GNonempty
 import Rudin.Continuum.BlockG
+import Rudin.Continuum.Boxes
+import Rudin.Continuum.BlockSec
+import Rudin.Continuum.L3Tools
+import Rudin.Continuum.L3Root
+import Rudin.Continuum.L3Step
+import Rudin.Continuum.Lemma3
 import Rudin.Continuum.Lemma4
 import Rudin.Continuum.Prep
 import Rudin.Continuum.Assembly
