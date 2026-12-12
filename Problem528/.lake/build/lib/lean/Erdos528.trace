@@ -1,0 +1,32 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["0d807ad085f7e75f.olean"],
+  "m": false,
+  "i": "23c0dc530474d7d1.ilean",
+  "c": "514be03e57c2f972.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/home/user/erdosmath/Problem528/.lake/packages/Cli/.lake/build/lib/lean:/home/user/erdosmath/Problem528/.lake/packages/batteries/.lake/build/lib/lean:/home/user/erdosmath/Problem528/.lake/packages/Qq/.lake/build/lib/lean:/home/user/erdosmath/Problem528/.lake/packages/aesop/.lake/build/lib/lean:/home/user/erdosmath/Problem528/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/user/erdosmath/Problem528/.lake/packages/importGraph/.lake/build/lib/lean:/home/user/erdosmath/Problem528/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/user/erdosmath/Problem528/.lake/packages/plausible/.lake/build/lib/lean:/home/user/erdosmath/Problem528/.lake/packages/mathlib/.lake/build/lib/lean:/home/user/erdosmath/Problem528/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /home/user/erdosmath/Problem528/Erdos528.lean -o /home/user/erdosmath/Problem528/.lake/build/lib/lean/Erdos528.olean -i /home/user/erdosmath/Problem528/.lake/build/lib/lean/Erdos528.ilean -c /home/user/erdosmath/Problem528/.lake/build/ir/Erdos528.c --setup /home/user/erdosmath/Problem528/.lake/build/ir/Erdos528.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["Erdos528/Erdos528:extraDep",
+     [["@Erdos528:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["Erdos528.Basic transitive imports (legacy)", "b9185975eaa4a488"],
+      ["Erdos528.Basic:importAllArts", "67a6bc994393f319"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+   "0051240b7c23c453"],
+  ["/home/user/erdosmath/Problem528/Erdos528.lean", "c5cc0404c5e41115"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: Erdos528", "90c7b967d4d4874f"],
+  ["Package.id?: (some Erdos528)", "10da0574674777b1"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "d50fd0cb3b05f1f9"}
