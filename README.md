@@ -6,8 +6,8 @@ and the table below says where each one stands.
 | [111](Problem111) | Exposition | Lean (complete) | Human-readable proof of Plasma AI's Lean solution (answer: yes), with a Lean bridge between the two statements |
 | [128](Problem128) | Partial | Lean (complete) | Statement and first reduction in Lean, the conjecture proved for blow-ups of C₅, and a search over small blow-up templates |
 | [307](Problem307) | Partial | Lean (complete) | Known reductions in Lean, and a proof that a solution needs at least 60 primes |
-| [528](Problem528) | Partial | Lean (complete) | Lean statement; existence of the connective constant, k ≤ C_k ≤ 2k − 1 and the bridge lower bound; computer-checked 2.4522 ≤ C₂ ≤ 2.7819 |
 | [488](Problem488) | False | Lean (complete) | Counterexample from smooth numbers; Lean proof of the negation |
+| [528](Problem528) | Partial | Lean (complete) | Lean statement; existence of the connective constant, k ≤ C_k ≤ 2k − 1 and the bridge lower bound; computer-checked 2.4522 ≤ C₂ ≤ 2.7819 |
 | [881](Problem881) | Exposition | Lean (complete) | Solved by others (yes for k ≤ 2, no for k ≥ 3); review of a flawed attempt, and Lean proofs of the k = 1 case and the private-target reduction |
 | [910](Problem910) | Exposition | Lean (some `sorry`) | Formalising Rudin's CH counterexample; some results of §1–2 are still `sorry` |
 | [1056](Problem1056) | Computation | Computer check | A060427 a(15) = 34614961 |
