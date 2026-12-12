@@ -31,14 +31,15 @@ This folder formalises Rudin's theorem in Lean 4 + Mathlib. The target is
 | `Rudin/Continuum/Existence.lean` | §1.2: Rudin's sequence of chains exists in ℝ² (`exists_rudinSeq`) | done |
 | `Rudin/Continuum/Indec.lean` | §1.3: I is an indecomposable continuum, and it is nontrivial | done |
 | `Rudin/Continuum/Separation.lean` | vertical cuts through Γ₀ are separating sets; two disjoint ones exist | done |
-| `Rudin/Continuum/Statements.lean` | the other results of §1–2 used later (1.4(b), 1.5, Lemmas 1–4, Case 2(ii)) | stated, proofs `sorry` |
+| `Rudin/Continuum/Product.lean` | §1.4: in coordinates, a section of I is (interval) × H, with H ⊆ (0, 1) compact, nonempty, totally disconnected | done |
+| `Rudin/Continuum/Statements.lean` | the other results of §1–2 used later (1.5, Lemmas 1–4, Case 2(ii)) | stated, proofs `sorry` |
 | `Rudin/Continuum/Assembly.lean` | Rudin's continuum is a `RudinContinuum`; the final theorem `rudin_CH` | done |
 
-`Erdos910.Rudin.rudin_CH` is the target statement. It is fully proved except for the 12
+`Erdos910.Rudin.rudin_CH` is the target statement. It is fully proved except for the 11
 statements in `Rudin/Continuum/Statements.lean`, which are the remaining work. The reduction
 `Erdos910.Rudin.rudin_CH_of_rudinContinuum` and the existence of the chains
-`Erdos910.Rudin.exists_rudinSeq`, 1.3 (`RudinSeq.isIndecomposable_I`) and
-`Plane.exists_disjoint_separators` use only the axioms `propext`, `Classical.choice` and
+`Erdos910.Rudin.exists_rudinSeq`, 1.3 (`RudinSeq.isIndecomposable_I`),
+`Plane.exists_disjoint_separators` and 1.4 (`Plane.section_prod`) use only the axioms `propext`, `Classical.choice` and
 `Quot.sound`.
 
 The remaining statements are about the concrete sequence `Erdos910.Rudin.rudinSeq` built in

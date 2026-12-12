@@ -13,4 +13,5 @@ import Rudin.Continuum.Chains
 import Rudin.Continuum.Existence
 import Rudin.Continuum.Indec
 import Rudin.Continuum.Separation
+import Rudin.Continuum.Product
 import Rudin.Continuum.Assembly

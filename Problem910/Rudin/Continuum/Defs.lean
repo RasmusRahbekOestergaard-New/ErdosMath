@@ -8,8 +8,9 @@ and the links `L₁, …, Lₙ` of a chain are `link 0, …, link (len-1)`.
 
 Rudin defines the ends of a section `U` through a homeomorphism of `closure U` with
 `Cantor set × [0,1]` (1.4 (b)). Here the ends are defined intrinsically, as the two parts of
-`closure U \ U` lying in the neighbouring links `L_{i-1}` and `L_{j+1}`. That the two
-definitions agree is the statement `RudinSeq.section_homeomorph` (Statements.lean).
+`closure U \ U` lying in the neighbouring links `L_{i-1}` and `L_{j+1}`. For the concrete
+continuum, `Plane.section_prod` (Product.lean) gives the product structure behind Rudin's
+picture: in coordinates, `U = (i, j + 1) × H`.
 -/
 
 open Set Metric Topology

@@ -194,9 +194,27 @@ All compile with `lake build` in /home/user/erdos910, with no `sorry`.
   the strip. I has a and c in the two end links, so I ∩ cut separates I. Two cuts at
   x₀ = 5/4 and 7/4 are disjoint (`exists_disjoint_separators`).
 
+### Done: the product structure of sections (1.4)
+* `Chains.IsStep` records the formula of each step map (`stepMap N (mN+1) ((L-1-m)N)`, N ≥ 6),
+  and `Stage.Next` now carries it.
+* `Product.lean`. The *runs* of a stage are x ∈ [1, m] and x ∈ [m+1, L-1], away from the bad
+  links 0, m, L-1. Over a run the next stage is two lanes, heights [1/N, 2/N] (outgoing, only
+  over the right run) and [4/N, 5/N] (returning). Each lane is an affine copy of a run of the
+  next stage (`StepNum.decode`, `encode₁/₂`, `run₁/₂`); the fold lies over the last link.
+* `approx s d` is stage s+d in the coordinates of stage s, `Islice s = ⋂ d approx s d`, and
+  `Plane.I_eq`: I = φ(Islice). By induction on d: over a run, `approx` looks the same over every
+  vertical line (`approx_indep`), and its vertical intervals have length ≤ 6⁻ᵈ
+  (`approx_noInterval`).
+* `Plane.section_prod`: for a section U of Γₖ on links i … j, there is H ⊆ (0, 1) compact,
+  nonempty, totally disconnected, with I ∩ (Lᵢ ∪ … ∪ Lⱼ) = φ([i, j+1] × H) and
+  U = φ((i, j+1) × H). The edges x = i, j+1 are not in the interior of the links because φ is
+  injective on the whole strip (`Emb.not_mem_interior_image`).
+* This replaces the old statement `section_homeomorph` (closure U ≅ Cantor × [0, 1]), which
+  nothing used. Not done yet: the ends as φ({i} × H) and φ({j+1} × H).
+
 ### Still to do: the rest of §1–2 (build a `RudinContinuum` in the plane)
 1. (done above)
-2. Sections, strips and blocks (1.4), and the facts in 1.5: (a) G(S) ≠ ∅; (b) composant ∩
+2. Strips and blocks, and the facts in 1.5: (a) G(S) ≠ ∅; (b) composant ∩
    section is a countable union of arc segments, and proper subcontinua are arcs;
    (c) strips and blocks inherit G; (d) disjoint strips.
 3. Lemma 1, Lemma 2, Lemma 3 and Lemma 4, and the Case 2(ii) claim (`lemma5`).
