@@ -182,6 +182,9 @@ Bombieri–Vinogradov itself is not proved here. Two of its opening steps are:
   satisfies |∑_{n ≤ N} (μ_{≤U} ∗ log)(n) χ(n)| ≤ U q log N for non-principal χ mod q
   (`norm_sum_typeI_le`). The second type I term satisfies
   |∑_{n ≤ N} (μ_{≤U} ∗ Λ_{≤V} ∗ ζ)(n) χ(n)| ≤ U q ψ(V) (`norm_sum_typeI'_le`).
+* [`ElliottHalberstam/TypeII.lean`](ElliottHalberstam/TypeII.lean): the type II term as a bilinear
+  form (`sum_typeII_eq`), with coefficients c = Λ_{>V} ∗ ζ satisfying 0 ≤ c(k) ≤ log k and
+  c(k) = 0 for k ≤ V. The estimate of this bilinear form is not done.
 
 Still missing for the theorem: grouping the characters mod q by their conductor, the estimates
 of the type II sums (bilinear large sieve with a dyadic
