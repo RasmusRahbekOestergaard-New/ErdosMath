@@ -1,6 +1,7 @@
 import Rudin.Continuum.Statements
 import Rudin.Continuum.DisjointStrips
 import Rudin.Continuum.GNonempty
+import Rudin.Continuum.BlockG
 
 /-!
 # Lemmas 1 and 2 of Rudin's paper

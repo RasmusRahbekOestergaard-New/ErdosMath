@@ -20,6 +20,7 @@ import Rudin.Continuum.Strips
 import Rudin.Continuum.StripG
 import Rudin.Continuum.DisjointStrips
 import Rudin.Continuum.GNonempty
+import Rudin.Continuum.BlockG
 import Rudin.Continuum.Lemma4
 import Rudin.Continuum.Prep
 import Rudin.Continuum.Assembly

@@ -48,10 +48,7 @@ theorem composant_inter_section {p : E} (hp : p ∈ Q.I) (U : Section Q) :
       composant Q.I p ∩ U.carrier = ⋃₀ 𝒞 := by
   sorry
 
-/-- **1.5 (c), second part.** If `U ∈ G(S)` is a block of `V`, then `V ∈ G(S ∩ U)`. -/
-theorem mem_G_of_isBlock {S : Set E} (hS : IsSeparator Q.I S) {U V : Section Q}
-    (hU : U ∈ Q.G S) (hUV : U.IsBlock V) : V ∈ Q.G (S ∩ U.carrier) := by
-  sorry
+/-! **1.5 (c), second part** (`mem_G_of_isBlock`) is proved in `BlockG.lean`. -/
 
 /-! Two disjoint separating sets (`exists_disjoint_separators`) are built in `Separation.lean`. -/
 

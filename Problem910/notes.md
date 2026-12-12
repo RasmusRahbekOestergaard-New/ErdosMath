@@ -283,11 +283,19 @@ All compile with `lake build` in /home/user/erdos910, with no `sorry`.
 * With these, Lemma 2 is fully proved, and Lemma 1 rests only on 1.5 (b)
   (`composant_inter_section`).
 
+### Done: 1.5 (c), second part
+* `BlockG.lean` (`mem_G_of_isBlock`). Let U \ S = A ∪ B split U, with U a block of V. S is
+  closed and misses the ends of U, so S misses the parts of U within ε of its ends. There each
+  horizontal segment is connected and lies in A or in B; a segment in B near the left end would,
+  by continuity of φ, force nearby segments into B too, contradicting that the left end lies in
+  the closure of A (`side_subset`). So the part of U near its left end lies in A and the part
+  near its right end lies in B. Then A ∪ (V left of i + ε) and B ∪ (V right of j + 1 − ε) split
+  V \ (S ∩ U). Fully proved (no `sorry`); it does not use that S separates I.
+
 ### Still to do: the rest of §1–2 (build a `RudinContinuum` in the plane)
 1. (done above)
-2. The facts about strips and blocks in 1.5: (a) G(S) ≠ ∅; (b) composant ∩
-   section is a countable union of arc segments, and proper subcontinua are arcs;
-   (c) strips and blocks inherit G; (d) disjoint strips.
+2. 1.5 (b): composant ∩ section is a countable union of arc segments, and proper
+   subcontinua are arcs. ((a), (c) and (d) are done.)
 3. Lemma 3 and the Case 2(ii) claim (`case2ii`). Lemmas 1, 2 and 4 are done (above).
 
 The remaining risk is that an interface field is stated slightly too strongly compared with
