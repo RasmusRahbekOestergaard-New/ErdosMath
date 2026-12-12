@@ -1,0 +1,84 @@
+# Exact results for blow-ups of C₅ and the Grötzsch graph
+
+Notation is as in `../README.md`. f_H(x) is the smallest edge density of a half in the blow-up
+of H with class weights x. "H is fine" means max_x f_H(x) ≤ 1/50. If H is fine, then every
+blow-up of H, and every graph homomorphic to H, has a half spanning at most n²/50 edges.
+
+## 1. C₅ is fine (hand proof; the integer version is formalised in `../Erdos128/Blowup.lean`)
+
+Let the weights be a_0,…,a_4 (indices mod 5). Let P = max_i (a_i + a_{i+2}) be the largest weight
+of a non-adjacent pair. The five non-adjacent pairs cover every class twice, so their weights
+sum to 2 and P ≥ 2/5. If P ≥ 1/2, an independent set holds half the weight and f = 0. So assume
+P = a_i + a_{i+2} < 1/2.
+
+Since a_{i+1} + a_{i+3} ≤ P and a_{i+1} + a_{i+4} ≤ P, and a_{i+1}+a_{i+3}+a_{i+4} = 1 − P, we get
+a_{i+3}, a_{i+4} ≥ 1 − 2P ≥ 1/2 − P. Take classes i and i+2 fully. Then add 1/2 − P of class
+i+3, which costs (1/2 − P)·a_{i+2} edges, or of class i+4, which costs (1/2 − P)·a_i edges. The
+cheaper choice costs at most
+
+    (1/2 − P)·P/2 ≤ (1/2 − 2/5)·(1/5) = 1/50,
+
+because P(1/2 − P)/2 decreases on [1/4, 1/2]. Equality holds only for the balanced C₅. ∎
+
+## 2. Grötzsch graph: labels, apex weight 0
+
+The vertices are u_0..u_4 (outer 5-cycle), w_0..w_4 with w_i ~ u_{i−1}, u_{i+1}, and the apex z
+adjacent to every w_i. In code they are indices 0–4, 5–9 and 10.
+
+**Apex weight c = 0.** w_i ↦ u_i is a homomorphism from G − z to C₅. A half in the merged C₅
+blow-up pulls back to a half of the same weight with no more edges. So by §1, f ≤ 1/50. ∎
+
+## 3. Grötzsch graph, D₅-symmetric weights, apex weight c > 0 (exact certificate)
+
+Symmetric weights are a on every u_i, b on every w_i and c on z, with 5a + 5b + c = 1. They form
+a triangle with corners C₅ = (a = 1/5), shadows = (b = 1/5) and apex = (c = 1).
+
+**Closed form near C₅.** Let H\* be the half with U_0, U_2, W_0, W_2, Z whole plus
+t = 1/10 − 3c/5 of U_3. It has 2bc + t(a + b) edges. Exactly,
+
+    1/50 − e(H*) = c · (7/50 − 2b − 3c/25)        (checked with sympy).
+
+H\* is feasible when c ≤ 1/6 and b ≤ 1/10 + 2c/5. So f ≤ 1/50 in that region whenever
+2b + 3c/25 ≤ 7/50. This covers a neighbourhood of the tight point and the c = 0 edge.
+
+**Whole triangle.** `certify.py` subdivides the triangle in exact rational arithmetic. Each cell
+gets an explicit half y(x), an affine function of the weights. The half is one of two kinds:
+
+* (S, p): the classes in S whole, plus 1/2 − x(S) of class p;
+* (S, p₁, p₂, δ): the classes in S whole, class p₁ minus a constant δ, and the rest from class p₂.
+
+The second kind joins two halves of the first kind across the line where one of them stops
+being feasible.
+
+A cell is accepted when both of these hold:
+
+* 0 ≤ y ≤ x at its three corners. The constraints are linear, so this gives feasibility on the
+  whole cell.
+* All degree-2 Bernstein coefficients of 1/50 − e(y(x)) are ≥ 0.
+
+Result: **93 cells, 39 distinct halves, no failures**. The certificate is in
+`symmetric_certificate.json`. `verify_certificate.py` checks it independently, again in exact
+arithmetic: it replays the bisection from the whole triangle, which proves that the cells tile
+it, and it re-checks every cell.
+
+```bash
+python3 certify.py 24          # rebuilds symmetric_certificate.json (about a minute)
+python3 verify_certificate.py  # OK: 93 cells tile the triangle; ...
+```
+
+**Theorem (exact).** Every blow-up of the Grötzsch graph with D₅-symmetric class proportions,
+for any apex weight, has a half spanning at most n²/50 edges.
+
+## 4. Grötzsch graph, general weights: open
+
+The general case has 11 weights, so the weight simplex is 10-dimensional. It is not proved
+here. Numerically the maximum is exactly 1/50, at the balanced C₅ faces (see `../search`).
+
+`explore.py` tests just two kinds of halves: halves that avoid z (E) and halves that contain all
+of z (I). The minimum of the two stays below 1/50 everywhere tested, with an adversarial
+maximum of 50·min(E, I) = 0.9995 next to a C₅ face.
+
+A direct certificate by subdivision, like §3, does not scale. In 10 dimensions a single affine
+half certifies cells only up to a radius of about 0.03–0.05, which would need ~10¹³ cells.
+A proof of the general case needs a structural reduction first, for example local optimality
+conditions at a maximiser, or a reduction to the symmetric case.
