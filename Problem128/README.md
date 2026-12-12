@@ -94,4 +94,11 @@ question is whether any template goes **strictly above** 1/50.
 
 ## Search results
 
-See `search/RESULTS.md`.
+See `search/RESULTS.md`. Numerically, no template on at most 14 vertices and no Vega graph exceeds 1/50.
+
+## Exact results for the Grötzsch graph
+
+See `proof/README.md`. It has a hand proof for Grötzsch blow-ups with apex weight 0, and an exact
+rational certificate, with an independent checker, for **all D₅-symmetric Grötzsch blow-ups with
+any apex weight**. The Grötzsch graph is 4-chromatic, so it is not covered by the Andrásfai
+result above. Its general (non-symmetric) case is still open.
