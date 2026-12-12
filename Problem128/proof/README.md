@@ -69,10 +69,82 @@ python3 verify_certificate.py  # OK: 93 cells tile the triangle; ...
 **Theorem (exact).** Every blow-up of the Grötzsch graph with D₅-symmetric class proportions,
 for any apex weight, has a half spanning at most n²/50 edges.
 
-## 4. Grötzsch graph, general weights: open
+## 4. Local lemma: within 3/100 of any C₅ face (all triangle-free templates)
+
+**Lemma (C₅ slab).** Let H be any triangle-free template, C = v₀v₁v₂v₃v₄ an induced 5-cycle in H,
+and x any weighting. Every vertex outside C has 0, 1 or 2 neighbours on C. Two neighbours
+cannot be adjacent on C, which would form a triangle, and three would contain two adjacent ones.
+Call a vertex with 2 neighbours v_{j−1}, v_{j+1} a *shadow of v_j*. Call one with 1 neighbour v_q
+a *single*, and one with 0 neighbours *free*. Let
+
+* U = the singles and free vertices, ε = x(U);
+* B = Σ x_u x_v over edges uv with u ∈ U and v ∉ C.
+
+Then
+
+    f_H(x) ≤ max(0, 1/50 − 3ε/100) + B.
+
+**Corollary.** If the total weight outside C is W ≤ 3/100, then B ≤ εW and f_H(x) ≤ 1/50. So no
+counterexample lies within weight 3/100 of any induced C₅. This makes no assumption about the
+weights on C: the slab around the whole C₅ face is covered, not only the balanced point.
+
+**Proof.**
+
+*Folding.* Map each vertex of H to a position in Z₅:
+
+* v_j goes to j, and a shadow of v_j goes to j;
+* a single with neighbour v_q goes to q − 1 or q + 1 (to be chosen);
+* a free vertex goes to any position.
+
+Call an edge *bad* if its endpoints go to equal or non-adjacent positions. No edge with an
+endpoint on C is bad:
+
+* C is induced, so its edges go to cycle edges.
+* A shadow of v_j is adjacent on C only to v_{j±1}.
+* A single goes next to its only neighbour on C.
+* A free vertex has no neighbour on C.
+
+No edge between two shadows is bad. Shadows of v_j and of v_k with k ∈ {j, j ± 2} have a common
+neighbour on C (v_{j+1}, or v_{j±1}), so an edge between them would close a triangle. So every
+bad edge joins a vertex of U to a vertex outside C, and the total weight of bad edges is at most B.
+
+*Pull-back.* Let m_j be the total weight sent to position j, so Σ m_j = 1. Let y′ be a half of
+the C₅ blow-up with weights m. Setting y_v = x_v · y′_j / m_j for v at position j gives a half of
+H with e(y) ≤ e_{C₅}(y′) + B. The edges between adjacent positions j, k weigh at most y′_j y′_k,
+and the bad edges weigh at most B.
+
+*Choosing the folding.* Let m⁰ be the folded weights of C and the shadows alone, so Σ m⁰ = 1 − ε.
+Let P⁰_i = m⁰_i + m⁰_{i+2}, so Σ_i P⁰_i = 2(1 − ε). For each i, fold so that as much of U as possible
+lands in positions i or i + 2:
+
+* a free vertex always can;
+* a single with neighbour v_q can exactly when q ∈ {i − 1, i + 1, i + 3}, i.e. for 3 of the 5 values of i.
+
+With this folding, P_i ≥ P⁰_i + (weight of U that landed in i, i + 2). Averaging over i:
+
+    max_i P_i ≥ (2(1 − ε) + 3ε_single + 5ε_free)/5 ≥ 2/5 + ε/5.
+
+*C₅ lemma.* By §1, with P = max_i (m_i + m_{i+2}):
+
+* if P < 1/2, then f_{C₅}(m) ≤ (P/2)(1/2 − P) = 1/50 − (3/20)(P − 2/5) − (P − 2/5)²/2;
+* if P ≥ 1/2, then f_{C₅}(m) = 0.
+
+The bound decreases in P, so with P ≥ 2/5 + ε/5 we get f_{C₅}(m) ≤ max(0, 1/50 − 3ε/100).
+Adding B finishes the proof. ∎
+
+For the Grötzsch graph's outer cycle, z is free and the w_i are shadows. Its symmetric version
+is the identity for H\* in §3. There, including z gives a better constant: 7c/50 instead of 3c/100.
+
+`slab_test.py` checks the general inequality numerically. On all 31 induced C₅'s of the Grötzsch
+graph, an adversarial search found max(f − bound) = 0. Random tests near every face of every
+TF-MTF template on at most 13 vertices also found no violation.
+
+## 5. Grötzsch graph, general weights: open
 
 The general case has 11 weights, so the weight simplex is 10-dimensional. It is not proved
-here. Numerically the maximum is exactly 1/50, at the balanced C₅ faces (see `../search`).
+here. Numerically the maximum is exactly 1/50, at the balanced C₅ faces (see `../search`). Section 4
+proves that every weighting within 3/100 of a C₅ face is fine. What remains open is the part of
+the simplex at least that far from all 31 faces.
 
 `explore.py` tests just two kinds of halves: halves that avoid z (E) and halves that contain all
 of z (I). The minimum of the two stays below 1/50 everywhere tested, with an adversarial
@@ -87,13 +159,7 @@ conditions at a maximiser, or a reduction to the symmetric case.
 where x̄ is the average of x over the 10 automorphisms (D₅). That is false.
 `symmetrization_test.py` finds x = (u: 0, 0, .044, .199, .155; w: 0, 0, .041, .200, .159;
 z: .201) with 50·f(x) = 0.994 but 50·f(x̄) = 0.795. That x is close to the balanced blow-up of
-the induced 5-cycle z–w₄–u₃–u₄–w₃. The 16 induced C₅'s of the Grötzsch graph fall into 4 orbits
-under D₅:
-
-* the outer cycle (1);
-* one u_i swapped for w_i (5);
-* two non-adjacent swaps (5);
-* cycles through z (5).
-
-Each of them is tight, and averaging spreads any face except the outer cycle away from 1/50.
-The symmetric triangle only passes through the outer-cycle face.
+the induced 5-cycle z–w₄–u₃–u₄–w₃. The Grötzsch graph has 31 induced C₅'s, in 6 orbits under D₅, of sizes 1, 5, 5, 5, 10 and 5.
+The outer cycle is one orbit by itself, and the cycle z–w₄–u₃–u₄–w₃ lies in a 10-element orbit.
+Every one of them is tight, and averaging spreads all of them except the outer cycle away
+from 1/50. The symmetric triangle only passes through the outer-cycle face.
