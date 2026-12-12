@@ -44,8 +44,92 @@ Proved, with no `sorry`:
 'ElliottHalberstam.friedlanderGranvilleStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-(The other theorems listed give the same three axioms.) The π and ψ forms are classically
-equivalent by partial summation; that equivalence is not formalised here.
+(The other theorems listed give the same three axioms.)
+
+## The π, ϑ and ψ forms of the conjecture are equivalent
+
+Proved, with no `sorry` (`ElliottHalberstam/Equivalence.lean`):
+
+| Theorem | Statement |
+|---|---|
+| `elliottHalberstamConjecture_iff_psi` | The conjecture in the π form ⇔ the conjecture in the ψ form |
+| `elliottHalberstamConjecture_iff_theta` | The conjecture in the π form ⇔ the conjecture in the ϑ form |
+| `bombieriVinogradovStatement_iff_psi` | The Bombieri–Vinogradov statement in the π form ⇔ in the ψ form |
+| `ehLevel_of_ehLevelTheta` | For 0 < θ < θ′ ≤ 1, EH(θ′) in the ϑ form ⇒ EH(θ) in the π form |
+| `ehLevelTheta_of_ehLevel` | For 0 < θ < θ′ ≤ 1, EH(θ′) in the π form ⇒ EH(θ) in the ϑ form |
+
+```
+'ElliottHalberstam.elliottHalberstamConjecture_iff_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+This is the classical "equivalent by partial summation" remark, carried out in two steps: ψ ⇔ ϑ
+(same level θ), and ϑ ⇔ π (with an arbitrarily small loss in θ, harmless for the conjecture
+and for Bombieri–Vinogradov, which quantify over an open range of θ).
+
+### Step 1: the ψ form and the ϑ form
+
+`ElliottHalberstam/ThetaForm.lean` adds the form with ϑ(x; q, a) = ∑_{p ≤ x, p ≡ a} log p
+(`EHLevelTheta θ`, `ElliottHalberstamConjectureTheta`) and proves, with no `sorry`,
+
+| Theorem | Statement |
+|---|---|
+| `ehLevelPsi_iff_ehLevelTheta` | For every θ < 1, EH(θ) in the ψ form ⇔ EH(θ) in the ϑ form |
+| `elliottHalberstamConjecturePsi_iff_theta` | The conjecture in the ψ form ⇔ the conjecture in the ϑ form |
+| `sum_abs_EPsi_sub_ETheta_le` | ∑_{q ≤ Q} \|E_ψ(x; q) − E_ϑ(x; q)\| ≤ 2ℓ²(Q(T+1) + 8xℓ²/T) + 2√x log x (log₂Q + 1)(1 + log Q), ℓ = 2 + log x, any T > 0 |
+| `sum_card_classes_le` | Pair counting: ∑_{q ≤ Q} #{m ∈ M : f(m) ≡ a_q (q)} ≤ Q(T+1) + (2/T)∑_{m,m′} d(f(m′) − f(m)) |
+| `le_totient_mul`, `sum_inv_totient_le` | q ≤ φ(q)(log₂q + 1), and ∑_{q ≤ Q} 1/φ(q) ≤ (log₂Q + 1)(1 + log Q) |
+| `card_divisors_le_two_mul_sqrt`, `sum_card_divisors_le` | d(n) ≤ 2√n, and ∑_{u ≤ N} d(u) ≤ N(1 + log N) |
+
+The two error terms differ by the proper prime powers p^k, k ≥ 2. There are about √x of them, and
+the trivial bound (each modulus sees all of them) gives x^{θ + 1/2}, which is useless for
+θ ≥ 1/2. The proof instead shows that a residue class mod q contains few k-th powers on average
+over q: if a class holds c of the m^k, then q divides c(c − 1) differences m′^k − m^k, and
+c ≤ T + 1 + c(c − 1)/T. Summing over q turns the count into a divisor sum over the differences,
+which factor as (m′ − m)·(…), and that is bounded with d(n) ≤ 2√n and ∑ d(u) ≤ N(1 + log N).
+(`ElliottHalberstam/PowerClasses.lean`, `ElliottHalberstam/DivisorBounds.lean`.)
+
+### Step 2: the ϑ form and the π form
+
+`ElliottHalberstam/PartialSummation.lean` proves, by discrete Abel summation (finite sums, no
+integrals),
+
+* `E_le_ETheta`: E(N; q) ≤ E_ϑ(N; q)/log N + ∑_{2 ≤ n < N} (1/log n − 1/log(n+1)) E_ϑ(n; q),
+* `ETheta_le_E`: E_ϑ(N; q) ≤ E(N; q) log N + ∑_{2 ≤ n < N} (log(n+1) − log n) E(n; q).
+
+Summing over q ≤ Q ≈ N^θ, the terms with Q ≤ n^θ′ are handled by the hypothesis at level θ′,
+and the remaining n are at most 2N^{θ/θ′}, where the trivial bound
+∑_{q ≤ Q} E(n; q) ≪ (log N)³ (n + Q) is enough (`transfer` in `Equivalence.lean`). The loss
+from θ′ to θ is where the proof needs room: for small n the moduli up to N^θ are too large for
+the hypothesis at n to say anything.
+
+## The large sieve inequality
+
+`ElliottHalberstam/LargeSieve.lean` proves the analytic large sieve inequality, the main tool in
+the proof of the Bombieri–Vinogradov theorem, with no `sorry`. Write e(x) = exp(2πix) (`eC`) and
+‖x‖ for the distance from x to the nearest integer (`distInt`).
+
+> `largeSieve`: if the real numbers α_r are δ-separated modulo 1 (‖α_r − α_s‖ ≥ δ for r ≠ s),
+> then for all complex a_n,
+> ∑_r |∑_{n < N} a_n e((M + n)α_r)|² ≤ (4N + 5/δ + 4) ∑_{n < N} |a_n|².
+
+```
+'ElliottHalberstam.largeSieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The best possible constant is N + 1/δ − 1 (Selberg, Montgomery–Vaughan). The constant here is
+weaker but of the same order N + 1/δ, which is what Bombieri–Vinogradov uses. The proof is
+elementary and uses finite sums only:
+
+| Step | Lemma |
+|---|---|
+| Duality: a bound for b ↦ ∑_n \|∑_r b_r c_{rn}\|² gives the same bound for a ↦ ∑_r \|∑_n a_n c_{rn}\|² | `duality` |
+| A window of H consecutive n is covered H times by k + l, k, l < 2H | `window_le` |
+| ∑_{k,l < K} \|F(c + k + l)\|² = ∑_{r,s} b_r b̄_s e(c(α_r − α_s)) D(α_r − α_s)², D the Dirichlet kernel | `sum_sum_normSq_eq` |
+| \|D(β)\| · 2‖β‖ ≤ 1 | `norm_dirichlet_mul_le` |
+| ∑_{s ≠ r} 1/(4‖α_s − α_r‖²) ≤ 1/δ² for δ-separated points | `sum_spaced_le` |
+
+Not done yet: the multiplicative form (sums over primitive Dirichlet characters, via Gauss sums and
+the spacing of Farey fractions), which is the form Bombieri–Vinogradov uses directly.
 
 ## The endpoint is elementary in the form usually written down
 
@@ -67,7 +151,8 @@ irregularities of primes in progressions (Maier's method). That is recorded as
 We have no proof of the conjecture and no idea that goes beyond the literature. Where the known
 methods stop:
 
-* **θ < 1/2 (Bombieri–Vinogradov).** The proof uses the large sieve inequality, a combinatorial
+* **θ < 1/2 (Bombieri–Vinogradov).** The proof uses the large sieve inequality (proved above in
+  its additive form), a combinatorial
   identity for Λ (Vaughan), and the Siegel–Walfisz theorem for small moduli. The large sieve
   bounds ∑_{q ≤ Q} ∑_χ |∑_{n ≤ N} a_n χ(n)|² by (N + Q²)∑|a_n|², and the Q² term is what
   caps the method at Q = x^{1/2}. Reaching θ = 1/2 this way is as strong as the generalised
@@ -80,9 +165,8 @@ methods stop:
 * **θ near 1.** Nothing is known. Friedlander–Granville shows the statement cannot be pushed to
   q ≤ x/(log x)^B, so any proof has to use the x^θ cutoff.
 
-What can realistically be formalised next, in order of size: the equivalence of the π and ψ
-forms of the conjecture (partial summation plus a bound for prime powers in progressions), the
-large sieve inequality, and then Bombieri–Vinogradov conditional on Siegel–Walfisz (which is not
+What can realistically be formalised next, in order of size: the multiplicative large sieve for
+Dirichlet characters, and then Bombieri–Vinogradov conditional on Siegel–Walfisz (which is not
 in Mathlib). Each is a substantial project; none of them proves the conjecture.
 
 ## Prior art

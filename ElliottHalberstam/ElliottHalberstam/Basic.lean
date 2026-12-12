@@ -22,8 +22,10 @@ We also give the version with the von Mangoldt function, which is the form used 
 modern literature (Goldston–Pintz–Yıldırım, Maynard, Polymath 8): with
 `ψ(x; q, a) = ∑_{n ≤ x, n ≡ a (q)} Λ(n)` and
 `E_ψ(x; q) = max_{(a, q) = 1} |ψ(x; q, a) − ψ(x) / φ(q)|`, `EHLevelPsi θ` is the same bound for
-`E_ψ`. The two forms are classically equivalent by partial summation, but that equivalence is
-**not** formalised here.
+`E_ψ`. The `ψ` form is proved equivalent to the form with `ϑ(x; q, a)` in
+`ElliottHalberstam/ThetaForm.lean`, and the conjecture in the `π` form is proved equivalent to
+the conjecture in the `ψ` form in `ElliottHalberstam/Equivalence.lean`
+(`elliottHalberstamConjecture_iff_psi`).
 
 ## Prior art
 
