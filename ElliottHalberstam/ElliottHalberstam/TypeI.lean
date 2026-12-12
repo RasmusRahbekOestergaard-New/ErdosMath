@@ -99,4 +99,71 @@ theorem norm_sum_typeI_le [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ �
         rw [Nat.card_Ioc] at this
         exact_mod_cast this
 
+/-- A general type I bound: if every sum `∑_{m ≤ K} g(m) χ(m)` is at most `B` in absolute value,
+then `|∑_{n ≤ N} (f * g)(n) χ(n)| ≤ (∑_{d ≤ N} |f(d)|) B`. -/
+theorem norm_sum_twist_mul_le (χ : DirichletCharacter ℂ q) (f g : ArithmeticFunction ℝ) (N : ℕ)
+    {B : ℝ} (hB : ∀ K, ‖∑ m ∈ Ioc 0 K, (g m : ℂ) * χ (m : ZMod q)‖ ≤ B) :
+    ‖∑ n ∈ Ioc 0 N, ((f * g) n : ℂ) * χ (n : ZMod q)‖ ≤ (∑ d ∈ Ioc 0 N, |f d|) * B := by
+  rw [sum_twist_mul, sum_mul]
+  refine (norm_sum_le _ _).trans (sum_le_sum fun d _ ↦ ?_)
+  rw [norm_mul]
+  refine mul_le_mul ?_ (hB _) (norm_nonneg _) (abs_nonneg _)
+  rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
+  exact mul_le_of_le_one_right (abs_nonneg _) (χ.norm_le_one _)
+
+/-- `|∑_{m ≤ K} χ(m)| ≤ q` for a non-principal character, written with `ζ`. -/
+theorem norm_sum_zeta_twist_le [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) (K : ℕ) :
+    ‖∑ m ∈ Ioc 0 K, (((ζ : ArithmeticFunction ℝ) m : ℝ) : ℂ) * χ (m : ZMod q)‖ ≤ q := by
+  have h := norm_sum_char_Ico_le hχ 1 (K + 1)
+  have hIoc : Ioc 0 K = Ico 1 (K + 1) := by
+    ext m; simp only [mem_Ioc, mem_Ico]; omega
+  rw [hIoc]
+  refine le_of_eq_of_le (congrArg _ (sum_congr rfl fun m hm ↦ ?_)) h
+  have hm0 : m ≠ 0 := by have := (mem_Ico.1 hm).1; omega
+  simp [hm0]
+
+/-- The second type I sum of Vaughan's identity:
+`|∑_{n ≤ N} (μ_{≤U} * Λ_{≤V} * ζ)(n) χ(n)| ≤ U q ∑_{e ≤ V} Λ(e)` for a non-principal character
+`χ` mod `q`. -/
+theorem norm_sum_typeI'_le [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) (U V N : ℕ) :
+    ‖∑ n ∈ Ioc 0 N, ((low (μ : ArithmeticFunction ℝ) U * low Λ V *
+        (ζ : ArithmeticFunction ℝ)) n : ℂ) * χ (n : ZMod q)‖ ≤
+      U * (q * ∑ e ∈ Ioc 0 V, Λ e) := by
+  have hψ : 0 ≤ ∑ e ∈ Ioc 0 V, Λ e := sum_nonneg fun _ _ ↦ vonMangoldt_nonneg
+  have hinner : ∀ K, ‖∑ m ∈ Ioc 0 K, ((low Λ V * (ζ : ArithmeticFunction ℝ)) m : ℂ) *
+      χ (m : ZMod q)‖ ≤ q * ∑ e ∈ Ioc 0 V, Λ e := by
+    intro K
+    refine (norm_sum_twist_mul_le χ (low Λ V) _ K (norm_sum_zeta_twist_le hχ)).trans ?_
+    rw [mul_comm]
+    refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg q)
+    calc ∑ d ∈ Ioc 0 K, |low Λ V d|
+        = ∑ d ∈ (Ioc 0 K).filter (· ≤ V), Λ d := by
+          rw [sum_filter]
+          refine sum_congr rfl fun d _ ↦ ?_
+          rw [low_apply]
+          split_ifs
+          · exact abs_of_nonneg vonMangoldt_nonneg
+          · exact abs_zero
+      _ ≤ ∑ e ∈ Ioc 0 V, Λ e :=
+          sum_le_sum_of_subset_of_nonneg (fun d hd ↦ by
+            simp only [mem_filter, mem_Ioc] at hd ⊢; omega) fun _ _ _ ↦ vonMangoldt_nonneg
+  rw [mul_assoc]
+  refine (norm_sum_twist_mul_le χ _ _ N hinner).trans ?_
+  refine mul_le_mul_of_nonneg_right ?_ (mul_nonneg (Nat.cast_nonneg q) hψ)
+  calc ∑ d ∈ Ioc 0 N, |low (μ : ArithmeticFunction ℝ) U d|
+      ≤ ∑ d ∈ Ioc 0 N, (if d ≤ U then (1 : ℝ) else 0) := by
+        refine sum_le_sum fun d _ ↦ ?_
+        rw [low_apply]
+        split_ifs
+        · have h1 : |((μ d : ℤ) : ℝ)| ≤ 1 := by exact_mod_cast abs_moebius_le_one
+          simpa using h1
+        · simp
+    _ = ((Ioc 0 N).filter (· ≤ U)).card := by rw [sum_boole]
+    _ ≤ U := by
+        have : ((Ioc 0 N).filter (· ≤ U)).card ≤ (Ioc 0 U).card :=
+          card_le_card fun d hd ↦ by
+            simp only [mem_filter, mem_Ioc] at hd ⊢; omega
+        rw [Nat.card_Ioc] at this
+        exact_mod_cast this
+
 end ElliottHalberstam
