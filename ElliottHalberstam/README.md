@@ -128,8 +128,35 @@ elementary and uses finite sums only:
 | \|D(β)\| · 2‖β‖ ≤ 1 | `norm_dirichlet_mul_le` |
 | ∑_{s ≠ r} 1/(4‖α_s − α_r‖²) ≤ 1/δ² for δ-separated points | `sum_spaced_le` |
 
-Not done yet: the multiplicative form (sums over primitive Dirichlet characters, via Gauss sums and
-the spacing of Farey fractions), which is the form Bombieri–Vinogradov uses directly.
+### The large sieve for Dirichlet characters
+
+[`ElliottHalberstam/LargeSieveCharacters.lean`](ElliottHalberstam/LargeSieveCharacters.lean)
+proves the multiplicative form, which is the form Bombieri–Vinogradov uses directly.
+
+> `largeSieve_characters`: for Q ≥ 1, an integer M and complex a_n,
+> ∑_{q ≤ Q} q/φ(q) ∑_{χ mod q primitive} |∑_{n < N} a_n χ(M + n)|² ≤ (4N + 5Q² + 4) ∑_{n < N} |a_n|².
+
+```
+'ElliottHalberstam.largeSieve_characters' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+| Step | Lemma |
+|---|---|
+| Distinct fractions b/q with q ≤ Q are 1/Q²-separated modulo 1 | `farey_spaced` |
+| The large sieve at the reduced fractions b/q, q ≤ Q | `largeSieve_farey` |
+| \|τ(χ)\|² = q for a primitive character χ mod q | `norm_gaussSum_sq` |
+| Gauss sum expansion of a primitive character against additive characters | `sum_stdAddChar_mul_char`, `gaussSum_mul_sum` |
+| Orthogonality: ∑_χ χ̄(j′) χ(j) = φ(q) if j′ = j is a unit, else 0 | `sum_conj_char_mul_char` |
+| One modulus: q ∑_{χ primitive} \|∑ a_n χ̄(−(M + n))\|² ≤ φ(q) ∑_{b coprime to q} \|∑ a_n e(−(M + n)b/q)\|² | `sum_primitive_le` |
+
+[`ElliottHalberstam/BilinearSieve.lean`](ElliottHalberstam/BilinearSieve.lean) adds the bilinear
+form used for the type II sums in Bombieri–Vinogradov (`bilinear_largeSieve_characters`):
+∑_{q ≤ Q} q/φ(q) ∑_{χ primitive} |∑_{m < K} a_m χ(K₀ + m)| · |∑_{n < N} b_n χ(N₀ + n)|
+≤ √(4K + 5Q² + 4) · √(4N + 5Q² + 4) · ‖a‖₂ ‖b‖₂.
+
+[`ElliottHalberstam/SiegelWalfisz.lean`](ElliottHalberstam/SiegelWalfisz.lean) records the
+Siegel–Walfisz theorem as a statement (`SiegelWalfiszStatement`). It is not proved; it is the
+hypothesis a conditional Bombieri–Vinogradov will take.
 
 ## The endpoint is elementary in the form usually written down
 
@@ -165,9 +192,9 @@ methods stop:
 * **θ near 1.** Nothing is known. Friedlander–Granville shows the statement cannot be pushed to
   q ≤ x/(log x)^B, so any proof has to use the x^θ cutoff.
 
-What can realistically be formalised next, in order of size: the multiplicative large sieve for
-Dirichlet characters, and then Bombieri–Vinogradov conditional on Siegel–Walfisz (which is not
-in Mathlib). Each is a substantial project; none of them proves the conjecture.
+What can realistically be formalised next: Bombieri–Vinogradov conditional on Siegel–Walfisz
+(which is not in Mathlib), using the large sieve for characters above together with Vaughan's
+identity. It is a substantial project, and it does not prove the conjecture.
 
 ## Prior art
 
