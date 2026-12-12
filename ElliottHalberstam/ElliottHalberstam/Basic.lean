@@ -13,8 +13,10 @@ Write `EH(θ)` for this bound at a fixed level `θ` (`EHLevel θ` below). Then
 * the conjecture is `EH(θ)` for every `θ < 1` (`ElliottHalberstamConjecture`);
 * the Bombieri–Vinogradov theorem (1965) is `EH(θ)` for every `θ < 1/2`
   (`BombieriVinogradovStatement`, stated here, not proved);
-* Friedlander and Granville [FG89] showed the bound fails at the endpoint, with the sum taken
-  over all `q ≤ x` (`FriedlanderGranvilleStatement`, stated here, not proved).
+* the bound fails at the endpoint, with the sum taken over all `q ≤ x`
+  (`FriedlanderGranvilleStatement`). In that form the failure is elementary and is proved in
+  `ElliottHalberstam/Endpoint.lean`; the theorem of Friedlander and Granville [FG89] is the much
+  stronger failure already for `q ≤ x / (log x)^B`, stated there and not proved.
 
 We also give the version with the von Mangoldt function, which is the form used in most of the
 modern literature (Goldston–Pintz–Yıldırım, Maynard, Polymath 8): with
@@ -75,8 +77,10 @@ This is a theorem (Bombieri, A. I. Vinogradov, 1965) but it is not proved here. 
 def BombieriVinogradovStatement : Prop :=
   ∀ θ : ℝ, θ < 1 / 2 → EHLevel θ
 
-/-- **Friedlander–Granville**, as a statement: the bound fails when the sum runs over all
-`q ≤ x`. This is a theorem [FG89] but it is not proved here. -/
+/-- The endpoint statement, in the shape used by formal-conjectures: the bound fails when the sum
+runs over all `q ≤ x`. Proved in `ElliottHalberstam/Endpoint.lean`
+(`friedlanderGranvilleStatement`); it is elementary. The actual theorem of [FG89] is
+`FriedlanderGranvilleStrongStatement` there. -/
 def FriedlanderGranvilleStatement : Prop :=
   ¬ ∀ A : ℝ, 0 < A → ∃ C > (0 : ℝ), ∀ x : ℕ, 2 < x →
     ∑ q ∈ Icc 1 x, E x q ≤ C * x / Real.log x ^ A
