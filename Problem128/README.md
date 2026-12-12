@@ -102,3 +102,7 @@ See `proof/README.md`. It has a hand proof for Grötzsch blow-ups with apex weig
 rational certificate, with an independent checker, for **all D₅-symmetric Grötzsch blow-ups with
 any apex weight**. The Grötzsch graph is 4-chromatic, so it is not covered by the Andrásfai
 result above. Its general (non-symmetric) case is still open.
+
+**Local lemma (all triangle-free templates).** `proof/README.md` §4 shows
+f_H(x) ≤ max(0, 1/50 − 3ε/100) + B for every induced C₅. In particular, no blow-up whose weight
+outside some induced C₅ is at most 3/100 can be a counterexample, whatever the weights on the C₅.
