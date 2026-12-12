@@ -1,0 +1,11 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Command: lean TailCompletion.lean
+Exit status: 0
+
+'Erdos307TailCompletion.first_elimination' depends on axioms: [propext]
+'Erdos307TailCompletion.second_elimination' depends on axioms: [propext]
+'Erdos307TailCompletion.determinant_positive' depends on axioms: [propext, Quot.sound]
+'Erdos307TailCompletion.completion_products' depends on axioms: [propext, Quot.sound]
+'Erdos307TailCompletion.no_completion_of_nondivisibility' depends on axioms: [propext, Quot.sound]
+'Erdos307TailCompletion.completion_unique' depends on axioms: [propext, Quot.sound]

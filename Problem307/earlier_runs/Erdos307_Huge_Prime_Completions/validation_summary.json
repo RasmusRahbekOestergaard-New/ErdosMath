@@ -1,0 +1,14 @@
+{
+  "input_unions_distinct_and_prime_checked": 1616,
+  "independent_guided_exact_core_checks": 2026,
+  "saved_largest_examples_independently_fraction_checked": 24,
+  "random_core_pairs": 3999736,
+  "guided_core_pairs": 2026,
+  "total_distinct_core_pairs": 4001762,
+  "no_positive_completion": 2231737,
+  "positive_required_r_noninteger": 1770025,
+  "integer_candidates_ge_two": 0,
+  "primality_tests_on_fresh_integer_candidates": 0,
+  "largest_required_r_floor": "21638954203226",
+  "sampling_only_not_exhaustive": true
+}

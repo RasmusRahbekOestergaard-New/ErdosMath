@@ -28,6 +28,8 @@ for P, Q in examples:
             X0, Y0 = prod(P0), prod(Q0); a, b = num(P0), num(Q0)
             D = X0 * Y0 - a * b
             assert (D * p - b * X0) * (D * q - a * Y0) == (X0 * Y0) ** 2
+            # the structure theorem forces the factors: D p = b X0 + Y0^2, D q = a Y0 + X0^2
+            assert D * p == b * X0 + Y0 ** 2 and D * q == a * Y0 + X0 ** 2
 # |Q| = 2 form: Q = {q, X - q}, A = q - q^2/X
 P, Q = [1, 5], [2, 3]
 assert S(P) == 2 - F(4, prod(P)) and sorted(Q) == [2, prod(P) - 2]
