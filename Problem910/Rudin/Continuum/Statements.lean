@@ -13,13 +13,7 @@ open Set Metric Topology
 
 namespace Erdos910.Rudin
 
-/-! ### Existence of the chains (§1.2) -/
-
-/-- There is a sequence of chains of 2-cells in the plane with Rudin's properties (1)–(5).
-(Rudin takes this for granted. It is the geometric construction of a Knaster-type
-continuum.) -/
-theorem exists_rudinSeq : Nonempty (RudinSeq (EuclideanSpace ℝ (Fin 2))) := by
-  sorry
+/-! The existence of the chains (§1.2) is proved in `Existence.lean`. -/
 
 namespace RudinSeq
 

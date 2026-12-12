@@ -8,4 +8,7 @@ import Rudin.Construction
 import Rudin.Main
 import Rudin.Continuum.Defs
 import Rudin.Continuum.Statements
+import Rudin.Continuum.Fold
+import Rudin.Continuum.Chains
+import Rudin.Continuum.Existence
 import Rudin.Continuum.Assembly
