@@ -16,6 +16,7 @@ import Rudin.Continuum.Separation
 import Rudin.Continuum.Product
 import Rudin.Continuum.Sections
 import Rudin.Continuum.Chart
+import Rudin.Continuum.Subcontinua
 import Rudin.Continuum.Strips
 import Rudin.Continuum.StripG
 import Rudin.Continuum.DisjointStrips

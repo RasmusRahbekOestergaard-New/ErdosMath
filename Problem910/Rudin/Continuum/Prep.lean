@@ -6,11 +6,11 @@ import Rudin.Continuum.BlockG
 /-!
 # Lemmas 1 and 2 of Rudin's paper
 
-Both are proved here from the facts about sections stated in `Statements.lean` (1.5 (a)–(d) and
-two more facts that Rudin uses without comment) and from `Sections.lean`.
+Both are proved here from the facts about sections in `Subcontinua.lean` (1.5 (b)) and
+`Sections.lean`.
 
-* **Lemma 1.** Fix `W ∈ G(S)`. Replace each composant in `𝒦` by the countably many arc
-  segments that make up its intersection with `W`: these shrink away from `S`. Then shrink a
+* **Lemma 1.** Fix `W ∈ G(S)`. Replace each composant in `𝒦` by countably many
+  components of `W` that cover its intersection with `W`: these shrink away from `S`. Then shrink a
   sequence of sections `W = U₀ ⊇ U₁ ⊇ ⋯` in `G(S)`, one member of the new collection at a time. A
   point of `S ∩ ⋂ closure Uₙ` (nonempty by compactness) lies in no member of `𝒦`.
 * **Lemma 2.** As in the paper: take the strips `V₁, …, Vₙ` of `V` given by 1.5 (d) for `U` and
@@ -47,10 +47,10 @@ theorem lemma1 {S : Set E} (hS : IsSeparator Q.I S) {𝒦 : Set (Set E)} (h𝒦 
       ((∃ p ∈ Q.I, K = composant Q.I p) → K ∩ W.carrier ⊆ ⋃₀ 𝒞) := by
     intro K
     by_cases h : ∃ p ∈ Q.I, K = composant Q.I p
-    · obtain ⟨p, hp, rfl⟩ := h
-      obtain ⟨𝒞, hc, hJ, heq⟩ := composant_inter_section hp W
-      refine ⟨𝒞, hc, fun J hJ𝒞 => ?_, fun _ => heq.subset⟩
-      obtain ⟨-, x, hx, rfl⟩ := hJ J hJ𝒞
+    · obtain ⟨p, -, rfl⟩ := h
+      obtain ⟨𝒞, hc, hJ, hsub⟩ := composant_inter_section p W
+      refine ⟨𝒞, hc, fun J hJ𝒞 => ?_, fun _ => hsub⟩
+      obtain ⟨x, hx, rfl⟩ := hJ J hJ𝒞
       exact hcomp x hx
     · exact ⟨∅, countable_empty, fun J hJ => absurd hJ (notMem_empty J), fun h' => absurd h' h⟩
   choose C hCc hCs hCcov using hC
