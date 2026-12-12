@@ -1,5 +1,5 @@
 name = "Erdos910"
-defaultTargets = ["Rudin"]
+defaultTargets = ["Rudin", "Check"]
 
 [[require]]
 name = "mathlib"
@@ -8,3 +8,7 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 
 [[lean_lib]]
 name = "Rudin"
+
+[[lean_lib]]
+name = "Check"
+roots = ["Check.Official"]

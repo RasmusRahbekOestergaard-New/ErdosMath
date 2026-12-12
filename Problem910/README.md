@@ -52,6 +52,7 @@ This folder formalises Rudin's theorem in Lean 4 + Mathlib. The target is
 | `Rudin/Continuum/Statements.lean` | index of where each fact of §1–2 is proved (formerly the list of `sorry`s) | done |
 | `Rudin/Continuum/Prep.lean` | Lemmas 1 and 2 | done |
 | `Rudin/Continuum/Assembly.lean` | Rudin's continuum is a `RudinContinuum`; the final theorem `rudin_CH` | done |
+| `Check/Official.lean` | the verbatim formal-conjectures statement, proved by `rudin_CH` | done |
 
 `Erdos910.Rudin.rudin_CH` is the target statement, and it is **fully proved**: there is no
 `sorry` left in the project, and
@@ -61,6 +62,19 @@ This folder formalises Rudin's theorem in Lean 4 + Mathlib. The target is
 
 shows that it uses only the standard axioms of Lean and Mathlib. CH is a hypothesis of the
 theorem (`ℵ₁ = 𝔠`), not an axiom.
+
+### Checked against the official statement
+
+`Check/Official.lean` copies `erdos_910.variants.rudin_CH` verbatim from
+`FormalConjectures/ErdosProblems/910.lean` and proves it with `exact Erdos910.Rudin.rudin_CH`.
+`lake build` builds it, and a `#guard_msgs` there fails the build if the axioms change. Further
+checks:
+* The fully elaborated statements (`set_option pp.all true`, universes included) of the official
+  theorem, elaborated inside formal-conjectures, and of `Erdos910.Rudin.rudin_CH` are identical.
+* Both projects use the same Mathlib commit (`0df444a`).
+* The official statement is universe-polymorphic: CH is assumed in `Cardinal.{u}` for any `u`.
+  `rudin_CH` has the same form and reduces to `Cardinal.{0}` with `Cardinal.lift`
+  (`ch_zero_of_ch`).
 
 The proof is about the concrete sequence `Erdos910.Rudin.rudinSeq` built in `Existence.lean`,
 with its coordinates, not about an arbitrary sequence with properties (1)–(5). Rudin reads the

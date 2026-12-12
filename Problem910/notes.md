@@ -374,3 +374,10 @@ set of components of U. The arc statement of the paper is not formalised (unused
 
 With this, `rudin_CH` has no `sorry`: `#print axioms` gives [propext, Classical.choice,
 Quot.sound].
+
+### Check against formal-conjectures
+The official `erdos_910.variants.rudin_CH` is universe-polymorphic (`ℵ₁ = 𝔠` in `Cardinal.{u_1}`).
+The first version of `rudin_CH` fixed `Cardinal.{0}`, and `exact` failed on the verbatim
+statement. Fixed by `ch_zero_of_ch` (`Cardinal.lift_injective`, simp with `lift_aleph`,
+`lift_continuum`). `Check/Official.lean` now proves the verbatim statement; the `pp.all` forms of
+the two statements are identical; same Mathlib commit.
