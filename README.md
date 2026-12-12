@@ -7,6 +7,7 @@ and the table below says where each one stands.
 | [128](Problem128) | Partial | Lean (complete) | Statement and first reduction in Lean, the conjecture proved for blow-ups of C₅, and a search over small blow-up templates |
 | [307](Problem307) | Partial | Lean (complete) | Known reductions in Lean, and a proof that a solution needs at least 60 primes |
 | [488](Problem488) | False | Lean (complete) | Counterexample from smooth numbers; Lean proof of the negation |
+| [524](Problem524) | Exposition | Lean (complete) | Solved by Salem–Zygmund and Letwin–Sawhney; copy of Sigurd Høystad's Lean proof (Apache 2.0) of both envelopes, with a deterministic liminf constant |
 | [528](Problem528) | Partial | Lean (complete) | Lean statement; existence of the connective constant, k ≤ C_k ≤ 2k − 1 and the bridge lower bound; computer-checked 2.4522 ≤ C₂ ≤ 2.7819 |
 | [881](Problem881) | Exposition | Lean (complete) | Solved by others (yes for k ≤ 2, no for k ≥ 3); review of a flawed attempt, and Lean proofs of the k = 1 case and the private-target reduction |
 | [910](Problem910) | Exposition | Lean (some `sorry`) | Formalising Rudin's CH counterexample; some results of §1–2 are still `sorry` |
@@ -33,3 +34,9 @@ and the table below says where each one stands.
 
 When a problem changes status, update its row here. Folder names stay ProblemXXX, so links and
 Lean project paths do not break.
+
+## License
+
+This repository is licensed under the [Apache License 2.0](LICENSE), the same license as Mathlib.
+Copyright 2026 Rasmus Rahbek Oestergaard and contributors. Folders that name other authors keep
+their own copyright notices.

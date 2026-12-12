@@ -1,0 +1,176 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 524: Sharp upper envelope and exact deterministic constant lower envelope for random Littlewood polynomials on [-1, 1]"
+  description: >
+    Unconditional Lean 4 + Mathlib formalization of the almost-everywhere upper and lower envelopes
+    of M_n(t) = sup_{x ∈ [-1, 1]} |∑_{k=1}^n ε_k(t) x^k| for the Rademacher signs
+    ε_k(t) = (-1)^{b_k(t)} from the binary expansion of t ∈ (0, 1) (Erdős Problem #524; starting
+    the polynomial at k = 0 as in Erdős 1961 and Letwin–Sawhney adds a constant sign ε_0 ∈ {-1, 1},
+    changing M_n(t) by at most 1 = o(ψ(n)) and leaving all upper- and lower-envelope limits
+    unchanged).
+    The nine verified theorems combine independent reproofs of earlier upper- and lower-envelope
+    theorems with a new constant-factor lower envelope directly in the elementary normalization
+    ψ(n) = √n exp(-(3 π² / 4)^{1/3} (log log n)^{1/3}):
+    (1) erdos524_upperEnvelope independently proves the classical Salem–Zygmund (1954, Theorem 6.1.1)
+    upper envelope limsup_{n → ∞} M_n(t) / √(2 n log log n) = 1 a.e. by combining the scalar laws
+    of the iterated logarithm for the ordinary and alternating walks with Abel summation and
+    evaluation at x = 1;
+    (2) erdos524_lowerEnvelope_bounds, erdos524_lowerEnvelope, and erdos524 independently recover
+    the sharp logarithmic lower envelope liminf_{n → ∞} log(M_n(t) / √n) / (log log n)^{1/3} =
+    -(3 π² / 4)^{1/3} a.e. of Letwin and Sawhney (arXiv:2604.19294v1, Theorems 1.1, 1.2, and 2.7),
+    together with the upper envelope;
+    (3) erdos524_theta1_bounds, erdos524_theta1_liminf, and erdos524_theta1 prove a Θ(1) lower
+    envelope with deterministic constants 0 < c ≤ C < ∞ bounding liminf_{n → ∞} M_n(t) / ψ(n) a.e.,
+    obtained by proving finite-degree O(L²)-precision Gaussian small-ball bounds via a uniform
+    Cauchy determinant ceiling (u ≥ 2), moving quantile-grid upper bound, joint cube-collision
+    lower bound with moving cutoff s = L, and fourth-order finite-degree Lindeberg comparison; and
+    (4) erdos524_theta1_exact_liminf and erdos524_exactConstant apply Kolmogorov's 0–1 law to
+    collapse the [c, C] sandwich to a single positive deterministic constant K_* ∈ (0, ∞) such that
+    liminf_{n → ∞} M_n(t) / ψ(n) = K_* a.e. directly in the elementary normalization ψ(n)
+    (removing the exp(O((log log n)^{1/6} √(log log log n))) sub-leading uncertainty from inverting
+    Letwin–Sawhney Theorem 2.7; companion exposition in paper/erdos524_theta1.pdf; global literature
+    priority beyond the cited references is unknown).
+    The proofs exported by Solution.lean for all nine compared theorems in Challenge.lean (and all
+    eleven public Erdős #524 endpoints in Erdos/Problem524/Final.lean) depend solely on Lean core
+    and canonical Mathlib, with zero sorry and only the three standard axioms (propext,
+    Classical.choice, Quot.sound).
+  authors:
+    - "Sigurd Høystad"
+  responsible_maintainers:
+    - "Sigurd Høystad"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Some properties of trigonometric series whose terms have random signs"
+    authors:
+      - "Raphaël Salem"
+      - "Antoni Zygmund"
+    type: "paper"
+    location: "Acta Math. 91 (1954), 245-301, Theorem (6.1.1)"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >
+      Proved the upper envelope limsup_{n → ∞} M_n(t) / √(2 n log log n) = 1 a.e.
+      Here erdos524_upperEnvelope (and the upper-envelope clause of erdos524, erdos524_theta1,
+      and erdos524_exactConstant) independently proves this result in Lean via the scalar walk LIL
+      for the ordinary and alternating partial sums, Abel summation on [-1, 1], and evaluation at
+      x = 1.
+  - title: "On the maxima of Littlewood polynomials on [-1, 1]"
+    authors:
+      - "Brayden Letwin"
+      - "Mehtaab Sawhney"
+    id: "https://arxiv.org/abs/2604.19294"
+    type: "paper"
+    location: "arXiv:2604.19294v1 (2026), Theorems 1.1, 1.2, and 2.7"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >
+      Theorem 1.1 proves the exact implicit-quantile lower envelope
+      liminf_{n → ∞} M_n(t) / (√n F⁻¹(log^{-1/2} n)) = 1 a.e., where
+      F(δ) = P(sup_{t ≥ 0} |∫_0^1 e^{-st} dB_s| ≤ δ). Theorem 1.2 establishes the leading small-ball
+      asymptotic log F(δ) = -(2/(3π²)) log³(1/δ) + o(log³(1/δ)), and Theorem 2.7 proves the
+      quantitative estimate log F(δ) = -(2/(3π²)) log³(1/δ) + O(log^{5/2}(1/δ) √(log log(1/δ)))
+      for δ ∈ (0, 1/4), yielding the logarithmic lower envelope -(3π²/4)^{1/3} with sub-leading
+      multiplicative uncertainty exp(O((log log n)^{1/6} √(log log log n))) relative to the
+      elementary scale ψ(n) = √n exp(-(3π²/4)^{1/3} (log log n)^{1/3}). (Letwin–Sawhney start the
+      polynomial sum at k = 0 rather than k = 1; adding a constant term ε_0 ∈ {-1, 1} changes the
+      supremum norm on [-1, 1] by at most 1 = o(ψ(n)), leaving all envelope limits unchanged.)
+      Here erdos524_lowerEnvelope_bounds, erdos524_lowerEnvelope, and erdos524 independently
+      recover the logarithmic lower envelope without KMT coupling, Royen's GCI, or prolate/Hankel
+      spectral asymptotics, while erdos524_theta1_bounds, erdos524_theta1_liminf, erdos524_theta1,
+      erdos524_theta1_exact_liminf, and erdos524_exactConstant establish a positive deterministic
+      liminf K_* ∈ (0, ∞) directly at the scale ψ(n) (companion writeup in
+      paper/erdos524_theta1.pdf; global literature priority beyond the cited references is
+      unknown).
+  - title: "Some unsolved problems"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Magyar Tud. Akad. Mat. Kutató Int. Közl. 6 (1961), 221-254 (p. 253)"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >
+      Records Erdős Problem #524 (citing Salem and Zygmund 1954, §6.1, for posing the lower-envelope
+      question and noting an unpublished lower bound of Erdős's own alongside Chung's 1948 random-walk
+      result).
+  - title: "Erdős Problem #524"
+    id: "https://www.erdosproblems.com/524"
+    type: "web discussion"
+    relationship: "background"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "editor"
+      - name: "Paul Erdős"
+        role: "problem-collector (recording Salem and Zygmund's question in Erdős 1961, p. 253)"
+      - name: "Raphaël Salem"
+        role: "problem-proposer"
+      - name: "Antoni Zygmund"
+        role: "problem-proposer"
+    author_endorsement: "not-contacted"
+    note: "Problem statement entry in the Erdős Problems database."
+
+related_formalizations:
+  - id: "https://github.com/saasom/Erdos520"
+    relationship: "builds-on"
+    note: >
+      Reuses 34 modules packaged under Erdos/Problem520/ providing block independence for disjoint
+      index families (HarperBlockIndependence.lean: iIndepFun_finset_sum_of_pairwise_disjoint,
+      iIndepFun_piCurry_of_iIndepFun), Gaussian walk sum laws (HarperGaussianWalk.lean:
+      map_gaussianWalk_sum_eq), and their transitive dependency closure used in WalkLIL.lean and
+      LowerEnvelopeBorelCantelli.lean.
+  - id: "https://github.com/saasom/Erdos1144"
+    relationship: "builds-on"
+    note: >
+      Reuses 28 modules packaged under Erdos/Problem1144/ providing the coin-flip space Omega and
+      Rademacher signs eps (Model.lean), sub-Gaussian Rademacher concentration
+      (RademacherConcentration.lean), Gaussian linear pushforwards
+      (HarperCandidateGaussianLinear.lean: candidate_measurePreserving_pi_gaussian_linear),
+      Gaussian smoothing, maxima, and lower-tail estimates
+      (HarperCandidateGaussianSmoothing.lean, HarperCandidateGaussianMaxima.lean,
+      HarperCandidateGaussianLowerTail.lean), and their transitive dependency closure.
+
+classification:
+  arxiv:
+    - "math.PR"
+    - "math.CA"
+    - "math.NT"
+  msc2020:
+    - "26C05"
+    - "60G15"
+    - "60F15"
+    - "60F20"
+    - "42A05"
+
+status:
+  scope: >
+    All nine compared theorems in Challenge.lean (and all eleven public Erdős #524 endpoints in
+    Erdos/Problem524/Final.lean) are proved unconditionally in Solution.lean (via the 115-module
+    dependency closure of Erdos/Problem524/Final.lean) using only Lean core and canonical Mathlib,
+    with zero sorry, zero native_decide, and only the three standard axioms propext,
+    Classical.choice, and Quot.sound. (The reused module Erdos/Problem1144/HarperBlock.lean retains
+    a separate Erdős #1144 axiom, completeOneSidedHarperBlock, which is outside the dependency tree
+    of every Erdős #524 theorem.) The exact deterministic constant K_* > 0 in erdos524_exactConstant
+    is proved to exist and lie strictly in (0, ∞); its numerical value is not evaluated explicitly.
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed multi-agent AI coding workflow"
+      tool_setup: "Lean 4.35.0 + Mathlib, lake build, Audit.lean axiom audit, and Palomar preflight workflow"
+  notes: >
+    Proof design, Lean 4 formalization, and verification packaging were carried out in a
+    human-directed AI-assisted campaign (Sigurd Høystad directing AI coding agents). Mechanical
+    verification checks full compilation, statement alignment via Comparator between Challenge.lean
+    and Solution.lean, and axiom hygiene.
+
+review:
+  status: "agent-reviewed"
+  notes: >
+    No independent human peer review has been completed yet. Statements, metadata, literature
+    attribution, and exposition fidelity were audited against Palomar policy (incorporating an
+    earlier Palomar editorial review and independent adversarial agent audits); compilation,
+    Comparator equivalence of the nine Challenge theorems, and axiom dependencies of all eleven
+    Erdős #524 endpoints were mechanically verified in Lean 4.35.0 and Palomar's reusable
+    submission preflight workflow.

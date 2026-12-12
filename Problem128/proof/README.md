@@ -215,7 +215,7 @@ edge) are not enough.
 
 **Possible route to a full proof for the Grötzsch graph:**
 
-1. *Near the folded faces.* Strengthen the slab lemma so that a single is folded away from heavy
+1. *Near the folded faces.* (Done in §7.) Strengthen the slab lemma so that a single is folded away from heavy
    shadow neighbours, not only to maximise the imbalance. Then prove it analytically, like §4.
    This region has no margin (f is flat to second order along shadow splits), so it needs a
    lemma, not a computation.
@@ -224,3 +224,92 @@ edge) are not enough.
    pull-back and C₅ lemma of `Erdos128/Slab.lean` already contain the proof of the fold lemma.
 3. *Central leftover.* Use direct halves with exact Bernstein cells (as in §3), using the ≥ 8%
    margin on a region about 0.1 wide in each coordinate.
+
+## 7. Strengthened slab lemma (all triangle-free templates)
+
+This strengthens §4 so that it covers the folded faces of §6, including the case of singles
+next to heavy shadows. At the point where §4 failed, the optimal half is the §4 half for one
+target position. What broke §4 was its term B, which also counted edges into classes the half
+does not use. Two changes fix this:
+
+* only bad edges *inside* the half are counted;
+* a single that cannot land in the two full classes is parked in the one class the half never uses.
+
+**Setting.** As in §4: H is triangle-free, C = v₀…v₄ is an induced 5-cycle, and every other vertex
+is a shadow of some v_j, a single with neighbour v_q, or free. Put ε* = x(singles) + 3·x(free). Fix
+a *lean* σ_u ∈ {±1} for every single u. For each target i ∈ Z₅ define the fold π_i:
+
+| vertex | π_i |
+|---|---|
+| v_j, or a shadow of v_j | j |
+| free | i |
+| single with q = i − 1 | i |
+| single with q = i + 3 | i + 2 |
+| single with q = i + 1 | q + σ_u (that is, i or i + 2) |
+| single with q = i or i + 2 | i + 1 (the unused class) |
+
+Every row sends a single next to its neighbour on C. Let m⁽ⁱ⁾_j = x(π_i⁻¹(j)) and
+P_i = m⁽ⁱ⁾_i + m⁽ⁱ⁾_{i+2}. For p ∈ {i+3, i+4}, let Bad_{i,p} be the weight of the edges uv with
+π_i(u), π_i(v) ∈ {i, i+2, p} and π_i(u) − π_i(v) ∉ {±1}. Put B̄ = (1/10) Σ_i Σ_{p ∈ {i+3, i+4}} Bad_{i,p}.
+
+*Feasibility (F):* for every i, P_i ≤ 1/2 and 1/2 − P_i ≤ min(m⁽ⁱ⁾_{i+3}, m⁽ⁱ⁾_{i+4}). This
+holds near any balanced folded C₅, where all pairs weigh about 2/5 and all classes about 1/5.
+
+**Lemma.** Under (F), for every choice of leans,
+
+    f_H(x) ≤ 1/50 − 3ε*/100 − ε*²/50 + B̄.
+
+**Proof.**
+
+*The ten halves.* For each target i and each p ∈ {i+3, i+4}, let y_{i,p} take the classes
+π_i⁻¹(i) and π_i⁻¹(i+2) whole, plus the fraction τ = t_i/m⁽ⁱ⁾_p of the class π_i⁻¹(p), where
+t_i = 1/2 − P_i. (F) gives τ ∈ [0, 1], and Σ y = 1/2.
+
+*Cost of one half.* Only class p is adjacent to one of the two full classes, namely to
+a = i+2 if p = i+3 and to a = i if p = i+4. The edges between p and a weigh at most
+τ·m_p·m_a = t_i·m_a. Every other edge inside the half is bad, so
+e(y_{i,p}) ≤ t_i·m⁽ⁱ⁾_a + Bad_{i,p}.
+
+*Averaging.* The minimum is at most the average over the 10 halves. The two choices of p give
+a = i and a = i + 2, so
+
+    f ≤ (1/10) Σ_i (1/2 − P_i)·P_i + B̄.
+
+The function g(P) = (1/2 − P)P is concave, so by Jensen the average of g(P_i) is at most g(P̄),
+where P̄ = (1/5) Σ_i P_i.
+
+*Counting.* Each vertex counts in P_i for a certain number of targets i:
+
+* a cycle vertex or shadow: 2 targets;
+* a single: 3 targets (q ∈ {i−1, i+1, i+3});
+* a free vertex: all 5.
+
+So Σ_i P_i ≥ 2 + ε*, and P̄ ≥ 2/5 + ε*/5 ≥ 1/4.
+
+*Conclusion.* g decreases on [1/4, ∞), so
+
+    f ≤ ½·g(2/5 + ε*/5) + B̄ = 1/50 − 3ε*/100 − ε*²/50 + B̄. ∎
+
+**What it covers.** Every bad edge inside a half has an endpoint in U that sits in a full class.
+A single sits there in 6 of the 10 halves, and a free vertex in all 10. So
+B̄ ≤ Σ_{singles} 0.6·x_u·W_u + Σ_{free} x_u·W_u, where W_u is the weight of u's neighbours off C.
+This alone already gives f ≤ 1/50 under (F) when every single has W_u ≤ 1/20 and every free
+vertex has W_u ≤ 9/100. That is wider than the 3/100 of §4.
+
+The real gain is finer, through the leans. Let a single u at q have a shadow neighbour s of v_j.
+Triangle-freeness forces j ∈ {q, q ± 2}.
+
+* If j = q, the edge us is never bad.
+* If j = q ± 2, the edge is bad inside a half in only 2 of the 10 halves, when u leans towards s.
+  It is bad in 3 of the 10 when u leans away.
+
+A shadow carrying a whole class turns into a cycle vertex of another induced C₅. Relative to that
+cycle, u becomes a shadow, so it costs nothing. Taking the minimum over all faces handles that
+case.
+
+**Checks** (`strong_slab_test.py`), on all 31 induced C₅'s of the Grötzsch graph with all leans:
+
+* *The inequality:* an adversarial search found max (f − bound) = −0.0002, so no violation.
+* *Coverage:* wherever no face and lean gives 1/50, an adversarial search found 50·f ≤ 0.926.
+  So the strengthened lemma covers the whole near-tight set of §6. What remains is the central
+  region, where there is at least about a 7% margin.
