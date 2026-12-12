@@ -1,4 +1,4 @@
-import Rudin.Continuum.Product
+import Rudin.Continuum.Sections
 
 /-!
 # Rudin's continuum `I`: the statements of §1–2
@@ -10,10 +10,9 @@ The statements are about the concrete sequence `rudinSeq` built in `Existence.le
 an arbitrary sequence with properties (1)–(5). Rudin's §1.4–1.5 read the structure of `I` off the
 picture. The concrete chains come with coordinates, in which that structure can be computed.
 
-Proved results are moved out of this file as they are completed. Only `lemma1`, `lemma3`,
-`lemma4` and `case2ii` (and `exists_disjoint_separators`, proved in `Separation.lean`) are used
-directly in `Assembly.lean`. The
-others are intermediate steps and may be replaced by more convenient statements.
+Proved results are moved out of this file as they are completed. Of the statements here, only
+`lemma3` and `case2ii` are used directly in `Assembly.lean`; the others are steps towards Lemmas
+1–3 and Case 2(ii), and may be replaced by more convenient statements.
 -/
 
 open Set Metric Topology
@@ -75,22 +74,27 @@ theorem exists_disjoint_strips (U V : Section Q) :
         Z.carrier ∩ (W m).carrier = Z.carrier ∩ Y.carrier := by
   sorry
 
+/-- Used in **Lemma 1** (Rudin: "each arc-segment clearly satisfies (2)"): every section `U` has
+a strip that misses a given component of another section `W`. (In coordinates, the component
+meets `U` in finitely many horizontal segments, and the heights of `U` form a perfect set.) -/
+theorem exists_strip_disjoint_component (U W : Section Q) {x : E} (hx : x ∈ W.carrier) :
+    ∃ V : Section Q, V.IsStrip U ∧ Disjoint V.carrier (connectedComponentIn W.carrier x) := by
+  sorry
+
+/-- Used in **Lemma 2** (Rudin: "there is a strip `Z` of `Wᵢ`, every strip of which intersects
+`Y`"): if two sections meet, the first has a strip all of whose strips meet the second. (Take a
+strip with a small enough set of heights around a common point.) -/
+theorem exists_strip_forall_meets (V W : Section Q) (h : (V.carrier ∩ W.carrier).Nonempty) :
+    ∃ X : Section Q, X.IsStrip V ∧
+      ∀ X' : Section Q, X'.IsStrip X → (X'.carrier ∩ W.carrier).Nonempty := by
+  sorry
+
 /-! Two disjoint separating sets (`exists_disjoint_separators`) are built in `Separation.lean`. -/
 
-/-! ### §2: the preparatory lemmas -/
+/-! ### §2: the preparatory lemmas
 
-/-- **Lemma 1.** -/
-theorem lemma1 {S : Set E} (hS : IsSeparator Q.I S) {𝒦 : Set (Set E)} (h𝒦 : 𝒦.Countable)
-    (hK : ∀ K ∈ 𝒦, (∃ p ∈ Q.I, K = composant Q.I p) ∨ Q.ShrinksAway S K) :
-    ∃ x ∈ S, ∀ K ∈ 𝒦, x ∉ K := by
-  sorry
-
-/-- **Lemma 2.** -/
-theorem lemma2 {S K : Set E} (hS : IsSeparator Q.I S) {V : Section Q} (hKV : K ⊆ V.carrier)
-    (hstrip : ∀ X : Section Q, X.IsStrip V →
-      ∃ Y : Section Q, Y.IsStrip X ∧ Y.carrier ∩ K ∩ S = ∅) :
-    ∀ U ∈ Q.G S, ∃ W ∈ Q.G S, W.carrier ⊆ U.carrier ∧ W.carrier ∩ closure K ∩ S = ∅ := by
-  sorry
+Lemmas 1 and 2 are proved in `Prep.lean` from the statements above, and Lemma 4 in
+`Lemma4.lean`. -/
 
 /-- **Lemma 3.** -/
 theorem lemma3 {A B : Set E} (hA : A ⊆ Q.I) (hB : B ⊆ Q.I) (hAB : Disjoint A B)
@@ -102,11 +106,6 @@ theorem lemma3 {A B : Set E} (hA : A ⊆ Q.I) (hB : B ⊆ Q.I) (hAB : Disjoint A
     ∃ T, IsSeparator Q.I T ∧ Disjoint T A ∧
       ∀ S, IsSeparator Q.I S → Disjoint S B →
         ∀ U ∈ Q.G S, ∃ V ∈ Q.G S, V.carrier ⊆ U.carrier ∧ V.carrier ∩ S ∩ T = ∅ := by
-  sorry
-
-/-- **Lemma 4.** -/
-theorem lemma4 : ∃ 𝒮 : Set (Set E), (∀ S ∈ 𝒮, IsSeparator Q.I S) ∧
-    (∀ R, IsSeparator Q.I R → ∃ S ∈ 𝒮, S ⊆ R) ∧ (∀ S ∈ 𝒮, Q.Lemma4Prop S) := by
   sorry
 
 /-- **The claim of Case 2(ii) in §3** (proved there from Lemmas 2 and 4 and 1.5). -/
