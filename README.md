@@ -1,3 +1,33 @@
-Here we work on some of Erdös problem. They are in folders called ProblemXXX. 
+Here we work on some of the Erdős problems. Each problem has its own folder, called ProblemXXX,
+and the table below says where each one stands.
 
-If a problem is proven i will say "- Proven" in the end. If it is proven false it will say "- False" in the end.
+| Problem | Category | Verification | Summary |
+|---|---|---|---|
+| [111](Problem111) | Exposition | Lean (complete) | Human-readable proof of Plasma AI's Lean solution (answer: yes), with a Lean bridge between the two statements |
+| [128](Problem128) | Partial | Lean (complete) | Statement and first reduction in Lean, the conjecture proved for blow-ups of C₅, and a search over small blow-up templates |
+| [307](Problem307) | Partial | Lean (complete) | Known reductions in Lean, and a proof that a solution needs at least 60 primes |
+| [488](Problem488) | False | Lean (complete) | Counterexample from smooth numbers; Lean proof of the negation |
+| [910](Problem910) | Exposition | Lean (some `sorry`) | Formalising Rudin's CH counterexample; some results of §1–2 are still `sorry` |
+| [1056](Problem1056) | Computation | Computer check | A060427 a(15) = 34614961 |
+
+## Categories
+
+| Category | Meaning |
+|---|---|
+| Proven | We proved the conjecture |
+| False | We disproved the conjecture |
+| Partial | The problem is still open, but we have real partial results |
+| Computation | A computed value or record |
+| Exposition | Explaining or formalising someone else's solution |
+
+## Verification
+
+| Tag | Meaning |
+|---|---|
+| Lean (complete) | Lean proof with no `sorry` |
+| Lean (some `sorry`) | Lean proof with some steps still open |
+| Computer check | Checked by a program, not by a proof assistant |
+| Paper only | Written proof, not machine-checked |
+
+When a problem changes status, update its row here. Folder names stay ProblemXXX, so links and
+Lean project paths do not break.
