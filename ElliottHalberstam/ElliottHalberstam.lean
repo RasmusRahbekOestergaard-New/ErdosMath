@@ -13,3 +13,4 @@ import ElliottHalberstam.CharacterExpansion
 import ElliottHalberstam.Vaughan
 import ElliottHalberstam.CharacterSums
 import ElliottHalberstam.PrimitiveReduction
+import ElliottHalberstam.TypeI
