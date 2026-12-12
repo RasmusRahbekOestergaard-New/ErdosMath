@@ -10,7 +10,8 @@
  *
  * Enumeration: R is split into quarters G1..G4, each sorted by sum.  Sums a in G1+G2 are produced
  * chunk by chunk in increasing order (per-row pointers into G2), and for each chunk every b in
- * G3+G4 with lo - a1 < b < hi - a0 is produced (binary search per row of G3).  Both chunks are
+ * G3+G4 with lo - a1 < b < hi - a0 is produced (binary search per row of G3), in slices of at most
+ * about 2^25 elements so that memory stays bounded for wide windows.  Both chunks are
  * radix-sorted and matched with two pointers.  Every pair (a, b) with lo < a + b < hi is found in
  * the chunk containing a.  Sums are doubles (error < 1.3e-14 for 60 terms); the caller widens the
  * window by 1e-13, and sort keys have resolution 2^-50.
@@ -61,7 +62,8 @@ static inline void join(const Q *a, const Q *b, uint64_t *X, uint64_t *N) {
 int main(void) {
   char line[8192]; long base = 0;
   const long CH = 1L << 22;
-  long capA = 4 * CH, capB = 4 * CH, capT = 4 * CH;
+  const long CHB = getenv("MITM_CHB") ? atol(getenv("MITM_CHB")) : 1L << 25;   /* env override for testing only */
+  long capA = 4 * CH, capB = 2 * CHB, capT = 2 * CHB;
   P2 *A = malloc(capA * sizeof(P2)), *B = malloc(capB * sizeof(P2)), *tmp = malloc(capT * sizeof(P2));
   while (fgets(line, sizeof line, stdin)) {
     double lo, hi; int pr[64], np, off, n;
@@ -78,7 +80,7 @@ int main(void) {
     double amin = G1[0].s + G2[0].s, amax = G1[n1 - 1].s + G2[n2 - 1].s;
     long nA = n1 * n2;
     double width = (amax - amin) * (double)CH / (double)nA;          /* ~CH elements per chunk on average */
-    long *jp = calloc(n1, sizeof(long));
+    long *jp = calloc(n1, sizeof(long)), *lp = calloc(n3, sizeof(long));
     long cand = 0, hits = 0, maxA = 0, maxB = 0;
     for (double a0 = amin; a0 <= amax; a0 += width) {
       double a1 = a0 + width; if (a1 > amax) a1 = amax + 1e-9;
@@ -94,57 +96,72 @@ int main(void) {
       }
       if (na == 0) continue;
       if (na > maxA) maxA = na;
-      /* matching B: lo - a1 < b < hi - a0 */
+      /* matching B: lo - a1 < b < hi - a0, produced in slices [bs, be) of at most ~CHB elements each
+         (per-row pointers lp[k] into G4, so the slices partition the range exactly) */
       double blo = lo - a1, bhi = hi - a0;
-      long nb = 0;
+      long nbtot = 0;
       for (long k = 0; k < n3; k++) {
-        long l = lbound(G4, n4, blo - G3[k].s);
-        while (l < n4 && G3[k].s + G4[l].s < bhi) {
-          if (nb == capB) { capB *= 2; B = realloc(B, capB * sizeof(P2)); if (!B) { fprintf(stderr, "oom\n"); return 2; } }
-          B[nb].key = (uint64_t)((G3[k].s + G4[l].s) * SCALE); B[nb].i = k; B[nb].j = l; nb++; l++;
-        }
+        lp[k] = lbound(G4, n4, blo - G3[k].s);
+        long l = lp[k]; while (l < n4 && G3[k].s + G4[l].s < bhi) l++;   /* row counts */
+        nbtot += l - lp[k];
       }
-      if (nb == 0) continue;
-      if (nb > maxB) maxB = nb;
-      long need = na > nb ? na : nb;
-      if (need > capT) { capT = need; tmp = realloc(tmp, capT * sizeof(P2)); if (!tmp) { fprintf(stderr, "oom\n"); return 2; } }
-      rsort(A, tmp, na); rsort(B, tmp, nb);
-      /* pairs with lo < a + b < hi; keys are floor(s * 2^50), so compare with 2 units of slack and
-         let the exact double test decide */
-      long p = nb;                                    /* B[p..] have key > lo - a (scan from right) */
-      for (long x = 0; x < na; x++) {
-        double a = G1[A[x].i].s + G2[A[x].j].s;
-        uint64_t klo = (lo - a) * SCALE > 2 ? (uint64_t)((lo - a) * SCALE) - 2 : 0;
-        while (p > 0 && B[p - 1].key >= klo) p--;
-        for (long y = p; y < nb; y++) {
-          double b = G3[B[y].i].s + G4[B[y].j].s;
-          if (b >= hi - a + 1e-15) break;
-          if (a + b <= lo || a + b >= hi) continue;
-          cand++;
-          uint64_t aX[2], aN[2], bX[2], bN[2];
-          join(&G1[A[x].i], &G2[A[x].j], aX, aN);
-          join(&G3[B[y].i], &G4[B[y].j], bX, bN);
-          uint64_t TX[2], TN[2];
-          for (int k = 0; k < 2; k++) { uint64_t m = MOD[k]; TX[k] = mulm(aX[k], bX[k], m); TN[k] = (mulm(aN[k], bX[k], m) + mulm(aX[k], bN[k], m)) % m; }
-          for (int side = 0; side < 2; side++) {
-            int ok = 1;
-            for (int k = 0; k < 2 && ok; k++) {
-              uint64_t m = MOD[k];
-              uint64_t L = subm(mulm(NR[k], TX[k], m), mulm(TN[k], M[k], m), m);   /* NR TX - TN M */
-              uint64_t X2 = mulm(TX[k], TX[k], m);
-              uint64_t lhs = mulm(TN[k], L, m);
-              uint64_t rhs = side == 0 ? mulm(M[k], subm(X2, M[k], m), m) : mulm(subm(M[k], X2, m), X2, m);
-              if (lhs != rhs) ok = 0;
+      if (nbtot == 0) continue;
+      if (na > capT) { capT = na; tmp = realloc(tmp, capT * sizeof(P2)); if (!tmp) { fprintf(stderr, "oom\n"); return 2; } }
+      rsort(A, tmp, na);
+      long nsl = (nbtot + CHB - 1) / CHB;
+      double bstep = (bhi - blo) / nsl;
+      for (long sl = 0; sl < nsl; sl++) {
+        double be = sl == nsl - 1 ? bhi : blo + (sl + 1) * bstep;
+        long nb = 0;
+        for (long k = 0; k < n3; k++) {
+          long l = lp[k];
+          while (l < n4 && G3[k].s + G4[l].s < be) {
+            if (nb == capB) { capB *= 2; B = realloc(B, capB * sizeof(P2)); if (!B) { fprintf(stderr, "oom\n"); return 2; } }
+            B[nb].key = (uint64_t)((G3[k].s + G4[l].s) * SCALE); B[nb].i = k; B[nb].j = l; nb++; l++;
+          }
+          lp[k] = l;
+        }
+        if (nb == 0) continue;
+        if (nb > maxB) maxB = nb;
+        if (nb > capT) { capT = nb; tmp = realloc(tmp, capT * sizeof(P2)); if (!tmp) { fprintf(stderr, "oom\n"); return 2; } }
+        rsort(B, tmp, nb);
+        /* pairs with lo < a + b < hi; keys are floor(s * 2^50), so compare with 2 units of slack and
+           let the exact double test decide */
+        long p = nb;                                  /* B[p..] have key >= klo (scan from right) */
+        for (long x = 0; x < na; x++) {
+          double a = G1[A[x].i].s + G2[A[x].j].s;
+          uint64_t klo = (lo - a) * SCALE > 2 ? (uint64_t)((lo - a) * SCALE) - 2 : 0;
+          while (p > 0 && B[p - 1].key >= klo) p--;
+          for (long y = p; y < nb; y++) {
+            double b = G3[B[y].i].s + G4[B[y].j].s;
+            if (b >= hi - a + 1e-15) break;
+            if (a + b <= lo || a + b >= hi) continue;
+            cand++;
+            uint64_t aX[2], aN[2], bX[2], bN[2];
+            join(&G1[A[x].i], &G2[A[x].j], aX, aN);
+            join(&G3[B[y].i], &G4[B[y].j], bX, bN);
+            uint64_t TX[2], TN[2];
+            for (int k = 0; k < 2; k++) { uint64_t m = MOD[k]; TX[k] = mulm(aX[k], bX[k], m); TN[k] = (mulm(aN[k], bX[k], m) + mulm(aX[k], bN[k], m)) % m; }
+            for (int side = 0; side < 2; side++) {
+              int ok = 1;
+              for (int k = 0; k < 2 && ok; k++) {
+                uint64_t m = MOD[k];
+                uint64_t L = subm(mulm(NR[k], TX[k], m), mulm(TN[k], M[k], m), m);   /* NR TX - TN M */
+                uint64_t X2 = mulm(TX[k], TX[k], m);
+                uint64_t lhs = mulm(TN[k], L, m);
+                uint64_t rhs = side == 0 ? mulm(M[k], subm(X2, M[k], m), m) : mulm(subm(M[k], X2, m), X2, m);
+                if (lhs != rhs) ok = 0;
+              }
+              uint64_t mask = (uint64_t)G1[A[x].i].m | (uint64_t)G2[A[x].j].m << o2 | (uint64_t)G3[B[y].i].m << o3 | (uint64_t)G4[B[y].j].m << o4;
+              if (ok && mask != 0 && mask != ((1ULL << np) - 1)) { hits++; printf("HIT %ld %d %lu\n", base, side, mask); fflush(stdout); }
             }
-            uint64_t mask = (uint64_t)G1[A[x].i].m | (uint64_t)G2[A[x].j].m << o2 | (uint64_t)G3[B[y].i].m << o3 | (uint64_t)G4[B[y].j].m << o4;
-            if (ok && mask != 0 && mask != ((1ULL << np) - 1)) { hits++; printf("HIT %ld %d %lu\n", base, side, mask); fflush(stdout); }
           }
         }
       }
     }
     printf("BASE %ld candidates %ld hits %ld maxchunkA %ld maxchunkB %ld\n", base, cand, hits, maxA, maxB);
     fflush(stdout);
-    free(G1); free(G2); free(G3); free(G4); free(jp); base++;
+    free(G1); free(G2); free(G3); free(G4); free(jp); free(lp); base++;
   }
   return 0;
 }
