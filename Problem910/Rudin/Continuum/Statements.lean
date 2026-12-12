@@ -1,4 +1,4 @@
-import Rudin.Continuum.Defs
+import Rudin.Continuum.Separation
 
 /-!
 # Rudin's continuum `I`: the statements of §1–2
@@ -6,7 +6,14 @@ import Rudin.Continuum.Defs
 Every result of §1–2 of Rudin's paper that is used later, stated in Lean. The proofs are still
 `sorry`: this file is the to-do list for the rest of the formalisation.
 
-Proved results are moved out of this file as they are completed.
+The statements are about the concrete sequence `rudinSeq` built in `Existence.lean`, not about
+an arbitrary sequence with properties (1)–(5). Rudin's §1.4–1.5 read the structure of `I` off the
+picture. The concrete chains come with coordinates, in which that structure can be computed.
+
+Proved results are moved out of this file as they are completed. Only `lemma1`, `lemma3`,
+`lemma4` and `case2ii` (and `exists_disjoint_separators`, proved in `Separation.lean`) are used
+directly in `Assembly.lean`. The
+others are intermediate steps and may be replaced by more convenient statements.
 -/
 
 open Set Metric Topology
@@ -15,9 +22,9 @@ namespace Erdos910.Rudin
 
 /-! The existence of the chains (§1.2) is proved in `Existence.lean`. -/
 
-namespace RudinSeq
+namespace Plane
 
-variable {E : Type} [MetricSpace E] (Q : RudinSeq E)
+open RudinSeq (Section)
 
 /-! §1.3 (`isIndecomposable_I`, `nontrivial_I`) is proved in `Indec.lean`. -/
 
@@ -74,10 +81,7 @@ theorem exists_disjoint_strips (U V : Section Q) :
         Z.carrier ∩ (W m).carrier = Z.carrier ∩ Y.carrier := by
   sorry
 
-/-- There are two disjoint separating sets. -/
-theorem exists_disjoint_separators :
-    ∃ S T, IsSeparator Q.I S ∧ IsSeparator Q.I T ∧ Disjoint S T := by
-  sorry
+/-! Two disjoint separating sets (`exists_disjoint_separators`) are built in `Separation.lean`. -/
 
 /-! ### §2: the preparatory lemmas -/
 
@@ -119,6 +123,6 @@ theorem case2ii {A B : Set E} (W : Section Q) (hWB : (W.carrier ∩ B).Nonempty)
     Q.ShrinksAway S (W.carrier ∩ closure B) := by
   sorry
 
-end RudinSeq
+end Plane
 
 end Erdos910.Rudin

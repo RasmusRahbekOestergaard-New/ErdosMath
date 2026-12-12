@@ -185,66 +185,87 @@ theorem pt_mem (S₀ : Stage E) (r : Fin 3) (n : ℕ) :
 theorem natCast_fin_three (n : ℕ) : (n : Fin 3) = ⟨n % 3, Nat.mod_lt _ (by norm_num)⟩ :=
   Fin.ext (Fin.val_natCast n 3)
 
-/-- **Rudin 1.2.** From an embedding of the plane, a sequence of chains with properties (1)–(5). -/
-theorem exists_rudinSeq_of_homeomorph (e : ℝ × ℝ ≃ₜ E) : Nonempty (RudinSeq E) := by
-  let S₀ : Stage E :=
-    { L := 3, m := 1, φ := e
-      emb := ⟨e.continuous.continuousOn, e.injective.injOn, fun U _ hU => e.isOpenMap U hU⟩
-      one_le := le_rfl
-      lt := le_rfl }
-  let a := pt S₀ 0
-  let b := pt S₀ 1
-  let c := pt S₀ 2
-  have habc : ∀ r, pt S₀ r = a ∨ pt S₀ r = b ∨ pt S₀ r = c := by
-    intro r; fin_cases r <;> simp [a, b, c]
-  refine ⟨{
-    a := a
-    b := b
-    c := c
-    Γ := fun n => (stages S₀ (n + 1)).chain
-    type := ?_
-    nested := fun n => (stages_next S₀ (n + 1)).nested
-    refines := fun n => (stages_next S₀ (n + 1)).refines
-    prop4 := ?_
-    diam_lt := fun n => ?_ }⟩
-  · intro n
-    have hr : ∀ r : Fin 3, pt S₀ r ∈ interior ((stages S₀ (n + 1)).dlink (r - (n : Fin 3))) :=
-      fun r => pt_mem S₀ r n
-    have h3 : n % 3 < 3 := Nat.mod_lt _ (by norm_num)
-    unfold CycType
-    interval_cases hn : n % 3
-    · have e0 : (n : Fin 3) = 0 := by rw [natCast_fin_three]; ext; simp [hn]
-      simp only [e0, sub_zero] at hr
-      exact Stage.isType _ (hr 0) (hr 1) (hr 2)
-    · have e1 : (n : Fin 3) = 1 := by rw [natCast_fin_three]; ext; simp [hn]
-      simp only [e1] at hr
-      exact Stage.isType _ (hr 1) (hr 2) (hr 0)
-    · have e2 : (n : Fin 3) = 2 := by rw [natCast_fin_three]; ext; simp [hn]
-      simp only [e2] at hr
-      exact Stage.isType _ (hr 2) (hr 0) (hr 1)
-  · intro n l hl ha hb hc i j hij hj hi hj'
-    have hlL : l + 1 ≠ (stages S₀ (n + 1)).L := by
-      intro hlL
-      have hmem := interior_subset (pt_mem S₀ (2 + n) n)
-      rw [add_sub_cancel_right] at hmem
-      have : (stages S₀ (n + 1)).dlink 2 = (stages S₀ (n + 1)).chain.link l := by
-        rw [Stage.chain_link, show l = (stages S₀ (n + 1)).L - 1 by omega]; rfl
-      rw [this] at hmem
-      rcases habc (2 + n) with h | h | h
-      · exact ha (h ▸ hmem)
-      · exact hb (h ▸ hmem)
-      · exact hc (h ▸ hmem)
-    rcases (stages_next S₀ (n + 1)).prop4 hl hlL hij hj hi hj' with H | ⟨h1, h2⟩
-    · exact Or.inl H
-    · right
-      refine ⟨_, h1, h2, ?_⟩
-      have hmem := interior_subset (pt_mem S₀ (1 + ((n + 1 : ℕ) : Fin 3)) (n + 1))
-      rw [add_sub_cancel_right] at hmem
-      rcases habc (1 + ((n + 1 : ℕ) : Fin 3)) with h | h | h
-      · exact Or.inl (h ▸ hmem)
-      · exact Or.inr (Or.inl (h ▸ hmem))
-      · exact Or.inr (Or.inr (h ▸ hmem))
-  · exact (stages_next S₀ n).diam_lt
+/-- The first stage: the homeomorphism `e` itself, on a strip of length `3`. -/
+def base (e : ℝ × ℝ ≃ₜ E) : Stage E where
+  L := 3
+  m := 1
+  φ := e
+  emb := ⟨e.continuous.continuousOn, e.injective.injOn, fun U _ hU => e.isOpenMap U hU⟩
+  one_le := le_rfl
+  lt := le_rfl
+
+theorem pt_cases (S₀ : Stage E) (r : Fin 3) :
+    pt S₀ r = pt S₀ 0 ∨ pt S₀ r = pt S₀ 1 ∨ pt S₀ r = pt S₀ 2 := by
+  fin_cases r <;> simp
+
+theorem seq_type (S₀ : Stage E) (n : ℕ) :
+    CycType (stages S₀ (n + 1)).chain n (pt S₀ 0) (pt S₀ 1) (pt S₀ 2) := by
+  have hr : ∀ r : Fin 3, pt S₀ r ∈ interior ((stages S₀ (n + 1)).dlink (r - (n : Fin 3))) :=
+    fun r => pt_mem S₀ r n
+  have h3 : n % 3 < 3 := Nat.mod_lt _ (by norm_num)
+  unfold CycType
+  interval_cases hn : n % 3
+  · have e0 : (n : Fin 3) = 0 := by rw [natCast_fin_three]; ext; simp [hn]
+    simp only [e0, sub_zero] at hr
+    exact Stage.isType _ (hr 0) (hr 1) (hr 2)
+  · have e1 : (n : Fin 3) = 1 := by rw [natCast_fin_three]; ext; simp [hn]
+    simp only [e1] at hr
+    exact Stage.isType _ (hr 1) (hr 2) (hr 0)
+  · have e2 : (n : Fin 3) = 2 := by rw [natCast_fin_three]; ext; simp [hn]
+    simp only [e2] at hr
+    exact Stage.isType _ (hr 2) (hr 0) (hr 1)
+
+theorem seq_prop4 (S₀ : Stage E) (n : ℕ) : ∀ l < (stages S₀ (n + 1)).chain.len,
+    pt S₀ 0 ∉ (stages S₀ (n + 1)).chain.link l → pt S₀ 1 ∉ (stages S₀ (n + 1)).chain.link l →
+    pt S₀ 2 ∉ (stages S₀ (n + 1)).chain.link l →
+    ∀ i j, i < j → j < (stages S₀ (n + 1 + 1)).chain.len →
+      (stages S₀ (n + 1 + 1)).chain.link i ⊆ (stages S₀ (n + 1)).chain.link l →
+      (stages S₀ (n + 1 + 1)).chain.link j ⊆ (stages S₀ (n + 1)).chain.link l →
+      (∀ k, i < k → k < j →
+        (stages S₀ (n + 1 + 1)).chain.link k ⊆ interior ((stages S₀ (n + 1)).chain.link l)) ∨
+      (∃ k, i < k ∧ k < j ∧ (pt S₀ 0 ∈ (stages S₀ (n + 1 + 1)).chain.link k ∨
+        pt S₀ 1 ∈ (stages S₀ (n + 1 + 1)).chain.link k ∨
+        pt S₀ 2 ∈ (stages S₀ (n + 1 + 1)).chain.link k)) := by
+  intro l hl ha hb hc i j hij hj hi hj'
+  have hlL : l + 1 ≠ (stages S₀ (n + 1)).L := by
+    intro hlL
+    have hmem := interior_subset (pt_mem S₀ (2 + n) n)
+    rw [add_sub_cancel_right] at hmem
+    have : (stages S₀ (n + 1)).dlink 2 = (stages S₀ (n + 1)).chain.link l := by
+      rw [Stage.chain_link, show l = (stages S₀ (n + 1)).L - 1 by omega]; rfl
+    rw [this] at hmem
+    rcases pt_cases S₀ (2 + n) with h | h | h
+    · exact ha (h ▸ hmem)
+    · exact hb (h ▸ hmem)
+    · exact hc (h ▸ hmem)
+  rcases (stages_next S₀ (n + 1)).prop4 hl hlL hij hj hi hj' with H | ⟨h1, h2⟩
+  · exact Or.inl H
+  · right
+    refine ⟨_, h1, h2, ?_⟩
+    have hmem := interior_subset (pt_mem S₀ (1 + ((n + 1 : ℕ) : Fin 3)) (n + 1))
+    rw [add_sub_cancel_right] at hmem
+    rcases pt_cases S₀ (1 + ((n + 1 : ℕ) : Fin 3)) with h | h | h
+    · exact Or.inl (h ▸ hmem)
+    · exact Or.inr (Or.inl (h ▸ hmem))
+    · exact Or.inr (Or.inr (h ▸ hmem))
+
+/-- **Rudin 1.2.** The sequence of chains built from a homeomorphism `e : ℝ × ℝ ≃ₜ E`: the
+chain `Γ n` is the chain of stage `n + 1`. -/
+def seqOf (e : ℝ × ℝ ≃ₜ E) : RudinSeq E where
+  a := pt (base e) 0
+  b := pt (base e) 1
+  c := pt (base e) 2
+  Γ n := (stages (base e) (n + 1)).chain
+  type n := seq_type (base e) n
+  nested n := (stages_next (base e) (n + 1)).nested
+  refines n := (stages_next (base e) (n + 1)).refines
+  prop4 n := seq_prop4 (base e) n
+  diam_lt n := (stages_next (base e) n).diam_lt
+
+@[simp] theorem seqOf_Γ (e : ℝ × ℝ ≃ₜ E) (n : ℕ) :
+    (seqOf e).Γ n = (stages (base e) (n + 1)).chain := rfl
+
+theorem exists_rudinSeq_of_homeomorph (e : ℝ × ℝ ≃ₜ E) : Nonempty (RudinSeq E) := ⟨seqOf e⟩
 
 end Chains
 
@@ -253,10 +274,26 @@ def planeHomeomorph : ℝ × ℝ ≃ₜ EuclideanSpace ℝ (Fin 2) :=
   ((ContinuousLinearEquiv.finTwoArrow ℝ ℝ).symm.trans
     (EuclideanSpace.equiv (Fin 2) ℝ).symm).toHomeomorph
 
-/-- **Rudin 1.2.** There is a sequence of chains of 2-cells in the plane with properties
-(1)–(5). -/
-theorem exists_rudinSeq : Nonempty (RudinSeq (EuclideanSpace ℝ (Fin 2))) :=
-  Chains.exists_rudinSeq_of_homeomorph planeHomeomorph
+/-- **Rudin 1.2.** Rudin's sequence of chains of 2-cells in the plane, with properties (1)–(5).
+This is the concrete sequence on which the rest of the formalisation is built. -/
+def rudinSeq : RudinSeq (EuclideanSpace ℝ (Fin 2)) := Chains.seqOf planeHomeomorph
+
+theorem exists_rudinSeq : Nonempty (RudinSeq (EuclideanSpace ℝ (Fin 2))) := ⟨rudinSeq⟩
+
+namespace Plane
+
+/-- The plane. -/
+abbrev E : Type := EuclideanSpace ℝ (Fin 2)
+
+/-- Rudin's sequence of chains, as built above. -/
+noncomputable abbrev Q : RudinSeq E := rudinSeq
+
+/-- The stage whose chain is `Γ n`. -/
+noncomputable abbrev stage (n : ℕ) : Chains.Stage E := Chains.stages (Chains.base planeHomeomorph) (n + 1)
+
+theorem Γ_eq (n : ℕ) : Q.Γ n = (stage n).chain := rfl
+
+end Plane
 
 end
 
