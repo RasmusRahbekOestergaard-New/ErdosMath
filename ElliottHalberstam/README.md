@@ -102,6 +102,35 @@ and the remaining n are at most 2N^{θ/θ′}, where the trivial bound
 from θ′ to θ is where the proof needs room: for small n the moduli up to N^θ are too large for
 the hypothesis at n to say anything.
 
+## The large sieve inequality
+
+`ElliottHalberstam/LargeSieve.lean` proves the analytic large sieve inequality, the main tool in
+the proof of the Bombieri–Vinogradov theorem, with no `sorry`. Write e(x) = exp(2πix) (`eC`) and
+‖x‖ for the distance from x to the nearest integer (`distInt`).
+
+> `largeSieve`: if the real numbers α_r are δ-separated modulo 1 (‖α_r − α_s‖ ≥ δ for r ≠ s),
+> then for all complex a_n,
+> ∑_r |∑_{n < N} a_n e((M + n)α_r)|² ≤ (4N + 5/δ + 4) ∑_{n < N} |a_n|².
+
+```
+'ElliottHalberstam.largeSieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The best possible constant is N + 1/δ − 1 (Selberg, Montgomery–Vaughan). The constant here is
+weaker but of the same order N + 1/δ, which is what Bombieri–Vinogradov uses. The proof is
+elementary and uses finite sums only:
+
+| Step | Lemma |
+|---|---|
+| Duality: a bound for b ↦ ∑_n \|∑_r b_r c_{rn}\|² gives the same bound for a ↦ ∑_r \|∑_n a_n c_{rn}\|² | `duality` |
+| A window of H consecutive n is covered H times by k + l, k, l < 2H | `window_le` |
+| ∑_{k,l < K} \|F(c + k + l)\|² = ∑_{r,s} b_r b̄_s e(c(α_r − α_s)) D(α_r − α_s)², D the Dirichlet kernel | `sum_sum_normSq_eq` |
+| \|D(β)\| · 2‖β‖ ≤ 1 | `norm_dirichlet_mul_le` |
+| ∑_{s ≠ r} 1/(4‖α_s − α_r‖²) ≤ 1/δ² for δ-separated points | `sum_spaced_le` |
+
+Not done yet: the multiplicative form (sums over primitive Dirichlet characters, via Gauss sums and
+the spacing of Farey fractions), which is the form Bombieri–Vinogradov uses directly.
+
 ## The endpoint is elementary in the form usually written down
 
 `ElliottHalberstam/Endpoint.lean` proves `FriedlanderGranvilleStatement`, which formal-conjectures
@@ -122,7 +151,8 @@ irregularities of primes in progressions (Maier's method). That is recorded as
 We have no proof of the conjecture and no idea that goes beyond the literature. Where the known
 methods stop:
 
-* **θ < 1/2 (Bombieri–Vinogradov).** The proof uses the large sieve inequality, a combinatorial
+* **θ < 1/2 (Bombieri–Vinogradov).** The proof uses the large sieve inequality (proved above in
+  its additive form), a combinatorial
   identity for Λ (Vaughan), and the Siegel–Walfisz theorem for small moduli. The large sieve
   bounds ∑_{q ≤ Q} ∑_χ |∑_{n ≤ N} a_n χ(n)|² by (N + Q²)∑|a_n|², and the Q² term is what
   caps the method at Q = x^{1/2}. Reaching θ = 1/2 this way is as strong as the generalised
@@ -135,8 +165,8 @@ methods stop:
 * **θ near 1.** Nothing is known. Friedlander–Granville shows the statement cannot be pushed to
   q ≤ x/(log x)^B, so any proof has to use the x^θ cutoff.
 
-What can realistically be formalised next, in order of size: the
-large sieve inequality, and then Bombieri–Vinogradov conditional on Siegel–Walfisz (which is not
+What can realistically be formalised next, in order of size: the multiplicative large sieve for
+Dirichlet characters, and then Bombieri–Vinogradov conditional on Siegel–Walfisz (which is not
 in Mathlib). Each is a substantial project; none of them proves the conjecture.
 
 ## Prior art
