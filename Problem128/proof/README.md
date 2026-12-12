@@ -166,3 +166,61 @@ the induced 5-cycle z–w₄–u₃–u₄–w₃. The Grötzsch graph has 31 in
 The outer cycle is one orbit by itself, and the cycle z–w₄–u₃–u₄–w₃ lies in a 10-element orbit.
 Every one of them is tight, and averaging spreads all of them except the outer cycle away
 from 1/50. The symmetric triangle only passes through the outer-cycle face.
+
+## 6. Away from the C₅ faces (numerical study, Grötzsch graph)
+
+`away_region.py` reproduces everything in this section. All numbers come from random starts
+plus hill climbing, so they are evidence, not proof.
+
+**Weight off the cycle is the wrong distance.** Let δ be the smallest weight off any induced C₅.
+Then f stays close to 1/50 well outside the 3/100 slab:
+
+| every induced C₅ carries at most | max 50·f found |
+|---|---|
+| 97% | 0.996 |
+| 90% | 0.994 |
+| 85% | 0.989 |
+| 80% | 0.932 |
+| 70% | 0.930 |
+
+The reason is that a cycle class can be split between the cycle vertex and its shadow. After
+folding, the weights are still a balanced C₅, so the split costs f almost nothing: the drop is
+second order, like the −ε²/25 along symmetric shadows. So the near-tight set is the set of
+*folded* faces, not the 31 balanced points. §4 already covers a folded face when the singles and
+free vertices are light. Its weak spot is the term B, which counts their edges to heavy shadows.
+
+**Fold lemma (general).** This is steps 2 and 4 of §4, without the averaging. Let π : V → Z₅
+be any map, m_j = x(π⁻¹(j)), P = max_i (m_i + m_{i+2}), and let Bad_π be the weight of the edges
+uv with π(u) − π(v) ∉ {±1}. Then
+
+    f_H(x) ≤ ψ(P) + Bad_π,   ψ(P) = (P/2)(1/2 − P) for P < 1/2,  ψ(P) = 0 for P ≥ 1/2.
+
+The pull-back of the C₅-lemma half has at most Bad_π extra edge weight. The slab lemma is the
+special case where the map is chosen per target position and averaged.
+
+**The fold bounds leave only a small central region.** For the Grötzsch graph there are 208
+maps that respect some induced C₅. These send cycle vertices to their positions, and send every
+other vertex to a position whose two cycle-neighbours contain all of its neighbours on the
+cycle. The minimum of their fold bounds is ≤ 1/50 everywhere except on a small central region:
+
+* it is about 3·10⁻⁵ of the simplex by volume;
+* on it, u_i ∈ [0.05, 0.17], w_i ∈ [0.01, 0.14] and z ∈ [0.07, 0.17] (approximately);
+* on it, 50·f ≤ 0.92 (adversarial) and ≤ 0.76–0.80 on random samples.
+
+So the leftover region has a margin of at least about 8%.
+
+**Other observations.** The slab bound, together with halves whose whole classes span at most
+one edge, already gives max 50·f ≤ 0.998 numerically. Independent-set halves alone (no internal
+edge) are not enough.
+
+**Possible route to a full proof for the Grötzsch graph:**
+
+1. *Near the folded faces.* Strengthen the slab lemma so that a single is folded away from heavy
+   shadow neighbours, not only to maximise the imbalance. Then prove it analytically, like §4.
+   This region has no margin (f is flat to second order along shadow splits), so it needs a
+   lemma, not a computation.
+2. *Middle region.* Certify fold bounds cell by cell. Each fold bound is a global quadratic upper
+   bound, valid without feasibility side conditions, so cells can be large. The Lean
+   pull-back and C₅ lemma of `Erdos128/Slab.lean` already contain the proof of the fold lemma.
+3. *Central leftover.* Use direct halves with exact Bernstein cells (as in §3), using the ≥ 8%
+   margin on a region about 0.1 wide in each coordinate.
