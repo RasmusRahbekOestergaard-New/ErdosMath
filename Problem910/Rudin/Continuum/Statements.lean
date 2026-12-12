@@ -1,4 +1,4 @@
-import Rudin.Continuum.Separation
+import Rudin.Continuum.Product
 
 /-!
 # Rudin's continuum `I`: the statements of §1–2
@@ -30,15 +30,9 @@ open RudinSeq (Section)
 
 /-! ### §1.4 -/
 
-/-- **1.4 (b).** The closure of a section is homeomorphic to `Cantor set × [0,1]`, with the
-section corresponding to `0 < y < 1` and its two ends to `y = 0` and `y = 1`. -/
-theorem section_homeomorph (U : Section Q) :
-    ∃ h : closure U.carrier ≃ₜ {p : ℝ × ℝ // p.1 ∈ cantorSet ∧ p.2 ∈ Icc (0 : ℝ) 1},
-      ∀ x : closure U.carrier,
-        ((x : E) ∈ U.carrier ↔ (h x : ℝ × ℝ).2 ∈ Ioo (0 : ℝ) 1) ∧
-        ((x : E) ∈ U.end₀ ↔ (h x : ℝ × ℝ).2 = 0) ∧
-        ((x : E) ∈ U.end₁ ↔ (h x : ℝ × ℝ).2 = 1) := by
-  sorry
+/-! 1.4 is proved in `Product.lean` (`section_prod`) in the form that the later steps use: in the
+coordinates of the stage of `Γₖ`, a section is `(i, j + 1) × H` for a compact, nonempty, totally
+disconnected `H ⊆ (0, 1)`. -/
 
 /-! ### §1.5 -/
 

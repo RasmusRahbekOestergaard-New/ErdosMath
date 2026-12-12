@@ -70,13 +70,14 @@ theorem isType (S : Stage E) {x y z : E} (hx : x ∈ interior (S.dlink 0))
 
 /-- `T` is a successor of `S` whose links have diameter less than `ε`. -/
 def Next (S T : Stage E) (ε : ℝ) : Prop :=
-  ∃ M η, T.φ = S.φ ∘ M ∧ StepData S.L S.m T.L T.m M η ∧ ∀ k < T.L, diam (T.φ '' slink k) < ε
+  ∃ M η, T.φ = S.φ ∘ M ∧ StepData S.L S.m T.L T.m M η ∧ IsStep S.L S.m T.L T.m M ∧
+    ∀ k < T.L, diam (T.φ '' slink k) < ε
 
 theorem exists_next (S : Stage E) {ε : ℝ} (hε : 0 < ε) : ∃ T, S.Next T ε := by
   obtain ⟨η, hη, H⟩ := Metric.uniformContinuousOn_iff.1
     ((isCompact_rect S.L).uniformContinuousOn_of_continuous S.emb.cont) (ε / 2) (half_pos hε)
-  obtain ⟨L', m', M, hs⟩ := exists_stepData S.one_le S.lt (half_pos hη)
-  refine ⟨⟨L', m', S.φ ∘ M, S.emb.comp hs, hs.one_le, hs.lt⟩, M, η / 2, rfl, hs, ?_⟩
+  obtain ⟨L', m', M, hs, hstep⟩ := exists_stepData S.one_le S.lt (half_pos hη)
+  refine ⟨⟨L', m', S.φ ∘ M, S.emb.comp hs, hs.one_le, hs.lt⟩, M, η / 2, rfl, hs, hstep, ?_⟩
   intro k hk
   refine lt_of_le_of_lt (diam_le_of_forall_dist_le (half_pos hε).le ?_) (half_lt_self hε)
   rintro _ ⟨p, hp, rfl⟩ _ ⟨q, hq, rfl⟩
@@ -94,13 +95,13 @@ variable {S T : Stage E} {ε : ℝ} (h : S.Next T ε)
 include h
 
 theorem Next.refines : ∀ i < T.L, ∃ j < S.L, T.chain.link i ⊆ S.chain.link j := by
-  obtain ⟨M, η, hM, hs, -⟩ := h
+  obtain ⟨M, η, hM, hs, -, -⟩ := h
   intro i hi
   obtain ⟨j, hj, hsub⟩ := hs.refines i hi
   exact ⟨j, hj, by rw [chain_link, chain_link, link_eq_of hM]; exact image_mono hsub⟩
 
 theorem Next.nested : T.chain.star ⊆ interior S.chain.star := by
-  obtain ⟨M, η, hM, hs, -⟩ := h
+  obtain ⟨M, η, hM, hs, -, -⟩ := h
   have hT : 1 ≤ T.L := by have := T.lt; omega
   have hS : 1 ≤ S.L := by have := S.lt; omega
   rw [chain, chain, star_toChain T.emb hT, star_toChain S.emb hS, hM, image_comp]
@@ -108,7 +109,7 @@ theorem Next.nested : T.chain.star ⊆ interior S.chain.star := by
     |>.trans (interior_mono (image_mono (orect_subset_rect _)))
 
 theorem Next.dlink_subset (r : Fin 3) : T.dlink (r - 1) ⊆ interior (S.dlink r) := by
-  obtain ⟨M, η, hM, hs, -⟩ := h
+  obtain ⟨M, η, hM, hs, -, -⟩ := h
   have hS := S.lt
   fin_cases r
   · show T.φ '' slink (T.L - 1) ⊆ interior (S.φ '' slink 0)
@@ -124,7 +125,7 @@ theorem Next.dlink_subset (r : Fin 3) : T.dlink (r - 1) ⊆ interior (S.dlink r)
 theorem Next.prop4 {l : ℕ} (hl : l < S.L) (hlL : l + 1 ≠ S.L) {i j : ℕ} (hij : i < j)
     (hj : j < T.L) (hi : T.chain.link i ⊆ S.chain.link l) (hj' : T.chain.link j ⊆ S.chain.link l) :
     (∀ k, i < k → k < j → T.chain.link k ⊆ interior (S.chain.link l)) ∨ (i < T.m ∧ T.m < j) := by
-  obtain ⟨M, η, hM, hs, -⟩ := h
+  obtain ⟨M, η, hM, hs, -, -⟩ := h
   have hsub : ∀ k < T.L, T.chain.link k ⊆ S.chain.link l ↔ M '' slink k ⊆ slink l := by
     intro k hk
     rw [chain_link, chain_link, link_eq_of hM]
@@ -140,7 +141,7 @@ theorem Next.prop4 {l : ℕ} (hl : l < S.L) (hlL : l + 1 ≠ S.L) {i j : ℕ} (h
   · exact Or.inr H
 
 theorem Next.diam_lt : ∀ k < T.L, diam (T.chain.link k) < ε := by
-  obtain ⟨M, η, hM, hs, hd⟩ := h
+  obtain ⟨M, η, hM, hs, -, hd⟩ := h
   exact hd
 
 end Next

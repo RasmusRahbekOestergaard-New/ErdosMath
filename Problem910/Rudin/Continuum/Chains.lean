@@ -358,9 +358,15 @@ theorem exists_link_of_lt {N L a : ℕ} (hN : 0 < N) (h : a < L * N) :
 
 /-! ### The step exists -/
 
+/-- The explicit form of a step: `M` is the step map with `N ≥ 6` lane squares per link,
+starting in link `m` and turning at `k = (L - 1 - m) N`. -/
+def IsStep (L m L' m' : ℕ) (M : ℝ × ℝ → ℝ × ℝ) : Prop :=
+  ∃ N, 6 ≤ N ∧ M = stepMap N (m * N + 1) ((L - 1 - m) * N) ∧
+    L' = m * N + 1 + 2 * ((L - 1 - m) * N) ∧ m' = (L - 1 - m) * N
+
 set_option maxHeartbeats 1000000 in
 theorem exists_stepData {L m : ℕ} (hm : 1 ≤ m) (hmL : m + 2 ≤ L) {η : ℝ} (hη : 0 < η) :
-    ∃ L' m' M, StepData L m L' m' M η := by
+    ∃ L' m' M, StepData L m L' m' M η ∧ IsStep L m L' m' M := by
   obtain ⟨N₀, hN₀⟩ := exists_nat_gt (4 / η)
   obtain ⟨N, hNdef⟩ : ∃ N, N = max N₀ 6 := ⟨_, rfl⟩
   have hN6 : 6 ≤ N := hNdef ▸ le_max_right _ _
@@ -396,7 +402,7 @@ theorem exists_stepData {L m : ℕ} (hm : 1 ≤ m) (hmL : m + 2 ≤ L) {η : ℝ
   have hLN : (3 : ℝ) * N ≤ L * N := by
     have : (3 : ℝ) ≤ L := by exact_mod_cast (show 3 ≤ L by omega)
     nlinarith
-  refine ⟨L', k, stepMap N u₀ k, ?_⟩
+  refine ⟨L', k, stepMap N u₀ k, ?_, N, hN6, by rw [hu₀, hk], by rw [hL', hu₀, hk], hk⟩
   -- the boxes
   have lane₁ := fun {k'} (h : k' + 1 ≤ k) => image_lane₁ (u₀ := u₀) hNpos h
   have lane₂ := fun {k'} (h : k + 1 ≤ k') => image_lane₂ (u₀ := u₀) hNpos h
