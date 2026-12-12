@@ -172,7 +172,8 @@ Bombieri–Vinogradov itself is not proved here. Two of its opening steps are:
 
 * [`ElliottHalberstam/CharacterSums.lean`](ElliottHalberstam/CharacterSums.lean): a non-principal
   character mod q sums to zero over q consecutive integers, so its sum over any interval is at
-  most q in absolute value (`norm_sum_char_Ico_le`). This is the input for the type I sums.
+  most q in absolute value (`norm_sum_char_Ico_le`), and by Abel summation
+  |∑_{m ≤ Y} χ(m) log m| ≤ q log Y (`norm_sum_char_mul_log_le`). This is the input for the type I sums.
 * [`ElliottHalberstam/PrimitiveReduction.lean`](ElliottHalberstam/PrimitiveReduction.lean): if χ*
   is the primitive character inducing χ mod q, then
   |ψ(x, χ) − ψ(x, χ*)| ≤ ∑_{n ≤ x, (n, q) > 1} Λ(n) (`norm_psiChar_sub_primitive_le`).
