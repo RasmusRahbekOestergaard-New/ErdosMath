@@ -1,0 +1,13 @@
+A060427 a(15) candidate: p = 34614961 (prime)
+16 values m in [1, p-1] with m! = 33919633 (mod p):
+45566, 291444, 1119644, 3438999, 3614660, 4448849, 5767103, 11242336,
+11684541, 12800791, 18784810, 19897411, 19969551, 23762668, 33505794, 34394461
+Search: every prime in [10428008, 36428008) scanned by a060427.c (report count >= 15);
+the only count >= 16 found was 34614961. Count confirmed by a separate simple C program
+and by a Python full scan (sympy isprime).
+Primes with exactly 15 equal factorials found in [10428008, 34614961):
+13976021 16920511 18463909 20205343 22161773 24222313 24976799 26927543 28259477
+29181541 29329897 30540997 30558961 30872957 31059701 32515243 32663329 33261439
+
+Low-range check: every prime in [3, 10428008) scanned; the only count >= 15 is
+p=10428007 (count 15, value 8978998) = known a(14). Hence a(15) = 34614961.

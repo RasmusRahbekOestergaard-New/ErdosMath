@@ -1,0 +1,46 @@
+# Erdős Problem 1056: OEIS A060427 a(15) = 34614961
+
+Erdős Problem 1056 ([erdosproblems.com/1056](https://www.erdosproblems.com/1056)).
+
+**Result: A060427 a(15) = 34614961.**
+
+a(n) is the least prime p such that some residue occurs n+1 times among 1!, 2!, …, (p−1)! (mod p).
+If m₀ < … < mₙ have equal factorials mod p, the n consecutive intervals (mᵢ₋₁, mᵢ] each have
+product ≡ 1 (mod p). That is the shape asked for in Erdős Problem #1056, so a(15) gives k = 15.
+
+For p = 34614961 (prime), exactly 16 values of m have m! ≡ 33919633 (mod p):
+
+    45566, 291444, 1119644, 3438999, 3614660, 4448849, 5767103, 11242336,
+    11684541, 12800791, 18784810, 19897411, 19969551, 23762668, 33505794, 34394461
+
+Check it yourself (a few seconds):
+
+```python
+p, t, f, ms = 34614961, 33919633, 1, []
+for m in range(1, p):
+    f = f * m % p
+    if f == t: ms.append(m)
+print(len(ms), ms)
+```
+
+## How it was established
+- Every prime below 34614961 was scanned (all of 1!..(p−1)! mod p, maximum multiplicity).
+  - Primes in [3, 10428008): only 10428007 has 15 or more, which is the known a(14) (`data/low_range_check.txt`).
+  - Primes in [10428008, 36428008): the only prime with 16 or more is 34614961 (`data/a15_search_hits.txt`, `data/a15_search_done.txt`).
+- The count was confirmed by three separate programs: the optimized search, a plain C loop, and a plain Python loop.
+- `data/a15_result.txt` has the full record, including the primes with exactly 15 equal factorials below a(15).
+
+## Code
+- `search/a060427_avx512.c` is the current search program (AVX-512, p < 2^30). Build:
+  `gcc -O3 -march=native -fopenmp -DNV=8 -DSHIFT=16 -DBIGP -o a060427 a060427_avx512.c`.
+  Usage: `./a060427 lo hi report` prints primes in [lo, hi) with at least `report` equal factorials.
+  It checks Wilson's theorem for every prime as a built-in sanity check.
+- `search/run.sh` is the resumable driver for the a(16) search (17 equal factorials), starting above a(15).
+- `search/legacy/` is the original program used to find a(15) (p < 2^26).
+
+## Search for a(16)
+Ongoing, starting just above a(15). `data/a16_done.txt` lists finished blocks and `data/a16_hits.txt` lists primes with 16 or more equal factorials found so far.
+
+## Related
+- Agustín-Aquino & Hernández Santiago, *Infinite tetrads of congruent factorials* (infinitely many primes with
+  four factorials ≡ 1): https://github.com/octavioalberto/tetrads
