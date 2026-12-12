@@ -1,4 +1,5 @@
-import Rudin.Continuum.Statements
+import Rudin.Continuum.Prep
+import Rudin.Continuum.Lemma4
 import Rudin.Continuum.Existence
 import Rudin.Continuum.Indec
 import Rudin.Main
@@ -64,9 +65,9 @@ noncomputable def rudinContinuum : RudinContinuum Plane.E where
   sec_open U := ⟨interior U.links, isOpen_interior, rfl⟩
   IsStrip := Section.IsStrip
   G := Q.G
-  𝒮 := Classical.choose lemma4
-  𝒮_sep := (Classical.choose_spec lemma4).1
-  𝒮_cofinal := (Classical.choose_spec lemma4).2.1
+  𝒮 := Classical.choose Q.lemma4
+  𝒮_sep := (Classical.choose_spec Q.lemma4).1
+  𝒮_cofinal := (Classical.choose_spec Q.lemma4).2.1
   two_disjoint := exists_disjoint_separators
   lemma1 := fun _ hS _ h𝒦 hK => lemma1 hS h𝒦 hK
   lemma3 := by
@@ -77,8 +78,8 @@ noncomputable def rudinContinuum : RudinContinuum Plane.E where
     refine ⟨V, hV, hVU, ?_⟩
     rw [← hVST, inter_comm S]
   lemma5 := fun _ _ W hWB hW S hS hSA =>
-    case2ii W hWB hW ((Classical.choose_spec lemma4).1 S hS)
-      ((Classical.choose_spec lemma4).2.2 S hS) hSA
+    case2ii W hWB hW ((Classical.choose_spec Q.lemma4).1 S hS)
+      ((Classical.choose_spec Q.lemma4).2.2 S hS) hSA
 
 end Plane
 

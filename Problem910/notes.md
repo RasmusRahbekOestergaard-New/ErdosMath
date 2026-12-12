@@ -210,14 +210,35 @@ All compile with `lake build` in /home/user/erdos910, with no `sorry`.
   U = φ((i, j+1) × H). The edges x = i, j+1 are not in the interior of the links because φ is
   injective on the whole strip (`Emb.not_mem_interior_image`).
 * This replaces the old statement `section_homeomorph` (closure U ≅ Cantor × [0, 1]), which
-  nothing used. Not done yet: the ends as φ({i} × H) and φ({j+1} × H).
+  nothing used. With `heights U` named, also closure U = φ([i, j+1] × H), and the ends are
+  φ({i} × H) and φ({j+1} × H) (`end₀_eq`, `end₁_eq`).
+
+### Done: Lemma 4, and Lemmas 1–2 from facts about sections
+* `Sections.lean`: strips are reflexive/transitive; closure U \ U = ends; for U ∈ G(S),
+  S ∩ closure U = S ∩ U, and S meets U (`G_inter_nonempty`, via the product structure: otherwise
+  the splitting of U would split H into two relatively clopen parts, and the left end forces all
+  of H into one of them).
+* `Lemma4.lean`: Lemma 4, fully proved. Rudin's proof only uses that sections are countably many
+  and open in I; it is done for any countable family of relatively open sets
+  (`exists_sub_separator`).
+* `Prep.lean`: Lemma 1 and Lemma 2, proved from 1.5 (a)–(d) and two facts that Rudin uses
+  without comment, now stated in `Statements.lean`:
+  `exists_strip_disjoint_component` (every section has a strip missing a given arc-segment
+  component of another section) and `exists_strip_forall_meets` (if two sections meet, the
+  first has a strip all of whose strips meet the second).
+* Lemma 2 is now stated as `ShrinksAway S K`, i.e. without the closure of K in the conclusion.
+  That is what Lemma 3 and Case 2(ii) use, and the proof then needs no "without loss of
+  generality" step.
+* The remaining facts about sections (1.5 (a)–(d) and the two above) all come from one picture:
+  over a run of stage s, every later stage is a union of affine copies of runs, with full height
+  pieces. A "chart" lemma making that precise should give them.
 
 ### Still to do: the rest of §1–2 (build a `RudinContinuum` in the plane)
 1. (done above)
-2. Strips and blocks, and the facts in 1.5: (a) G(S) ≠ ∅; (b) composant ∩
+2. The facts about strips and blocks in 1.5: (a) G(S) ≠ ∅; (b) composant ∩
    section is a countable union of arc segments, and proper subcontinua are arcs;
    (c) strips and blocks inherit G; (d) disjoint strips.
-3. Lemma 1, Lemma 2, Lemma 3 and Lemma 4, and the Case 2(ii) claim (`lemma5`).
+3. Lemma 3 and the Case 2(ii) claim (`case2ii`). Lemmas 1, 2 and 4 are done (above).
 
 The remaining risk is that an interface field is stated slightly too strongly compared with
 what the paper actually proves. Formalising §1–2 will settle that, and the interface can be

@@ -501,90 +501,231 @@ theorem Section.links_eq (U : Section Q) :
   rw [← iUnion_slink U.i_le_j, image_iUnion₂]
   rfl
 
-/-- **Rudin 1.4.** In the coordinates of the stage of `Γₖ`, `I` over the links `i … j` of a
-section is `[i, j + 1] × H`, and the section itself is `(i, j + 1) × H`, for a compact, nonempty,
-totally disconnected set of heights `H ⊆ (0, 1)`. -/
+/-- The heights of a section: `I` over its links is `[i, j + 1] × heights U`, in the coordinates
+of the stage of `Γₖ`. -/
+def heights (U : Section Q) : Set ℝ :=
+  {y | ((U.i : ℝ), y) ∈ Islice (base planeHomeomorph) (U.k + 1)}
+
+section heights
+
+variable (U : Section Q)
+
+theorem Section.bounds : (1 : ℝ) ≤ U.i ∧ (U.i : ℝ) ≤ U.j ∧ (U.j : ℝ) + 2 ≤ (stage U.k).L :=
+  ⟨by exact_mod_cast U.one_le_i, by exact_mod_cast U.i_le_j,
+    by exact_mod_cast (U.j_lt : U.j + 1 < (stage U.k).L)⟩
+
+theorem mem_Islice_iff {x y : ℝ} (hx : x ∈ Icc (U.i : ℝ) (U.j + 1)) :
+    (x, y) ∈ Islice (base planeHomeomorph) (U.k + 1) ↔ y ∈ heights U := by
+  obtain ⟨-, hij, -⟩ := Section.bounds U
+  have hiX : (U.i : ℝ) ∈ Icc (U.i : ℝ) (U.j + 1) := ⟨le_rfl, by linarith⟩
+  exact ⟨fun h => Islice_indep _ (Section.inRun U hx hiX) h,
+    fun h => Islice_indep _ (Section.inRun U hiX hx) h⟩
+
+theorem heights_subset_Ioo : heights U ⊆ Ioo 0 1 := fun _ hy => (Islice_subset_orect _ _ hy).2
+
+theorem heights_subset_Icc : heights U ⊆ Icc 0 1 :=
+  (heights_subset_Ioo U).trans Ioo_subset_Icc_self
+
+theorem isCompact_heights : IsCompact (heights U) :=
+  isCompact_Icc.of_isClosed_subset ((isClosed_Islice _ _).preimage (by fun_prop))
+    (heights_subset_Icc U)
+
+theorem isTotallyDisconnected_heights : IsTotallyDisconnected (heights U) := by
+  obtain ⟨-, hij, -⟩ := Section.bounds U
+  have hiX : (U.i : ℝ) ∈ Icc (U.i : ℝ) (U.j + 1) := ⟨le_rfl, by linarith⟩
+  intro t hts htc y₁ hy₁ y₂ hy₂
+  have hgood := (Section.inRun U hiX hiX).good_left
+  have hno : ∀ a ∈ t, ∀ b ∈ t, a ≤ b → b ≤ a := fun a ha b hb hab =>
+    Islice_noInterval _ hgood fun y hy => hts (htc.Icc_subset ha hb hy)
+  rcases le_total y₁ y₂ with h | h
+  · exact le_antisymm h (hno _ hy₁ _ hy₂ h)
+  · exact le_antisymm (hno _ hy₂ _ hy₁ h) h
+
+theorem box_subset_rect {s t : Set ℝ} (hs : s ⊆ Icc (U.i : ℝ) (U.j + 1)) (ht : t ⊆ Icc 0 1) :
+    s ×ˢ t ⊆ rect (stage U.k).L := by
+  obtain ⟨hi1, hij, hL⟩ := Section.bounds U
+  exact fun p hp => ⟨⟨by linarith [(hs hp.1).1], by linarith [(hs hp.1).2]⟩, ht hp.2⟩
+
+theorem I_inter_links :
+    Q.I ∩ U.links = (stage U.k).φ '' (Icc (U.i : ℝ) (U.j + 1) ×ˢ heights U) := by
+  rw [I_eq U.k, Section.links_eq, ← (stage U.k).emb.inj.image_inter (Islice_subset_rect _ _)
+    (box_subset_rect U subset_rfl subset_rfl)]
+  congr 1
+  ext ⟨x, y⟩
+  exact ⟨fun h => ⟨h.2.1, (mem_Islice_iff U h.2.1).1 h.1⟩,
+    fun h => ⟨(mem_Islice_iff U h.1).2 h.2, h.1, heights_subset_Icc U h.2⟩⟩
+
+theorem heights_nonempty : (heights U).Nonempty := by
+  obtain ⟨q, hqI, hql⟩ := Q.I_inter_link_nonempty U.k (i := U.i) (by
+    show U.i < (stage U.k).L; have := U.i_le_j; have : U.j + 1 < (stage U.k).L := U.j_lt; omega)
+  have hql' : q ∈ U.links := mem_iUnion₂.2 ⟨U.i, ⟨le_rfl, U.i_le_j⟩, hql⟩
+  obtain ⟨⟨x, y⟩, hp, -⟩ := (I_inter_links U ▸ ⟨hqI, hql'⟩ :
+    q ∈ (stage U.k).φ '' (Icc (U.i : ℝ) (U.j + 1) ×ˢ heights U))
+  exact ⟨y, hp.2⟩
+
+theorem carrier_eq : U.carrier = (stage U.k).φ '' (Ioo (U.i : ℝ) (U.j + 1) ×ˢ heights U) := by
+  obtain ⟨hi1, hij, hL⟩ := Section.bounds U
+  set S := stage U.k
+  set X := Icc (U.i : ℝ) (U.j + 1)
+  have hXr := box_subset_rect U (subset_refl X) subset_rfl
+  have hinter := I_inter_links U
+  have hHo := heights_subset_Ioo U
+  have hHc := heights_subset_Icc U
+  apply Subset.antisymm
+  · rintro q ⟨hqI, hqint⟩
+    obtain ⟨⟨x, y⟩, ⟨hx, hy⟩, rfl⟩ :=
+      (hinter ▸ ⟨hqI, interior_subset hqint⟩ : q ∈ S.φ '' (X ×ˢ heights U))
+    have hy01 := hHc hy
+    rw [Section.links_eq] at hqint
+    have hxr : ((x, y) : ℝ × ℝ) ∈ rect S.L := hXr ⟨hx, hy01⟩
+    have edge : ∀ x₀ : ℝ, (∀ δ : ℝ, 0 < δ → δ ≤ 1 / 2 →
+        ((x₀ + δ, y) ∈ rect S.L ∧ (x₀ + δ, y) ∉ X ×ˢ Icc (0 : ℝ) 1) ∨
+        ((x₀ - δ, y) ∈ rect S.L ∧ (x₀ - δ, y) ∉ X ×ˢ Icc (0 : ℝ) 1)) → x ≠ x₀ := by
+      intro x₀ hδ hx₀
+      subst hx₀
+      refine S.emb.not_mem_interior_image hXr hxr (fun ε hε => ?_) hqint
+      obtain ⟨δ, hδ0, hδ1, hδε⟩ : ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / 2 ∧ δ < ε :=
+        ⟨min (ε / 2) (1 / 2), lt_min (half_pos hε) (by norm_num), min_le_right _ _,
+          (min_le_left _ _).trans_lt (half_lt_self hε)⟩
+      rcases hδ δ hδ0 hδ1 with ⟨h1, h2⟩ | ⟨h1, h2⟩
+      · refine ⟨_, h1, h2, ?_⟩
+        rw [Prod.dist_eq, dist_self, Real.dist_eq, show x + δ - x = δ by ring,
+          abs_of_pos hδ0, max_eq_left hδ0.le]
+        exact hδε
+      · refine ⟨_, h1, h2, ?_⟩
+        rw [Prod.dist_eq, dist_self, Real.dist_eq, show x - δ - x = -δ by ring, abs_neg,
+          abs_of_pos hδ0, max_eq_left hδ0.le]
+        exact hδε
+    have hxi : x ≠ U.i := edge _ fun δ hδ0 hδ1 => Or.inr
+      ⟨⟨⟨by linarith, by linarith⟩, hy01⟩, fun h => by linarith [h.1.1]⟩
+    have hxj : x ≠ U.j + 1 := edge _ fun δ hδ0 hδ1 => Or.inl
+      ⟨⟨⟨by linarith, by linarith⟩, hy01⟩, fun h => by linarith [h.1.2]⟩
+    exact ⟨_, ⟨⟨lt_of_le_of_ne hx.1 (Ne.symm hxi), lt_of_le_of_ne hx.2 hxj⟩, hy⟩, rfl⟩
+  · rintro _ ⟨⟨x, y⟩, ⟨hx, hy⟩, rfl⟩
+    refine ⟨(hinter ▸ ⟨_, ⟨Ioo_subset_Icc_self hx, hy⟩, rfl⟩ :
+      S.φ (x, y) ∈ Q.I ∩ U.links).1, ?_⟩
+    rw [Section.links_eq]
+    refine interior_mono (image_mono (prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self)) ?_
+    refine S.emb.image_subset_interior (s := Ioo (U.i : ℝ) (U.j + 1) ×ˢ heights U)
+      (prod_mono subset_rfl hHo) (fun p hp => ⟨⟨by linarith [hp.1.1], by linarith [hp.1.2]⟩, hp.2⟩)
+      (isOpen_Ioo.prod isOpen_Ioo) ⟨_, ⟨hx, hy⟩, rfl⟩
+
+theorem closure_carrier :
+    closure U.carrier = (stage U.k).φ '' (Icc (U.i : ℝ) (U.j + 1) ×ˢ heights U) := by
+  obtain ⟨hi1, hij, hL⟩ := Section.bounds U
+  have hsub := box_subset_rect U subset_rfl (heights_subset_Icc U)
+  have hcpt : IsCompact (Icc (U.i : ℝ) (U.j + 1) ×ˢ heights U) :=
+    isCompact_Icc.prod (isCompact_heights U)
+  have hcl : closure (Ioo (U.i : ℝ) (U.j + 1) ×ˢ heights U) =
+      Icc (U.i : ℝ) (U.j + 1) ×ˢ heights U := by
+    rw [closure_prod_eq, closure_Ioo (by linarith), (isCompact_heights U).isClosed.closure_eq]
+  rw [carrier_eq]
+  apply Subset.antisymm
+  · exact closure_minimal (image_mono (prod_mono Ioo_subset_Icc_self subset_rfl))
+      (hcpt.image_of_continuousOn ((stage U.k).emb.cont.mono hsub)).isClosed
+  · rw [← hcl]
+    exact ContinuousOn.image_closure ((stage U.k).emb.cont.mono (hcl ▸ hsub))
+
+/-- The points of `closure U \ U`: the two vertical edges. -/
+theorem frontier_carrier {p : E} : p ∈ closure U.carrier \ U.carrier ↔
+    ∃ x y : ℝ, (x = U.i ∨ x = U.j + 1) ∧ y ∈ heights U ∧ p = (stage U.k).φ (x, y) := by
+  obtain ⟨hi1, hij, hL⟩ := Section.bounds U
+  have hinj := (stage U.k).emb.inj
+  have hsub := box_subset_rect U subset_rfl (heights_subset_Icc U)
+  rw [closure_carrier, carrier_eq]
+  constructor
+  · rintro ⟨⟨⟨x, y⟩, ⟨hx, hy⟩, rfl⟩, hn⟩
+    refine ⟨x, y, ?_, hy, rfl⟩
+    by_contra hc
+    push Not at hc
+    exact hn ⟨(x, y), ⟨⟨lt_of_le_of_ne hx.1 (Ne.symm hc.1), lt_of_le_of_ne hx.2 hc.2⟩, hy⟩, rfl⟩
+  · rintro ⟨x, y, hx, hy, rfl⟩
+    have hxI : x ∈ Icc (U.i : ℝ) (U.j + 1) := by
+      rcases hx with rfl | rfl
+      · exact ⟨le_rfl, by linarith⟩
+      · exact ⟨by linarith, le_rfl⟩
+    refine ⟨⟨(x, y), ⟨hxI, hy⟩, rfl⟩, ?_⟩
+    rintro ⟨⟨x', y'⟩, ⟨hx', hy'⟩, he⟩
+    have := hinj (hsub ⟨Ioo_subset_Icc_self hx', hy'⟩) (hsub ⟨hxI, hy⟩) he
+    simp only [Prod.mk.injEq] at this
+    rcases hx with rfl | rfl
+    · exact (lt_irrefl _ (this.1 ▸ hx'.1))
+    · exact (lt_irrefl _ (this.1 ▸ hx'.2))
+
+/-- The end of `U` towards `L_{i-1}` is the left edge `φ ({i} × H)`. -/
+theorem end₀_eq : U.end₀ = (stage U.k).φ '' ({(U.i : ℝ)} ×ˢ heights U) := by
+  obtain ⟨hi1, hij, hL⟩ := Section.bounds U
+  have hinj := (stage U.k).emb.inj
+  have hsub := box_subset_rect U subset_rfl (heights_subset_Icc U)
+  have hc : ((U.i - 1 : ℕ) : ℝ) = U.i - 1 := by rw [Nat.cast_sub U.one_le_i]; simp
+  have hlr : slink (U.i - 1) ⊆ rect (stage U.k).L :=
+    slink_subset_rect (by have := U.i_le_j; have : U.j + 1 < (stage U.k).L := U.j_lt; omega)
+  ext p
+  simp only [RudinSeq.Section.end₀, mem_inter_iff, frontier_carrier]
+  constructor
+  · rintro ⟨⟨x, y, hx, hy, rfl⟩, ⟨q, hq, he⟩⟩
+    have hxI : x ∈ Icc (U.i : ℝ) (U.j + 1) := by
+      rcases hx with rfl | rfl
+      · exact ⟨le_rfl, by linarith⟩
+      · exact ⟨by linarith, le_rfl⟩
+    have := hinj (hlr hq) (hsub ⟨hxI, hy⟩) he
+    subst this
+    obtain ⟨⟨-, hq2⟩, -⟩ := hq
+    rw [hc] at hq2
+    rcases hx with rfl | rfl
+    · exact ⟨_, ⟨mem_singleton _, hy⟩, rfl⟩
+    · simp only at hq2; exfalso; linarith
+  · rintro ⟨⟨x, y⟩, ⟨hx, hy⟩, rfl⟩
+    rw [mem_singleton_iff] at hx
+    subst hx
+    refine ⟨⟨_, y, Or.inl rfl, hy, rfl⟩, ⟨(U.i, y), ⟨⟨?_, ?_⟩, heights_subset_Icc U hy⟩, rfl⟩⟩
+    · rw [hc]; linarith
+    · rw [hc]; linarith
+
+/-- The end of `U` towards `L_{j+1}` is the right edge `φ ({j + 1} × H)`. -/
+theorem end₁_eq : U.end₁ = (stage U.k).φ '' ({(U.j : ℝ) + 1} ×ˢ heights U) := by
+  obtain ⟨hi1, hij, hL⟩ := Section.bounds U
+  have hinj := (stage U.k).emb.inj
+  have hsub := box_subset_rect U subset_rfl (heights_subset_Icc U)
+  have hlr : slink (U.j + 1) ⊆ rect (stage U.k).L := slink_subset_rect U.j_lt
+  ext p
+  simp only [RudinSeq.Section.end₁, mem_inter_iff, frontier_carrier]
+  constructor
+  · rintro ⟨⟨x, y, hx, hy, rfl⟩, ⟨q, hq, he⟩⟩
+    have hxI : x ∈ Icc (U.i : ℝ) (U.j + 1) := by
+      rcases hx with rfl | rfl
+      · exact ⟨le_rfl, by linarith⟩
+      · exact ⟨by linarith, le_rfl⟩
+    have := hinj (hlr hq) (hsub ⟨hxI, hy⟩) he
+    subst this
+    obtain ⟨⟨hq1, -⟩, -⟩ := hq
+    push_cast at hq1
+    rcases hx with rfl | rfl
+    · exfalso; linarith
+    · exact ⟨_, ⟨mem_singleton _, hy⟩, rfl⟩
+  · rintro ⟨⟨x, y⟩, ⟨hx, hy⟩, rfl⟩
+    rw [mem_singleton_iff] at hx
+    subst hx
+    refine ⟨⟨_, y, Or.inr rfl, hy, rfl⟩,
+      ⟨((U.j : ℝ) + 1, y), ⟨⟨?_, ?_⟩, heights_subset_Icc U hy⟩, rfl⟩⟩
+    · push_cast; exact le_rfl
+    · push_cast; linarith
+
+end heights
+
+/-- **Rudin 1.4 (b).** In the coordinates of the stage of `Γₖ`, `I` over the links `i … j` of a
+section is `[i, j + 1] × H`, the section itself is `(i, j + 1) × H` and its ends are `{i} × H`
+and `{j + 1} × H`, for a compact, nonempty, totally disconnected set of heights `H ⊆ (0, 1)`. -/
 theorem section_prod (U : Section Q) :
     ∃ H : Set ℝ, IsCompact H ∧ H.Nonempty ∧ H ⊆ Ioo 0 1 ∧ IsTotallyDisconnected H ∧
       Q.I ∩ U.links = (stage U.k).φ '' (Icc (U.i : ℝ) (U.j + 1) ×ˢ H) ∧
-      U.carrier = (stage U.k).φ '' (Ioo (U.i : ℝ) (U.j + 1) ×ˢ H) := by
-  set S := stage U.k with hS
-  set X := Icc (U.i : ℝ) (U.j + 1) with hX
-  have hL : U.j + 1 < S.L := U.j_lt
-  have hL' : (U.j : ℝ) + 2 ≤ S.L := by exact_mod_cast hL
-  have hi1 : (1 : ℝ) ≤ U.i := by exact_mod_cast U.one_le_i
-  have hij : (U.i : ℝ) ≤ U.j := by exact_mod_cast U.i_le_j
-  have hiX : (U.i : ℝ) ∈ X := ⟨le_rfl, by linarith⟩
-  set T := Islice (base planeHomeomorph) (U.k + 1) with hT
-  have hTr : T ⊆ rect S.L := Islice_subset_rect _ _
-  have hTo : T ⊆ orect S.L := Islice_subset_orect _ _
-  set H := {y : ℝ | ((U.i : ℝ), y) ∈ T} with hH
-  have hHo : H ⊆ Ioo 0 1 := fun y hy => (hTo hy).2
-  have hHc : H ⊆ Icc 0 1 := fun y hy => Ioo_subset_Icc_self (hHo hy)
-  have key : ∀ x y, x ∈ X → ((x, y) ∈ T ↔ y ∈ H) := fun x y hx =>
-    ⟨fun h => Islice_indep _ (Section.inRun U hx hiX) h,
-      fun h => Islice_indep _ (Section.inRun U hiX hx) h⟩
-  have hXr : X ×ˢ Icc (0 : ℝ) 1 ⊆ rect S.L := fun p hp =>
-    ⟨⟨by linarith [hp.1.1], by linarith [hp.1.2]⟩, hp.2⟩
-  have hinter : Q.I ∩ U.links = S.φ '' (X ×ˢ H) := by
-    rw [I_eq U.k, Section.links_eq, ← S.emb.inj.image_inter hTr hXr]
-    congr 1
-    ext ⟨x, y⟩
-    exact ⟨fun h => ⟨h.2.1, (key x y h.2.1).1 h.1⟩,
-      fun h => ⟨(key x y h.1).2 h.2, h.1, hHc h.2⟩⟩
-  refine ⟨H, ?_, ?_, hHo, ?_, hinter, ?_⟩
-  · refine isCompact_Icc.of_isClosed_subset ?_ hHc
-    exact (isClosed_Islice _ _).preimage (by fun_prop)
-  · obtain ⟨q, hqI, hql⟩ := Q.I_inter_link_nonempty U.k (i := U.i) (by
-      show U.i < S.L; have := U.i_le_j; omega)
-    have hql' : q ∈ U.links := mem_iUnion₂.2 ⟨U.i, ⟨le_rfl, U.i_le_j⟩, hql⟩
-    obtain ⟨⟨x, y⟩, hp, -⟩ := (hinter ▸ ⟨hqI, hql'⟩ : q ∈ S.φ '' (X ×ˢ H))
-    exact ⟨y, hp.2⟩
-  · intro t hts htc y₁ hy₁ y₂ hy₂
-    have hgood : Good S.L S.m (U.i : ℝ) := (Section.inRun U hiX hiX).good_left
-    have hno : ∀ a ∈ t, ∀ b ∈ t, a ≤ b → b ≤ a := fun a ha b hb hab =>
-      Islice_noInterval _ hgood fun y hy => hts (htc.Icc_subset ha hb hy)
-    rcases le_total y₁ y₂ with h | h
-    · exact le_antisymm h (hno _ hy₁ _ hy₂ h)
-    · exact le_antisymm (hno _ hy₂ _ hy₁ h) h
-  · apply Subset.antisymm
-    · rintro q ⟨hqI, hqint⟩
-      obtain ⟨⟨x, y⟩, ⟨hx, hy⟩, rfl⟩ :=
-        (hinter ▸ ⟨hqI, interior_subset hqint⟩ : q ∈ S.φ '' (X ×ˢ H))
-      have hy01 := hHc hy
-      rw [Section.links_eq] at hqint
-      have hxr : ((x, y) : ℝ × ℝ) ∈ rect S.L := hXr ⟨hx, hy01⟩
-      have edge : ∀ x₀ : ℝ, (∀ δ : ℝ, 0 < δ → δ ≤ 1 / 2 →
-          ((x₀ + δ, y) ∈ rect S.L ∧ (x₀ + δ, y) ∉ X ×ˢ Icc (0 : ℝ) 1) ∨
-          ((x₀ - δ, y) ∈ rect S.L ∧ (x₀ - δ, y) ∉ X ×ˢ Icc (0 : ℝ) 1)) → x ≠ x₀ := by
-        intro x₀ hδ hx₀
-        subst hx₀
-        refine S.emb.not_mem_interior_image hXr hxr (fun ε hε => ?_) hqint
-        obtain ⟨δ, hδ0, hδ1, hδε⟩ : ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / 2 ∧ δ < ε :=
-          ⟨min (ε / 2) (1 / 2), lt_min (half_pos hε) (by norm_num), min_le_right _ _,
-            (min_le_left _ _).trans_lt (half_lt_self hε)⟩
-        rcases hδ δ hδ0 hδ1 with ⟨h1, h2⟩ | ⟨h1, h2⟩
-        · refine ⟨_, h1, h2, ?_⟩
-          rw [Prod.dist_eq, dist_self, Real.dist_eq, show x + δ - x = δ by ring,
-            abs_of_pos hδ0, max_eq_left hδ0.le]
-          exact hδε
-        · refine ⟨_, h1, h2, ?_⟩
-          rw [Prod.dist_eq, dist_self, Real.dist_eq, show x - δ - x = -δ by ring, abs_neg,
-            abs_of_pos hδ0, max_eq_left hδ0.le]
-          exact hδε
-      have hxi : x ≠ U.i := edge _ fun δ hδ0 hδ1 => Or.inr
-        ⟨⟨⟨by linarith, by linarith⟩, hy01⟩, fun h => by linarith [h.1.1]⟩
-      have hxj : x ≠ U.j + 1 := edge _ fun δ hδ0 hδ1 => Or.inl
-        ⟨⟨⟨by linarith, by linarith⟩, hy01⟩, fun h => by linarith [h.1.2]⟩
-      exact ⟨_, ⟨⟨lt_of_le_of_ne hx.1 (Ne.symm hxi), lt_of_le_of_ne hx.2 hxj⟩, hy⟩, rfl⟩
-    · rintro _ ⟨⟨x, y⟩, ⟨hx, hy⟩, rfl⟩
-      refine ⟨(hinter ▸ ⟨_, ⟨Ioo_subset_Icc_self hx, hy⟩, rfl⟩ :
-        S.φ (x, y) ∈ Q.I ∩ U.links).1, ?_⟩
-      rw [Section.links_eq]
-      refine interior_mono (image_mono (prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self)) ?_
-      refine S.emb.image_subset_interior (s := Ioo (U.i : ℝ) (U.j + 1) ×ˢ H)
-        (prod_mono subset_rfl hHo) (fun p hp => ⟨⟨by linarith [hp.1.1], by linarith [hp.1.2]⟩, hp.2⟩)
-        (isOpen_Ioo.prod isOpen_Ioo) ⟨_, ⟨hx, hy⟩, rfl⟩
+      U.carrier = (stage U.k).φ '' (Ioo (U.i : ℝ) (U.j + 1) ×ˢ H) ∧
+      closure U.carrier = (stage U.k).φ '' (Icc (U.i : ℝ) (U.j + 1) ×ˢ H) ∧
+      U.end₀ = (stage U.k).φ '' ({(U.i : ℝ)} ×ˢ H) ∧
+      U.end₁ = (stage U.k).φ '' ({(U.j : ℝ) + 1} ×ˢ H) :=
+  ⟨heights U, isCompact_heights U, heights_nonempty U, heights_subset_Ioo U,
+    isTotallyDisconnected_heights U, I_inter_links U, carrier_eq U, closure_carrier U,
+    end₀_eq U, end₁_eq U⟩
 
 end Plane
 
