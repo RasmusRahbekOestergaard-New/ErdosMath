@@ -12,6 +12,7 @@ and the table below says where each one stands.
 | [881](Problem881) | Exposition | Lean (complete) | Solved by others (yes for k ≤ 2, no for k ≥ 3); review of a flawed attempt, and Lean proofs of the k = 1 case and the private-target reduction |
 | [910](Problem910) | Exposition | Lean (some `sorry`) | Formalising Rudin's CH counterexample; some results of §1–2 are still `sorry` |
 | [1056](Problem1056) | Computation | Computer check | A060427 a(15) = 34614961 |
+| [Elliott–Halberstam](ElliottHalberstam) | Statement | Lean (complete) | Not an Erdős problem: Lean statement of the open Elliott–Halberstam conjecture (π and ψ forms, level θ, Bombieri–Vinogradov), with the elementary structural lemmas proved |
 
 ## Categories
 
@@ -22,6 +23,7 @@ and the table below says where each one stands.
 | Partial | The problem is still open, but we have real partial results |
 | Computation | A computed value or record |
 | Exposition | Explaining or formalising someone else's solution |
+| Statement | A precise Lean statement of an open problem, with only elementary lemmas proved |
 
 ## Verification
 
