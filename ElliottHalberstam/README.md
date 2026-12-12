@@ -158,6 +158,26 @@ form used for the type II sums in Bombieri–Vinogradov (`bilinear_largeSieve_ch
 Siegel–Walfisz theorem as a statement (`SiegelWalfiszStatement`). It is not proved; it is the
 hypothesis a conditional Bombieri–Vinogradov will take.
 
+### First steps of Bombieri–Vinogradov
+
+Bombieri–Vinogradov itself is not proved here. Two of its opening steps are:
+
+* [`ElliottHalberstam/CharacterExpansion.lean`](ElliottHalberstam/CharacterExpansion.lean):
+  with ψ(x, χ) = ∑_{n ≤ x} Λ(n) χ(n) (`psiChar`), for a coprime to q,
+  ψ(x; q, a) = (1/φ(q)) ∑_χ χ̄(a) ψ(x, χ) (`psiMod_eq_sum_characters`), and hence
+  φ(q) E_ψ(x; q) ≤ |ψ(x, χ₀) − ψ(x)| + ∑_{χ ≠ χ₀} |ψ(x, χ)| (`totient_mul_EPsi_le`).
+* [`ElliottHalberstam/Vaughan.lean`](ElliottHalberstam/Vaughan.lean): Vaughan's identity
+  Λ = Λ_{≤V} + μ_{≤U} ∗ log − μ_{≤U} ∗ Λ_{≤V} ∗ ζ + μ_{>U} ∗ Λ_{>V} ∗ ζ (`vaughan_identity`),
+  which splits ψ(x, χ) into type I and type II sums.
+
+* [`ElliottHalberstam/CharacterSums.lean`](ElliottHalberstam/CharacterSums.lean): a non-principal
+  character mod q sums to zero over q consecutive integers, so its sum over any interval is at
+  most q in absolute value (`norm_sum_char_Ico_le`). This is the input for the type I sums.
+
+Still missing for the theorem: the passage from all characters to primitive ones, the estimates
+of the type I sums and type II sums (bilinear large sieve with a dyadic
+decomposition), and the final assembly with Siegel–Walfisz for the small moduli.
+
 ## The endpoint is elementary in the form usually written down
 
 `ElliottHalberstam/Endpoint.lean` proves `FriedlanderGranvilleStatement`, which formal-conjectures

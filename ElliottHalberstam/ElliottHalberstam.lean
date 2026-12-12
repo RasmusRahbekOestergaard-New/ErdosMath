@@ -9,3 +9,6 @@ import ElliottHalberstam.LargeSieve
 import ElliottHalberstam.LargeSieveCharacters
 import ElliottHalberstam.BilinearSieve
 import ElliottHalberstam.SiegelWalfisz
+import ElliottHalberstam.CharacterExpansion
+import ElliottHalberstam.Vaughan
+import ElliottHalberstam.CharacterSums
