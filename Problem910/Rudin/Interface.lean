@@ -20,12 +20,13 @@ namespace Erdos910.Rudin
 variable {E : Type} [MetricSpace E]
 
 /-- Rudin's "every section `U ∈ G(S)` contains a section `V ∈ G(S)` such that `S ∩ V ∩ K = ∅`". -/
-def Shrinks (G : Set E → Set (Set E)) (S K : Set E) : Prop :=
-  ∀ U ∈ G S, ∃ V ∈ G S, V ⊆ U ∧ S ∩ V ∩ K = ∅
+def Shrinks {ι : Type} (c : ι → Set E) (G : Set E → Set ι) (S K : Set E) : Prop :=
+  ∀ U ∈ G S, ∃ V ∈ G S, c V ⊆ c U ∧ S ∩ c V ∩ K = ∅
 
 /-- What §3–4 of Rudin's paper use about the continuum `I` of §1–2.
 
-* `Sec` are the sections, `IsStrip X U` means `X` is a strip of `U`, and `G S` is Rudin's `G(S)`.
+* `Sct` is the type of sections (with their defining data) and `carrier U` the set of points of
+  `U`; `IsStrip X U` means `X` is a strip of `U`, and `G S` is Rudin's `G(S)`.
 * `bad` stands for the three points `a, b, c`.
 * `𝒮` is the collection of separating sets of Lemma 4. -/
 structure RudinContinuum (E : Type) [MetricSpace E] where
@@ -35,10 +36,11 @@ structure RudinContinuum (E : Type) [MetricSpace E] where
   bad : Set E
   bad_sub : bad ⊆ I
   bad_countable : bad.Countable
-  Sec : Set (Set E)
-  sec_open : ∀ U ∈ Sec, ∃ O, IsOpen O ∧ U = I ∩ O
-  IsStrip : Set E → Set E → Prop
-  G : Set E → Set (Set E)
+  Sct : Type
+  carrier : Sct → Set E
+  sec_open : ∀ U, ∃ O, IsOpen O ∧ carrier U = I ∩ O
+  IsStrip : Sct → Sct → Prop
+  G : Set E → Set Sct
   𝒮 : Set (Set E)
   𝒮_sep : ∀ S ∈ 𝒮, IsSeparator I S
   /-- Lemma 4 (1). -/
@@ -46,19 +48,20 @@ structure RudinContinuum (E : Type) [MetricSpace E] where
   two_disjoint : ∃ S T, IsSeparator I S ∧ IsSeparator I T ∧ Disjoint S T
   /-- Lemma 1. -/
   lemma1 : ∀ S, IsSeparator I S → ∀ 𝒦 : Set (Set E), 𝒦.Countable →
-    (∀ K ∈ 𝒦, (∃ p ∈ I, K = composant I p) ∨ Shrinks G S K) → ∃ x ∈ S, ∀ K ∈ 𝒦, x ∉ K
+    (∀ K ∈ 𝒦, (∃ p ∈ I, K = composant I p) ∨ Shrinks carrier G S K) → ∃ x ∈ S, ∀ K ∈ 𝒦, x ∉ K
   /-- Lemma 3. -/
   lemma3 : ∀ A B : Set E, A ⊆ I → B ⊆ I → Disjoint A B →
     (∀ p, ¬ ((composant I p ∩ A).Nonempty ∧ (composant I p ∩ B).Nonempty)) →
     (A ∪ B).Countable → (B \ bad).Nonempty →
-    (∀ W ∈ Sec, (W ∩ B).Nonempty → ∃ X S, IsStrip X W ∧ IsSeparator I S ∧ Disjoint S A ∧
-      X ∈ G S ∧ ∀ U ∈ G S, (U ∩ B).Nonempty) →
-    ∃ T, IsSeparator I T ∧ Disjoint T A ∧ ∀ S, IsSeparator I S → Disjoint S B → Shrinks G S T
+    (∀ W, (carrier W ∩ B).Nonempty → ∃ X S, IsStrip X W ∧ IsSeparator I S ∧ Disjoint S A ∧
+      X ∈ G S ∧ ∀ U ∈ G S, (carrier U ∩ B).Nonempty) →
+    ∃ T, IsSeparator I T ∧ Disjoint T A ∧
+      ∀ S, IsSeparator I S → Disjoint S B → Shrinks carrier G S T
   /-- The claim proved in Case 2(ii) of §3 (from Lemmas 2 and 4 and the geometry of sections). -/
-  lemma5 : ∀ A B W : Set E, W ∈ Sec → (W ∩ B).Nonempty →
+  lemma5 : ∀ (A B : Set E) (W : Sct), (carrier W ∩ B).Nonempty →
     (∀ X S, IsStrip X W → IsSeparator I S → Disjoint S A → X ∈ G S →
-      ∃ U ∈ G S, Disjoint U B) →
-    ∀ S ∈ 𝒮, Disjoint S A → Shrinks G S (W ∩ closure B)
+      ∃ U ∈ G S, Disjoint (carrier U) B) →
+    ∀ S ∈ 𝒮, Disjoint S A → Shrinks carrier G S (carrier W ∩ closure B)
 
 /-! ### Composant facts in an indecomposable continuum -/
 
@@ -106,7 +109,7 @@ structure Inv (s : St E) : Prop where
   h4 : s.Z ⊆ ⋃₀ s.𝒦
   bad : R.bad ⊆ s.Z
   h5 : ∀ S ∈ R.𝒮, ∀ K ∈ s.𝒦,
-    (S ∩ s.A).Nonempty ∨ (∃ p ∈ R.I, K = composant R.I p) ∨ Shrinks R.G S K
+    (S ∩ s.A).Nonempty ∨ (∃ p ∈ R.I, K = composant R.I p) ∨ Shrinks R.carrier R.G S K
 
 /-- Monotonicity of the induction data. -/
 structure Mono (s s' : St E) : Prop where
@@ -127,7 +130,8 @@ def Handled : R.Tgt → St E → St E → Prop
   | Sum.inr S, _, s' => (S.1 ∩ s'.A).Nonempty
   | Sum.inl B, s, s' => (B.1 \ s.Z).Nonempty →
       (∃ T, IsSeparator R.I T ∧ T \ B.1 ⊆ s'.Z) ∨
-      (∃ W ∈ R.Sec, (W ∩ (B.1 \ s.Z)).Nonempty ∧ (W ∩ closure (B.1 \ s.Z)) \ s.A ⊆ s'.Z)
+      (∃ W, (R.carrier W ∩ (B.1 \ s.Z)).Nonempty ∧
+        (R.carrier W ∩ closure (B.1 \ s.Z)) \ s.A ⊆ s'.Z)
 
 /-- The initial data: `A = ∅`, `Z` and `𝒦` the composants of the bad points. -/
 def init : St E :=
@@ -167,8 +171,8 @@ theorem exists_good {s : St E} (hs : R.Inv s) (t : R.Tgt) :
     swap
     · exact ⟨s, hs, Mono.refl s, fun h => absurd h hne⟩
     have hBsI : Bs ⊆ R.I := sdiff_subset.trans hBI
-    by_cases hi : ∀ W ∈ R.Sec, (W ∩ Bs).Nonempty → ∃ X S, R.IsStrip X W ∧
-        IsSeparator R.I S ∧ Disjoint S As ∧ X ∈ R.G S ∧ ∀ U ∈ R.G S, (U ∩ Bs).Nonempty
+    by_cases hi : ∀ W, (R.carrier W ∩ Bs).Nonempty → ∃ X S, R.IsStrip X W ∧
+        IsSeparator R.I S ∧ Disjoint S As ∧ X ∈ R.G S ∧ ∀ U ∈ R.G S, (R.carrier U ∩ Bs).Nonempty
     · -- Case 2(i)
       have hcomp : ∀ p, ¬ ((composant R.I p ∩ As).Nonempty ∧
           (composant R.I p ∩ Bs).Nonempty) := by
@@ -224,17 +228,17 @@ theorem exists_good {s : St E} (hs : R.Inv s) (t : R.Tgt) :
             exact fun x hxS hxB => hSA ⟨x, hxS, Or.inr hxB⟩
     · -- Case 2(ii)
       push Not at hi
-      obtain ⟨W, hW, hWB, hWno⟩ := hi
+      obtain ⟨W, hWB, hWno⟩ := hi
       have hhyp : ∀ X S, R.IsStrip X W → IsSeparator R.I S → Disjoint S As → X ∈ R.G S →
-          ∃ U ∈ R.G S, Disjoint U Bs := by
+          ∃ U ∈ R.G S, Disjoint (R.carrier U) Bs := by
         intro X S hX hS hSA hXG
         obtain ⟨U, hU, hUB⟩ := hWno X S hX hS hSA hXG
         exact ⟨U, hU, disjoint_iff_inter_eq_empty.2 hUB⟩
-      refine ⟨⟨s.A, s.Z ∪ ((W ∩ closure Bs) \ s.A), s.𝒦 ∪ {W ∩ closure Bs}⟩,
+      refine ⟨⟨s.A, s.Z ∪ ((R.carrier W ∩ closure Bs) \ s.A), s.𝒦 ∪ {R.carrier W ∩ closure Bs}⟩,
         ⟨hs.sub, ?_, fun p hp => (hs.h2 p hp).trans subset_union_left, hs.h3,
           hs.h4c.union (countable_singleton _), ?_, hs.bad.trans subset_union_left, ?_⟩,
         ⟨subset_rfl, subset_union_left, subset_union_left⟩,
-        fun _ => Or.inr ⟨W, hW, hWB, subset_union_right⟩⟩
+        fun _ => Or.inr ⟨W, hWB, subset_union_right⟩⟩
       · rw [disjoint_union_right]
         exact ⟨hs.h1, disjoint_sdiff_right⟩
       · rintro x (hxZ | hxW)
@@ -245,7 +249,7 @@ theorem exists_good {s : St E} (hs : R.Inv s) (t : R.Tgt) :
         · exact hs.h5 S' hS' K hK
         · by_cases hSA : (S' ∩ s.A).Nonempty
           · exact Or.inl hSA
-          · refine Or.inr (Or.inr (R.lemma5 As Bs W hW hWB hhyp S' hS' ?_))
+          · refine Or.inr (Or.inr (R.lemma5 As Bs W hWB hhyp S' hS' ?_))
             rw [disjoint_left]
             exact fun x hxS hxA => hSA ⟨x, hxS, hxA.1⟩
   · -- Case 1

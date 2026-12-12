@@ -6,3 +6,6 @@ import Rudin.Composants
 import Rudin.Interface
 import Rudin.Construction
 import Rudin.Main
+import Rudin.Continuum.Defs
+import Rudin.Continuum.Statements
+import Rudin.Continuum.Assembly

@@ -300,7 +300,7 @@ theorem countable_M_diff [TopologicalSpace.SeparableSpace E]
   rw [hgα] at h
   simp only [Handled, hBZ] at h
   rw [← hst] at h
-  rcases h hBne with ⟨T, hT, hTZ⟩ | ⟨W, hW, hWB, hWZ⟩
+  rcases h hBne with ⟨T, hT, hTZ⟩ | ⟨W, hWB, hWZ⟩
   · -- Case 2(i): `N` misses the separating set `T`, but is dense in `I`
     have hdense := closure_eq_of_countable_inter_composant R.indec.1 (M_subset g)
       (M_countable_inter_composant g) hNM hN.isPreconnected hNt
@@ -310,7 +310,8 @@ theorem countable_M_diff [TopologicalSpace.SeparableSpace E]
     exact disjoint_left.1 hMZ (hNM hxN) (hTZ ⟨hxT, hxB⟩)
   · -- Case 2(ii): `W ∩ closure B` contains a point of `M` outside `A_α`
     obtain ⟨b, hbW, hbB⟩ := hWB
-    obtain ⟨O, hO, rfl⟩ := R.sec_open W hW
+    obtain ⟨O, hO, hWO⟩ := R.sec_open W
+    rw [hWO] at hbW hWZ
     have hbP := hBP hbB
     have hOY : ¬ (O ∩ Y).Countable := hcond b hbP O hO hbW.2
     have hsub : ¬ O ∩ Y ⊆ C ∪ (R.stage g α).A := fun h =>
