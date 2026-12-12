@@ -149,6 +149,15 @@ proves the multiplicative form, which is the form Bombieri–Vinogradov uses dir
 | Orthogonality: ∑_χ χ̄(j′) χ(j) = φ(q) if j′ = j is a unit, else 0 | `sum_conj_char_mul_char` |
 | One modulus: q ∑_{χ primitive} \|∑ a_n χ̄(−(M + n))\|² ≤ φ(q) ∑_{b coprime to q} \|∑ a_n e(−(M + n)b/q)\|² | `sum_primitive_le` |
 
+[`ElliottHalberstam/BilinearSieve.lean`](ElliottHalberstam/BilinearSieve.lean) adds the bilinear
+form used for the type II sums in Bombieri–Vinogradov (`bilinear_largeSieve_characters`):
+∑_{q ≤ Q} q/φ(q) ∑_{χ primitive} |∑_{m < K} a_m χ(K₀ + m)| · |∑_{n < N} b_n χ(N₀ + n)|
+≤ √(4K + 5Q² + 4) · √(4N + 5Q² + 4) · ‖a‖₂ ‖b‖₂.
+
+[`ElliottHalberstam/SiegelWalfisz.lean`](ElliottHalberstam/SiegelWalfisz.lean) records the
+Siegel–Walfisz theorem as a statement (`SiegelWalfiszStatement`). It is not proved; it is the
+hypothesis a conditional Bombieri–Vinogradov will take.
+
 ## The endpoint is elementary in the form usually written down
 
 `ElliottHalberstam/Endpoint.lean` proves `FriedlanderGranvilleStatement`, which formal-conjectures
