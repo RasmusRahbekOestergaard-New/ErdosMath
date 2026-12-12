@@ -46,7 +46,27 @@ Proved, with no `sorry`:
 
 (The other theorems listed give the same three axioms.)
 
-## The ψ form and the ϑ form are equivalent
+## The π, ϑ and ψ forms of the conjecture are equivalent
+
+Proved, with no `sorry` (`ElliottHalberstam/Equivalence.lean`):
+
+| Theorem | Statement |
+|---|---|
+| `elliottHalberstamConjecture_iff_psi` | The conjecture in the π form ⇔ the conjecture in the ψ form |
+| `elliottHalberstamConjecture_iff_theta` | The conjecture in the π form ⇔ the conjecture in the ϑ form |
+| `bombieriVinogradovStatement_iff_psi` | The Bombieri–Vinogradov statement in the π form ⇔ in the ψ form |
+| `ehLevel_of_ehLevelTheta` | For 0 < θ < θ′ ≤ 1, EH(θ′) in the ϑ form ⇒ EH(θ) in the π form |
+| `ehLevelTheta_of_ehLevel` | For 0 < θ < θ′ ≤ 1, EH(θ′) in the π form ⇒ EH(θ) in the ϑ form |
+
+```
+'ElliottHalberstam.elliottHalberstamConjecture_iff_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+This is the classical "equivalent by partial summation" remark, carried out in two steps: ψ ⇔ ϑ
+(same level θ), and ϑ ⇔ π (with an arbitrarily small loss in θ, harmless for the conjecture
+and for Bombieri–Vinogradov, which quantify over an open range of θ).
+
+### Step 1: the ψ form and the ϑ form
 
 `ElliottHalberstam/ThetaForm.lean` adds the form with ϑ(x; q, a) = ∑_{p ≤ x, p ≡ a} log p
 (`EHLevelTheta θ`, `ElliottHalberstamConjectureTheta`) and proves, with no `sorry`,
@@ -68,8 +88,19 @@ c ≤ T + 1 + c(c − 1)/T. Summing over q turns the count into a divisor sum ov
 which factor as (m′ − m)·(…), and that is bounded with d(n) ≤ 2√n and ∑ d(u) ≤ N(1 + log N).
 (`ElliottHalberstam/PowerClasses.lean`, `ElliottHalberstam/DivisorBounds.lean`.)
 
-The remaining half of the classical equivalence, ϑ form ⇔ π form by partial summation, is not
-formalised yet.
+### Step 2: the ϑ form and the π form
+
+`ElliottHalberstam/PartialSummation.lean` proves, by discrete Abel summation (finite sums, no
+integrals),
+
+* `E_le_ETheta`: E(N; q) ≤ E_ϑ(N; q)/log N + ∑_{2 ≤ n < N} (1/log n − 1/log(n+1)) E_ϑ(n; q),
+* `ETheta_le_E`: E_ϑ(N; q) ≤ E(N; q) log N + ∑_{2 ≤ n < N} (log(n+1) − log n) E(n; q).
+
+Summing over q ≤ Q ≈ N^θ, the terms with Q ≤ n^θ′ are handled by the hypothesis at level θ′,
+and the remaining n are at most 2N^{θ/θ′}, where the trivial bound
+∑_{q ≤ Q} E(n; q) ≪ (log N)³ (n + Q) is enough (`transfer` in `Equivalence.lean`). The loss
+from θ′ to θ is where the proof needs room: for small n the moduli up to N^θ are too large for
+the hypothesis at n to say anything.
 
 ## The endpoint is elementary in the form usually written down
 
@@ -104,8 +135,7 @@ methods stop:
 * **θ near 1.** Nothing is known. Friedlander–Granville shows the statement cannot be pushed to
   q ≤ x/(log x)^B, so any proof has to use the x^θ cutoff.
 
-What can realistically be formalised next, in order of size: the equivalence of the ϑ and π
-forms of the conjecture (partial summation; the ψ ⇔ ϑ half is done above), the
+What can realistically be formalised next, in order of size: the
 large sieve inequality, and then Bombieri–Vinogradov conditional on Siegel–Walfisz (which is not
 in Mathlib). Each is a substantial project; none of them proves the conjecture.
 
