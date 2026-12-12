@@ -181,7 +181,7 @@ For the 1,051 open bases (`data/case2_ecm60_open.txt`) the range of r is split a
 
 Results for the 1,051 open bases:
 
-* **r ≤ 2.2·10¹²:** done. 369,383,423,881 wheel candidates, **0 survivors**
+* **r ≤ 2.2·10¹²:** done. 369,383,422,881 wheel candidates, **0 survivors**
   (`data/qsieve_2.2e12_part*.txt`).
 * **r > 2.2·10¹² (Stage A):** running; results will be added here (`data/stageA_2.2e12_part*.txt`).
 
