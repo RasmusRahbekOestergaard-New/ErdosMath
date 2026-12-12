@@ -18,3 +18,4 @@ import ElliottHalberstam.TypeII
 import ElliottHalberstam.Decoupling
 import ElliottHalberstam.DyadicBlock
 import ElliottHalberstam.TypeIIEstimate
+import ElliottHalberstam.PrimitiveSum

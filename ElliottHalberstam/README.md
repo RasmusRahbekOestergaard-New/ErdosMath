@@ -200,9 +200,13 @@ Bombieri–Vinogradov itself is not proved here. Two of its opening steps are:
   estimate (`typeII_le`), obtained by summing the dyadic blocks M = 2^j U: for U, V ≥ 1,
   ∑_{q ≤ Q} q/φ(q) ∑_{χ primitive} |∑_{n ≤ N} (μ_{>U} ∗ Λ_{>V} ∗ ζ)(n) χ(n)|
   ≤ (log₂ N + 1)(2 + log(N + 1)) log N · (14N + 9QN/√V + 8QN/√U + 5Q²√N).
+* [`ElliottHalberstam/PrimitiveSum.lean`](ElliottHalberstam/PrimitiveSum.lean): Vaughan's identity
+  combined with the type I and type II estimates (`sum_primitive_psi_le`): for U, V ≥ 1,
+  ∑_{2 ≤ q ≤ Q} q/φ(q) ∑_{χ primitive} |ψ(N, χ)|
+  ≤ Q² ψ(V) + Q³ U (log N + ψ(V)) + (log₂ N + 1)(2 + log(N + 1)) log N · (14N + 9QN/√V + 8QN/√U + 5Q²√N).
+  With U = V = N^{1/3}-ish this is the classical bound (N + N^{5/6} Q + N^{1/2} Q²) times logarithms.
 
-Still missing for the theorem: combining the type I and type II estimates into a bound for
-∑ q/φ(q) ∑_{χ primitive} |ψ(x, χ)|,
+Still missing for the theorem:
 grouping the characters mod q by their conductor, and the final assembly with Siegel–Walfisz
 for the small moduli.
 
