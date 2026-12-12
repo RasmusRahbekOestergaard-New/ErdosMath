@@ -26,13 +26,29 @@ This folder formalises Rudin's theorem in Lean 4 + Mathlib. The target is
 | `Rudin/Construction.lean` | the transfinite induction over ω₁ (§3) and the proof that M works (§4) | done |
 | `Rudin/Main.lean` | a `RudinContinuum` in ℝ² implies `rudin_CH` | done |
 | `Rudin/Continuum/Defs.lean` | §1: chains of 2-cells, Rudin's sequence, I, sections, ends, strips, blocks, G(S) | done |
-| `Rudin/Continuum/Statements.lean` | every result of §1–2 used later (1.3, 1.4(b), 1.5, Lemmas 1–4, Case 2(ii)) | stated, proofs `sorry` |
+| `Rudin/Continuum/Fold.lean` | the fold: an explicit homeomorphism bending a strip into a hairpin | done |
+| `Rudin/Continuum/Chains.lean` | chains as images of a standard strip; one step Γₙ ↦ Γₙ₊₁ of the construction | done |
+| `Rudin/Continuum/Existence.lean` | §1.2: Rudin's sequence of chains exists in ℝ² (`exists_rudinSeq`) | done |
+| `Rudin/Continuum/Statements.lean` | the other results of §1–2 used later (1.3, 1.4(b), 1.5, Lemmas 1–4, Case 2(ii)) | stated, proofs `sorry` |
 | `Rudin/Continuum/Assembly.lean` | Rudin's continuum is a `RudinContinuum`; the final theorem `rudin_CH` | done |
 
-`Erdos910.Rudin.rudin_CH` is the target statement. It is fully proved except for the 15
+`Erdos910.Rudin.rudin_CH` is the target statement. It is fully proved except for the 14
 statements in `Rudin/Continuum/Statements.lean`, which are the remaining work. The reduction
-`Erdos910.Rudin.rudin_CH_of_rudinContinuum` uses only the axioms `propext`, `Classical.choice`
-and `Quot.sound`.
+`Erdos910.Rudin.rudin_CH_of_rudinContinuum` and the existence of the chains
+`Erdos910.Rudin.exists_rudinSeq` use only the axioms `propext`, `Classical.choice` and
+`Quot.sound`.
+
+### How the chains are built
+
+Each chain Γₙ is the image of a standard strip `[0, L] × [0, 1]` under a map φₙ. The map is
+continuous and injective on the strip and open on its interior, and the links of Γₙ are the images
+of the unit squares `[i, i + 1] × [0, 1]`. To get Γₙ₊₁, precompose φₙ with a fixed map built from
+the fold. In the coordinates of Γₙ, the new chain starts in the middle link, runs to the last link
+in a lower lane, turns there in a half annulus, and runs back to the first link in an upper lane.
+This turns type (x, y, z) into type (y, z, x), as Rudin's property (1) requires. The lanes are made
+fine enough, by uniform continuity of φₙ, that the new links have diameter < 1/(n+1). The points
+a, b, c are not fixed in advance. Each one is a point of a nested sequence of links, each inside
+the interior of the one before.
 
 ## Building
 

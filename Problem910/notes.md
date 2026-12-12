@@ -151,9 +151,25 @@ All compile with `lake build` in /home/user/erdos910, with no `sorry`.
   formal-conjectures statement `erdos_910.variants.rudin_CH`. Axioms used: propext,
   Classical.choice, Quot.sound only.
 
-### Still to do: §1–2 (build a `RudinContinuum` in the plane)
-1. Rudin's continuum I = ⋂ Γₙ* (chains of 2-cells of type (a,b,c), cyclically permuted,
-   with mesh < 1/n), and its indecomposability (1.3).
+### Done: the chains (§1.2)
+* `Rudin/Continuum/Fold.lean`: an open partial homeomorphism `fold k c` of ℝ × ℝ on the
+  half-plane y < c. It is the identity on x ≤ k, bends the strip k ≤ x ≤ k+1 into a half annulus
+  around (k, c) (polar coordinates), and is the half-turn (x, y) ↦ (2k+1-x, 2c-y) on x ≥ k+1.
+  The inverse is given explicitly using `polarCoord`.
+* `Rudin/Continuum/Chains.lean`: a chain is presented as φ(standard strip), with φ continuous
+  and injective on [0, L] × [0, 1] and open on the open strip (`Emb`). Then the links φ([i, i+1] ×
+  [0, 1]) form a chain of 2-cells (`toChain`). One step is the map M = (affine) ∘ fold with
+  N ≥ 6 lane squares per link. Lane 1 runs at height [1/N, 2/N] from link m to the last link.
+  The fold is a half annulus inside the last link. Lane 2 runs at height [4/N, 5/N] back to
+  link 0. All of properties (2)–(4) reduce to explicit boxes (`exists_stepData`). Property (4)
+  only needs that the fold link is not inside link l, i.e. l is not the last link.
+* `Rudin/Continuum/Existence.lean`: stages are chosen by recursion. Uniform continuity of φₙ
+  gives the mesh bound. The points a, b, c are defined afterwards: each is a point of a nested
+  sequence of designated links (first, middle or last), with roles rotating mod 3. Result:
+  `exists_rudinSeq` (no sorry).
+
+### Still to do: the rest of §1–2 (build a `RudinContinuum` in the plane)
+1. The indecomposability of I (1.3).
 2. Sections, strips and blocks (1.4), and the facts in 1.5: (a) G(S) ≠ ∅; (b) composant ∩
    section is a countable union of arc segments, and proper subcontinua are arcs;
    (c) strips and blocks inherit G; (d) disjoint strips.
