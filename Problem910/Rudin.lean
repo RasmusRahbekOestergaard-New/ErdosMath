@@ -18,6 +18,8 @@ import Rudin.Continuum.Sections
 import Rudin.Continuum.Chart
 import Rudin.Continuum.Strips
 import Rudin.Continuum.StripG
+import Rudin.Continuum.DisjointStrips
+import Rudin.Continuum.GNonempty
 import Rudin.Continuum.Lemma4
 import Rudin.Continuum.Prep
 import Rudin.Continuum.Assembly
