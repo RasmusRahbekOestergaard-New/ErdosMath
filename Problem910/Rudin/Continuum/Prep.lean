@@ -1,4 +1,5 @@
 import Rudin.Continuum.Statements
+import Rudin.Continuum.Strips
 
 /-!
 # Lemmas 1 and 2 of Rudin's paper
