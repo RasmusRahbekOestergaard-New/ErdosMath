@@ -322,3 +322,120 @@ case.
 * *Coverage:* wherever no face and lean gives 1/50, an adversarial search found 50·f ≤ 0.926.
   So the strengthened lemma covers the whole near-tight set of §6. What remains is the central
   region, where there is at least about a 7% margin.
+
+## 8. Grötzsch graph, general weights: towards a computer-assisted proof (steps 1–3)
+
+This section follows the plan of §6 for the general (10-dimensional) Grötzsch case:
+
+1. describe exactly the region the proved lemmas cover;
+2. cover the rest with exactly checked cells;
+3. use the D₅ symmetry.
+
+Steps 1 and 3 are done. Step 2 has working tools, a cell search and an exact verifier, but
+the cell count does not scale, so the general case is **still open**. All scripts are in this
+folder.
+
+### Step 1: the exact covered region (`gregions.py`)
+
+**Lemma E (new, paper proof; not formalised).** Let I be an independent set with
+x(I) ≥ 1/2 − δ, where δ = 427/10000. Then f(x) ≤ 1/50.
+
+*Proof.* If x(I) ≥ 1/2, a part of I alone is a half with no edge. Otherwise let
+t = 1/2 − x(I) ∈ (0, δ] and R = V ∖ I, so x(R) ≥ 1/2. Take I whole and the fraction
+μ = t/x(R) of every class in R. Edges inside I contribute nothing, so
+e(y) = μ·e(I, R) + μ²·e(R). Here e(I, R) ≤ x(I)·x(R), and e(R) ≤ x(R)²/4 by the weighted
+Mantel inequality (Motzkin–Straus for triangle-free graphs). So
+e(y) ≤ t·x(I) + t²/4 = t/2 − 3t²/4 ≤ 1/50 for 0 ≤ t ≤ 0.0427. ∎
+
+Each region below is an explicit set given by linear and quadratic inequalities in x, and
+f ≤ 1/50 is proved on each:
+
+| region | definition | theorem | share of the simplex |
+|---|---|---|---|
+| EASY | x(I) ≥ 1/2 − δ for one of the 16 maximal independent sets | Lemma E | 95.5% |
+| LEMMA | (F) and 3ε\*/100 + ε\*²/50 − B̄ ≥ 0, for one of the 222 (face, leans) | `exists_half_le_strong` (Lean) | 10.5% |
+| FOLD | 3q/20 − (45/160)q² − Bad_π ≥ 0 with q = P_i − 2/5, for one of the 1040 (π, i) | `exists_half_fold` (Lean) | 99.66% |
+
+The FOLD inequality uses the quadratic φ(P) = 1/50 − 3/20·(P − 2/5) + (45/160)(P − 2/5)².
+It satisfies φ ≥ max(0, 1/50 − 3/20·(P − 2/5)), so it turns the Lean fold lemma into one global
+quadratic condition with no side conditions.
+
+The union of the three regions misses only **0.24%** of the simplex, in a central region with
+u_i ≤ 0.23, w_i ≤ 0.21 and z ∈ [0.05, 0.24]. Outside the union, an adversarial search finds
+max 50·f = **0.926**, so the remainder has a margin of about 7%. These shares come from
+200 000 uniform samples; the margin is numerical, not proved.
+
+### Step 3: symmetry
+
+Every weighting has an image under D₅ in F = {u₀ ≥ u₁, u₂, u₃, u₄ and u₁ ≥ u₄}. So it is
+enough to cover F, a tenth of the simplex. D₅ permutes coordinates, so it maps boxes to boxes,
+and the search drops every box that misses F.
+
+### Step 2: cells (`gbox2.py`, `gsearch.py`, `gverify.py`, `gcoverage.py`)
+
+**Cells.** A cell is a box slice K = {lo ≤ x ≤ hi, Σx = 1}, split at the midpoint of its
+widest side. The bounds used on a cell are:
+
+* A linear form is minimised exactly over K by greedy filling.
+* Each product x_a·x_b is replaced by a McCormick envelope.
+* The concave term −(P·x − 2/5)² is replaced by its chord.
+
+So every certificate check reduces to the exact minimum of a linear form.
+
+**Certificates.** A cell is accepted if one of these holds on all of K:
+
+* EASY: Lemma E for one set I;
+* LEMMA: (F) holds and every bracket β_u is ≥ 0. Here 3ε\*/100 + ε\*²/50 − B̄ = Σ_{u∈U} x_u·β_u(x)
+  with every β_u linear, which handles the zero-margin faces x_U = 0 exactly.
+* FOLD: the global quadratic condition above;
+* HALF: an explicit half (S, p), whose edge weight is a quadratic in x;
+* ST: an explicit half "S whole, the same fraction μ of each class of T". Its edge weight is
+  convex in μ, so it is bounded at the two ends of the range of μ.
+
+**Exact check.** `gsearch.py` screens cells in floating point and writes the subdivision tree.
+`gverify.py` replays the tree in exact rational arithmetic and re-checks every leaf. One subtle
+point: when the two McCormick envelopes tie at the centre of a cell, both programs use their
+average. Without this rule, rounding made the float and exact programs pick different bounds,
+and the exact check rejected 5 leaves.
+
+**Results.** Every tree below was verified exactly with **0 failures**. Gaps are the leaves
+still uncertified at the depth limit. `gcoverage.py` measures the certified share of the
+simplex with 100 000 uniform samples.
+
+| depth limit | nodes | certified share of the simplex | largest 50·f at sampled gap points |
+|---|---|---|---|
+| 34 | 17 701 | 18.9% | 0.64 |
+| 38 | 85 037 | 30.3% | 0.71 |
+| 42 | 465 069 | 51.9% | 0.71 |
+
+Each 4 extra levels cost about 5× the nodes and shrink the gap by only a factor of about 0.7.
+At that rate, a complete certificate would need on the order of 10¹³ nodes.
+
+**Why it does not close.** The cells fail at the *interfaces*, not at the near-tight set:
+
+* EASY, FOLD and the halves each cover every point of a gap box. They have large margins
+  there (f ≤ 0.36/50 in the boxes we inspected), but each covers only part of the box.
+* Near the hyperplanes x(I) = 1/2 − δ, axis-parallel boxes must become small before a single
+  certificate covers a whole box. This is the bulk of the gap: at sampled gap points the
+  median of f is 0.
+* An LP that mixes the linearised certificates does not help. By Farkas' lemma, mixing linear
+  bounds is exactly as strong as covering by their union, and the McCormick and chord bounds
+  lose too much at width 0.03–0.06.
+* In 10 dimensions, covering a 9-dimensional interface needs about (1/w)⁹ cells of width w.
+
+Earlier attempts were worse:
+
+* With simplices and Bernstein coefficients (`gcert_float.py`), the estimated tree had 10¹⁰ to
+  10¹² leaves.
+* Longest-edge bisection makes thin cells: a depth-30 cell has 1/1000 of the volume of a
+  well-shaped cell of the same diameter.
+
+**What would be needed.**
+
+* Handle EASY by cutting along its hyperplanes, with polytope cells, instead of covering it
+  with boxes. The rest of the problem then lives in P_δ = {x(I) < 1/2 − δ for every I}, which
+  is 4.5% of the simplex, and there 50·f ≥ 0.09 on every sample.
+* Use a family of halves that varies smoothly with x, so that no feasibility switch occurs
+  inside a cell.
+* Or find a structural reduction of the dimension before any cell computation, as §5 already
+  suggested.
