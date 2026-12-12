@@ -265,6 +265,24 @@ All compile with `lake build` in /home/user/erdos910, with no `sorry`.
   of U lie in V⁺ (or V⁻), which gives the closure conditions.
 * Lemma 2 no longer assumes that S is a separating set (the proof never used it).
 
+### Done: 1.5 (a) and (d); Lemma 2 is fully proved
+* `DisjointStrips.lean`, 1.5 (d). Compare U and V in the chart of the coarser one, at the depth
+  of the finer one: distinct pieces have disjoint sets of heights (`J_eq_of_inter`), and in a
+  piece the heights of U and V correspond by the affine height map. If U is coarser, V itself
+  works; otherwise the strips are the piece sections of V. If Z is a strip of U all of whose
+  strips meet Y and p ∈ Z ∩ Vₘ is not in Y, a strip of Z with heights close to p's
+  (`exists_strip_near`) can meet Vₘ only in p's piece, at heights close to p's, hence not in Y.
+  Strips of V are unions of arcs of V over a closed set of heights (`strip_heights`).
+* `GNonempty.lean`, 1.5 (a). Each special point lies in the interior of the first, middle or
+  last link, hence in no other link (`eq_of_mem_interior_link`), so every block of links in the
+  right run of a chain is a section (`mkSection`). Given the separation I \ S ⊆ O₁ ∪ O₂ and
+  points p, q on the two sides, take a stage whose links are small. The returning lane of the
+  next stage runs back over the whole of that stage, so its right run has a link inside a link
+  through p and a link inside a link through q. The links strictly between them form a section
+  with one end near p and the other near q, which is in G(S) (`mem_G_of_ends`).
+* With these, Lemma 2 is fully proved, and Lemma 1 rests only on 1.5 (b)
+  (`composant_inter_section`).
+
 ### Still to do: the rest of §1–2 (build a `RudinContinuum` in the plane)
 1. (done above)
 2. The facts about strips and blocks in 1.5: (a) G(S) ≠ ∅; (b) composant ∩

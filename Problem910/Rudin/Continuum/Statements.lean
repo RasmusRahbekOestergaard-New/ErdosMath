@@ -35,10 +35,6 @@ disconnected `H ⊆ (0, 1)`. -/
 
 /-! ### §1.5 -/
 
-/-- **1.5 (a).** If `S` is a separating set, then `G(S)` is not empty. -/
-theorem G_nonempty {S : Set E} (hS : IsSeparator Q.I S) : (Q.G S).Nonempty := by
-  sorry
-
 /-- From the proof of **1.5 (b)**: every proper nondegenerate subcontinuum of `I` is an arc. -/
 theorem isArc_of_proper_subcontinuum {X : Set E} (hX : IsContinuum X) (hXI : X ⊆ Q.I)
     (hne : X ≠ Q.I) (hnt : X.Nontrivial) : IsArc X := by
@@ -55,18 +51,6 @@ theorem composant_inter_section {p : E} (hp : p ∈ Q.I) (U : Section Q) :
 /-- **1.5 (c), second part.** If `U ∈ G(S)` is a block of `V`, then `V ∈ G(S ∩ U)`. -/
 theorem mem_G_of_isBlock {S : Set E} (hS : IsSeparator Q.I S) {U V : Section Q}
     (hU : U ∈ Q.G S) (hUV : U.IsBlock V) : V ∈ Q.G (S ∩ U.carrier) := by
-  sorry
-
-/-- **1.5 (d).** For sections `U` and `V`, `V` has disjoint strips `V₁, …, Vₙ` covering
-`U ∩ V`, such that: if `Y` is a strip of `Vₘ`, `Z` is a strip of `U`, and every strip of `Z`
-meets `Y`, then `Z ∩ Vₘ = Z ∩ Y`. -/
-theorem exists_disjoint_strips (U V : Section Q) :
-    ∃ (n : ℕ) (W : Fin n → Section Q), (∀ m, (W m).IsStrip V) ∧
-      Pairwise (fun m m' => Disjoint (W m).carrier (W m').carrier) ∧
-      U.carrier ∩ V.carrier ⊆ ⋃ m, (W m).carrier ∧
-      ∀ m (Y Z : Section Q), Y.IsStrip (W m) → Z.IsStrip U →
-        (∀ Z' : Section Q, Z'.IsStrip Z → (Z'.carrier ∩ Y.carrier).Nonempty) →
-        Z.carrier ∩ (W m).carrier = Z.carrier ∩ Y.carrier := by
   sorry
 
 /-! Two disjoint separating sets (`exists_disjoint_separators`) are built in `Separation.lean`. -/
