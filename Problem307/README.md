@@ -76,3 +76,5 @@ Run them from inside `scripts/` (`modkill.py` and `structure59.py` load `check59
 - The unique completion of fixed cores.
 - Completions with a huge missing prime, sampled.
 - An incomplete nonexistence attempt.
+`earlier_runs/` has three earlier packages: exact bounded searches (every prime ≤ 359 for all sizes, and
+60 primes all ≤ 1000) and an incomplete nonexistence attempt. See `earlier_runs/README.md`.
