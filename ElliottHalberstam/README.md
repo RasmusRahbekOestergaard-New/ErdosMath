@@ -186,9 +186,17 @@ Bombieri–Vinogradov itself is not proved here. Two of its opening steps are:
   form (`sum_typeII_eq`), with coefficients c = Λ_{>V} ∗ ζ satisfying 0 ≤ c(k) ≤ log k and
   c(k) = 0 for k ≤ V. The estimate of this bilinear form is not done.
 
-Still missing for the theorem: grouping the characters mod q by their conductor, the estimates
-of the type II sums (bilinear large sieve with a dyadic
-decomposition), and the final assembly with Siegel–Walfisz for the small moduli.
+* [`ElliottHalberstam/Decoupling.lean`](ElliottHalberstam/Decoupling.lean): the bilinear large sieve
+  with the two variables coupled by a condition k ≤ K(d), which is what the condition dk ≤ x in
+  the type II sums needs (`bilinear_largeSieve_coupled`): for K(d) < P,
+  ∑_{q ≤ Q} q/φ(q) ∑_{χ primitive} |∑_{d < D} a_d χ(d) ∑_{k ≤ K(d)} b_k χ(k)|
+  ≤ (2 + log P) · √(4D + 5Q² + 4) · √(4P + 5Q² + 4) · ‖a‖₂ ‖b‖₂
+  (the constant is `decoupleConst P`, bounded by `decoupleConst_le`). The proof expands the
+  indicator of k ≤ K in additive characters mod P, so it is finite and uses no integrals.
+
+Still missing for the theorem: applying this to the type II sums with a dyadic decomposition,
+grouping the characters mod q by their conductor, and the final assembly with Siegel–Walfisz
+for the small moduli.
 
 ## The endpoint is elementary in the form usually written down
 

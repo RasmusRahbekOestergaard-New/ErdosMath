@@ -19,7 +19,7 @@ namespace ElliottHalberstam
 variable {q : ℕ} [NeZero q]
 
 /-- A sum over a complete set of residues `0, …, q − 1` is a sum over `ZMod q`. -/
-theorem sum_range_zmod (f : ZMod q → ℂ) :
+theorem sum_range_zmod {M : Type*} [AddCommMonoid M] (f : ZMod q → M) :
     ∑ n ∈ range q, f (n : ZMod q) = ∑ j : ZMod q, f j := by
   refine sum_nbij' (fun n ↦ (n : ZMod q)) ZMod.val (fun _ _ ↦ mem_univ _)
     (fun j _ ↦ mem_range.2 (ZMod.val_lt j)) (fun n hn ↦ ZMod.val_natCast_of_lt (mem_range.1 hn))
