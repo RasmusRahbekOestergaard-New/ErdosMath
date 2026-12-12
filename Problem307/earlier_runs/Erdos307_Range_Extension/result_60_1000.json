@@ -1,0 +1,20 @@
+{
+  "problem": "Erdos 307",
+  "support_size": 60,
+  "max_prime": 1000,
+  "available_primes": 168,
+  "possible_supports_before_pruning": 22917806996654828957624331814782621463915295520,
+  "self_check": "passed: exact enumeration vs independent Fraction/combinations; false-positive square case rejected",
+  "supports_with_reciprocal_sum_gt_2": 18249330,
+  "rejected_by_modular_square_test": 18247032,
+  "rejected_by_integer_square_test": 2298,
+  "passed_both_square_tests": 0,
+  "rejected_by_original_identity": 0,
+  "largest_prime_in_visited_qualifying_support": 997,
+  "solutions": [],
+  "nodes": 18746369,
+  "pruned_prefixes": 365346,
+  "complete_for_stated_size_and_prime_ceiling": false,
+  "elapsed_seconds": 30.001026,
+  "scope_note": "A complete result excludes only supports of the stated size with every prime <= max_prime. Larger primes and other sizes remain outside scope. This is exact Python computation, not a Lean proof. A timed-out result is partial and does not exclude its full stated scope."
+}

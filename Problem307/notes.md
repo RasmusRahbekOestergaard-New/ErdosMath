@@ -1,5 +1,16 @@
 # Erdős Problem 307: notes
 
+> **Prior work.** Much of what is below was found independently here, but is **not new**.
+> V. Bonfioli, *On the equation n″ = n and a problem of Erdős and Barbeau on products of prime-reciprocal
+> sums* ([github.com/ElVec1o/erdos307](https://github.com/ElVec1o/erdos307), Zenodo DOI 10.5281/zenodo.20684626,
+> v1.78.2, 12 Dec 2026) already has: the structure theorem; the remark that "Σ ≥ 2" gives only ≥ 59; a Lean
+> proof of |P ∪ Q| ≥ 60 (kernel `decide`, no `native_decide`); the coprime version ≥ 60; the bound r ≤ Σ'M' and
+> the square-root search of §7; the Jacobi kill of §7; and a computer-assisted proof that **level 60 is empty**
+> (|P ∪ Q| ≥ 61), formalised in Lean modulo one named statement (`StageAList`). It also identifies #307 with
+> Conjecture 4 of Ufnarovski–Åhlander (2003) on 2-cycles of the arithmetic derivative, and has partial
+> results at level 61. What this folder adds is an independent re-derivation, an independent Lean proof
+> of ≥ 60, and an independent partial replication of the level-60 computation (§7).
+
 Problem: are there finite sets of primes P, Q with (Σ_P 1/p)(Σ_Q 1/q) = 1?
 Weakened version (erdosproblems.com): the elements of P are pairwise coprime integers, likewise for Q.
 Examples are known only when 1 ∈ P ∪ Q, e.g. (1 + 1/5)(1/2 + 1/3) = 1, and every primary pseudoperfect
@@ -102,9 +113,74 @@ computations far out of reach).
 
 ## 6. Possible next steps
 
-* 60 elements: all 60 primes below some bound with Σ > 2 (no large prime). The square test applies to
-  the set alone, so this is the same kind of enumeration as for 59, just larger. Then 60 with one
-  large prime r, where the square test becomes r·(N' ± 2M') + M' = □ for the 59-prime base (N', M'),
-  i.e. two simultaneous square conditions on r.
-* Contribute `card_ge_60` to google-deepmind/formal-conjectures (Erdős 307), and post the "≥ 59 vs
-  ≥ 60" remark and §3 on the erdosproblems.com forum.
+* Level 61 (|P ∪ Q| = 61). Bonfioli has partial results; the methods of §7 extend, but the number of
+  bases grows sharply.
+* `card_ge_60` could go to google-deepmind/formal-conjectures (Erdős 307), but Bonfioli's Lean proof
+  of ≥ 60 (and of ≥ 61 modulo `StageAList`) comes first.
+
+## 7. Level 60: independent replication
+
+Bonfioli proves level 60 empty: no solution has exactly 60 primes. This section re-does that computation
+independently, with our own code and some different methods. Let S = R' ∪ {r} with r = max S,
+M' = ∏R', N' = num R', and Σ' = N'/M'.
+
+**Case 1: Σ' ≤ 2.** Then 1/r > 2 − Σ' bounds r, so this case is a finite list. `search/sixty.c` (mode 1)
+enumerates 17,008,260 bases R' (17,008,215 without a safety margin; `scripts/count.py`), giving
+535,697,739 pairs (R', r). Filters:
+
+* Stage 1: squares modulo 18 small moduli. 1,062 pairs survive.
+* Stage 2: Legendre symbols for primes 67–997. 0 pairs survive.
+
+`search/test_filter.py` checks the C filters against Python.
+
+**Case 2: R' is one of the 49,961 sets of 59 primes with Σ' > 2.** Write α = N' + 2M' and β = N' − 2M'.
+Then the square test reads
+
+    r·α + M' = □   and   r·β + M' = □.
+
+Three facts are used (Lean: `Erdos307/Sixty.lean`):
+
+* **Kill.** If a prime ℓ | α (or β) has (M' | ℓ) = −1, or more generally the Jacobi symbol (M' | d) = −1
+  for some divisor d, then no r works (`kill_prime`, `kill_jacobi`).
+* **Tail bound.** WLOG r ∈ Q. Then r·∏Q' = num P, so r ≤ num P ≤ N' (`tail_bound`).
+* **Root search.** If c ∈ {α, β} is fully factored, every r has r·c + M' = u² with u ≡ ±√M' (mod c).
+  So listing u = u₀ + kc for k < K covers every r < K²c − 1. Taking K²c − 1 ≥ N' closes the base.
+
+Pipeline, all 49,961 bases:
+
+| Step | Script | Killed | Fully factored → closed by root search | Still open |
+|---|---|---:|---:|---:|
+| Trial division to 10⁵ + Jacobi of cofactor | `scripts/kill_case2.py` | 40,712 | – | 9,249 |
+| ECM, 40-bit smoothness | `scripts/ecm_case2.py` | 5,667 | 1,378 | 2,204 |
+| ECM, 60-bit smoothness | `scripts/ecm_case2.py` | 918 | 235 | **1,051** |
+
+The root search (`scripts/roots_case2.py`) uses K up to 3,502 and finds 0 hits. That closes
+48,910 bases for every r. Bonfioli's pipeline, which has no ECM step, leaves 3,698 at this point.
+
+For the 1,051 open bases (`data/case2_ecm60_open.txt`) the range of r is split at B = 2.2·10¹²:
+
+* **r ≤ B: Legendre sieve** (`search/qsieve.c`). For odd p ∈ R', r·α + M' ≡ r·N' (mod p), so
+  (r | p) = (N' | p) for all 58 odd p ∈ R'. Also both values must be squares mod 64. A wheel modulo
+  64·3·5·…·23 lists the allowed residues (1,140,480 of 7.1·10⁹), and the other 50 primes are tested
+  one after another. The sieve does not need r to be prime. About 3.5·10⁸ candidates per base; ~7 s.
+  Checked against a numpy reference (identical lists when only 3 extra primes are used).
+  Independently, `search/sixty.c` (mode 4) checks every prime r ≤ 10¹⁰ on these bases, with different
+  filters: 4.78·10¹¹ pairs, 0 survivors. Mode 2 checks every prime r ≤ 10⁷ on all 49,961 bases:
+  3.3·10¹⁰ pairs, 0 survivors.
+* **r > B: Stage A** (`scripts/window_prep.py`, `search/mitm2.c`). With r ∈ Q and A = Σ_P 1/p,
+  A(Σ' − A) = 1 − ρ where ρ = ∏Q'²/M' = A/r < Σ'/B. So A lies in a window of width about
+  ρ/√(Σ'² − 4) next to the root of X(Σ' − X) = 1, or in its mirror image Σ' − window. A Schroeppel–Shamir
+  meet-in-the-middle over 4 quarters of R' lists every P ⊆ R' with A in the window. Then the exact
+  identity num P·num Q' = ∏Q'(∏P − ∏Q') is tested modulo two primes near 2⁶¹, for P and for R' \ P.
+  Windows are widened by 10⁻¹³; a double-precision sum of 59 terms is off by less than 1.3·10⁻¹⁴.
+  A median base has about 2·10⁷ subsets in the window; ~1 min per base.
+  * Validation: the search finds the planted solution in the Cambie example with 1. On n = 24 random
+    primes it gives exactly the subset counts of a brute force.
+  * The chunked `mitm2.c` agrees with the heap-based `mitm.c`, except for subsets whose exact sum lies
+    within 2.6·10⁻¹⁶ of a window edge. That is double rounding, far inside the 10⁻¹³ margin.
+
+Status: the sieve to 2.2·10¹² and Stage A for the 1,051 open bases are running; results will be added here.
+
+Compared with Bonfioli: the same reduction, but independent code, an ECM step (1,051 open bases instead of
+3,698), a Legendre wheel sieve instead of a q-sieve, and a 4-way meet in the middle at ρ ≤ Σ'/2.2·10¹²
+instead of ρ ≤ 2⁻⁴⁰. Our pipeline is not formalised in Lean, apart from the three lemmas above.
