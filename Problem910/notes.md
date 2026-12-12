@@ -233,6 +233,38 @@ All compile with `lake build` in /home/user/erdos910, with no `sorry`.
   over a run of stage s, every later stage is a union of affine copies of runs, with full height
   pieces. A "chart" lemma making that precise should give them.
 
+### Done: the chart lemma, and the two facts used in Lemmas 1–2
+* `Chart.lean` (generic, any starting stage). `comp s d` is the composite of the step maps
+  from stage s + d down to stage s, so φ_{s+d} = φ_s ∘ comp s d, and comp maps I (in stage
+  s + d coordinates) onto I (in stage s coordinates). For [a, b] inside a run of stage s,
+  `pieces s a b d` is an explicit list: each piece is a block [c, e] of whole links of stage
+  s + d inside a run, on which comp is (x, y) ↦ (α ± x/P, β ± y/P) with P ≥ 6ᵈ
+  (`isPiece_of_mem`), and every point of stage s + d over [a, b] lies in a piece
+  (`exists_piece`). A piece over the right run has two children (the two lanes of the next step),
+  one over the left run has one child, which lies over the right run; the two lanes have disjoint
+  sets of heights. Hence below every piece there is one whose heights miss any given finite set
+  (`exists_avoid`).
+* `Strips.lean` (plane). Each piece of the chart of a section U gives a section of stage
+  U.k + d (`pieceSection`), which is a strip of U and equals (i, j + 1) × (H ∩ J) in U's
+  coordinates. S1 (`subset_of_isStrip`): a connected subset of X meeting a strip X' lies in X'
+  (X' is open in I and its frontier lies in the ends of X, which miss X). A connected subset of
+  a section lies in one horizontal arc (`subset_arc`), since H is totally disconnected. An arc
+  of W meets U in finitely many horizontal arcs of U (`exists_finite_heights`, by the chart lemma
+  for whichever of U, W is coarser).
+* `exists_strip_forall_meets`: take a piece section around a common point with heights so
+  small that every horizontal arc passes near that point, hence through W; by S1 every strip
+  contains a whole arc. `exists_strip_disjoint_component`: take a piece section avoiding the
+  finitely many heights at which the component meets U. Both fully proved; Lemma 1 and Lemma 2
+  now rest only on 1.5 (a)–(d).
+* `StripG.lean`: 1.5 (c), first part (`strip_mem_G`), fully proved and without the hypothesis
+  that S separates I. By S1 a strip V of U is a union of whole arcs of U, and each arc has one
+  endpoint in each end of V (`strip_arc`). The arcs whose left endpoint is in the left end of V
+  form V⁺, the others V⁻; both are open in I (their sets of heights are closed and complementary
+  in the heights of V, which are open in the heights of U). A splitting U \ S = A ∪ B gives the
+  splitting (A ∩ V⁺ ∪ B ∩ V⁻) ∪ (B ∩ V⁺ ∪ A ∩ V⁻) of V \ S; near an end point of V, the points
+  of U lie in V⁺ (or V⁻), which gives the closure conditions.
+* Lemma 2 no longer assumes that S is a separating set (the proof never used it).
+
 ### Still to do: the rest of §1–2 (build a `RudinContinuum` in the plane)
 1. (done above)
 2. The facts about strips and blocks in 1.5: (a) G(S) ≠ ∅; (b) composant ∩

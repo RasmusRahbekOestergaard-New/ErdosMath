@@ -1,4 +1,5 @@
 import Rudin.Continuum.Statements
+import Rudin.Continuum.StripG
 
 /-!
 # Lemmas 1 and 2 of Rudin's paper
@@ -37,7 +38,7 @@ theorem lemma1 {S : Set E} (hS : IsSeparator Q.I S) {𝒦 : Set (Set E)} (h𝒦 
   have hcomp : ∀ x ∈ W.carrier, Q.ShrinksAway S (connectedComponentIn W.carrier x) := by
     intro x hx U hU
     obtain ⟨V, hVU, hVd⟩ := exists_strip_disjoint_component U W hx
-    refine ⟨V, strip_mem_G hS hU hVU, hVU.1, ?_⟩
+    refine ⟨V, strip_mem_G hU hVU, hVU.1, ?_⟩
     rw [inter_assoc, hVd.inter_eq, inter_empty]
   -- a composant meets `W` in countably many such components
   have hC : ∀ K : Set E, ∃ 𝒞 : Set (Set E), 𝒞.Countable ∧ (∀ J ∈ 𝒞, Q.ShrinksAway S J) ∧
@@ -107,8 +108,8 @@ theorem lemma1 {S : Set E} (hS : IsSeparator Q.I S) {𝒦 : Set (Set E)} (h𝒦 
 
 /-- **Lemma 2.** Let `S` be a separating set and `K` a subset of a section `V` such that every
 strip of `V` has a strip `Y` with `Y ∩ K ∩ S = ∅`. Then every `U ∈ G(S)` contains some
-`W ∈ G(S)` with `S ∩ W ∩ K = ∅`. -/
-theorem lemma2 {S K : Set E} (hS : IsSeparator Q.I S) {V : Section Q} (hKV : K ⊆ V.carrier)
+`W ∈ G(S)` with `S ∩ W ∩ K = ∅`. (The proof does not use that `S` separates `I`.) -/
+theorem lemma2 {S K : Set E} {V : Section Q} (hKV : K ⊆ V.carrier)
     (hstrip : ∀ X : Section Q, X.IsStrip V →
       ∃ Y : Section Q, Y.IsStrip X ∧ Y.carrier ∩ K ∩ S = ∅) :
     Q.ShrinksAway S K := by
@@ -131,7 +132,7 @@ theorem lemma2 {S K : Set E} (hS : IsSeparator Q.I S) {V : Section Q} (hKV : K �
           obtain ⟨Z, hZW, hZ⟩ := exists_strip_forall_meets W Y (by
             obtain ⟨p, hp⟩ := hX Y hYX
             exact ⟨p, hp.2, hp.1⟩)
-          refine ⟨Z, strip_mem_G hS hWG hZW, hZW, ?_⟩
+          refine ⟨Z, strip_mem_G hWG hZW, hZW, ?_⟩
           rw [hP m₀ Y Z (hYX.trans hXV) (hZW.trans hWU) hZ]
           exact subset_empty_iff.1 fun x hx => hY.subset ⟨⟨hx.1.1.2, hx.1.2⟩, hx.2⟩
         · refine ⟨W, hWG, IsStrip.refl W, ?_⟩

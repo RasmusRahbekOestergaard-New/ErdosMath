@@ -15,6 +15,9 @@ import Rudin.Continuum.Indec
 import Rudin.Continuum.Separation
 import Rudin.Continuum.Product
 import Rudin.Continuum.Sections
+import Rudin.Continuum.Chart
+import Rudin.Continuum.Strips
+import Rudin.Continuum.StripG
 import Rudin.Continuum.Lemma4
 import Rudin.Continuum.Prep
 import Rudin.Continuum.Assembly

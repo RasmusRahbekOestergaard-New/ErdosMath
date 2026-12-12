@@ -33,12 +33,15 @@ This folder formalises Rudin's theorem in Lean 4 + Mathlib. The target is
 | `Rudin/Continuum/Separation.lean` | vertical cuts through Γ₀ are separating sets; two disjoint ones exist | done |
 | `Rudin/Continuum/Product.lean` | §1.4: in coordinates, a section of I is (interval) × H and its ends are {i} × H and {j+1} × H, with H ⊆ (0, 1) compact, nonempty, totally disconnected | done |
 | `Rudin/Continuum/Sections.lean` | strips; closure U \ U = ends; every U ∈ G(S) meets S | done |
+| `Rudin/Continuum/Chart.lean` | the chart lemma: over a run of stage s, stage s + d is a finite union of affine pieces (whole links × [0, 1]) of height ≤ 6⁻ᵈ | done |
+| `Rudin/Continuum/Strips.lean` | piece sections are strips; a connected set meeting a strip stays in it; components of sections lie in horizontal arcs; the two facts used in Lemmas 1–2 | done |
+| `Rudin/Continuum/StripG.lean` | 1.5 (c), first part: strips of members of G(S) are in G(S) | done |
 | `Rudin/Continuum/Lemma4.lean` | Lemma 4 | done |
-| `Rudin/Continuum/Statements.lean` | the remaining facts of §1–2 (1.5, two facts used in Lemmas 1–2, Lemma 3, Case 2(ii)) | stated, proofs `sorry` |
+| `Rudin/Continuum/Statements.lean` | the remaining facts of §1–2 (1.5, Lemma 3, Case 2(ii)) | stated, proofs `sorry` |
 | `Rudin/Continuum/Prep.lean` | Lemmas 1 and 2, proved from the statements above | done |
 | `Rudin/Continuum/Assembly.lean` | Rudin's continuum is a `RudinContinuum`; the final theorem `rudin_CH` | done |
 
-`Erdos910.Rudin.rudin_CH` is the target statement. It is fully proved except for the 10
+`Erdos910.Rudin.rudin_CH` is the target statement. It is fully proved except for the 7
 statements in `Rudin/Continuum/Statements.lean`, which are the remaining work. The reduction
 `Erdos910.Rudin.rudin_CH_of_rudinContinuum` and the existence of the chains
 `Erdos910.Rudin.exists_rudinSeq`, 1.3 (`RudinSeq.isIndecomposable_I`),

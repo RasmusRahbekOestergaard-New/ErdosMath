@@ -52,11 +52,6 @@ theorem composant_inter_section {p : E} (hp : p ∈ Q.I) (U : Section Q) :
       composant Q.I p ∩ U.carrier = ⋃₀ 𝒞 := by
   sorry
 
-/-- **1.5 (c), first part.** Strips of a member of `G(S)` belong to `G(S)`. -/
-theorem strip_mem_G {S : Set E} (hS : IsSeparator Q.I S) {U V : Section Q} (hU : U ∈ Q.G S)
-    (hV : V.IsStrip U) : V ∈ Q.G S := by
-  sorry
-
 /-- **1.5 (c), second part.** If `U ∈ G(S)` is a block of `V`, then `V ∈ G(S ∩ U)`. -/
 theorem mem_G_of_isBlock {S : Set E} (hS : IsSeparator Q.I S) {U V : Section Q}
     (hU : U ∈ Q.G S) (hUV : U.IsBlock V) : V ∈ Q.G (S ∩ U.carrier) := by
@@ -72,21 +67,6 @@ theorem exists_disjoint_strips (U V : Section Q) :
       ∀ m (Y Z : Section Q), Y.IsStrip (W m) → Z.IsStrip U →
         (∀ Z' : Section Q, Z'.IsStrip Z → (Z'.carrier ∩ Y.carrier).Nonempty) →
         Z.carrier ∩ (W m).carrier = Z.carrier ∩ Y.carrier := by
-  sorry
-
-/-- Used in **Lemma 1** (Rudin: "each arc-segment clearly satisfies (2)"): every section `U` has
-a strip that misses a given component of another section `W`. (In coordinates, the component
-meets `U` in finitely many horizontal segments, and the heights of `U` form a perfect set.) -/
-theorem exists_strip_disjoint_component (U W : Section Q) {x : E} (hx : x ∈ W.carrier) :
-    ∃ V : Section Q, V.IsStrip U ∧ Disjoint V.carrier (connectedComponentIn W.carrier x) := by
-  sorry
-
-/-- Used in **Lemma 2** (Rudin: "there is a strip `Z` of `Wᵢ`, every strip of which intersects
-`Y`"): if two sections meet, the first has a strip all of whose strips meet the second. (Take a
-strip with a small enough set of heights around a common point.) -/
-theorem exists_strip_forall_meets (V W : Section Q) (h : (V.carrier ∩ W.carrier).Nonempty) :
-    ∃ X : Section Q, X.IsStrip V ∧
-      ∀ X' : Section Q, X'.IsStrip X → (X'.carrier ∩ W.carrier).Nonempty := by
   sorry
 
 /-! Two disjoint separating sets (`exists_disjoint_separators`) are built in `Separation.lean`. -/
