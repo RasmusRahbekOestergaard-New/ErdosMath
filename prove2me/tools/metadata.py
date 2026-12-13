@@ -16,7 +16,7 @@ plan = json.load(open(os.path.join(OUT, 'plan.json')))
 ov = json.load(open(cfg['overrides'])) if cfg.get('overrides') else {}
 inv = {v: k for k, v in cfg.get('renames', {}).items()}
 
-UNI = [('≤', r'\le '), ('≥', r'\ge '), ('≠', r'\ne '), ('≪', r'\ll '), ('∑*', r'\sideset{}{^*}\sum '),
+UNI = [('≤', r'\le '), ('≥', r'\ge '), ('≠', r'\ne '), ('≪', r'\ll '), ('∑*', r'\mathop{{\sum}^{*}}\limits '),
        ('∑', r'\sum '), ('∏', r'\prod '), ('∫', r'\int '), ('√', r'\sqrt '), ('‖', r'\|'), ('∣', r'\mid '),
        ('∈', r'\in '), ('→', r'\to '), ('↦', r'\mapsto '), ('⋆', r'\star '), ('·', r'\cdot '),
        ('×', r'\times '), ('…', r'\ldots '), ('−', '-'), ('⌊', r'\lfloor '), ('⌋', r'\rfloor '),
