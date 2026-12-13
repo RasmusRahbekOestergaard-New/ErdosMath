@@ -18,7 +18,7 @@ between primes of at most 12 (Polymath 8b).
 |---|---|
 | `EHLevel θ` | EH(θ), the bound above at a fixed level θ, with π(x; q, a) |
 | `ElliottHalberstamConjecture` | EH(θ) for every θ < 1 (open, stated as a `Prop`) |
-| `BombieriVinogradovStatement` | EH(θ) for every θ < 1/2 (**proved assuming the Siegel–Walfisz theorem**, see below) |
+| `BombieriVinogradovStatement` | EH(θ) for every θ < 1/2 (**proved**: `bombieriVinogradov`, see below) |
 | `FriedlanderGranvilleStatement` | Failure with the sum over all q ≤ x (**proved**, see below) |
 | `FriedlanderGranvilleStrongStatement` | Failure already with the sum over q ≤ x/(log x)^B, for every B: the real Friedlander–Granville theorem (stated, not proved) |
 | `EHLevelPsi θ`, `ElliottHalberstamConjecturePsi`, `BombieriVinogradovStatementPsi` | The same with ψ(x; q, a) = ∑_{n ≤ x, n ≡ a} Λ(n) and ψ(x)/φ(q), the form used by GPY, Maynard and Polymath |
@@ -155,10 +155,10 @@ form used for the type II sums in Bombieri–Vinogradov (`bilinear_largeSieve_ch
 ≤ √(4K + 5Q² + 4) · √(4N + 5Q² + 4) · ‖a‖₂ ‖b‖₂.
 
 [`ElliottHalberstam/SiegelWalfisz.lean`](ElliottHalberstam/SiegelWalfisz.lean) records the
-Siegel–Walfisz theorem as a statement (`SiegelWalfiszStatement`). It is not proved; it is the
-hypothesis of the conditional Bombieri–Vinogradov theorem below.
+Siegel–Walfisz theorem as a statement (`SiegelWalfiszStatement`). It is the hypothesis of the
+Bombieri–Vinogradov theorem below, and it is proved in the section after that (`siegelWalfisz`).
 
-## Bombieri–Vinogradov, assuming Siegel–Walfisz
+## Bombieri–Vinogradov from Siegel–Walfisz
 
 [`ElliottHalberstam/BombieriVinogradov.lean`](ElliottHalberstam/BombieriVinogradov.lean) proves
 
@@ -171,11 +171,17 @@ hypothesis of the conditional Bombieri–Vinogradov theorem below.
 'ElliottHalberstam.bombieriVinogradov_of_siegelWalfisz' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-This is a conditional theorem. The hypothesis `SiegelWalfiszStatement` is a true theorem of
-analytic number theory, but it is not in Mathlib and is not proved here (it needs the zero-free
-region for Dirichlet L-functions and Siegel's theorem on exceptional zeros). Everything else in
-the proof is formalised, with no `sorry` and no extra axioms. It is still far from the
-Elliott–Halberstam conjecture, which asks for the same bound for every θ < 1.
+The hypothesis `SiegelWalfiszStatement` is proved in the next section, so the theorem is
+unconditional:
+
+> `bombieriVinogradov : BombieriVinogradovStatement`, `bombieriVinogradovPsi : BombieriVinogradovStatementPsi`.
+
+```
+'ElliottHalberstam.bombieriVinogradov' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+There is no `sorry` and there are no extra axioms. It is still far from the Elliott–Halberstam
+conjecture, which asks for the same bound for every θ < 1.
 
 The unconditional core is the explicit inequality `sum_EPsi_le_master`
 ([`ElliottHalberstam/Master.lean`](ElliottHalberstam/Master.lean)): for all real x, N = ⌊x⌋ and
@@ -245,10 +251,16 @@ Siegel–Walfisz for the moduli d ≤ Q₁. The steps of the proof:
 * [`ElliottHalberstam/Asymptotics.lean`](ElliottHalberstam/Asymptotics.lean): the elementary
   estimates for the final step, including L^k x^β ≤ C x/L^A for β < 1 (`absorb`).
 
-## Towards a proof of Siegel–Walfisz
+## The proof of Siegel–Walfisz
 
-The aim is to remove the hypothesis `SiegelWalfiszStatement`. The plan has five stages. The first
-three are done; the third and everything after it assume Siegel's theorem, which is stage 5.
+`siegelWalfisz : SiegelWalfiszStatement` is proved in five stages. Stages 3 and 4 are stated
+assuming Siegel's theorem (`SiegelStatement`), and stage 5 proves Siegel's theorem (`siegel`).
+The constants are not effective, as always with Siegel's theorem.
+
+```
+'ElliottHalberstam.siegel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.siegelWalfisz' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
 
 1. **Reduction to character sums (done).**
    [`ElliottHalberstam/SiegelWalfiszReduction.lean`](ElliottHalberstam/SiegelWalfiszReduction.lean)
@@ -280,17 +292,69 @@ three are done; the third and everything after it assume Siegel's theorem, which
      (`exists_le_norm_LSeries_of_sq_eq_one`, unconditional).
 
    Near the real axis a real character needs a lower bound for L(1, χ). `SiegelStatement` records
-   Siegel's theorem, L(1, χ) ≥ c(ε) q^{−ε} for real non-principal χ. It is **not** proved. With
+   Siegel's theorem, L(1, χ) ≥ c(ε) q^{−ε} for real non-principal χ (proved in stage 5). With
    |L(s, χ) − L(1, χ)| ≤ C |s − 1| (1 + log q)² (`exists_norm_LFunction_one_sub_le`) it gives,
    for every non-principal χ and σ − 1 ≤ c q^{−ε},
    |L(s, χ)| ≥ c (σ − 1)^{3/4} q^{−ε}/(1 + log(q|s|)) (`exists_le_norm_LSeries_of_siegel`).
-4. **From L-function bounds to ψ(x, χ)** (not done). The sum ∑ Λ(n) χ(n) (log n)^k (1 − n/x) is
-   an absolutely convergent integral of a Dirichlet series against x^s/(s(s+1)) on the line
-   Re s = 1 + 1/log x. That Dirichlet series is a polynomial in the quantities bounded in stages
-   2 and 3, and it is smaller than the trivial bound by a power of log x that grows with k. So
-   no zero-free region to the left of Re s = 1 is needed.
-5. **Siegel's theorem**: L(1, χ) ≥ c(ε) q^{−ε} for real χ (not done). This is the hardest stage
-   and it may not be reachable.
+4. **From L-function bounds to ψ(x, χ) (done, assuming Siegel's theorem).** Four files.
+   * [`ElliottHalberstam/LogDerivBounds.lean`](ElliottHalberstam/LogDerivBounds.lean): the series
+     D_k(s) = ∑ χ(n) Λ(n) (log n)^k n^{-s} and W_j(s) = ∑ χ(n) (log n)^j n^{-s} satisfy the
+     Leibniz identities W_{m+1} = ∑_{i+j=m} (m choose i) D_i W_j
+     (`LSeries_logMul_iterate_leibniz`), which determine the D_k recursively, so by
+     stages 2 and 3, for σ − 1 ≤ c q^{−ε},
+     |D_k(s)| ≤ M ((1 + log(q (k + 1 + |s|)))³ (σ − 1)^{−3/4} q^ε)^{k+1}
+     (`exists_norm_LSeries_vonMangoldt_le_of_siegel`).
+   * [`ElliottHalberstam/PerronKernel.lean`](ElliottHalberstam/PerronKernel.lean): a Perron-type
+     formula with the kernel 1/(s(s+1)), proved by Fourier inversion. For c ≥ 1 the integral of
+     u^{c+it}/((c+it)(c+1+it)) dt/2π is 1 − 1/u for u ≥ 1 and 0 for u ≤ 1
+     (`integral_cpow_mul_perronKernel`). Hence a bound for an absolutely convergent Dirichlet
+     series on the line Re s = c bounds ∑_{n ≤ y} a(n)(1 − n/y)
+     (`norm_sum_smooth_le_of_LSeries_bound`).
+   * [`ElliottHalberstam/SmoothedSums.lean`](ElliottHalberstam/SmoothedSums.lean) and
+     [`ElliottHalberstam/UnsmoothedSums.lean`](ElliottHalberstam/UnsmoothedSums.lean): on the line
+     Re s = 1 + 1/log y this gives, for q ≤ (log y)^A,
+     |∑_{n ≤ y} χ(n) Λ(n) (log n)^k (1 − n/y)| ≤ C y (log y)^{7(k+1)/8}
+     (`exists_norm_sum_vmLog_smooth_le`), and after removing the weight 1 − n/y by differencing,
+     |∑_{n ≤ y} χ(n) Λ(n) (log n)^k| ≤ C y (log y)^{15(k+1)/16} (`exists_norm_sum_vmLog_le`).
+     The trivial bound is y (log y)^{k+1}, so the saving is (log y)^{(k+1)/16}, as large as wanted.
+   * [`ElliottHalberstam/SiegelWalfiszChar.lean`](ElliottHalberstam/SiegelWalfiszChar.lean): take
+     k about 16A and remove (log n)^k by partial summation on √x < n ≤ x. This proves
+     `siegelWalfiszChar_of_siegel : SiegelStatement → SiegelWalfiszCharStatement`, and with
+     stage 1 and Bombieri–Vinogradov above,
+     `siegelWalfisz_of_siegel : SiegelStatement → SiegelWalfiszStatement`,
+     `bombieriVinogradov_of_siegel : SiegelStatement → BombieriVinogradovStatementPsi`,
+     `bombieriVinogradovPi_of_siegel : SiegelStatement → BombieriVinogradovStatement`.
+
+   No zero-free region to the left of Re s = 1 and no analytic continuation of L'/L is used.
+   The only other input to Bombieri–Vinogradov is `SiegelStatement`.
+5. **Siegel's theorem (done).** `siegel : SiegelStatement`: for every ε > 0 there is c > 0 with
+   L(1, χ) ≥ c q^{−ε} for every real non-principal χ mod q. The proof is Estermann's.
+   * [`ElliottHalberstam/EstermannCore.lean`](ElliottHalberstam/EstermannCore.lean): let
+     F(s) = ∑ a(n) n^{-s} with a(n) ≥ 0, a(1) ≥ 1, and F(s) = H(s) + λ/(s − 1) with H entire
+     and λ ≥ 0. Then H(s) = ∑ₙ (bₙ − λ)(2 − s)ⁿ with bₙ ≥ 0, b₀ ≥ 1, and Cauchy's estimate
+     gives |bₙ − λ| ≤ B (2/3)ⁿ if |H| ≤ B on |s − 2| = 3/2. So if F(β) ≤ 0 for a real
+     β ∈ [7/8, 1) then 1/2 ≤ λ (1/(1 − β) + M (2 − β)^M) once 4B(3/4)^M ≤ 1/2
+     (`half_le_residue_mul`).
+   * [`ElliottHalberstam/LFunctionStrip.lean`](ElliottHalberstam/LFunctionStrip.lean): for a
+     q-periodic Φ of mean zero, L(s, Φ) = ∑ₙ S(n)(n^{-s} − (n+1)^{-s}) for Re s > 0, where S is
+     the summatory function (`LFunction_eq_stripSeries`, by partial summation and the identity
+     theorem). Hence |L(s, χ)| ≤ K q |s| for Re s ≥ 1/2
+     (`exists_norm_LFunction_char_le_of_half_le_re`).
+   * [`ElliottHalberstam/SiegelCoefficients.lean`](ElliottHalberstam/SiegelCoefficients.lean):
+     for real χ₁, χ₂ the series ζ(s) L(s, χ₁) L(s, χ₂) L(s, χ₁χ₂) has non-negative coefficients
+     (`fourCoeff_nonneg`).
+   * [`ElliottHalberstam/SiegelApplication.lean`](ElliottHalberstam/SiegelApplication.lean): for
+     P entire with ζ(s)P(s) = ∑ a(n) n^{-s}, a ≥ 0, a(1) = 1, |P| ≤ B₀ on the circle and
+     Re(ζ(β)P(β)) ≤ 0: 1 − β ≤ C B₀^{8(1 − β)} P(1) (`exists_residue_lower_bound`).
+   * [`ElliottHalberstam/SiegelRealZeros.lean`](ElliottHalberstam/SiegelRealZeros.lean): for a
+     real χ ≠ 1, L(σ, χ) is real for real σ > 0, L(1, χ) > 0, and a negative value L(β, χ) < 0
+     forces a zero in (β, 1) (`exists_zero_of_re_neg`). Also Re ζ(β) < 0 for β < 1 close to 1.
+   * [`ElliottHalberstam/SiegelTheorem.lean`](ElliottHalberstam/SiegelTheorem.lean): fix β close
+     to 1 with ζ(β) < 0. If ζ(β)L(β, χ) ≤ 0 for every real χ, apply the inequality to ζ(s)L(s, χ).
+     Otherwise some χ₁ has a real zero β₁ ∈ (β, 1), and for any other χ the inequality for the
+     four-fold product at β₁ gives the bound (if χ₁χ is principal, χ also vanishes at β₁ and the
+     product ζ(s)L(s, χ) is used instead). The same file states the unconditional theorems
+     `siegelWalfisz`, `bombieriVinogradovPsi` and `bombieriVinogradov`.
 
 ## The endpoint is elementary in the form usually written down
 
@@ -312,7 +376,7 @@ irregularities of primes in progressions (Maier's method). That is recorded as
 We have no proof of the conjecture and no idea that goes beyond the literature. Where the known
 methods stop:
 
-* **θ < 1/2 (Bombieri–Vinogradov).** The proof (formalised above, assuming Siegel–Walfisz) uses the large sieve inequality, a combinatorial
+* **θ < 1/2 (Bombieri–Vinogradov).** The proof (formalised above) uses the large sieve inequality, a combinatorial
   identity for Λ (Vaughan), and the Siegel–Walfisz theorem for small moduli. The large sieve
   bounds ∑_{q ≤ Q} ∑_χ |∑_{n ≤ N} a_n χ(n)|² by (N + Q²)∑|a_n|², and the Q² term is what
   caps the method at Q = x^{1/2}. Reaching θ = 1/2 this way is as strong as the generalised
@@ -325,9 +389,9 @@ methods stop:
 * **θ near 1.** Nothing is known. Friedlander–Granville shows the statement cannot be pushed to
   q ≤ x/(log x)^B, so any proof has to use the x^θ cutoff.
 
-Bombieri–Vinogradov is now formalised here assuming Siegel–Walfisz (see above). Making it
-unconditional needs a formal proof of the Siegel–Walfisz theorem, which is a large project in
-the analytic theory of Dirichlet L-functions (stages 1 to 3 of 5 are done, see above). Neither step proves the conjecture.
+Bombieri–Vinogradov is now formalised here unconditionally (`bombieriVinogradov`), including the
+Siegel–Walfisz theorem and Siegel's theorem. This is EH(θ) for θ < 1/2 and does not prove the
+conjecture.
 
 ## Prior art
 
