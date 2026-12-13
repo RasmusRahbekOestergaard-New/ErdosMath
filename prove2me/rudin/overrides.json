@@ -1,0 +1,10 @@
+{
+ "theorems": {
+  "Erdos910.Rudin.rudin_CH": {
+   "title": "Rudin's theorem: under CH there is a connected plane set M such that M \\ N is countable for every nondegenerate connected N ⊆ M",
+   "statement": "Assume the continuum hypothesis $\\aleph_1 = \\mathfrak{c}$. Then there is a set $M \\subseteq \\mathbb{R}^2$ such that\n\n* $M$ is connected and has at least two points, and\n* for every connected subset $N \\subseteq M$ with at least two points, the set $M \\setminus N$ is countable.\n\nThe statement is universe-polymorphic in the cardinals used for CH, exactly as `erdos_910.variants.rudin_CH` in google-deepmind/formal-conjectures (`FormalConjectures/ErdosProblems/910.lean`). CH is a hypothesis, not an axiom.\n\n_Role:_ M. E. Rudin, *A connected subset of the plane*, Fund. Math. 46 (1958), 15–24. Erdős reported that this answers both questions of Erdős Problem 910 in the negative under CH.",
+   "explanation": "Rudin's construction. §1–2: an explicit sequence of chains of 2-cells in $\\mathbb{R}^2$ whose intersection $I$ is an indecomposable continuum, with the structure of its sections and the families $G(S)$ (Lemmas 1–4, Case 2(ii)); these give a `RudinContinuum`. §3–4: a transfinite induction over $\\omega_1$ using CH builds $M$ inside $I$, meeting every separating set appropriately, and one shows $M$ has the required property (`rudin_CH_of_rudinContinuum`)."
+  }
+ },
+ "definitions": {}
+}

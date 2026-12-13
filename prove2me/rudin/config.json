@@ -1,0 +1,22 @@
+{
+ "project_dir": "../../Problem910",
+ "prefix": "Rudin",
+ "graph": "graph.jsonl",
+ "roots": [
+  "Erdos910.Rudin.rudin_CH"
+ ],
+ "out_dir": "staged",
+ "def_prefix": "Rudin",
+ "renames": {},
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "source_sha": "2653db2e9421baf04ce87840cfd879d31b2b5924",
+ "source_rel": "Problem910",
+ "tag": "erdos-910-rudin",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "auto_ascii": true,
+ "project_title": "Rudin's theorem (Erdős Problem 910)"
+}

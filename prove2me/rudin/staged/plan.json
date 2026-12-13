@@ -1,0 +1,4820 @@
+{
+ "definitions": [
+  {
+   "definition_name": "Rudin_Separators",
+   "module": "Rudin.Separators",
+   "declarations": [
+    "Erdos910.Rudin.IsSeparator"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    21
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continua",
+   "module": "Rudin.Continua",
+   "declarations": [
+    "Erdos910.Rudin.IsContinuum",
+    "Erdos910.Rudin.IsIndecomposable",
+    "Erdos910.Rudin.composant"
+   ],
+   "imports_definitions": [
+    "Rudin_Separators"
+   ],
+   "lines": [
+    23,
+    30,
+    26
+   ]
+  },
+  {
+   "definition_name": "Rudin_Composants",
+   "module": "Rudin.Composants",
+   "declarations": [
+    "Erdos910.Rudin.piece"
+   ],
+   "imports_definitions": [
+    "Rudin_Continua"
+   ],
+   "lines": [
+    22
+   ]
+  },
+  {
+   "definition_name": "Rudin_Interface",
+   "module": "Rudin.Interface",
+   "declarations": [
+    "Erdos910.Rudin.RudinContinuum",
+    "Erdos910.Rudin.RudinContinuum.Handled",
+    "Erdos910.Rudin.RudinContinuum.Inv",
+    "Erdos910.Rudin.RudinContinuum.Mono",
+    "Erdos910.Rudin.RudinContinuum.Mono.trans",
+    "Erdos910.Rudin.RudinContinuum.St",
+    "Erdos910.Rudin.RudinContinuum.Tgt",
+    "Erdos910.Rudin.RudinContinuum.frakB",
+    "Erdos910.Rudin.RudinContinuum.init",
+    "Erdos910.Rudin.Shrinks"
+   ],
+   "imports_definitions": [
+    "Rudin_Composants"
+   ],
+   "lines": [
+    26,
+    128,
+    101,
+    114,
+    122,
+    95,
+    125,
+    136,
+    91,
+    22
+   ]
+  },
+  {
+   "definition_name": "Rudin_Construction",
+   "module": "Rudin.Construction",
+   "declarations": [
+    "Erdos910.Rudin.RudinContinuum.M",
+    "Erdos910.Rudin.RudinContinuum.stage",
+    "Erdos910.Rudin.RudinContinuum.step"
+   ],
+   "imports_definitions": [
+    "Rudin_Interface"
+   ],
+   "lines": [
+    205,
+    115,
+    104
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_Defs",
+   "module": "Rudin.Continuum.Defs",
+   "declarations": [
+    "Erdos910.Rudin.Chain",
+    "Erdos910.Rudin.Chain.IsType",
+    "Erdos910.Rudin.Chain.star",
+    "Erdos910.Rudin.CycType",
+    "Erdos910.Rudin.IsArc",
+    "Erdos910.Rudin.IsTwoCell",
+    "Erdos910.Rudin.RudinSeq",
+    "Erdos910.Rudin.RudinSeq.G",
+    "Erdos910.Rudin.RudinSeq.I",
+    "Erdos910.Rudin.RudinSeq.Lemma4Prop",
+    "Erdos910.Rudin.RudinSeq.Section",
+    "Erdos910.Rudin.RudinSeq.Section.IsBlock",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip",
+    "Erdos910.Rudin.RudinSeq.Section.carrier",
+    "Erdos910.Rudin.RudinSeq.Section.end0",
+    "Erdos910.Rudin.RudinSeq.Section.end1",
+    "Erdos910.Rudin.RudinSeq.Section.ends",
+    "Erdos910.Rudin.RudinSeq.Section.links",
+    "Erdos910.Rudin.RudinSeq.ShrinksAway",
+    "Erdos910.Rudin.RudinSeq.bad"
+   ],
+   "imports_definitions": [
+    "Rudin_Interface"
+   ],
+   "lines": [
+    35,
+    50,
+    47,
+    59,
+    22,
+    31,
+    66,
+    140,
+    92,
+    151,
+    98,
+    129,
+    135,
+    117,
+    126,
+    120,
+    123,
+    114,
+    148,
+    95
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_Fold",
+   "module": "Rudin.Continuum.Fold",
+   "declarations": [
+    "Erdos910.Rudin.continuousOn_foldInv",
+    "Erdos910.Rudin.continuous_foldFun",
+    "Erdos910.Rudin.fold",
+    "Erdos910.Rudin.foldFun",
+    "Erdos910.Rudin.foldFun_foldInv",
+    "Erdos910.Rudin.foldFun_mem_target",
+    "Erdos910.Rudin.foldFun_of_ge",
+    "Erdos910.Rudin.foldFun_of_le",
+    "Erdos910.Rudin.foldFun_of_mid",
+    "Erdos910.Rudin.foldInv",
+    "Erdos910.Rudin.foldInv_foldFun",
+    "Erdos910.Rudin.foldInv_mem_source",
+    "Erdos910.Rudin.foldSource",
+    "Erdos910.Rudin.foldTarget",
+    "Erdos910.Rudin.fold_apply",
+    "Erdos910.Rudin.fold_source",
+    "Erdos910.Rudin.isOpen_foldSource",
+    "Erdos910.Rudin.isOpen_foldTarget",
+    "Erdos910.Rudin.mem_polarCoord_source",
+    "Erdos910.Rudin.polarCoord_snd_of_lt"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    99,
+    54,
+    248,
+    25,
+    213,
+    149,
+    46,
+    39,
+    41,
+    32,
+    180,
+    166,
+    71,
+    74,
+    263,
+    265,
+    77,
+    80,
+    83,
+    91
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_Chains",
+   "module": "Rudin.Continuum.Chains",
+   "declarations": [
+    "Erdos910.Rudin.Chains.Emb",
+    "Erdos910.Rudin.Chains.Emb.comp",
+    "Erdos910.Rudin.Chains.Emb.image_olink_subset_interior",
+    "Erdos910.Rudin.Chains.Emb.image_subset_interior",
+    "Erdos910.Rudin.Chains.IsStep",
+    "Erdos910.Rudin.Chains.StepData",
+    "Erdos910.Rudin.Chains.StepData.mapsTo",
+    "Erdos910.Rudin.Chains.amap",
+    "Erdos910.Rudin.Chains.amapHomeo",
+    "Erdos910.Rudin.Chains.box_subset_olink",
+    "Erdos910.Rudin.Chains.box_subset_orect",
+    "Erdos910.Rudin.Chains.box_subset_slink",
+    "Erdos910.Rudin.Chains.dist_le_of_mem_box",
+    "Erdos910.Rudin.Chains.exists_link_of_lt",
+    "Erdos910.Rudin.Chains.exists_stepData",
+    "Erdos910.Rudin.Chains.image_fold",
+    "Erdos910.Rudin.Chains.image_lane1",
+    "Erdos910.Rudin.Chains.image_lane2",
+    "Erdos910.Rudin.Chains.isCompact_rect",
+    "Erdos910.Rudin.Chains.isCompact_slink",
+    "Erdos910.Rudin.Chains.isOpen_olink",
+    "Erdos910.Rudin.Chains.isOpen_orect",
+    "Erdos910.Rudin.Chains.le_of_mem_slink",
+    "Erdos910.Rudin.Chains.olink",
+    "Erdos910.Rudin.Chains.olink_subset_orect",
+    "Erdos910.Rudin.Chains.olink_subset_slink",
+    "Erdos910.Rudin.Chains.orect",
+    "Erdos910.Rudin.Chains.orect_subset_rect",
+    "Erdos910.Rudin.Chains.rect",
+    "Erdos910.Rudin.Chains.rect_subset_iUnion",
+    "Erdos910.Rudin.Chains.slink",
+    "Erdos910.Rudin.Chains.slink_inter_nonempty_iff",
+    "Erdos910.Rudin.Chains.slink_inter_succ",
+    "Erdos910.Rudin.Chains.slink_nonempty",
+    "Erdos910.Rudin.Chains.slink_subset_rect",
+    "Erdos910.Rudin.Chains.star_toChain",
+    "Erdos910.Rudin.Chains.stepMap",
+    "Erdos910.Rudin.Chains.stepMap_fold_pt",
+    "Erdos910.Rudin.Chains.stepMap_of_ge",
+    "Erdos910.Rudin.Chains.stepMap_of_le",
+    "Erdos910.Rudin.Chains.toChain",
+    "Erdos910.Rudin.Chains.toChain_len",
+    "Erdos910.Rudin.Chains.toChain_link"
+   ],
+   "imports_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Fold"
+   ],
+   "lines": [
+    110,
+    210,
+    179,
+    175,
+    361,
+    186,
+    204,
+    222,
+    225,
+    309,
+    329,
+    319,
+    339,
+    351,
+    368,
+    285,
+    264,
+    274,
+    67,
+    65,
+    61,
+    63,
+    346,
+    42,
+    56,
+    50,
+    36,
+    53,
+    33,
+    72,
+    39,
+    81,
+    98,
+    69,
+    45,
+    167,
+    238,
+    254,
+    249,
+    245,
+    118,
+    162,
+    164
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_Existence",
+   "module": "Rudin.Continuum.Existence",
+   "declarations": [
+    "Erdos910.Rudin.Chains.Stage",
+    "Erdos910.Rudin.Chains.Stage.Next",
+    "Erdos910.Rudin.Chains.Stage.Next.diam_lt",
+    "Erdos910.Rudin.Chains.Stage.Next.dlink_subset",
+    "Erdos910.Rudin.Chains.Stage.Next.nested",
+    "Erdos910.Rudin.Chains.Stage.Next.prop4",
+    "Erdos910.Rudin.Chains.Stage.Next.refines",
+    "Erdos910.Rudin.Chains.Stage.chain",
+    "Erdos910.Rudin.Chains.Stage.chain_len",
+    "Erdos910.Rudin.Chains.Stage.chain_link",
+    "Erdos910.Rudin.Chains.Stage.dlink",
+    "Erdos910.Rudin.Chains.Stage.dlink_eq_link",
+    "Erdos910.Rudin.Chains.Stage.dlink_nonempty",
+    "Erdos910.Rudin.Chains.Stage.exists_next",
+    "Erdos910.Rudin.Chains.Stage.isCompact_dlink",
+    "Erdos910.Rudin.Chains.Stage.isType",
+    "Erdos910.Rudin.Chains.Stage.link_eq_of",
+    "Erdos910.Rudin.Chains.base",
+    "Erdos910.Rudin.Chains.exists_mem_nestedLinks",
+    "Erdos910.Rudin.Chains.natCast_fin_three",
+    "Erdos910.Rudin.Chains.nestedLinks",
+    "Erdos910.Rudin.Chains.nestedLinks_succ_subset",
+    "Erdos910.Rudin.Chains.pt",
+    "Erdos910.Rudin.Chains.pt_cases",
+    "Erdos910.Rudin.Chains.pt_mem",
+    "Erdos910.Rudin.Chains.seqOf",
+    "Erdos910.Rudin.Chains.seqOf_Gamma",
+    "Erdos910.Rudin.Chains.seq_prop4",
+    "Erdos910.Rudin.Chains.seq_type",
+    "Erdos910.Rudin.Chains.stages",
+    "Erdos910.Rudin.Chains.stages_next",
+    "Erdos910.Rudin.Plane.E",
+    "Erdos910.Rudin.Plane.Q",
+    "Erdos910.Rudin.Plane.stage",
+    "Erdos910.Rudin.planeHomeomorph",
+    "Erdos910.Rudin.rudinSeq"
+   ],
+   "imports_definitions": [
+    "Rudin_Continuum_Chains"
+   ],
+   "lines": [
+    25,
+    71,
+    143,
+    111,
+    103,
+    125,
+    97,
+    37,
+    40,
+    42,
+    44,
+    50,
+    62,
+    76,
+    57,
+    67,
+    88,
+    189,
+    170,
+    186,
+    161,
+    165,
+    179,
+    198,
+    182,
+    253,
+    266,
+    219,
+    202,
+    151,
+    157,
+    286,
+    289,
+    292,
+    273,
+    278
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_Indec",
+   "module": "Rudin.Continuum.Indec",
+   "declarations": [
+    "Erdos910.Rudin.Chain.IsType.ends"
+   ],
+   "imports_definitions": [
+    "Rudin_Continuum_Defs"
+   ],
+   "lines": [
+    138
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_Separation",
+   "module": "Rudin.Continuum.Separation",
+   "declarations": [
+    "Erdos910.Rudin.Chains.Stage.cut"
+   ],
+   "imports_definitions": [
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Indec"
+   ],
+   "lines": [
+    22
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_Product",
+   "module": "Rudin.Continuum.Product",
+   "declarations": [
+    "Erdos910.Rudin.Chains.Good",
+    "Erdos910.Rudin.Chains.InRun",
+    "Erdos910.Rudin.Chains.IsStep.stepNum",
+    "Erdos910.Rudin.Chains.Islice",
+    "Erdos910.Rudin.Chains.StepNum",
+    "Erdos910.Rudin.Chains.StepNum.N_pos",
+    "Erdos910.Rudin.Chains.approx",
+    "Erdos910.Rudin.Chains.iUnion_slink",
+    "Erdos910.Rudin.Chains.isStep_stepOf",
+    "Erdos910.Rudin.Chains.phi_succ",
+    "Erdos910.Rudin.Chains.stepData_stepOf",
+    "Erdos910.Rudin.Chains.stepOf",
+    "Erdos910.Rudin.Plane.Section.links_eq",
+    "Erdos910.Rudin.Plane.heights",
+    "Erdos910.Rudin.Plane.mid_bad"
+   ],
+   "imports_definitions": [
+    "Rudin_Continuum_Separation"
+   ],
+   "lines": [
+    31,
+    35,
+    65,
+    344,
+    54,
+    78,
+    274,
+    403,
+    270,
+    266,
+    260,
+    263,
+    499,
+    504,
+    465
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_Chart",
+   "module": "Rudin.Continuum.Chart",
+   "declarations": [
+    "Erdos910.Rudin.Chains.IsPiece",
+    "Erdos910.Rudin.Chains.IsPiece.P_pos",
+    "Erdos910.Rudin.Chains.IsPiece.box_subset_rect",
+    "Erdos910.Rudin.Chains.IsPiece.child",
+    "Erdos910.Rudin.Chains.IsPiece.hor_mem_Icc",
+    "Erdos910.Rudin.Chains.Piece",
+    "Erdos910.Rudin.Chains.Piece.J",
+    "Erdos910.Rudin.Chains.Piece.hgt",
+    "Erdos910.Rudin.Chains.Piece.hinv",
+    "Erdos910.Rudin.Chains.Piece.hor",
+    "Erdos910.Rudin.Chains.Piece.hor_eq",
+    "Erdos910.Rudin.Chains.Piece.lane1",
+    "Erdos910.Rudin.Chains.Piece.lane2",
+    "Erdos910.Rudin.Chains.RunI",
+    "Erdos910.Rudin.Chains.RunI.e_lt",
+    "Erdos910.Rudin.Chains.StepNum.nat",
+    "Erdos910.Rudin.Chains.children",
+    "Erdos910.Rudin.Chains.comp",
+    "Erdos910.Rudin.Chains.comp_mapsTo",
+    "Erdos910.Rudin.Chains.comp_succ",
+    "Erdos910.Rudin.Chains.comp_zero",
+    "Erdos910.Rudin.Chains.exists_nums",
+    "Erdos910.Rudin.Chains.isPiece_base",
+    "Erdos910.Rudin.Chains.isPiece_of_mem",
+    "Erdos910.Rudin.Chains.numK",
+    "Erdos910.Rudin.Chains.numN",
+    "Erdos910.Rudin.Chains.numU",
+    "Erdos910.Rudin.Chains.nums_spec",
+    "Erdos910.Rudin.Chains.phi_comp",
+    "Erdos910.Rudin.Chains.pieces",
+    "Erdos910.Rudin.Chains.stepOf_mapsTo"
+   ],
+   "imports_definitions": [
+    "Rudin_Continuum_Product"
+   ],
+   "lines": [
+    170,
+    193,
+    573,
+    196,
+    530,
+    136,
+    153,
+    147,
+    479,
+    150,
+    526,
+    156,
+    161,
+    39,
+    52,
+    32,
+    180,
+    79,
+    101,
+    86,
+    84,
+    59,
+    360,
+    368,
+    69,
+    63,
+    66,
+    72,
+    186,
+    96,
+    88
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_Strips",
+   "module": "Rudin.Continuum.Strips",
+   "declarations": [
+    "Erdos910.Rudin.Plane.Section.mid_out",
+    "Erdos910.Rudin.Plane.Section.not_bad_links",
+    "Erdos910.Rudin.Plane.Section.runI",
+    "Erdos910.Rudin.Plane.arc",
+    "Erdos910.Rudin.Plane.cast_succ_prime",
+    "Erdos910.Rudin.Plane.hor_mem_Icc_prime",
+    "Erdos910.Rudin.Plane.phi_add",
+    "Erdos910.Rudin.Plane.pieceSection",
+    "Erdos910.Rudin.Plane.piece_link_subset",
+    "Erdos910.Rudin.Plane.stage_add"
+   ],
+   "imports_definitions": [
+    "Rudin_Continuum_Chart"
+   ],
+   "lines": [
+    144,
+    164,
+    153,
+    64,
+    179,
+    187,
+    210,
+    195,
+    171,
+    175
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_Boxes",
+   "module": "Rudin.Continuum.Boxes",
+   "declarations": [
+    "Erdos910.Rudin.Plane.Box",
+    "Erdos910.Rudin.Plane.Box.Ok",
+    "Erdos910.Rudin.Plane.Box.e0",
+    "Erdos910.Rudin.Plane.Box.e1",
+    "Erdos910.Rudin.Plane.Box.reg",
+    "Erdos910.Rudin.Plane.GB",
+    "Erdos910.Rudin.Plane.RelOpen",
+    "Erdos910.Rudin.Plane.Split"
+   ],
+   "imports_definitions": [
+    "Rudin_Continuum_Strips"
+   ],
+   "lines": [
+    160,
+    176,
+    172,
+    174,
+    170,
+    257,
+    71,
+    252
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_BlockSec",
+   "module": "Rudin.Continuum.BlockSec",
+   "declarations": [
+    "Erdos910.Rudin.Plane.blockSection"
+   ],
+   "imports_definitions": [
+    "Rudin_Continuum_Boxes"
+   ],
+   "lines": [
+    28
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_L3Tools",
+   "module": "Rudin.Continuum.L3Tools",
+   "declarations": [
+    "Erdos910.Rudin.Plane.Lam"
+   ],
+   "imports_definitions": [
+    "Rudin_Continuum_BlockSec"
+   ],
+   "lines": [
+    306
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_L3Step",
+   "module": "Rudin.Continuum.L3Step",
+   "declarations": [
+    "Erdos910.Rudin.Plane.ATask",
+    "Erdos910.Rudin.Plane.BTask",
+    "Erdos910.Rudin.Plane.Inv",
+    "Erdos910.Rudin.Plane.Om",
+    "Erdos910.Rudin.Plane.Rel",
+    "Erdos910.Rudin.Plane.St",
+    "Erdos910.Rudin.Plane.St.heights"
+   ],
+   "imports_definitions": [
+    "Rudin_Continuum_L3Tools"
+   ],
+   "lines": [
+    64,
+    69,
+    45,
+    42,
+    59,
+    30,
+    35
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_Lemma3",
+   "module": "Rudin.Continuum.Lemma3",
+   "declarations": [
+    "Erdos910.Rudin.Plane.PD",
+    "Erdos910.Rudin.Plane.TT"
+   ],
+   "imports_definitions": [
+    "Rudin_Continuum_L3Step",
+    "Rudin_Continuum_Subcontinua"
+   ],
+   "lines": [
+    49,
+    54
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_Case2Tools",
+   "module": "Rudin.Continuum.Case2Tools",
+   "declarations": [
+    "Erdos910.Rudin.Plane.Cross"
+   ],
+   "imports_definitions": [
+    "Rudin_Continuum_Lemma3"
+   ],
+   "lines": [
+    186
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_Lemma4",
+   "module": "Rudin.Continuum.Lemma4",
+   "declarations": [
+    "Erdos910.Rudin.Lemma4.Inv",
+    "Erdos910.Rudin.Lemma4.RelOpen",
+    "Erdos910.Rudin.Lemma4.step"
+   ],
+   "imports_definitions": [
+    "Rudin_Continuum_Indec"
+   ],
+   "lines": [
+    70,
+    27,
+    58
+   ]
+  },
+  {
+   "definition_name": "Rudin_Continuum_Subcontinua",
+   "module": "Rudin.Continuum.Subcontinua",
+   "declarations": [
+    "Erdos910.Rudin.Plane.pre"
+   ],
+   "imports_definitions": [
+    "Rudin_Continuum_Chart"
+   ],
+   "lines": [
+    145
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos910.Rudin.inter_separator_nonempty_of_isPreconnected",
+   "slug": "Erdos910_Rudin_inter_separator_nonempty_of_isPreconnected",
+   "module": "Rudin.Separators",
+   "source_lines": [
+    28,
+    39
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A dense preconnected subset of `K` meets every separator of `K`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Separators"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.isPreconnected_of_forall_separator",
+   "slug": "Erdos910_Rudin_isPreconnected_of_forall_separator",
+   "module": "Rudin.Separators",
+   "source_lines": [
+    41,
+    72
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " In a completely normal space, a subset of a closed set `K` that meets every separator\nof `K` is preconnected. (No density is needed in this direction.) "
+   ],
+   "statement_definitions": [
+    "Rudin_Separators"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.isSeparator_iff",
+   "slug": "Erdos910_Rudin_isSeparator_iff",
+   "module": "Rudin.Separators",
+   "source_lines": [
+    82,
+    114
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " In a completely normal space, `IsSeparator K F` is exactly Rudin's notion of a separating\nset: a closed subset `F` of `K` such that `K \\ F` is not connected. "
+   ],
+   "statement_definitions": [
+    "Rudin_Separators"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.IsIndecomposable.union_ne",
+   "slug": "Erdos910_Rudin_IsIndecomposable_union_ne",
+   "module": "Rudin.Continua",
+   "source_lines": [
+    90,
+    100
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " In an indecomposable continuum, the union of two proper subcontinua that meet is a\nproper subcontinuum. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continua"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.closure_eq_of_countable_inter_composant",
+   "slug": "Erdos910_Rudin_closure_eq_of_countable_inter_composant",
+   "module": "Rudin.Continua",
+   "source_lines": [
+    123,
+    135
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If `M ⊆ K` meets each composant of `K` in a countable set, then every nontrivial\npreconnected subset of `M` is dense in `K`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continua"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.subset_composant"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.composant_subset_iUnion_piece",
+   "slug": "Erdos910_Rudin_composant_subset_iUnion_piece",
+   "module": "Rudin.Composants",
+   "source_lines": [
+    26,
+    44
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "Rudin_Composants",
+    "Rudin_Continua"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.RudinContinuum.inv_init",
+   "slug": "Erdos910_Rudin_RudinContinuum_inv_init",
+   "module": "Rudin.Interface",
+   "source_lines": [
+    140,
+    153
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "Rudin_Interface"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.mem_composant_self",
+    "Erdos910.Rudin.subset_composant"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.RudinContinuum.exists_good",
+   "slug": "Erdos910_Rudin_RudinContinuum_exists_good",
+   "module": "Rudin.Interface",
+   "source_lines": [
+    163,
+    286
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **One step of Rudin's induction** (Cases 1, 2(i), 2(ii) of §3). "
+   ],
+   "statement_definitions": [
+    "Rudin_Interface"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.IsIndecomposable.union_ne"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.IsIndecomposable.composant_eq_of_inter",
+    "Erdos910.Rudin.IsIndecomposable.composant_subset_of_inter",
+    "Erdos910.Rudin.RudinContinuum.Inv.eq_of_mem_composant",
+    "Erdos910.Rudin.RudinContinuum.Mono.refl",
+    "Erdos910.Rudin.composant_eq_of_mem",
+    "Erdos910.Rudin.composant_subset",
+    "Erdos910.Rudin.mem_composant_comm",
+    "Erdos910.Rudin.mem_composant_self",
+    "Erdos910.Rudin.mem_of_mem_composant",
+    "Erdos910.Rudin.subset_composant"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.exists_countable_condensation",
+   "slug": "Erdos910_Rudin_exists_countable_condensation",
+   "module": "Rudin.Construction",
+   "source_lines": [
+    19,
+    30
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " In a second countable space, all but countably many points `y` of a set `Y` are\ncondensation points of `Y`: every open neighbourhood of `y` meets `Y` uncountably. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.RudinContinuum.exists_enum",
+   "slug": "Erdos910_Rudin_RudinContinuum_exists_enum",
+   "module": "Rudin.Construction",
+   "source_lines": [
+    86,
+    99
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Under CH there is an enumeration of the targets, indexed by the countable ordinals,\nin which every target occurs. "
+   ],
+   "statement_definitions": [
+    "Rudin_Interface"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.RudinContinuum.instNonemptyTgt",
+    "Erdos910.Rudin.RudinContinuum.mk_tgt_le",
+    "Erdos910.Rudin.mk_closed_sets_le",
+    "Erdos910.Rudin.mk_countable_sets_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.RudinContinuum.stage_inv",
+   "slug": "Erdos910_Rudin_RudinContinuum_stage_inv",
+   "module": "Rudin.Construction",
+   "source_lines": [
+    134,
+    199
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The induction hypotheses hold at every countable stage, and the data are monotone. "
+   ],
+   "statement_definitions": [
+    "Rudin_Construction",
+    "Rudin_Interface"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.RudinContinuum.exists_good",
+    "Erdos910.Rudin.RudinContinuum.inv_init"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.RudinContinuum.Mono.refl",
+    "Erdos910.Rudin.RudinContinuum.countable_Iio",
+    "Erdos910.Rudin.RudinContinuum.stage_add_one",
+    "Erdos910.Rudin.RudinContinuum.stage_limit",
+    "Erdos910.Rudin.RudinContinuum.stage_zero",
+    "Erdos910.Rudin.RudinContinuum.step_spec"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.RudinContinuum.countable_M_diff",
+   "slug": "Erdos910_Rudin_RudinContinuum_countable_M_diff",
+   "module": "Rudin.Construction",
+   "source_lines": [
+    267,
+    323
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **§4 of Rudin's paper.** If `N ⊆ M` is connected and has at least two points, then\n`M \\ N` is countable. "
+   ],
+   "statement_definitions": [
+    "Rudin_Construction",
+    "Rudin_Interface"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.RudinContinuum.exists_good",
+    "Erdos910.Rudin.inter_separator_nonempty_of_isPreconnected",
+    "Erdos910.Rudin.IsIndecomposable.union_ne",
+    "Erdos910.Rudin.RudinContinuum.stage_inv",
+    "Erdos910.Rudin.closure_eq_of_countable_inter_composant",
+    "Erdos910.Rudin.exists_countable_condensation"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.IsIndecomposable.composant_eq_of_inter",
+    "Erdos910.Rudin.IsIndecomposable.composant_subset_of_inter",
+    "Erdos910.Rudin.RudinContinuum.M_countable_inter_composant",
+    "Erdos910.Rudin.RudinContinuum.M_disjoint_Z",
+    "Erdos910.Rudin.RudinContinuum.M_eq_of_mem_composant",
+    "Erdos910.Rudin.RudinContinuum.M_subset",
+    "Erdos910.Rudin.RudinContinuum.add_one_lt_omega1",
+    "Erdos910.Rudin.RudinContinuum.stage_add_one",
+    "Erdos910.Rudin.RudinContinuum.step_spec",
+    "Erdos910.Rudin.composant_eq_of_mem",
+    "Erdos910.Rudin.composant_subset",
+    "Erdos910.Rudin.mem_composant_self",
+    "Erdos910.Rudin.subset_composant"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.isPreconnected_iInter_of_antitone",
+   "slug": "Erdos910_Rudin_isPreconnected_iInter_of_antitone",
+   "module": "Rudin.Continuum.Indec",
+   "source_lines": [
+    23,
+    54
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A decreasing sequence of compact preconnected sets has a preconnected intersection. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chain.inter_link_nonempty",
+   "slug": "Erdos910_Rudin_Chain_inter_link_nonempty",
+   "module": "Rudin.Continuum.Indec",
+   "source_lines": [
+    98,
+    130
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A preconnected subset of `Γ*` meeting two links meets every link between them. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chain.disjoint_link",
+    "Erdos910.Rudin.Chain.isClosed_link",
+    "Erdos910.Rudin.Chain.isCompact_link"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chain.IsType.inter_link_nonempty",
+   "slug": "Erdos910_Rudin_Chain_IsType_inter_link_nonempty",
+   "module": "Rudin.Continuum.Indec",
+   "source_lines": [
+    152,
+    163
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A preconnected subset of `Γ*` containing the two end points of a type meets every link. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Chain.inter_link_nonempty"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chain.IsType.three_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.RudinSeq.abc_mem_I",
+   "slug": "Erdos910_Rudin_RudinSeq_abc_mem_I",
+   "module": "Rudin.Continuum.Indec",
+   "source_lines": [
+    196,
+    218
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chain.IsType.three_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.RudinSeq.I_subset_of_forall_link",
+   "slug": "Erdos910_Rudin_RudinSeq_I_subset_of_forall_link",
+   "module": "Rudin.Continuum.Indec",
+   "source_lines": [
+    227,
+    240
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A closed subset of `I` meeting every link of `Γₙ`, for arbitrarily large `n`, is `I`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chain.isCompact_link",
+    "Erdos910.Rudin.RudinSeq.I_subset_star"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.RudinSeq.eq_I_of_two",
+   "slug": "Erdos910_Rudin_RudinSeq_eq_I_of_two",
+   "module": "Rudin.Continuum.Indec",
+   "source_lines": [
+    242,
+    253
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A closed preconnected subset of `I` that contains two of `a`, `b`, `c` is `I`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.RudinSeq.I_subset_of_forall_link",
+    "Erdos910.Rudin.Chain.IsType.inter_link_nonempty",
+    "Erdos910.Rudin.Chain.inter_link_nonempty"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.RudinSeq.I_subset_star",
+    "Erdos910.Rudin.RudinSeq.type_mod"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chains.Stage.not_isPreconnected_diff_cut",
+   "slug": "Erdos910_Rudin_Chains_Stage_not_isPreconnected_diff_cut",
+   "module": "Rudin.Continuum.Separation",
+   "source_lines": [
+    44,
+    97
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A set inside a stage with points in the first and the last link is disconnected by\nremoving a cut through the middle. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Chains",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Separation"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Stage.isCompact_image"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.isSeparator_cut",
+   "slug": "Erdos910_Rudin_Plane_isSeparator_cut",
+   "module": "Rudin.Continuum.Separation",
+   "source_lines": [
+    105,
+    119
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The cut `{x₀} × [0, 1]` in the coordinates of `Γ₀`, intersected with `I`, separates `I`\nwhen `1 < x₀ < L - 1`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Separation",
+    "Rudin_Separators"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.RudinSeq.abc_mem_I",
+    "Erdos910.Rudin.Chains.Stage.not_isPreconnected_diff_cut",
+    "Erdos910.Rudin.isSeparator_iff"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chain.isCompact_link",
+    "Erdos910.Rudin.Chain.isCompact_star",
+    "Erdos910.Rudin.Chains.Stage.isClosed_cut",
+    "Erdos910.Rudin.Chains.Stage.isCompact_image",
+    "Erdos910.Rudin.RudinSeq.I_subset_star",
+    "Erdos910.Rudin.RudinSeq.isCompact_I",
+    "Erdos910.Rudin.RudinSeq.type_mod"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chains.StepNum.decode",
+   "slug": "Erdos910_Rudin_Chains_StepNum_decode",
+   "module": "Rudin.Continuum.Product",
+   "source_lines": [
+    82,
+    124
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A point of the new strip that lands over a run lies in one of the two lanes, and is\ndetermined by the image. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Chains",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Good.bounds"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chains.StepNum.run1",
+   "slug": "Erdos910_Rudin_Chains_StepNum_run1",
+   "module": "Rudin.Continuum.Product",
+   "source_lines": [
+    138,
+    148
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The outgoing lane over the right run comes from the left run of the new strip. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chains.StepNum.run2",
+   "slug": "Erdos910_Rudin_Chains_StepNum_run2",
+   "module": "Rudin.Continuum.Product",
+   "source_lines": [
+    150,
+    162
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The returning lane over either run comes from the right run of the new strip. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Good.bounds"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chains.StepNum.indep",
+   "slug": "Erdos910_Rudin_Chains_StepNum_indep",
+   "module": "Rudin.Continuum.Product",
+   "source_lines": [
+    164,
+    190
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If a set over the new strip looks the same over every vertical line within a run, so does\nits image. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Chains",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Chains.StepNum.run1",
+    "Erdos910.Rudin.Chains.StepNum.run2",
+    "Erdos910.Rudin.Chains.StepNum.decode"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.InRun.good_left",
+    "Erdos910.Rudin.Chains.InRun.good_right",
+    "Erdos910.Rudin.Chains.StepNum.encode1",
+    "Erdos910.Rudin.Chains.StepNum.encode2"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chains.StepNum.noInterval",
+   "slug": "Erdos910_Rudin_Chains_StepNum_noInterval",
+   "module": "Rudin.Continuum.Product",
+   "source_lines": [
+    192,
+    252
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Vertical intervals over a run shrink by the factor `N`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Chains",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Chains.StepNum.run1",
+    "Erdos910.Rudin.Chains.StepNum.run2",
+    "Erdos910.Rudin.Chains.StepNum.decode"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Good.bounds"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chains.approx_indep",
+   "slug": "Erdos910_Rudin_Chains_approx_indep",
+   "module": "Rudin.Continuum.Product",
+   "source_lines": [
+    307,
+    320
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Over a run, every approximation looks the same over every vertical line. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Chains.StepNum.indep"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Good.bounds",
+    "Erdos910.Rudin.Chains.InRun.good_right",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chains.approx_noInterval",
+   "slug": "Erdos910_Rudin_Chains_approx_noInterval",
+   "module": "Rudin.Continuum.Product",
+   "source_lines": [
+    322,
+    342
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Over a run, vertical intervals in the `d`-th approximation have length at most `6⁻ᵈ`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Chains.StepNum.noInterval"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chains.Emb.not_mem_interior_image",
+   "slug": "Erdos910_Rudin_Chains_Emb_not_mem_interior_image",
+   "module": "Rudin.Continuum.Product",
+   "source_lines": [
+    385,
+    401
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A point of the strip that can be approached from outside `A` is not in the interior of\n`φ '' A`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Chains"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.RudinSeq.I_inter_link_nonempty",
+   "slug": "Erdos910_Rudin_RudinSeq_I_inter_link_nonempty",
+   "module": "Rudin.Continuum.Product",
+   "source_lines": [
+    428,
+    438
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `I` meets every link. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.RudinSeq.abc_mem_I",
+    "Erdos910.Rudin.isPreconnected_iInter_of_antitone",
+    "Erdos910.Rudin.Chain.IsType.inter_link_nonempty",
+    "Erdos910.Rudin.Chain.inter_link_nonempty"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chain.IsType.three_le",
+    "Erdos910.Rudin.Chain.isCompact_link",
+    "Erdos910.Rudin.Chain.isCompact_star",
+    "Erdos910.Rudin.Chain.isConnected_link",
+    "Erdos910.Rudin.Chain.isPreconnected_star",
+    "Erdos910.Rudin.RudinSeq.I_subset_star",
+    "Erdos910.Rudin.RudinSeq.isConnected_I",
+    "Erdos910.Rudin.RudinSeq.star_antitone",
+    "Erdos910.Rudin.RudinSeq.three_le_len",
+    "Erdos910.Rudin.RudinSeq.type_mod"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.I_eq",
+   "slug": "Erdos910_Rudin_Plane_I_eq",
+   "module": "Rudin.Continuum.Product",
+   "source_lines": [
+    452,
+    463
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `I`, seen in the coordinates of the stage of `Γₖ`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Chains.image_Islice",
+    "Erdos910.Rudin.Chains.image_approx",
+    "Erdos910.Rudin.Plane.star_eq",
+    "Erdos910.Rudin.RudinSeq.star_antitone"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.Section.inRun",
+   "slug": "Erdos910_Rudin_Plane_Section_inRun",
+   "module": "Rudin.Continuum.Product",
+   "source_lines": [
+    477,
+    497
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The links of a section lie over a single run. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.carrier_eq",
+   "slug": "Erdos910_Rudin_Plane_carrier_eq",
+   "module": "Rudin.Continuum.Product",
+   "source_lines": [
+    566,
+    611
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Chains.Emb.not_mem_interior_image"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.mem_Islice_iff"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.frontier_carrier",
+   "slug": "Erdos910_Rudin_Plane_frontier_carrier",
+   "module": "Rudin.Continuum.Product",
+   "source_lines": [
+    629,
+    653
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The points of `closure U \\ U`: the two vertical edges. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.carrier_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Chains.isClosed_Islice",
+    "Erdos910.Rudin.Chains.isCompact_approx",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.closure_carrier",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isCompact_heights"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.end0_eq",
+   "slug": "Erdos910_Rudin_Plane_end0_eq",
+   "module": "Rudin.Continuum.Product",
+   "source_lines": [
+    655,
+    683
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The end of `U` towards `L_{i-1}` is the left edge `φ ({i} × H)`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.frontier_carrier"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.end1_eq",
+   "slug": "Erdos910_Rudin_Plane_end1_eq",
+   "module": "Rudin.Continuum.Product",
+   "source_lines": [
+    685,
+    712
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The end of `U` towards `L_{j+1}` is the right edge `φ ({j + 1} × H)`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.frontier_carrier"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chains.comp_Islice",
+   "slug": "Erdos910_Rudin_Chains_comp_Islice",
+   "module": "Rudin.Continuum.Chart",
+   "source_lines": [
+    120,
+    132
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The composite maps `I` in the coordinates of stage `s + d` onto `I` in those of stage `s`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Chart",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Chains.image_Islice",
+    "Erdos910.Rudin.Chains.image_approx",
+    "Erdos910.Rudin.Chains.image_rect_antitone"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chains.exists_piece",
+   "slug": "Erdos910_Rudin_Chains_exists_piece",
+   "module": "Rudin.Continuum.Chart",
+   "source_lines": [
+    386,
+    456
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The chart lemma, covering part.** Every point of stage `s + d` over `[a, b]` lies in one of\nthe pieces. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Chains",
+    "Rudin_Continuum_Chart",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Chains.StepNum.decode"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.RunI.good",
+    "Erdos910.Rudin.Chains.child_mem"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chains.IsPiece.exists_hor_eq",
+   "slug": "Erdos910_Rudin_Chains_IsPiece_exists_hor_eq",
+   "module": "Rudin.Continuum.Chart",
+   "source_lines": [
+    556,
+    571
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "Rudin_Continuum_Chart",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chains.J_child_subset",
+   "slug": "Erdos910_Rudin_Chains_J_child_subset",
+   "module": "Rudin.Continuum.Chart",
+   "source_lines": [
+    595,
+    605
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "Rudin_Continuum_Chart",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Piece.J_lane1_subset",
+    "Erdos910.Rudin.Chains.Piece.J_lane2_subset",
+    "Erdos910.Rudin.Chains.Piece.hgt_lane1",
+    "Erdos910.Rudin.Chains.Piece.hgt_lane2"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chains.IsPiece.lane2_c",
+   "slug": "Erdos910_Rudin_Chains_IsPiece_lane2_c",
+   "module": "Rudin.Continuum.Chart",
+   "source_lines": [
+    607,
+    626
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The returning lane lies over the right run of the next stage. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Chart",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chains.exists_avoid",
+   "slug": "Erdos910_Rudin_Chains_exists_avoid",
+   "module": "Rudin.Continuum.Chart",
+   "source_lines": [
+    657,
+    673
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Avoiding finitely many heights.** Below any piece there is a piece whose heights miss a\ngiven finite set. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Chart",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Chains.IsPiece.lane2_c",
+    "Erdos910.Rudin.Chains.J_child_subset"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.IsPiece.sigma_ne",
+    "Erdos910.Rudin.Chains.Piece.disjoint_J_lanes",
+    "Erdos910.Rudin.Chains.Piece.hgt_injective",
+    "Erdos910.Rudin.Chains.Piece.hgt_lane1",
+    "Erdos910.Rudin.Chains.Piece.hgt_lane2",
+    "Erdos910.Rudin.Chains.child_mem",
+    "Erdos910.Rudin.Chains.exists_two",
+    "Erdos910.Rudin.Chains.lane1_mem_children",
+    "Erdos910.Rudin.Chains.lane2_mem_children"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.closure_diff_carrier",
+   "slug": "Erdos910_Rudin_Plane_closure_diff_carrier",
+   "module": "Rudin.Continuum.Sections",
+   "source_lines": [
+    35,
+    45
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `closure U \\ U` consists of the two ends of `U`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.end0_eq",
+    "Erdos910.Rudin.Plane.frontier_carrier",
+    "Erdos910.Rudin.Plane.end1_eq"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.inter_closure_eq",
+   "slug": "Erdos910_Rudin_Plane_inter_closure_eq",
+   "module": "Rudin.Continuum.Sections",
+   "source_lines": [
+    50,
+    60
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For `U ∈ G(S)`, `S` meets `closure U` only inside `U`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.closure_diff_carrier"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.G_inter_nonempty",
+   "slug": "Erdos910_Rudin_Plane_G_inter_nonempty",
+   "module": "Rudin.Continuum.Sections",
+   "source_lines": [
+    62,
+    179
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **A member of `G(S)` meets `S`.** "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.RudinSeq.I_inter_link_nonempty",
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.end0_eq",
+    "Erdos910.Rudin.Plane.end1_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Chains.isClosed_Islice",
+    "Erdos910.Rudin.Chains.isCompact_approx",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_nonempty",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isCompact_heights",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.subset_of_isStrip",
+   "slug": "Erdos910_Rudin_Plane_subset_of_isStrip",
+   "module": "Rudin.Continuum.Strips",
+   "source_lines": [
+    41,
+    62
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **S1.** A connected subset of `X` meeting a strip `X'` of `X` lies in `X'`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.closure_diff_carrier"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Plane.ends_subset"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.subset_arc",
+   "slug": "Erdos910_Rudin_Plane_subset_arc",
+   "module": "Rudin.Continuum.Strips",
+   "source_lines": [
+    75,
+    140
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **A connected subset of a section lies in one horizontal arc.** "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product",
+    "Rudin_Continuum_Strips"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Chains.approx_noInterval",
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Plane.carrier_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.InRun.good_left",
+    "Erdos910.Rudin.Chains.Islice_noInterval",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Chains.isClosed_Islice",
+    "Erdos910.Rudin.Chains.isCompact_approx",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isCompact_heights"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.pieceSection_point",
+   "slug": "Erdos910_Rudin_Plane_pieceSection_point",
+   "module": "Rudin.Continuum.Strips",
+   "source_lines": [
+    253,
+    265
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A point of a piece section, in the coordinates of `U`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Chart",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product",
+    "Rudin_Continuum_Strips"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Chains.comp_Islice",
+    "Erdos910.Rudin.Chains.approx_indep"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.IsPiece.mem_Islice",
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.pieceSection_i",
+    "Erdos910.Rudin.Plane.pieceSection_j",
+    "Erdos910.Rudin.Plane.pieceSection_k",
+    "Erdos910.Rudin.Plane.pieceSection_phi"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.pieceSection_isStrip",
+   "slug": "Erdos910_Rudin_Plane_pieceSection_isStrip",
+   "module": "Rudin.Continuum.Strips",
+   "source_lines": [
+    277,
+    296
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "Rudin_Continuum_Chart",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Strips"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.pieceSection_point",
+    "Erdos910.Rudin.Plane.closure_diff_carrier",
+    "Erdos910.Rudin.Plane.frontier_carrier"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.IsPiece.hor_ends",
+    "Erdos910.Rudin.Plane.pieceSection_carrier_subset",
+    "Erdos910.Rudin.Plane.pieceSection_i",
+    "Erdos910.Rudin.Plane.pieceSection_j",
+    "Erdos910.Rudin.Plane.pieceSection_links_subset"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.exists_strip_forall_meets",
+   "slug": "Erdos910_Rudin_Plane_exists_strip_forall_meets",
+   "module": "Rudin.Continuum.Strips",
+   "source_lines": [
+    302,
+    355
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If two sections meet, the first has a strip all of whose strips meet the second. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.pieceSection_point",
+    "Erdos910.Rudin.Chains.exists_piece",
+    "Erdos910.Rudin.RudinSeq.I_inter_link_nonempty",
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.pieceSection_isStrip",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.subset_of_isStrip",
+    "Erdos910.Rudin.Chains.IsPiece.exists_hor_eq",
+    "Erdos910.Rudin.Chains.comp_Islice"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.IsPiece.abs_hgt_sub_le",
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.arc_subset_carrier",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.carrier_nonempty",
+    "Erdos910.Rudin.Plane.heights_nonempty",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isPreconnected_arc",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.pieceSection_i",
+    "Erdos910.Rudin.Plane.pieceSection_j"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.exists_finite_heights",
+   "slug": "Erdos910_Rudin_Plane_exists_finite_heights",
+   "module": "Rudin.Continuum.Strips",
+   "source_lines": [
+    357,
+    412
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The arc of `W` at height `y` meets `U` in finitely many horizontal arcs of `U`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product",
+    "Rudin_Continuum_Strips"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Chains.exists_piece"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.IsPiece.sigma_ne",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Piece.hinv_hgt",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.exists_strip_disjoint_component",
+   "slug": "Erdos910_Rudin_Plane_exists_strip_disjoint_component",
+   "module": "Rudin.Continuum.Strips",
+   "source_lines": [
+    414,
+    435
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Every section `U` has a strip missing a given component of another section `W`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.pieceSection_point",
+    "Erdos910.Rudin.Plane.exists_finite_heights",
+    "Erdos910.Rudin.Plane.pieceSection_isStrip",
+    "Erdos910.Rudin.Plane.subset_arc",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Chains.exists_avoid"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.IsPiece.hor_mem_Ioo",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Piece.mem_J",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Chains.base_mem_pieces",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.hor_mem_Ioo_prime",
+    "Erdos910.Rudin.Plane.pieceSection_carrier_sub",
+    "Erdos910.Rudin.Plane.pieceSection_carrier_subset",
+    "Erdos910.Rudin.Plane.pieceSection_i",
+    "Erdos910.Rudin.Plane.pieceSection_j",
+    "Erdos910.Rudin.Plane.pieceSection_links_subset"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.disjoint_end0_end1",
+   "slug": "Erdos910_Rudin_Plane_disjoint_end0_end1",
+   "module": "Rudin.Continuum.StripG",
+   "source_lines": [
+    39,
+    51
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.end0_eq",
+    "Erdos910.Rudin.Plane.end1_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.mem_closure_arc",
+   "slug": "Erdos910_Rudin_Plane_mem_closure_arc",
+   "module": "Rudin.Continuum.StripG",
+   "source_lines": [
+    59,
+    69
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Strips"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.strip_arc",
+   "slug": "Erdos910_Rudin_Plane_strip_arc",
+   "module": "Rudin.Continuum.StripG",
+   "source_lines": [
+    71,
+    131
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The arcs of a strip.** If a point of `closure V` (in `V`'s own coordinates) lies on the\nclosure of an arc of `U`, then that arc lies in `V`, and its two endpoints lie in the two different\nends of `V`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product",
+    "Rudin_Continuum_Strips"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.subset_arc",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.mem_closure_arc",
+    "Erdos910.Rudin.Plane.subset_of_isStrip",
+    "Erdos910.Rudin.Plane.disjoint_end0_end1",
+    "Erdos910.Rudin.Plane.end0_eq",
+    "Erdos910.Rudin.Plane.end1_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.arc_subset_carrier",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.closure_arc_subset",
+    "Erdos910.Rudin.Plane.ends_subset",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isPreconnected_arc",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.strip_arc_of_end",
+   "slug": "Erdos910_Rudin_Plane_strip_arc_of_end",
+   "module": "Rudin.Continuum.StripG",
+   "source_lines": [
+    144,
+    157
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product",
+    "Rudin_Continuum_Strips"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.closure_diff_carrier",
+    "Erdos910.Rudin.Plane.frontier_carrier",
+    "Erdos910.Rudin.Plane.mem_closure_arc",
+    "Erdos910.Rudin.Plane.strip_arc"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.strip_mem_G",
+   "slug": "Erdos910_Rudin_Plane_strip_mem_G",
+   "module": "Rudin.Continuum.StripG",
+   "source_lines": [
+    159,
+    447
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **1.5 (c), first part.** Strips of a member of `G(S)` belong to `G(S)`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.strip_arc_of_end",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.disjoint_end0_end1",
+    "Erdos910.Rudin.Plane.end0_eq",
+    "Erdos910.Rudin.Plane.end1_eq",
+    "Erdos910.Rudin.Plane.strip_arc"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Chains.isClosed_Islice",
+    "Erdos910.Rudin.Chains.isCompact_approx",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isClosed_end0",
+    "Erdos910.Rudin.Plane.isClosed_end1",
+    "Erdos910.Rudin.Plane.isCompact_heights",
+    "Erdos910.Rudin.Plane.strip_arc_of_mem"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Chains.J_eq_of_inter",
+   "slug": "Erdos910_Rudin_Chains_J_eq_of_inter",
+   "module": "Rudin.Continuum.DisjointStrips",
+   "source_lines": [
+    40,
+    71
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Distinct pieces of a chart have disjoint sets of heights. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Chart",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Chains.J_child_subset"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.IsPiece.sigma_ne",
+    "Erdos910.Rudin.Chains.Piece.disjoint_J_lanes",
+    "Erdos910.Rudin.Chains.Piece.hgt_injective",
+    "Erdos910.Rudin.Chains.Piece.hgt_lane1",
+    "Erdos910.Rudin.Chains.Piece.hgt_lane2"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.strip_heights",
+   "slug": "Erdos910_Rudin_Plane_strip_heights",
+   "module": "Rudin.Continuum.DisjointStrips",
+   "source_lines": [
+    82,
+    105
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.strip_arc_of_end",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.end0_eq",
+    "Erdos910.Rudin.Plane.end1_eq",
+    "Erdos910.Rudin.Plane.strip_arc"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Chains.isClosed_Islice",
+    "Erdos910.Rudin.Chains.isCompact_approx",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isClosed_end0",
+    "Erdos910.Rudin.Plane.isClosed_end1",
+    "Erdos910.Rudin.Plane.isCompact_heights",
+    "Erdos910.Rudin.Plane.strip_arc_of_mem"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.exists_strip_local",
+   "slug": "Erdos910_Rudin_Plane_exists_strip_local",
+   "module": "Rudin.Continuum.DisjointStrips",
+   "source_lines": [
+    109,
+    160
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Around a point of a section there is a strip each point of which lies on a connected subset\nof the strip that meets a given neighbourhood of the point. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.pieceSection_point",
+    "Erdos910.Rudin.Chains.exists_piece",
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.pieceSection_isStrip",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Chains.IsPiece.exists_hor_eq",
+    "Erdos910.Rudin.Chains.comp_Islice"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.IsPiece.abs_hgt_sub_le",
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.arc_subset_carrier",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isPreconnected_arc",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.pieceSection_i",
+    "Erdos910.Rudin.Plane.pieceSection_j"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.exists_strip_near",
+   "slug": "Erdos910_Rudin_Plane_exists_strip_near",
+   "module": "Rudin.Continuum.DisjointStrips",
+   "source_lines": [
+    162,
+    195
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Around a point of a strip `Z` of `U` there is a strip of `Z` all of whose points have heights\n(in the coordinates of `U`) close to that of the point. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.subset_arc",
+    "Erdos910.Rudin.Plane.exists_strip_local"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.coords_of_le",
+   "slug": "Erdos910_Rudin_Plane_coords_of_le",
+   "module": "Rudin.Continuum.DisjointStrips",
+   "source_lines": [
+    199,
+    226
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Coordinates of a point of a section `V` that lies in a coarser section `W`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Chart",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Chains.exists_piece"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.inter_subset_of_le",
+   "slug": "Erdos910_Rudin_Plane_inter_subset_of_le",
+   "module": "Rudin.Continuum.DisjointStrips",
+   "source_lines": [
+    238,
+    292
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **1.5 (d), when `U` is coarser than `V`.** "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.exists_strip_near",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.coords_of_le",
+    "Erdos910.Rudin.Chains.J_eq_of_inter",
+    "Erdos910.Rudin.Plane.strip_heights"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.IsPiece.abs_hgt_sub",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Piece.isCompact_J",
+    "Erdos910.Rudin.Chains.Piece.mem_J",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_eq_of_eq",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.inter_subset_of_ge",
+   "slug": "Erdos910_Rudin_Plane_inter_subset_of_ge",
+   "module": "Rudin.Continuum.DisjointStrips",
+   "source_lines": [
+    294,
+    339
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **1.5 (d), when `V` is coarser than `U`**, for the piece sections of `V`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Chart",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Strips"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.pieceSection_point",
+    "Erdos910.Rudin.Plane.pieceSection_isStrip",
+    "Erdos910.Rudin.Plane.exists_strip_near",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.coords_of_le",
+    "Erdos910.Rudin.Chains.J_eq_of_inter",
+    "Erdos910.Rudin.Plane.strip_heights"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.IsPiece.abs_hgt_sub",
+    "Erdos910.Rudin.Chains.IsPiece.hor_mem_Ioo",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Piece.mem_J",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_eq_of_eq",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.hor_mem_Ioo_prime",
+    "Erdos910.Rudin.Plane.pieceSection_carrier_sub",
+    "Erdos910.Rudin.Plane.pieceSection_carrier_subset",
+    "Erdos910.Rudin.Plane.pieceSection_i",
+    "Erdos910.Rudin.Plane.pieceSection_j",
+    "Erdos910.Rudin.Plane.pieceSection_links_subset",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.exists_piece_mem",
+   "slug": "Erdos910_Rudin_Plane_exists_piece_mem",
+   "module": "Rudin.Continuum.DisjointStrips",
+   "source_lines": [
+    355,
+    386
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "Rudin_Continuum_Chart",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Strips"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Chains.exists_piece",
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Chains.comp_Islice"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.IsPiece.hor_ends",
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.pieceSection_i",
+    "Erdos910.Rudin.Plane.pieceSection_j",
+    "Erdos910.Rudin.Plane.pieceSection_k",
+    "Erdos910.Rudin.Plane.pieceSection_mem_carrier",
+    "Erdos910.Rudin.Plane.pieceSection_phi"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.exists_disjoint_strips",
+   "slug": "Erdos910_Rudin_Plane_exists_disjoint_strips",
+   "module": "Rudin.Continuum.DisjointStrips",
+   "source_lines": [
+    388,
+    435
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **1.5 (d).** For sections `U` and `V`, `V` has disjoint strips `V₁, …, Vₙ` covering `U ∩ V`,\nsuch that: if `Y` is a strip of `Vₘ`, `Z` is a strip of `U`, and every strip of `Z` meets `Y`,\nthen `Z ∩ Vₘ = Z ∩ Y`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.pieceSection_point",
+    "Erdos910.Rudin.Plane.exists_piece_mem",
+    "Erdos910.Rudin.Plane.pieceSection_isStrip",
+    "Erdos910.Rudin.Plane.inter_subset_of_le",
+    "Erdos910.Rudin.Plane.inter_subset_of_ge",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Chains.J_eq_of_inter"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.IsPiece.hor_mem_Ioo",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Piece.mem_J",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_eq_of_eq",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.hor_mem_Ioo_prime",
+    "Erdos910.Rudin.Plane.pieceSection_carrier_sub",
+    "Erdos910.Rudin.Plane.pieceSection_i",
+    "Erdos910.Rudin.Plane.pieceSection_j",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.refl"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.eq_of_mem_interior_link",
+   "slug": "Erdos910_Rudin_Plane_eq_of_mem_interior_link",
+   "module": "Rudin.Continuum.GNonempty",
+   "source_lines": [
+    32,
+    70
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A point in the interior of a link lies in no other link. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Chains.Emb.not_mem_interior_image"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.bad_interior",
+   "slug": "Erdos910_Rudin_Plane_bad_interior",
+   "module": "Rudin.Continuum.GNonempty",
+   "source_lines": [
+    73,
+    83
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The special points lie in the interiors of the first, middle and last links. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.mem_G_of_ends",
+   "slug": "Erdos910_Rudin_Plane_mem_G_of_ends",
+   "module": "Rudin.Continuum.GNonempty",
+   "source_lines": [
+    108,
+    144
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A section whose two ends lie in two disjoint open sets covering `I \\ S`, away from `S`, is\nin `G(S)`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.exists_lane_link",
+   "slug": "Erdos910_Rudin_Plane_exists_lane_link",
+   "module": "Rudin.Continuum.GNonempty",
+   "source_lines": [
+    146,
+    212
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The returning lane of stage `n + 1` has, in its right run, a link inside any given link `ℓ`\nof stage `n`; it is link `u + 2k - ℓN - 1` or `u + 2k - ℓN`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Chart",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Plane.link_eq"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.G_nonempty",
+   "slug": "Erdos910_Rudin_Plane_G_nonempty",
+   "module": "Rudin.Continuum.GNonempty",
+   "source_lines": [
+    214,
+    260
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **1.5 (a).** If `S` is a separating set, then `G(S)` is not empty. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Separators"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.exists_lane_link",
+    "Erdos910.Rudin.Plane.bad_interior",
+    "Erdos910.Rudin.Plane.eq_of_mem_interior_link",
+    "Erdos910.Rudin.Plane.mem_G_of_ends"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chain.isCompact_link",
+    "Erdos910.Rudin.Plane.mkSection",
+    "Erdos910.Rudin.Plane.pt_not_mem_link"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.side_subset",
+   "slug": "Erdos910_Rudin_Plane_side_subset",
+   "module": "Rudin.Continuum.BlockG",
+   "source_lines": [
+    24,
+    127
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Near an end of `U` that lies in the closure of `A`, the points of `U` lie in `A`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.carrier_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.mem_G_of_isBlock",
+   "slug": "Erdos910_Rudin_Plane_mem_G_of_isBlock",
+   "module": "Rudin.Continuum.BlockG",
+   "source_lines": [
+    129,
+    334
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **1.5 (c), second part.** If `U ∈ G(S)` is a block of `V`, then `V ∈ G(S ∩ U)`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Separators"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.closure_diff_carrier",
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.end0_eq",
+    "Erdos910.Rudin.Plane.end1_eq",
+    "Erdos910.Rudin.Plane.side_subset"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Chains.isClosed_Islice",
+    "Erdos910.Rudin.Chains.isCompact_approx",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.ends_subset",
+    "Erdos910.Rudin.Plane.ends_subset_closure",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isCompact_heights",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.lemma1",
+   "slug": "Erdos910_Rudin_Plane_lemma1",
+   "module": "Rudin.Continuum.Prep",
+   "source_lines": [
+    32,
+    109
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Lemma 1.** Let `S` be a separating set and `𝒦` a countable collection of sets, each of\nwhich is a composant of `I` or shrinks away from `S`. Then some point of `S` lies in no member\nof `𝒦`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continua",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Separators"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.inter_closure_eq",
+    "Erdos910.Rudin.Plane.G_nonempty",
+    "Erdos910.Rudin.Plane.composant_inter_section",
+    "Erdos910.Rudin.Plane.G_inter_nonempty",
+    "Erdos910.Rudin.Plane.exists_strip_disjoint_component",
+    "Erdos910.Rudin.Plane.strip_mem_G"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chain.isCompact_link",
+    "Erdos910.Rudin.Chain.isCompact_star",
+    "Erdos910.Rudin.RudinSeq.I_subset_star",
+    "Erdos910.Rudin.RudinSeq.isCompact_I"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.lemma2",
+   "slug": "Erdos910_Rudin_Plane_lemma2",
+   "module": "Rudin.Continuum.Prep",
+   "source_lines": [
+    111,
+    158
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Lemma 2.** Let `S` be a separating set and `K` a subset of a section `V` such that every\nstrip of `V` has a strip `Y` with `Y ∩ K ∩ S = ∅`. Then every `U ∈ G(S)` contains some\n`W ∈ G(S)` with `S ∩ W ∩ K = ∅`. (The proof does not use that `S` separates `I`.) "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.exists_disjoint_strips",
+    "Erdos910.Rudin.Plane.exists_strip_forall_meets",
+    "Erdos910.Rudin.Plane.strip_mem_G"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.refl",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.Box.Ok.reg_eq",
+   "slug": "Erdos910_Rudin_Plane_Box_Ok_reg_eq",
+   "module": "Rudin.Continuum.Boxes",
+   "source_lines": [
+    202,
+    218
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "Rudin_Continuum_Boxes",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.carrier_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Box.Ok.a_mem",
+    "Erdos910.Rudin.Plane.Box.Ok.a_mem_prime",
+    "Erdos910.Rudin.Plane.Box.Ok.reg_subset",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.L_ge_U",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isOpen_window",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.mem_carrier_of",
+    "Erdos910.Rudin.Plane.mem_heights_of_I",
+    "Erdos910.Rudin.Plane.mem_rect_U",
+    "Erdos910.Rudin.Plane.phi_inj_U"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.seg_side",
+   "slug": "Erdos910_Rudin_Plane_seg_side",
+   "module": "Rudin.Continuum.Boxes",
+   "source_lines": [
+    265,
+    303
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A horizontal segment of a box which misses `S` lies on one side of a splitting. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Boxes",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Box.Ok.a_mem",
+    "Erdos910.Rudin.Plane.Box.Ok.y_mem",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.mem_rect_U"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.near_e0",
+   "slug": "Erdos910_Rudin_Plane_near_e0",
+   "module": "Rudin.Continuum.Boxes",
+   "source_lines": [
+    323,
+    398
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Near the left end of a box in `G(S)`, the box lies in the first part of the splitting. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Boxes",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.seg_side"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Box.Ok.a_mem",
+    "Erdos910.Rudin.Plane.Box.Ok.y_mem",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.L_ge_U",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.cont_U",
+    "Erdos910.Rudin.Plane.exists_S_free",
+    "Erdos910.Rudin.Plane.exists_stay",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isOpen_window",
+    "Erdos910.Rudin.Plane.mem_I_of_heights",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.mem_rect_U",
+    "Erdos910.Rudin.Plane.win_rect",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.near_e1",
+   "slug": "Erdos910_Rudin_Plane_near_e1",
+   "module": "Rudin.Continuum.Boxes",
+   "source_lines": [
+    400,
+    476
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Near the right end of a box in `G(S)`, the box lies in the second part of the splitting. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Boxes",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.seg_side"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Box.Ok.a_mem",
+    "Erdos910.Rudin.Plane.Box.Ok.y_mem",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.L_ge_U",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.cont_U",
+    "Erdos910.Rudin.Plane.exists_S_free",
+    "Erdos910.Rudin.Plane.exists_stay",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isOpen_window",
+    "Erdos910.Rudin.Plane.mem_I_of_heights",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.mem_rect_U",
+    "Erdos910.Rudin.Plane.win_rect",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.resolve",
+   "slug": "Erdos910_Rudin_Plane_resolve",
+   "module": "Rudin.Continuum.Boxes",
+   "source_lines": [
+    478,
+    740
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The box form of Rudin's `Y(U)`.** Given a box `β ∈ G(S)` and a point `q = (x, y) ∉ S` in\nits closure, there is a box `β' ∈ G(S)` inside `β`, over a closed and open neighbourhood of `y`\nwhich avoids a given finite set, whose closure does not contain `q`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Boxes",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Chains.approx_noInterval",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.near_e1",
+    "Erdos910.Rudin.Plane.near_e0",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.Box.Ok.reg_eq",
+    "Erdos910.Rudin.Plane.seg_side"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.InRun.good_left",
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_noInterval",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Chains.isClosed_Islice",
+    "Erdos910.Rudin.Chains.isCompact_approx",
+    "Erdos910.Rudin.Plane.Box.Ok.a_mem",
+    "Erdos910.Rudin.Plane.Box.Ok.a_mem_prime",
+    "Erdos910.Rudin.Plane.Box.Ok.e0_subset",
+    "Erdos910.Rudin.Plane.Box.Ok.e1_subset",
+    "Erdos910.Rudin.Plane.Box.Ok.reg_subset",
+    "Erdos910.Rudin.Plane.Box.Ok.y_mem",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.L_ge_U",
+    "Erdos910.Rudin.Plane.RelOpen.inter_Ioo",
+    "Erdos910.Rudin.Plane.RelOpen.mono_heights",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.cont_U",
+    "Erdos910.Rudin.Plane.exists_S_free",
+    "Erdos910.Rudin.Plane.exists_clopen_nbhd",
+    "Erdos910.Rudin.Plane.exists_far_finite",
+    "Erdos910.Rudin.Plane.exists_not_mem_heights",
+    "Erdos910.Rudin.Plane.exists_stay",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isClosed_heights_inter",
+    "Erdos910.Rudin.Plane.isCompact_heights",
+    "Erdos910.Rudin.Plane.isOpen_window",
+    "Erdos910.Rudin.Plane.isTotallyDisconnected_heights",
+    "Erdos910.Rudin.Plane.mem_I_of_heights",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.mem_carrier_of",
+    "Erdos910.Rudin.Plane.mem_closure_inter_open",
+    "Erdos910.Rudin.Plane.mem_rect_U",
+    "Erdos910.Rudin.Plane.relOpen_heights",
+    "Erdos910.Rudin.Plane.win_rect",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.exists_block_strip",
+   "slug": "Erdos910_Rudin_Plane_exists_block_strip",
+   "module": "Rudin.Continuum.BlockSec",
+   "source_lines": [
+    95,
+    212
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A block of a piece section with its ends near two given positions and its heights near a\ngiven height. It is a block of a strip of `U`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.pieceSection_point",
+    "Erdos910.Rudin.Plane.exists_piece_mem",
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.pieceSection_isStrip",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Chains.IsPiece.exists_hor_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.IsPiece.abs_hgt_sub_le",
+    "Erdos910.Rudin.Chains.IsPiece.hor_image_Ioo",
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.block_heights",
+    "Erdos910.Rudin.Plane.block_point",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.mem_carrier_of",
+    "Erdos910.Rudin.Plane.mem_rect_U",
+    "Erdos910.Rudin.Plane.phi_inj_U",
+    "Erdos910.Rudin.Plane.pieceSection_i",
+    "Erdos910.Rudin.Plane.pieceSection_j"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.exists_block",
+   "slug": "Erdos910_Rudin_Plane_exists_block",
+   "module": "Rudin.Continuum.BlockSec",
+   "source_lines": [
+    214,
+    226
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A block of a piece section with its ends near two given positions and its heights near a\ngiven height. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.exists_block_strip"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.relOpen_of_region",
+   "slug": "Erdos910_Rudin_Plane_relOpen_of_region",
+   "module": "Rudin.Continuum.L3Tools",
+   "source_lines": [
+    35,
+    56
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A set of heights whose region is open in `I` is open in `H`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Boxes",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Chains.approx_indep"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.cont_U",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.mem_I_of_heights",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.mem_rect_U",
+    "Erdos910.Rudin.Plane.phi_inj_U"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.mem_closure_of_seg",
+   "slug": "Erdos910_Rudin_Plane_mem_closure_of_seg",
+   "module": "Rudin.Continuum.L3Tools",
+   "source_lines": [
+    58,
+    70
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A point at the end of a horizontal segment lies in the closure of the segment. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.mem_rect_U"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.mem_closure_of_seg_prime",
+   "slug": "Erdos910_Rudin_Plane_mem_closure_of_seg_prime",
+   "module": "Rudin.Continuum.L3Tools",
+   "source_lines": [
+    72,
+    84
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The same, for the right end point of a segment. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.mem_rect_U"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.GB.mono",
+   "slug": "Erdos910_Rudin_Plane_GB_mono",
+   "module": "Rudin.Continuum.L3Tools",
+   "source_lines": [
+    86,
+    128
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Shrinking the heights of a box in `G(S)` keeps it in `G(S)`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Boxes",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.near_e1",
+    "Erdos910.Rudin.Plane.near_e0",
+    "Erdos910.Rudin.Plane.mem_closure_of_seg_prime",
+    "Erdos910.Rudin.Plane.mem_closure_of_seg",
+    "Erdos910.Rudin.Plane.Box.Ok.reg_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Box.Ok.a_mem",
+    "Erdos910.Rudin.Plane.Box.Ok.y_mem",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.mem_G_of_parts",
+   "slug": "Erdos910_Rudin_Plane_mem_G_of_parts",
+   "module": "Rudin.Continuum.L3Tools",
+   "source_lines": [
+    130,
+    152
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A criterion for `W ∈ G(S)`: two disjoint parts, open in `I` and missing `S`, cover\n`W \\ S`, and the two ends of `W` lie in the closures of the parts of `W` in them. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.exists_B_point",
+   "slug": "Erdos910_Rudin_Plane_exists_B_point",
+   "module": "Rudin.Continuum.L3Tools",
+   "source_lines": [
+    154,
+    270
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Density of `B`.** If a box is in `G(S)` and every section in `G(S)` meets `B`, then over\nevery nonempty open set of heights of the box there is a point of `B` inside the box. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Boxes",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.near_e1",
+    "Erdos910.Rudin.Plane.near_e0",
+    "Erdos910.Rudin.Plane.mem_closure_of_seg_prime",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.exists_block",
+    "Erdos910.Rudin.Plane.mem_G_of_parts",
+    "Erdos910.Rudin.Plane.mem_closure_of_seg",
+    "Erdos910.Rudin.Plane.end0_eq",
+    "Erdos910.Rudin.Plane.end1_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Box.Ok.y_mem",
+    "Erdos910.Rudin.Plane.RelOpen.mono_heights",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.GB_of_part",
+   "slug": "Erdos910_Rudin_Plane_GB_of_part",
+   "module": "Rudin.Continuum.L3Tools",
+   "source_lines": [
+    272,
+    302
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A box is in `G(S)` if it is a part of a section `X ∈ G(S)` cut out by an open set\ncontaining its ends, and its ends lie in the ends of `X`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Boxes",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Plane.mem_closure_inter_open"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.exists_pbox",
+   "slug": "Erdos910_Rudin_Plane_exists_pbox",
+   "module": "Rudin.Continuum.L3Tools",
+   "source_lines": [
+    315,
+    503
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Small boxes with property λ** next to a point of `B` (Rudin's `P(U)`): hypothesis (2) of\nLemma 3, applied to a small block of `U` around the point. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Boxes",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_L3Tools",
+    "Rudin_Continuum_Product",
+    "Rudin_Separators"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.RudinSeq.I_inter_link_nonempty",
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Plane.GB_of_part",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.relOpen_of_region",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.exists_block",
+    "Erdos910.Rudin.Plane.disjoint_end0_end1",
+    "Erdos910.Rudin.Plane.end0_eq",
+    "Erdos910.Rudin.Plane.end1_eq",
+    "Erdos910.Rudin.Plane.strip_heights",
+    "Erdos910.Rudin.Plane.strip_arc"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Chains.isClosed_Islice",
+    "Erdos910.Rudin.Chains.isCompact_approx",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_nonempty",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isClosed_end0",
+    "Erdos910.Rudin.Plane.isClosed_end1",
+    "Erdos910.Rudin.Plane.isCompact_heights",
+    "Erdos910.Rudin.Plane.isOpen_window",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.strip_arc_of_mem",
+    "Erdos910.Rudin.Plane.win_rect",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.exists_root_box",
+   "slug": "Erdos910_Rudin_Plane_exists_root_box",
+   "module": "Rudin.Continuum.L3Root",
+   "source_lines": [
+    21,
+    119
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "Rudin_Continuum_Boxes",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.mem_closure_of_seg_prime",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.mem_closure_of_seg",
+    "Erdos910.Rudin.Plane.end0_eq",
+    "Erdos910.Rudin.Plane.Box.Ok.reg_eq",
+    "Erdos910.Rudin.Plane.end1_eq",
+    "Erdos910.Rudin.Plane.side_subset"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Chains.isClosed_Islice",
+    "Erdos910.Rudin.Chains.isCompact_approx",
+    "Erdos910.Rudin.Plane.Box.Ok.a_mem_prime",
+    "Erdos910.Rudin.Plane.Box.Ok.reg_subset",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isCompact_heights",
+    "Erdos910.Rudin.Plane.mem_carrier_of",
+    "Erdos910.Rudin.Plane.relOpen_heights",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.end_links_bad",
+   "slug": "Erdos910_Rudin_Plane_end_links_bad",
+   "module": "Rudin.Continuum.L3Root",
+   "source_lines": [
+    121,
+    139
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The two end links of every chain contain one of `a`, `b`, `c`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.exists_section_mem",
+   "slug": "Erdos910_Rudin_Plane_exists_section_mem",
+   "module": "Rudin.Continuum.L3Root",
+   "source_lines": [
+    141,
+    220
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Every point of `I` other than `a`, `b`, `c` lies in a section. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.end_links_bad",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Plane.carrier_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.mem_carrier_of",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.mem_composant_of_height",
+   "slug": "Erdos910_Rudin_Plane_mem_composant_of_height",
+   "module": "Rudin.Continuum.L3Root",
+   "source_lines": [
+    222,
+    246
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Two points of the closure of a section at the same height lie in the same composant. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continua",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.RudinSeq.abc_mem_I",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.Section.inRun"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.mem_I_of_heights",
+    "Erdos910.Rudin.Plane.mem_Islice_iff"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.Inv.replace",
+   "slug": "Erdos910_Rudin_Plane_Inv_replace",
+   "module": "Rudin.Continuum.L3Step",
+   "source_lines": [
+    92,
+    150
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Replacing a leaf by two leaves which split it. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Boxes",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_L3Step",
+    "Rudin_Continuum_L3Tools"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.Inv.addPoint",
+   "slug": "Erdos910_Rudin_Plane_Inv_addPoint",
+   "module": "Rudin.Continuum.L3Step",
+   "source_lines": [
+    152,
+    188
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Choosing a new point for `Ω m`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Boxes",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_L3Step",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.stepA",
+   "slug": "Erdos910_Rudin_Plane_stepA",
+   "module": "Rudin.Continuum.L3Step",
+   "source_lines": [
+    190,
+    236
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The A-step.** "
+   ],
+   "statement_definitions": [
+    "Rudin_Continua",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_L3Step"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.GB.mono",
+    "Erdos910.Rudin.Plane.Inv.replace",
+    "Erdos910.Rudin.Plane.mem_composant_of_height",
+    "Erdos910.Rudin.Plane.resolve"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Box.Ok.a_mem",
+    "Erdos910.Rudin.Plane.Inv.leaf_eq",
+    "Erdos910.Rudin.Plane.RelOpen.diff_closed",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.mem_rect_U",
+    "Erdos910.Rudin.Plane.phi_inj_U",
+    "Erdos910.Rudin.Plane.rel_refl"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.stepB",
+   "slug": "Erdos910_Rudin_Plane_stepB",
+   "module": "Rudin.Continuum.L3Step",
+   "source_lines": [
+    238,
+    322
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The B-step.** "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_L3Step",
+    "Rudin_Separators"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.GB.mono",
+    "Erdos910.Rudin.Plane.Inv.addPoint",
+    "Erdos910.Rudin.Plane.exists_pbox",
+    "Erdos910.Rudin.Plane.exists_B_point",
+    "Erdos910.Rudin.Plane.Inv.replace"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Box.Ok.a_mem",
+    "Erdos910.Rudin.Plane.Box.Ok.a_mem_prime",
+    "Erdos910.Rudin.Plane.Inv.leaf_eq",
+    "Erdos910.Rudin.Plane.RelOpen.diff_closed",
+    "Erdos910.Rudin.Plane.RelOpen.inter_Ioo",
+    "Erdos910.Rudin.Plane.RelOpen.mono_heights",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.cont_U",
+    "Erdos910.Rudin.Plane.exists_far_finite",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.mem_rect_U",
+    "Erdos910.Rudin.Plane.rel_refl",
+    "Erdos910.Rudin.Plane.rel_trans",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.leaf_order",
+   "slug": "Erdos910_Rudin_Plane_leaf_order",
+   "module": "Rudin.Continuum.Lemma3",
+   "source_lines": [
+    76,
+    87
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Leaves over a common height are ordered: the left end of one is left of the right end of\nthe other. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Boxes",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_L3Step"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Plane.Inv.leaf_eq",
+    "Erdos910.Rudin.Plane.anc"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.mem_TT",
+   "slug": "Erdos910_Rudin_Plane_mem_TT",
+   "module": "Rudin.Continuum.Lemma3",
+   "source_lines": [
+    157,
+    185
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The coordinates of `T`.** Over the heights of a leaf `(a, b) × C`, `T` lies in\n`[a, b] × C`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Boxes",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_L3Step",
+    "Rudin_Continuum_Lemma3",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.RudinSeq.I_inter_link_nonempty",
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.leaf_order",
+    "Erdos910.Rudin.Plane.I_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Chains.isClosed_Islice",
+    "Erdos910.Rudin.Chains.isCompact_approx",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.PD_le",
+    "Erdos910.Rudin.Plane.PD_sub",
+    "Erdos910.Rudin.Plane.RelOpen.exists_open",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.closure_D",
+    "Erdos910.Rudin.Plane.heights_nonempty",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isCompact_rect_prime",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.TT_star",
+   "slug": "Erdos910_Rudin_Plane_TT_star",
+   "module": "Rudin.Continuum.Lemma3",
+   "source_lines": [
+    242,
+    303
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_L3Step",
+    "Rudin_Continuum_Lemma3",
+    "Rudin_Separators"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.mem_TT",
+    "Erdos910.Rudin.RudinSeq.I_inter_link_nonempty",
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.exists_strip_near",
+    "Erdos910.Rudin.Plane.relOpen_of_region",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.strip_heights"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.RelOpen.mono_heights",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.heights_nonempty",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.mem_rect_U",
+    "Erdos910.Rudin.Plane.phi_inj_U",
+    "Erdos910.Rudin.Plane.pt_mono"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.lemma3_proof",
+   "slug": "Erdos910_Rudin_Plane_lemma3_proof",
+   "module": "Rudin.Continuum.Lemma3",
+   "source_lines": [
+    307,
+    368
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Lemma 3.** "
+   ],
+   "statement_definitions": [
+    "Rudin_Continua",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Separators"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.lemma2",
+    "Erdos910.Rudin.Plane.mem_TT",
+    "Erdos910.Rudin.Plane.TT_star",
+    "Erdos910.Rudin.RudinSeq.I_inter_link_nonempty",
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.isSeparator_iff",
+    "Erdos910.Rudin.Plane.exists_section_mem",
+    "Erdos910.Rudin.Plane.exists_root_box",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.stepA",
+    "Erdos910.Rudin.Plane.stepB"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chain.isCompact_link",
+    "Erdos910.Rudin.Chain.isCompact_star",
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Chains.isClosed_Islice",
+    "Erdos910.Rudin.Chains.isCompact_approx",
+    "Erdos910.Rudin.Plane.D_rel",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.PD_le",
+    "Erdos910.Rudin.Plane.PD_rel",
+    "Erdos910.Rudin.Plane.PD_sub",
+    "Erdos910.Rudin.Plane.RelOpen.exists_open",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.TT_disj_A",
+    "Erdos910.Rudin.Plane.TT_sep",
+    "Erdos910.Rudin.Plane.TT_subset",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.closure_D",
+    "Erdos910.Rudin.Plane.exists_seq",
+    "Erdos910.Rudin.Plane.heights_nonempty",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.isCompact_rect_prime",
+    "Erdos910.Rudin.Plane.mem_I_of_heights",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.mem_carrier_of",
+    "Erdos910.Rudin.Plane.mem_rect_U",
+    "Erdos910.Rudin.Plane.relOpen_heights",
+    "Erdos910.Rudin.RudinSeq.I_subset_star",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans",
+    "Erdos910.Rudin.RudinSeq.isCompact_I"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.exit_core",
+   "slug": "Erdos910_Rudin_exit_core",
+   "module": "Rudin.Continuum.Case2Tools",
+   "source_lines": [
+    25,
+    74
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.GB.mono"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.exit_point",
+   "slug": "Erdos910_Rudin_exit_point",
+   "module": "Rudin.Continuum.Case2Tools",
+   "source_lines": [
+    76,
+    100
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Exit point.** A path from a point of `U ∩ Sc` to a point outside `U ∩ Sc` leaves `Sc`\nwhile still inside `U`, provided `Sc` meets the closure of `U` only inside `U`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.exit_core"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.not_isPreconnected_of_sep",
+   "slug": "Erdos910_Rudin_not_isPreconnected_of_sep",
+   "module": "Rudin.Continuum.Case2Tools",
+   "source_lines": [
+    108,
+    124
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A union of two nonempty separated sets is not preconnected. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.tube",
+   "slug": "Erdos910_Rudin_Plane_tube",
+   "module": "Rudin.Continuum.Case2Tools",
+   "source_lines": [
+    150,
+    170
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Tube lemma.** A horizontal segment of a chart mapped into an open set has a neighbourhood\nof heights mapped into it. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.mem_rect_U",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.near",
+   "slug": "Erdos910_Rudin_Plane_near",
+   "module": "Rudin.Continuum.Case2Tools",
+   "source_lines": [
+    172,
+    182
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Points near a point of a set open in `I` stay in the set. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Chains.approx_indep"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.cont_U",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.mem_I_of_heights",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.mem_rect_U"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.cross_of_seg",
+   "slug": "Erdos910_Rudin_Plane_cross_of_seg",
+   "module": "Rudin.Continuum.Case2Tools",
+   "source_lines": [
+    207,
+    275
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **A crossing from a segment.** If a segment of `Y` inside `U` joins a point of `S` to a\npoint of `P`, then some segment of `Y` inside `U` joins a point of `P` to a point of `P'`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Case2Tools",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.tube",
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.exists_block",
+    "Erdos910.Rudin.Plane.near"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.carrier_open",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.mem_I_of_heights",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.seg_cases"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.cross_or_arc",
+   "slug": "Erdos910_Rudin_Plane_cross_or_arc",
+   "module": "Rudin.Continuum.Case2Tools",
+   "source_lines": [
+    282,
+    310
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Crossing or arc.** If a point of `S ∩ U` lies on the arc of height `t` of `Y`, then\neither some segment of `Y` inside `U` joins `D` to `F`, or the whole arc lies in `S`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Case2Tools",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.cross_of_seg",
+    "Erdos910.Rudin.exit_point",
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.I_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Cross.symm",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.cont_seg",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.mem_I_of_heights",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.mem_rect_U"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.block_of_seg",
+   "slug": "Erdos910_Rudin_Plane_block_of_seg",
+   "module": "Rudin.Continuum.Case2Tools",
+   "source_lines": [
+    312,
+    387
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.tube",
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.near",
+    "Erdos910.Rudin.Plane.exists_block_strip",
+    "Erdos910.Rudin.Plane.end0_eq",
+    "Erdos910.Rudin.Plane.end1_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.carrier_open",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.mem_I_of_heights",
+    "Erdos910.Rudin.Plane.mem_Islice_iff"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.isSeparator_inter",
+   "slug": "Erdos910_Rudin_Plane_isSeparator_inter",
+   "module": "Rudin.Continuum.Case2Tools",
+   "source_lines": [
+    408,
+    503
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **`S ∩ V` separates `I`** when the ends of `V` lie in the two sides `D`, `F` of `I \\ S`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Separators"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.not_isPreconnected_of_sep",
+    "Erdos910.Rudin.RudinSeq.I_inter_link_nonempty",
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.isSeparator_iff",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.end0_eq",
+    "Erdos910.Rudin.Plane.closure_diff_carrier",
+    "Erdos910.Rudin.Plane.end1_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Chains.isClosed_Islice",
+    "Erdos910.Rudin.Chains.isCompact_approx",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.closure_carrier_subset",
+    "Erdos910.Rudin.Plane.heights_nonempty",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.mem_carrier_of",
+    "Erdos910.Rudin.sep_aux"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.case2ii_proof",
+   "slug": "Erdos910_Rudin_Plane_case2ii_proof",
+   "module": "Rudin.Continuum.Case2ii",
+   "source_lines": [
+    45,
+    186
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Case 2(ii).** "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Separators"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.inter_closure_eq",
+    "Erdos910.Rudin.Plane.lemma2",
+    "Erdos910.Rudin.Plane.cross_or_arc",
+    "Erdos910.Rudin.exit_point",
+    "Erdos910.Rudin.Plane.Section.inRun",
+    "Erdos910.Rudin.Plane.mem_G_of_isBlock",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.exists_strip_near",
+    "Erdos910.Rudin.Plane.isSeparator_inter",
+    "Erdos910.Rudin.Plane.G_inter_nonempty",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Plane.carrier_eq",
+    "Erdos910.Rudin.Plane.mem_closure_of_seg",
+    "Erdos910.Rudin.Plane.mem_G_of_ends",
+    "Erdos910.Rudin.Plane.end0_eq",
+    "Erdos910.Rudin.Plane.block_of_seg",
+    "Erdos910.Rudin.Plane.strip_heights"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_orect",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Chains.approx_subset_rect",
+    "Erdos910.Rudin.Chains.approx_succ_subset_orect",
+    "Erdos910.Rudin.Plane.Cross.symm",
+    "Erdos910.Rudin.Plane.I_inter_links",
+    "Erdos910.Rudin.Plane.IsBlock.carrier_subset",
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.block_cross",
+    "Erdos910.Rudin.Plane.box_subset_rect",
+    "Erdos910.Rudin.Plane.cont_seg",
+    "Erdos910.Rudin.Plane.heights_subset_Icc",
+    "Erdos910.Rudin.Plane.heights_subset_Ioo",
+    "Erdos910.Rudin.Plane.mem_I_of_heights",
+    "Erdos910.Rudin.Plane.mem_Islice_iff",
+    "Erdos910.Rudin.Plane.mem_rect_U",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.refl",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.exists_sub_separator",
+   "slug": "Erdos910_Rudin_exists_sub_separator",
+   "module": "Rudin.Continuum.Lemma4",
+   "source_lines": [
+    105,
+    195
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Lemma 4**, abstractly: for a countable family of relatively open subsets of a closed set\n`I`, every separating set `R` of `I` contains a separating set `S` such that `I \\ S` is the union\nof two mutually separated sets, each meeting every member of the family that meets `S`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Separators"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.GB.mono",
+    "Erdos910.Rudin.isSeparator_iff"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Lemma4.RelOpen.disjoint_closure",
+    "Erdos910.Rudin.Lemma4.RelOpen.iUnion",
+    "Erdos910.Rudin.Lemma4.RelOpen.subset",
+    "Erdos910.Rudin.Lemma4.RelOpen.union",
+    "Erdos910.Rudin.Lemma4.seq",
+    "Erdos910.Rudin.Lemma4.step_inv",
+    "Erdos910.Rudin.Lemma4.step_mono",
+    "Erdos910.Rudin.Plane.Cross.symm",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.rudin_CH",
+   "slug": "Erdos910_Rudin_rudin_CH",
+   "module": "Rudin.Continuum.Assembly",
+   "source_lines": [
+    95,
+    100
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Rudin's theorem** (`erdos_910.variants.rudin_CH`), with exactly the statement of\n`FormalConjectures/ErdosProblems/910.lean`, including its universe polymorphism: CH may be\nassumed in any universe of cardinals. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.isPreconnected_of_forall_separator",
+    "Erdos910.Rudin.RudinContinuum.exists_good",
+    "Erdos910.Rudin.Plane.isSeparator_cut",
+    "Erdos910.Rudin.isPreconnected_iInter_of_antitone",
+    "Erdos910.Rudin.Plane.lemma1",
+    "Erdos910.Rudin.RudinContinuum.exists_enum",
+    "Erdos910.Rudin.Plane.case2ii_proof",
+    "Erdos910.Rudin.RudinContinuum.stage_inv",
+    "Erdos910.Rudin.RudinSeq.eq_I_of_two",
+    "Erdos910.Rudin.RudinSeq.abc_mem_I",
+    "Erdos910.Rudin.exists_sub_separator",
+    "Erdos910.Rudin.Plane.lemma3_proof",
+    "Erdos910.Rudin.RudinContinuum.countable_M_diff"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chain.IsType.mem_star",
+    "Erdos910.Rudin.Chain.IsType.ne",
+    "Erdos910.Rudin.Chain.IsType.three_le",
+    "Erdos910.Rudin.Chain.disjoint_link",
+    "Erdos910.Rudin.Chain.isCompact_link",
+    "Erdos910.Rudin.Chain.isCompact_star",
+    "Erdos910.Rudin.Chain.isConnected_link",
+    "Erdos910.Rudin.Chain.isPreconnected_star",
+    "Erdos910.Rudin.Chains.Stage.disjoint_cut",
+    "Erdos910.Rudin.Plane.exists_disjoint_separators",
+    "Erdos910.Rudin.Plane.rudinContinuum",
+    "Erdos910.Rudin.RudinContinuum.M_inter_calS",
+    "Erdos910.Rudin.RudinContinuum.M_inter_separator",
+    "Erdos910.Rudin.RudinContinuum.M_nontrivial",
+    "Erdos910.Rudin.RudinContinuum.M_subset",
+    "Erdos910.Rudin.RudinContinuum.add_one_lt_omega1",
+    "Erdos910.Rudin.RudinContinuum.exists_rudin_set",
+    "Erdos910.Rudin.RudinContinuum.isPreconnected_M",
+    "Erdos910.Rudin.RudinContinuum.stage_add_one",
+    "Erdos910.Rudin.RudinContinuum.step_spec",
+    "Erdos910.Rudin.RudinSeq.I_subset_star",
+    "Erdos910.Rudin.RudinSeq.abc_mem_star",
+    "Erdos910.Rudin.RudinSeq.abc_ne",
+    "Erdos910.Rudin.RudinSeq.bad_subset_I",
+    "Erdos910.Rudin.RudinSeq.instCountableSection",
+    "Erdos910.Rudin.RudinSeq.isClosed_I",
+    "Erdos910.Rudin.RudinSeq.isCompact_I",
+    "Erdos910.Rudin.RudinSeq.isConnected_I",
+    "Erdos910.Rudin.RudinSeq.isContinuum_I",
+    "Erdos910.Rudin.RudinSeq.isIndecomposable_I",
+    "Erdos910.Rudin.RudinSeq.lemma4",
+    "Erdos910.Rudin.RudinSeq.nontrivial_I",
+    "Erdos910.Rudin.RudinSeq.star_antitone",
+    "Erdos910.Rudin.RudinSeq.three_le_len",
+    "Erdos910.Rudin.RudinSeq.type_mod",
+    "Erdos910.Rudin.ch_zero_of_ch",
+    "Erdos910.Rudin.mk_plane_le",
+    "Erdos910.Rudin.rudin_CH_of_rudinContinuum"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.split_preimage",
+   "slug": "Erdos910_Rudin_split_preimage",
+   "module": "Rudin.Continuum.Subcontinua",
+   "source_lines": [
+    49,
+    84
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A closed preconnected set inside the injective continuous image of a compact set: its\npreimage cannot be split by two closed sets. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.exists_countable_cover",
+   "slug": "Erdos910_Rudin_exists_countable_cover",
+   "module": "Rudin.Continuum.Subcontinua",
+   "source_lines": [
+    86,
+    134
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A segment `g [α, β]` inside `Y` meets an open set `O` in countably many components of\n`Y ∩ O`: those of the images of rational points (and of `α`). "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.GB.mono"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.pullback",
+   "slug": "Erdos910_Rudin_Plane_pullback",
+   "module": "Rudin.Continuum.Subcontinua",
+   "source_lines": [
+    176,
+    190
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Every point of `Xₜ` comes from a point of `Xₜ₊₁`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product",
+    "Rudin_Continuum_Subcontinua"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.I_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_rect"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.pullback_decode",
+   "slug": "Erdos910_Rudin_Plane_pullback_decode",
+   "module": "Rudin.Continuum.Subcontinua",
+   "source_lines": [
+    192,
+    210
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The point of `Xₜ₊₁` over a point of `Xₜ` over a run: the outgoing lane (only over the right\nrun) or the returning lane. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Chart",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product",
+    "Rudin_Continuum_Subcontinua"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Chains.StepNum.run1",
+    "Erdos910.Rudin.Chains.StepNum.run2",
+    "Erdos910.Rudin.Chains.StepNum.decode",
+    "Erdos910.Rudin.Plane.pullback"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Good.bounds"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.eventually_disjoint",
+   "slug": "Erdos910_Rudin_Plane_eventually_disjoint",
+   "module": "Rudin.Continuum.Subcontinua",
+   "source_lines": [
+    214,
+    230
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The links containing a point outside a closed set `F` eventually miss `F`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Chains",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.dlink_disjoint",
+   "slug": "Erdos910_Rudin_Plane_dlink_disjoint",
+   "module": "Rudin.Continuum.Subcontinua",
+   "source_lines": [
+    236,
+    246
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The designated link containing a special point outside a closed set `F` eventually\nmisses `F`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.eventually_disjoint"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Plane.pt_mem_dlink"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.pt_notMem_closure",
+   "slug": "Erdos910_Rudin_Plane_pt_notMem_closure",
+   "module": "Rudin.Continuum.Subcontinua",
+   "source_lines": [
+    260,
+    275
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " No special point is in the closure of a section. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Plane.Section.bounds",
+    "Erdos910.Rudin.Plane.box_subset_rect"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.eq_height",
+   "slug": "Erdos910_Rudin_Plane_eq_height",
+   "module": "Rudin.Continuum.Subcontinua",
+   "source_lines": [
+    279,
+    305
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If `Xₜ` lies over one run, all its points have the same height. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product",
+    "Rudin_Continuum_Subcontinua"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Chains.approx_noInterval",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.split_preimage"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.InRun.good_left",
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_noInterval",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Plane.I_subset_image",
+    "Erdos910.Rudin.Plane.pre_subset_Islice",
+    "Erdos910.Rudin.Plane.split_pre"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.line_of_run",
+   "slug": "Erdos910_Rudin_Plane_line_of_run",
+   "module": "Rudin.Continuum.Subcontinua",
+   "source_lines": [
+    307,
+    320
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If `Xₜ` lies over one run, it lies on a horizontal segment of `I`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product",
+    "Rudin_Continuum_Subcontinua"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.eq_height",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.Chains.approx_indep"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Plane.pre_subset_Islice",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.not_two_bad",
+   "slug": "Erdos910_Rudin_Plane_not_two_bad",
+   "module": "Rudin.Continuum.Subcontinua",
+   "source_lines": [
+    324,
+    376
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Two special points.** A proper subcontinuum cannot contain `pt r` and `pt (r + 2)`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.split_preimage",
+    "Erdos910.Rudin.Plane.eventually_disjoint"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Plane.I_subset_image",
+    "Erdos910.Rudin.Plane.exists_stage_mod",
+    "Erdos910.Rudin.Plane.off_link",
+    "Erdos910.Rudin.Plane.pt_mem_dlink",
+    "Erdos910.Rudin.Plane.split_pre"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.line_of_no_bad",
+   "slug": "Erdos910_Rudin_Plane_line_of_no_bad",
+   "module": "Rudin.Continuum.Subcontinua",
+   "source_lines": [
+    378,
+    423
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **No special point.** Then for a large stage `Xₜ` lies over one run. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product",
+    "Rudin_Continuum_Subcontinua"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.split_preimage",
+    "Erdos910.Rudin.Plane.line_of_run",
+    "Erdos910.Rudin.Plane.dlink_disjoint"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Plane.I_subset_image",
+    "Erdos910.Rudin.Plane.off_link",
+    "Erdos910.Rudin.Plane.split_pre"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.line_of_one_bad",
+   "slug": "Erdos910_Rudin_Plane_line_of_one_bad",
+   "module": "Rudin.Continuum.Subcontinua",
+   "source_lines": [
+    425,
+    552
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **One special point.** If `X` contains `pt r` but not `pt (r + 1)`, then at a large stage\n`t ≡ r` the points of `Xₜ` over `W` lie on a horizontal segment of `I` over the left run. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product",
+    "Rudin_Continuum_Subcontinua"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.pullback_decode",
+    "Erdos910.Rudin.Plane.pt_notMem_closure",
+    "Erdos910.Rudin.Chains.approx_indep",
+    "Erdos910.Rudin.Plane.dlink_disjoint",
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.split_preimage"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_indep",
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Plane.I_subset_image",
+    "Erdos910.Rudin.Plane.cast_add_three",
+    "Erdos910.Rudin.Plane.exists_stage_mod",
+    "Erdos910.Rudin.Plane.off_link",
+    "Erdos910.Rudin.Plane.pre_subset_Islice",
+    "Erdos910.Rudin.Plane.pt_mem_dlink",
+    "Erdos910.Rudin.Plane.split_pre",
+    "Erdos910.Rudin.RudinSeq.Section.IsStrip.trans"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.cover_of_line",
+   "slug": "Erdos910_Rudin_Plane_cover_of_line",
+   "module": "Rudin.Continuum.Subcontinua",
+   "source_lines": [
+    556,
+    580
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A horizontal segment of `I` meets a section in countably many components. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence",
+    "Rudin_Continuum_Product",
+    "Rudin_Continuum_Subcontinua"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.I_eq",
+    "Erdos910.Rudin.exists_countable_cover"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chains.Islice_subset_approx",
+    "Erdos910.Rudin.Chains.Islice_subset_rect",
+    "Erdos910.Rudin.Plane.I_subset_image"
+   ]
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.countable_components",
+   "slug": "Erdos910_Rudin_Plane_countable_components",
+   "module": "Rudin.Continuum.Subcontinua",
+   "source_lines": [
+    582,
+    599
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **From the proof of 1.5 (b).** A proper subcontinuum of `I` meets a section in countably\nmany of its components. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.Plane.not_two_bad",
+    "Erdos910.Rudin.Plane.line_of_no_bad",
+    "Erdos910.Rudin.Plane.line_of_one_bad",
+    "Erdos910.Rudin.Plane.cover_of_line"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos910.Rudin.Plane.composant_inter_section",
+   "slug": "Erdos910_Rudin_Plane_composant_inter_section",
+   "module": "Rudin.Continuum.Subcontinua",
+   "source_lines": [
+    601,
+    636
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **1.5 (b).** The intersection of a composant of `I` and a section `U` lies in the union of\ncountably many components of `U`. "
+   ],
+   "statement_definitions": [
+    "Rudin_Continua",
+    "Rudin_Continuum_Defs",
+    "Rudin_Continuum_Existence"
+   ],
+   "proof_imports_theorems": [
+    "Erdos910.Rudin.RudinSeq.abc_mem_I",
+    "Erdos910.Rudin.composant_subset_iUnion_piece",
+    "Erdos910.Rudin.Plane.countable_components"
+   ],
+   "inlined_helpers": [
+    "Erdos910.Rudin.Chain.isCompact_link",
+    "Erdos910.Rudin.Chain.isCompact_star",
+    "Erdos910.Rudin.RudinSeq.I_subset_star",
+    "Erdos910.Rudin.RudinSeq.isCompact_I"
+   ]
+  }
+ ],
+ "solutions": []
+}
