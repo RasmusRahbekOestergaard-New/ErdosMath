@@ -245,6 +245,42 @@ Siegel–Walfisz for the moduli d ≤ Q₁. The steps of the proof:
 * [`ElliottHalberstam/Asymptotics.lean`](ElliottHalberstam/Asymptotics.lean): the elementary
   estimates for the final step, including L^k x^β ≤ C x/L^A for β < 1 (`absorb`).
 
+## Towards a proof of Siegel–Walfisz
+
+The aim is to remove the hypothesis `SiegelWalfiszStatement`. The plan has five stages. The first
+two are done.
+
+1. **Reduction to character sums (done).**
+   [`ElliottHalberstam/SiegelWalfiszReduction.lean`](ElliottHalberstam/SiegelWalfiszReduction.lean)
+   states `SiegelWalfiszCharStatement`: for every A > 0 there is C with
+   |ψ(x, χ)| ≤ C x/(log x)^A for all x > 2, all q ≤ (log x)^A and all non-principal χ mod q.
+   It proves `siegelWalfisz_of_char : SiegelWalfiszCharStatement → SiegelWalfiszStatement`, and
+   hence `bombieriVinogradov_of_char` and `bombieriVinogradovPi_of_char`. For q ≤ (log x)^(2A+2)
+   the character expansion gives φ(q) E_ψ(x; q) ≤ ∑_{χ ≠ 1} |ψ(x, χ)|. For larger q the trivial
+   bound E_ψ(x; q) ≤ (x/q + 1) log x + 3 x log x/√q (`EPsi_le_trivial`) is enough. No prime
+   number theorem is needed, because the main term in E_ψ is ψ(x)/φ(q) and not x/φ(q).
+2. **Dirichlet series bounds to the right of Re s = 1 (done).**
+   [`ElliottHalberstam/DirichletSeriesBounds.lean`](ElliottHalberstam/DirichletSeriesBounds.lean)
+   proves, for every j, a constant C_j such that for every modulus q, every non-principal χ mod q
+   and every s with Re s ≥ 1,
+   |∑ₙ χ(n) (log n)^j n^{-s}| ≤ C_j (1 + log(q (j + |s|)))^{j+1}
+   (`exists_norm_LSeries_char_le`; the general statement `exists_norm_LSeries_periodic_le` is for
+   any q-periodic sequence of mean zero bounded by 1). These are the values of L(s, χ) and of its
+   derivatives, and the bound does not degenerate as Re s → 1. For the principal character
+   |L(s, χ₀)| ≤ 2/|s − 1| + C (1 + log(q |s|)) (`exists_norm_LSeries_principal_le`), and for the
+   zeta series |∑ n^{-s}| ≤ 2/|s − 1| + 6 (1 + log |s|) (`norm_LSeries_one_le`). The proofs are
+   partial summation.
+3. **Lower bounds for |L(s, χ)| for Re s > 1** from the 3-4-1 inequality (which is in Mathlib).
+   For χ² ≠ 1 this is unconditional. For real χ it needs a lower bound for L(1, χ), that is,
+   Siegel's theorem, which will be taken as a hypothesis at this stage (not done).
+4. **From L-function bounds to ψ(x, χ)** (not done). The sum ∑ Λ(n) χ(n) (log n)^k (1 − n/x) is
+   an absolutely convergent integral of a Dirichlet series against x^s/(s(s+1)) on the line
+   Re s = 1 + 1/log x. That Dirichlet series is a polynomial in the quantities bounded in stages
+   2 and 3, and it is smaller than the trivial bound by a power of log x that grows with k. So
+   no zero-free region to the left of Re s = 1 is needed.
+5. **Siegel's theorem**: L(1, χ) ≥ c(ε) q^{−ε} for real χ (not done). This is the hardest stage
+   and it may not be reachable.
+
 ## The endpoint is elementary in the form usually written down
 
 `ElliottHalberstam/Endpoint.lean` proves `FriedlanderGranvilleStatement`, which formal-conjectures
@@ -280,7 +316,7 @@ methods stop:
 
 Bombieri–Vinogradov is now formalised here assuming Siegel–Walfisz (see above). Making it
 unconditional needs a formal proof of the Siegel–Walfisz theorem, which is a large project in
-the analytic theory of Dirichlet L-functions. Neither step proves the conjecture.
+the analytic theory of Dirichlet L-functions (stages 1 and 2 of 5 are done, see above). Neither step proves the conjecture.
 
 ## Prior art
 
