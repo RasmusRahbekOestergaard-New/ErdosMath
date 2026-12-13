@@ -1,0 +1,30 @@
+import Mathlib
+
+section
+open Finset Real ArithmeticFunction
+
+namespace ElliottHalberstam
+
+theorem sum_Ioc_zero_succ (g : ℕ → ℝ) (N : ℕ) :
+    ∑ m ∈ Ioc 0 (N + 1), g m = ∑ m ∈ Ioc 0 N, g m + g (N + 1) := by
+  have : Ioc 0 (N + 1) = insert (N + 1) (Ioc 0 N) := by ext m; simp; omega
+  rw [this, sum_insert (by simp), add_comm]
+
+end ElliottHalberstam
+end
+
+open Finset Real ArithmeticFunction
+open ElliottHalberstam
+open ElliottHalberstam in
+theorem solution (f : ℕ → ℝ) (hf : f 1 = 0) {N : ℕ} (hN : 2 ≤ N) :
+    ∑ m ∈ Ioc 0 N, f m * Real.log m = (∑ m ∈ Ioc 0 N, f m) * Real.log N -
+      ∑ n ∈ Ico 2 N, (∑ m ∈ Ioc 0 n, f m) *
+        (Real.log ((n + 1 : ℕ) : ℝ) - Real.log n) := by
+  induction N, hN using Nat.le_induction with
+  | base =>
+    have : Ioc 0 2 = {1, 2} := by decide
+    rw [this]
+    simp [hf]
+  | succ N hN ih =>
+    rw [sum_Ioc_zero_succ, sum_Ico_succ_top hN, ih, sum_Ioc_zero_succ]
+    ring

@@ -1,0 +1,3820 @@
+{
+ "definitions": [
+  {
+   "definition_name": "EH_Basic",
+   "module": "ElliottHalberstam.Basic",
+   "declarations": [
+    "ElliottHalberstam.BombieriVinogradovStatement",
+    "ElliottHalberstam.BombieriVinogradovStatementPsi",
+    "ElliottHalberstam.E",
+    "ElliottHalberstam.EHLevel",
+    "ElliottHalberstam.EHLevelPsi",
+    "ElliottHalberstam.EPsi",
+    "ElliottHalberstam.ElliottHalberstamConjecture",
+    "ElliottHalberstam.ElliottHalberstamConjecturePsi",
+    "ElliottHalberstam.primeCountingMod",
+    "ElliottHalberstam.psiMod"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    77,
+    162,
+    63,
+    67,
+    152,
+    148,
+    73,
+    158,
+    59,
+    144
+   ]
+  },
+  {
+   "definition_name": "EH_ThetaForm",
+   "module": "ElliottHalberstam.ThetaForm",
+   "declarations": [
+    "ElliottHalberstam.EHLevelTheta",
+    "ElliottHalberstam.ETheta",
+    "ElliottHalberstam.kroot",
+    "ElliottHalberstam.properPowers",
+    "ElliottHalberstam.thetaMod"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    37,
+    33,
+    86,
+    51,
+    29
+   ]
+  },
+  {
+   "definition_name": "EH_LargeSieve",
+   "module": "ElliottHalberstam.LargeSieve",
+   "declarations": [
+    "ElliottHalberstam.distInt",
+    "ElliottHalberstam.eC"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    54,
+    32
+   ]
+  },
+  {
+   "definition_name": "EH_LargeSieveCharacters",
+   "module": "ElliottHalberstam.LargeSieveCharacters",
+   "declarations": [
+    "ElliottHalberstam.fareyIndex",
+    "ElliottHalberstam.fareyPoint"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    29,
+    33
+   ]
+  },
+  {
+   "definition_name": "EH_Decoupling",
+   "module": "ElliottHalberstam.Decoupling",
+   "declarations": [
+    "ElliottHalberstam.decoupleConst"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    104
+   ]
+  },
+  {
+   "definition_name": "EH_Vaughan",
+   "module": "ElliottHalberstam.Vaughan",
+   "declarations": [
+    "ElliottHalberstam.high",
+    "ElliottHalberstam.high_apply",
+    "ElliottHalberstam.low",
+    "ElliottHalberstam.low_apply"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    28,
+    35,
+    24,
+    32
+   ]
+  },
+  {
+   "definition_name": "EH_TypeI",
+   "module": "ElliottHalberstam.TypeI",
+   "declarations": [
+    "ElliottHalberstam.twist",
+    "ElliottHalberstam.twist_apply"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    27,
+    32
+   ]
+  },
+  {
+   "definition_name": "EH_TypeIIEstimate",
+   "module": "ElliottHalberstam.TypeIIEstimate",
+   "declarations": [
+    "ElliottHalberstam.typeIIBlockBound"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    82
+   ]
+  },
+  {
+   "definition_name": "EH_LargeModuli",
+   "module": "ElliottHalberstam.LargeModuli",
+   "declarations": [
+    "ElliottHalberstam.moduliBlockBound",
+    "ElliottHalberstam.primSum"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    27,
+    20
+   ]
+  },
+  {
+   "definition_name": "EH_CharacterExpansion",
+   "module": "ElliottHalberstam.CharacterExpansion",
+   "declarations": [
+    "ElliottHalberstam.psiChar"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    21
+   ]
+  },
+  {
+   "definition_name": "EH_Conductor",
+   "module": "ElliottHalberstam.Conductor",
+   "declarations": [
+    "ElliottHalberstam.CharPair",
+    "ElliottHalberstam.primitivePair"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    21,
+    24
+   ]
+  },
+  {
+   "definition_name": "EH_SiegelWalfisz",
+   "module": "ElliottHalberstam.SiegelWalfisz",
+   "declarations": [
+    "ElliottHalberstam.SiegelWalfiszStatement"
+   ],
+   "imports_definitions": [
+    "EH_Basic"
+   ],
+   "lines": [
+    21
+   ]
+  },
+  {
+   "definition_name": "EH_PartialSummation",
+   "module": "ElliottHalberstam.PartialSummation",
+   "declarations": [
+    "ElliottHalberstam.fErr"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    81
+   ]
+  },
+  {
+   "definition_name": "EH_DirichletSeriesBounds",
+   "module": "ElliottHalberstam.DirichletSeriesBounds",
+   "declarations": [
+    "ElliottHalberstam.cpowPrim",
+    "ElliottHalberstam.logPowCpow"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    434,
+    88
+   ]
+  },
+  {
+   "definition_name": "EH_LFunctionLowerBounds",
+   "module": "ElliottHalberstam.LFunctionLowerBounds",
+   "declarations": [
+    "ElliottHalberstam.SiegelStatement"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    340
+   ]
+  },
+  {
+   "definition_name": "EH_LFunctionStrip",
+   "module": "ElliottHalberstam.LFunctionStrip",
+   "declarations": [
+    "ElliottHalberstam.cpowDiff",
+    "ElliottHalberstam.periodicSum",
+    "ElliottHalberstam.stripSeries"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    26,
+    22,
+    29
+   ]
+  },
+  {
+   "definition_name": "EH_PerronKernel",
+   "module": "ElliottHalberstam.PerronKernel",
+   "declarations": [
+    "ElliottHalberstam.perronFun",
+    "ElliottHalberstam.perronKernel"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    31,
+    27
+   ]
+  },
+  {
+   "definition_name": "EH_SiegelCoefficients",
+   "module": "ElliottHalberstam.SiegelCoefficients",
+   "declarations": [
+    "ElliottHalberstam.fourCoeff"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    22
+   ]
+  },
+  {
+   "definition_name": "EH_SiegelApplication",
+   "module": "ElliottHalberstam.SiegelApplication",
+   "declarations": [
+    "ElliottHalberstam.zetaEntire"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    23
+   ]
+  },
+  {
+   "definition_name": "EH_SmoothedSums",
+   "module": "ElliottHalberstam.SmoothedSums",
+   "declarations": [
+    "ElliottHalberstam.vmLog"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    29
+   ]
+  },
+  {
+   "definition_name": "EH_UnsmoothedSums",
+   "module": "ElliottHalberstam.UnsmoothedSums",
+   "declarations": [
+    "ElliottHalberstam.smoothSum"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    30
+   ]
+  },
+  {
+   "definition_name": "EH_SiegelWalfiszReduction",
+   "module": "ElliottHalberstam.SiegelWalfiszReduction",
+   "declarations": [
+    "ElliottHalberstam.SiegelWalfiszCharStatement"
+   ],
+   "imports_definitions": [
+    "EH_CharacterExpansion"
+   ],
+   "lines": [
+    31
+   ]
+  },
+  {
+   "definition_name": "EH_SiegelTheorem",
+   "module": "ElliottHalberstam.SiegelTheorem",
+   "declarations": [
+    "ElliottHalberstam.charProd"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    166
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "ElliottHalberstam.ehLevelPsi_of_nonpos",
+   "slug": "ElliottHalberstam_ehLevelPsi_of_nonpos",
+   "module": "ElliottHalberstam.Basic",
+   "source_lines": [
+    186,
+    198
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "EH_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.EPsi_one"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.card_divisors_le_two_mul_sqrt",
+   "slug": "ElliottHalberstam_card_divisors_le_two_mul_sqrt",
+   "module": "ElliottHalberstam.DivisorBounds",
+   "source_lines": [
+    19,
+    55
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `d(n) ≤ 2 √n`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_card_divisors_le",
+   "slug": "ElliottHalberstam_sum_card_divisors_le",
+   "module": "ElliottHalberstam.DivisorBounds",
+   "source_lines": [
+    62,
+    87
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{u ≤ N} d(u) ≤ N (1 + log N)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.inv_card_add_one_le_prod",
+   "slug": "ElliottHalberstam_inv_card_add_one_le_prod",
+   "module": "ElliottHalberstam.DivisorBounds",
+   "source_lines": [
+    89,
+    116
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A product of `1 - 1/p` over distinct integers `p ≥ 2` is at least `1 / (number of factors + 1)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.le_totient_mul",
+   "slug": "ElliottHalberstam_le_totient_mul",
+   "module": "ElliottHalberstam.DivisorBounds",
+   "source_lines": [
+    118,
+    147
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `q ≤ φ(q) (log₂ q + 1)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.inv_card_add_one_le_prod"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_inv_totient_le",
+   "slug": "ElliottHalberstam_sum_inv_totient_le",
+   "module": "ElliottHalberstam.DivisorBounds",
+   "source_lines": [
+    149,
+    169
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{q ≤ Q} 1/φ(q) ≤ (log₂ Q + 1)(1 + log Q)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.le_totient_mul"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_card_classes_le",
+   "slug": "ElliottHalberstam_sum_card_classes_le",
+   "module": "ElliottHalberstam.PowerClasses",
+   "source_lines": [
+    38,
+    92
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The pair-counting bound: for `f` injective on `M` and any choice of a class `a q` for each\nmodulus, `∑_{q ≤ Q} #{m ∈ M : f m ≡ a_q (q)} ≤ Q (T + 1) + (2/T) ∑_{m, m' ∈ M} d(f m' - f m)`\n(the differences are truncated, so only pairs with `f m < f m'` count). "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.natCast_le_add_pairs"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.add_pow_le_pow_add",
+   "slug": "ElliottHalberstam_add_pow_le_pow_add",
+   "module": "ElliottHalberstam.PowerClasses",
+   "source_lines": [
+    94,
+    110
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `(b + u)^k ≤ b^k + u k (b + u)^(k-1)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_divisors_sq_sub_sq_le",
+   "slug": "ElliottHalberstam_sum_divisors_sq_sub_sq_le",
+   "module": "ElliottHalberstam.PowerClasses",
+   "source_lines": [
+    112,
+    144
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Squares: `∑_{m < m' ≤ y} d(m'^2 - m^2) ≤ (∑_{u ≤ 2y} d(u))^2`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.card_divisors_mul_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_divisors_pow_sub_pow_le",
+   "slug": "ElliottHalberstam_sum_divisors_pow_sub_pow_le",
+   "module": "ElliottHalberstam.PowerClasses",
+   "source_lines": [
+    146,
+    214
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Higher powers: `∑_{m < m' ≤ y} d(m'^k - m^k) ≤ 2 k y^(k-1) ∑_{u ≤ y} d(u)` for `k ≥ 3`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.add_pow_le_pow_add",
+    "ElliottHalberstam.card_divisors_le_two_mul_sqrt"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.card_divisors_mul_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.psiMod_sub_thetaMod",
+   "slug": "ElliottHalberstam_psiMod_sub_thetaMod",
+   "module": "ElliottHalberstam.ThetaForm",
+   "source_lines": [
+    55,
+    69
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `ψ(x; q, a) − ϑ(x; q, a)` is the sum of `Λ` over the proper prime powers in the class. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ThetaForm"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.card_properPowers_le",
+   "slug": "ElliottHalberstam_card_properPowers_le",
+   "module": "ElliottHalberstam.ThetaForm",
+   "source_lines": [
+    95,
+    111
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Every proper prime power is `m^k` with `2 ≤ k ≤ log₂ X`. "
+   ],
+   "statement_definitions": [
+    "EH_ThetaForm"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.le_kroot"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.natLog_le",
+   "slug": "ElliottHalberstam_natLog_le",
+   "module": "ElliottHalberstam.ThetaForm",
+   "source_lines": [
+    115,
+    127
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.pairSum_le",
+   "slug": "ElliottHalberstam_pairSum_le",
+   "module": "ElliottHalberstam.ThetaForm",
+   "source_lines": [
+    129,
+    187
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The divisor sum over pairs of `k`-th powers up to `X` is `≤ 4 x (2 + log x)^2`. "
+   ],
+   "statement_definitions": [
+    "EH_ThetaForm"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_divisors_pow_sub_pow_le",
+    "ElliottHalberstam.natLog_le",
+    "ElliottHalberstam.sum_card_divisors_le",
+    "ElliottHalberstam.sum_divisors_sq_sub_sq_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.kroot_pow_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_psiMod_sub_thetaMod_le",
+   "slug": "ElliottHalberstam_sum_psiMod_sub_thetaMod_le",
+   "module": "ElliottHalberstam.ThetaForm",
+   "source_lines": [
+    189,
+    236
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Proper prime powers in residue classes, on average.** For any choice of a class `a q` mod\neach `q`, `∑_{q ≤ Q} (ψ(x; q, a_q) − ϑ(x; q, a_q)) ≤ 2 ℓ² (Q (T + 1) + 8 x ℓ² / T)` with\n`ℓ = 2 + log x`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ThetaForm"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.natLog_le",
+    "ElliottHalberstam.psiMod_sub_thetaMod",
+    "ElliottHalberstam.pairSum_le",
+    "ElliottHalberstam.sum_card_classes_le",
+    "ElliottHalberstam.card_properPowers_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.psiMod_sub_thetaMod_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_abs_EPsi_sub_ETheta_le",
+   "slug": "ElliottHalberstam_exists_abs_EPsi_sub_ETheta_le",
+   "module": "ElliottHalberstam.ThetaForm",
+   "source_lines": [
+    240,
+    284
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For `q ≥ 1` there is a class `a` with\n`|E_ψ(x; q) − E_ϑ(x; q)| ≤ (ψ(x; q, a) − ϑ(x; q, a)) + (ψ(x) − ϑ(x)) / φ(q)`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ThetaForm"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.psiMod_sub_thetaMod"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.psiMod_sub_thetaMod_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_abs_EPsi_sub_ETheta_le",
+   "slug": "ElliottHalberstam_sum_abs_EPsi_sub_ETheta_le",
+   "module": "ElliottHalberstam.ThetaForm",
+   "source_lines": [
+    286,
+    314
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The averaged comparison: for `x ≥ 1`, `Q ≥ 0` and `T > 0`, with `ℓ = 2 + log x`,\n`∑_{q ≤ Q} |E_ψ − E_ϑ| ≤ 2 ℓ² (Q (T + 1) + 8 x ℓ² / T) + 2 √x log x (log₂ Q + 1)(1 + log Q)`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ThetaForm"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_abs_EPsi_sub_ETheta_le",
+    "ElliottHalberstam.sum_psiMod_sub_thetaMod_le",
+    "ElliottHalberstam.sum_inv_totient_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_polylog_le_rpow",
+   "slug": "ElliottHalberstam_exists_polylog_le_rpow",
+   "module": "ElliottHalberstam.ThetaForm",
+   "source_lines": [
+    318,
+    336
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Powers of `2 + log x` are dominated by any positive power of `x`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_abs_EPsi_sub_ETheta_isSmall",
+   "slug": "ElliottHalberstam_sum_abs_EPsi_sub_ETheta_isSmall",
+   "module": "ElliottHalberstam.ThetaForm",
+   "source_lines": [
+    338,
+    433
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For `θ < 1` the two error sums differ by `O(x / (log x)^A)` for every `A`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ThetaForm"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ElliottHalberstam.natLog_le",
+    "ElliottHalberstam.sum_abs_EPsi_sub_ETheta_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta",
+   "slug": "ElliottHalberstam_ehLevelPsi_iff_ehLevelTheta",
+   "module": "ElliottHalberstam.ThetaForm",
+   "source_lines": [
+    435,
+    459
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The `ψ` and `ϑ` forms of `EH(θ)` are equivalent**, for every `θ < 1`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ThetaForm"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_abs_EPsi_sub_ETheta_isSmall"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.absorb",
+   "slug": "ElliottHalberstam_absorb",
+   "module": "ElliottHalberstam.Asymptotics",
+   "source_lines": [
+    20,
+    43
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `L^k x^β ≤ C x / L^A` for `x > 2`, `β < 1`, where `L = log x`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_polylog_le_rpow"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.natLog_add_one_le",
+   "slug": "ElliottHalberstam_natLog_add_one_le",
+   "module": "ElliottHalberstam.Asymptotics",
+   "source_lines": [
+    45,
+    58
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `log₂ M + 1 ≤ 3 log x` for natural `M ≤ x`, `x > 2`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.two_thirds_le_log_two"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_inv_totient_le_sq",
+   "slug": "ElliottHalberstam_sum_inv_totient_le_sq",
+   "module": "ElliottHalberstam.Asymptotics",
+   "source_lines": [
+    60,
+    78
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{k ≤ Q} 1/φ(k) ≤ 8 (log x)²` for natural `Q ≤ x`, `x > 2`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_inv_totient_le",
+    "ElliottHalberstam.natLog_add_one_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.two_thirds_le_log_two"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.four_mul_distInt_le",
+   "slug": "ElliottHalberstam_four_mul_distInt_le",
+   "module": "ElliottHalberstam.LargeSieve",
+   "source_lines": [
+    63,
+    93
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `|e(x) − 1| ≥ 4 ‖x‖`. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.eC_add",
+    "ElliottHalberstam.eC_intCast"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_dirichlet_mul_le",
+   "slug": "ElliottHalberstam_norm_dirichlet_mul_le",
+   "module": "ElliottHalberstam.LargeSieve",
+   "source_lines": [
+    95,
+    106
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The Dirichlet kernel: `|∑_{k < K} e(kβ)| · 2‖β‖ ≤ 1`. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.four_mul_distInt_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.distInt_nonneg",
+    "ElliottHalberstam.eC_add",
+    "ElliottHalberstam.eC_nat_mul",
+    "ElliottHalberstam.eC_zero",
+    "ElliottHalberstam.norm_eC"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_spaced_le",
+   "slug": "ElliottHalberstam_sum_spaced_le",
+   "module": "ElliottHalberstam.LargeSieve",
+   "source_lines": [
+    142,
+    217
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If the `α_r` are `δ`-separated mod `1`, then `∑_{s ≠ r} 1/(4‖α_s − α_r‖²) ≤ 1/δ²`. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.distInt_le_abs_sub_intCast",
+    "ElliottHalberstam.distInt_le_half",
+    "ElliottHalberstam.distInt_nonneg",
+    "ElliottHalberstam.sum_inv_sq_le_two"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.duality",
+   "slug": "ElliottHalberstam_duality",
+   "module": "ElliottHalberstam.LargeSieve",
+   "source_lines": [
+    221,
+    264
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The duality principle for a finite matrix `c`: a bound for `b ↦ ∑_n |∑_r b_r c_{rn}|²`\ngives the same bound for `a ↦ ∑_r |∑_n a_n c_{rn}|²`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.window_le",
+   "slug": "ElliottHalberstam_window_le",
+   "module": "ElliottHalberstam.LargeSieve",
+   "source_lines": [
+    268,
+    288
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A window of `H` consecutive values is covered `H` times by the sums `k + l`, `k, l < 2H`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_sum_normSq_eq",
+   "slug": "ElliottHalberstam_sum_sum_normSq_eq",
+   "module": "ElliottHalberstam.LargeSieve",
+   "source_lines": [
+    300,
+    327
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The sum of `|F(c + k + l)|²` over `k, l < K` in terms of the Dirichlet kernel. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.eC_add",
+    "ElliottHalberstam.eC_neg",
+    "ElliottHalberstam.normSq_trig_eq"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.dual_square_le",
+   "slug": "ElliottHalberstam_dual_square_le",
+   "module": "ElliottHalberstam.LargeSieve",
+   "source_lines": [
+    331,
+    382
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The dual inequality on the square `k, l < 2H`. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_spaced_le",
+    "ElliottHalberstam.norm_dirichlet_mul_le",
+    "ElliottHalberstam.sum_sum_normSq_eq"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.dirichlet_neg",
+    "ElliottHalberstam.eC_neg",
+    "ElliottHalberstam.eC_zero",
+    "ElliottHalberstam.norm_dirichlet_sq_le",
+    "ElliottHalberstam.norm_eC"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.dual_largeSieve",
+   "slug": "ElliottHalberstam_dual_largeSieve",
+   "module": "ElliottHalberstam.LargeSieve",
+   "source_lines": [
+    384,
+    445
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The dual large sieve inequality.** "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.dual_square_le",
+    "ElliottHalberstam.window_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.farey_spaced",
+   "slug": "ElliottHalberstam_farey_spaced",
+   "module": "ElliottHalberstam.LargeSieveCharacters",
+   "source_lines": [
+    40,
+    84
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Distinct Farey fractions with denominators `≤ Q` are `1/Q²`-separated modulo `1`. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve",
+    "EH_LargeSieveCharacters"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.mem_fareyIndex"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.largeSieve_farey",
+   "slug": "ElliottHalberstam_largeSieve_farey",
+   "module": "ElliottHalberstam.LargeSieveCharacters",
+   "source_lines": [
+    86,
+    97
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The additive large sieve at the Farey fractions. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.duality",
+    "ElliottHalberstam.dual_largeSieve",
+    "ElliottHalberstam.farey_spaced"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.largeSieve"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.parseval_zmod",
+   "slug": "ElliottHalberstam_parseval_zmod",
+   "module": "ElliottHalberstam.LargeSieveCharacters",
+   "source_lines": [
+    118,
+    146
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Parseval for the discrete Fourier transform on `ZMod q`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.conj_stdAddChar",
+    "ElliottHalberstam.norm_stdAddChar",
+    "ElliottHalberstam.sum_stdAddChar_mul"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_gaussSum_sq",
+   "slug": "ElliottHalberstam_norm_gaussSum_sq",
+   "module": "ElliottHalberstam.LargeSieveCharacters",
+   "source_lines": [
+    158,
+    174
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For a primitive character `χ` mod `q`, `|τ(χ)|² = q`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.parseval_zmod"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_stdAddChar_mul_char"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.gaussSum_mul_sum",
+   "slug": "ElliottHalberstam_gaussSum_mul_sum",
+   "module": "ElliottHalberstam.LargeSieveCharacters",
+   "source_lines": [
+    176,
+    191
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `τ(χ) ∑_n a_n χ⁻¹(−c_n) = ∑_j χ(j) ∑_n a_n e(−j c_n / q)` for primitive `χ`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_stdAddChar_mul_char"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_conj_char_mul_char",
+   "slug": "ElliottHalberstam_sum_conj_char_mul_char",
+   "module": "ElliottHalberstam.LargeSieveCharacters",
+   "source_lines": [
+    195,
+    209
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_characters_normSq",
+   "slug": "ElliottHalberstam_sum_characters_normSq",
+   "module": "ElliottHalberstam.LargeSieveCharacters",
+   "source_lines": [
+    211,
+    237
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_χ |∑_j χ(j) U(j)|² = φ(q) ∑_{j unit} |U(j)|²`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_conj_char_mul_char"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_primitive_le",
+   "slug": "ElliottHalberstam_sum_primitive_le",
+   "module": "ElliottHalberstam.LargeSieveCharacters",
+   "source_lines": [
+    264,
+    295
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The contribution of one modulus:\n`q ∑*_χ |∑_n a_n χ⁻¹(−(M + n))|² ≤ φ(q) ∑_{(b, q) = 1} |∑_n a_n e(−(M + n) b / q)|²`. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_characters_normSq",
+    "ElliottHalberstam.norm_gaussSum_sq",
+    "ElliottHalberstam.gaussSum_mul_sum"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.stdAddChar_eq_eC",
+    "ElliottHalberstam.sum_isUnit_eq"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.largeSieve_characters_inv",
+   "slug": "ElliottHalberstam_largeSieve_characters_inv",
+   "module": "ElliottHalberstam.LargeSieveCharacters",
+   "source_lines": [
+    300,
+    311
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The large sieve for characters, in the form that comes out of the Gauss sum identity. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_primitive_le",
+    "ElliottHalberstam.largeSieve_farey"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.largeSieve_characters",
+   "slug": "ElliottHalberstam_largeSieve_characters",
+   "module": "ElliottHalberstam.LargeSieveCharacters",
+   "source_lines": [
+    314,
+    341
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The large sieve inequality for Dirichlet characters.**\n`∑_{q ≤ Q} (q/φ(q)) ∑*_{χ mod q} |∑_{n < N} a_n χ(M + n)|² ≤ (4N + 5Q² + 4) ∑_{n < N} |a_n|²`,\nthe inner sum being over the primitive characters mod `q`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.largeSieve_characters_inv"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.bilinear_largeSieve_characters",
+   "slug": "ElliottHalberstam_bilinear_largeSieve_characters",
+   "module": "ElliottHalberstam.BilinearSieve",
+   "source_lines": [
+    23,
+    61
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The bilinear large sieve for Dirichlet characters.** "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.largeSieve_characters"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_Ico_period",
+   "slug": "ElliottHalberstam_sum_Ico_period",
+   "module": "ElliottHalberstam.CharacterSums",
+   "source_lines": [
+    28,
+    38
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A sum over any `q` consecutive integers is a sum over `ZMod q`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_range_zmod"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_sum_char_Ico_add_le",
+   "slug": "ElliottHalberstam_norm_sum_char_Ico_add_le",
+   "module": "ElliottHalberstam.CharacterSums",
+   "source_lines": [
+    46,
+    62
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The sum of a non-principal character over `[a, a + L)` is at most `q` in absolute value. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_Ico_period"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_char_Ico_period"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_sum_mul_le_of_tail",
+   "slug": "ElliottHalberstam_norm_sum_mul_le_of_tail",
+   "module": "ElliottHalberstam.CharacterSums",
+   "source_lines": [
+    75,
+    111
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Abel summation as an inequality: if all the tail sums `∑_{k ≤ n < N} c_n` are at most `B` in\nabsolute value and `f` is monotone with `f a ≥ 0`, then\n`|∑_{a ≤ n < N} c_n f(n)| ≤ B f(N − 1)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_sum_char_mul_log_le",
+   "slug": "ElliottHalberstam_norm_sum_char_mul_log_le",
+   "module": "ElliottHalberstam.CharacterSums",
+   "source_lines": [
+    113,
+    126
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `|∑_{1 ≤ m ≤ Y} χ(m) log m| ≤ q log Y` for a non-principal character `χ` mod `q`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_sum_char_Ico_add_le",
+    "ElliottHalberstam.norm_sum_mul_le_of_tail"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.norm_sum_char_Ico_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_stdAddChar_indicator",
+   "slug": "ElliottHalberstam_sum_stdAddChar_indicator",
+   "module": "ElliottHalberstam.Decoupling",
+   "source_lines": [
+    30,
+    52
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Orthogonality: for `k, K < P`,\n`∑_{t mod P} (∑_{j ≤ K} e(−tj/P)) e(tk/P)` is `P` if `k ≤ K` and `0` otherwise. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_stdAddChar_mul"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_range_eq_dft",
+   "slug": "ElliottHalberstam_sum_range_eq_dft",
+   "module": "ElliottHalberstam.Decoupling",
+   "source_lines": [
+    54,
+    83
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The sum of `v_k` over `k ≤ K` in terms of the additive twists of the full sum over\n`k < P`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_stdAddChar_indicator"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.geom_stdAddChar",
+   "slug": "ElliottHalberstam_geom_stdAddChar",
+   "module": "ElliottHalberstam.Decoupling",
+   "source_lines": [
+    92,
+    102
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The geometric sum `∑_{j ≤ K} e(−tj/P) = (1 − e(−t(K+1)/P)) / (1 − e(−t/P))` for `t ≠ 0`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.one_sub_stdAddChar_ne_zero"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_coupled_le",
+   "slug": "ElliottHalberstam_norm_coupled_le",
+   "module": "ElliottHalberstam.Decoupling",
+   "source_lines": [
+    108,
+    146
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Decoupling for a single bilinear sum: with `K d < P` for all `d`,\n`|∑_d u_d ∑_{k ≤ K(d)} v_k|` is bounded by products of an (additively twisted) sum over `d` and\nan additively twisted sum over all `k < P`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.geom_stdAddChar",
+    "ElliottHalberstam.sum_range_eq_dft"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_inv_le_one_add_log",
+   "slug": "ElliottHalberstam_sum_inv_le_one_add_log",
+   "module": "ElliottHalberstam.Decoupling",
+   "source_lines": [
+    149,
+    163
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{1 ≤ n ≤ N} 1/n ≤ 1 + log N` for `N ≥ 1`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.inv_one_sub_stdAddChar_le",
+   "slug": "ElliottHalberstam_inv_one_sub_stdAddChar_le",
+   "module": "ElliottHalberstam.Decoupling",
+   "source_lines": [
+    165,
+    212
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For `0 < n < P`, `1 / (P |1 − e(−n/P)|) ≤ (1/4) (1/n + 1/(P − n))`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.four_mul_distInt_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.stdAddChar_eq_eC"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.decoupleConst_le",
+   "slug": "ElliottHalberstam_decoupleConst_le",
+   "module": "ElliottHalberstam.Decoupling",
+   "source_lines": [
+    214,
+    256
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The decoupling constant is at most `2 + log P`. "
+   ],
+   "statement_definitions": [
+    "EH_Decoupling"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_inv_le_one_add_log",
+    "ElliottHalberstam.inv_one_sub_stdAddChar_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_range_zmod"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_weighted_comm",
+   "slug": "ElliottHalberstam_sum_weighted_comm",
+   "module": "ElliottHalberstam.Decoupling",
+   "source_lines": [
+    260,
+    272
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Interchanging a sum over `t` with a weighted double sum over `q` and `χ`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.bilinear_largeSieve_dominated",
+   "slug": "ElliottHalberstam_bilinear_largeSieve_dominated",
+   "module": "ElliottHalberstam.Decoupling",
+   "source_lines": [
+    275,
+    290
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The bilinear large sieve with natural-number arguments, for coefficients dominated by `a`\nand `b`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.bilinear_largeSieve_characters"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.bilinear_largeSieve_coupled",
+   "slug": "ElliottHalberstam_bilinear_largeSieve_coupled",
+   "module": "ElliottHalberstam.Decoupling",
+   "source_lines": [
+    293,
+    380
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The bilinear large sieve with coupled variables.**  For `K d < P`,\n`∑_{q ≤ Q} (q/φ(q)) ∑*_χ |∑_{d < D} a_d χ(d) ∑_{k ≤ K(d)} b_k χ(k)|`\n`  ≤ decoupleConst P · √(4D + 5Q² + 4) · √(4P + 5Q² + 4) · ‖a‖₂ ‖b‖₂`. "
+   ],
+   "statement_definitions": [
+    "EH_Decoupling"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_weighted_comm",
+    "ElliottHalberstam.norm_coupled_le",
+    "ElliottHalberstam.bilinear_largeSieve_dominated"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.norm_stdAddChar"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.bilinear_largeSieve_block",
+   "slug": "ElliottHalberstam_bilinear_largeSieve_block",
+   "module": "ElliottHalberstam.DyadicBlock",
+   "source_lines": [
+    33,
+    80
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The bilinear large sieve on a dyadic block.**\n`∑_{q ≤ Q} (q/φ(q)) ∑*_χ |∑_{M < d ≤ 2M} α_d χ(d) ∑_{1 ≤ k ≤ N/d} β_k χ(k)|`\n`  ≤ (2 + log(N/M + 1)) √(4(2M + 1) + 5Q² + 4) √(4(N/M + 1) + 5Q² + 4) ‖α‖₂ ‖β‖₂`,\nwith `‖α‖₂` over `M < d ≤ 2M` and `‖β‖₂` over `1 ≤ k ≤ N/M`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.decoupleConst_le",
+    "ElliottHalberstam.bilinear_largeSieve_coupled"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_range_ite_eq_sum_Ioc",
+    "ElliottHalberstam.sum_range_succ_eq_sum_Ioc"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.vaughan_identity",
+   "slug": "ElliottHalberstam_vaughan_identity",
+   "module": "ElliottHalberstam.Vaughan",
+   "source_lines": [
+    42,
+    55
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Vaughan's identity**, as an identity of arithmetic functions. "
+   ],
+   "statement_definitions": [
+    "EH_Vaughan"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.low_add_high"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.twist_mul",
+   "slug": "ElliottHalberstam_twist_mul",
+   "module": "ElliottHalberstam.TypeI",
+   "source_lines": [
+    35,
+    45
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Twisting by a character is multiplicative for Dirichlet convolution. "
+   ],
+   "statement_definitions": [
+    "EH_TypeI"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_sum_typeI_le",
+   "slug": "ElliottHalberstam_norm_sum_typeI_le",
+   "module": "ElliottHalberstam.TypeI",
+   "source_lines": [
+    56,
+    100
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The type I sum of Vaughan's identity:\n`|∑_{n ≤ N} (μ_{≤U} * log)(n) χ(n)| ≤ U q log N` for a non-principal character `χ` mod `q`. "
+   ],
+   "statement_definitions": [
+    "EH_Vaughan"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.twist_mul",
+    "ElliottHalberstam.norm_sum_char_mul_log_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_twist_mul"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_sum_twist_mul_le",
+   "slug": "ElliottHalberstam_norm_sum_twist_mul_le",
+   "module": "ElliottHalberstam.TypeI",
+   "source_lines": [
+    102,
+    112
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A general type I bound: if every sum `∑_{m ≤ K} g(m) χ(m)` is at most `B` in absolute value,\nthen `|∑_{n ≤ N} (f * g)(n) χ(n)| ≤ (∑_{d ≤ N} |f(d)|) B`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.twist_mul"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_twist_mul"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_sum_typeI_le_aux",
+   "slug": "ElliottHalberstam_norm_sum_typeI_le_aux",
+   "module": "ElliottHalberstam.TypeI",
+   "source_lines": [
+    125,
+    167
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The second type I sum of Vaughan's identity:\n`|∑_{n ≤ N} (μ_{≤U} * Λ_{≤V} * ζ)(n) χ(n)| ≤ U q ∑_{e ≤ V} Λ(e)` for a non-principal character\n`χ` mod `q`. "
+   ],
+   "statement_definitions": [
+    "EH_Vaughan"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_sum_twist_mul_le",
+    "ElliottHalberstam.norm_sum_char_Ico_add_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.norm_sum_char_Ico_le",
+    "ElliottHalberstam.norm_sum_zeta_twist_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.block_const_le",
+   "slug": "ElliottHalberstam_block_const_le",
+   "module": "ElliottHalberstam.TypeIIEstimate",
+   "source_lines": [
+    19,
+    70
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The elementary inequality behind the size of one dyadic block. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.typeII_block_le",
+   "slug": "ElliottHalberstam_typeII_block_le",
+   "module": "ElliottHalberstam.TypeIIEstimate",
+   "source_lines": [
+    94,
+    188
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " One dyadic block of the type II sum. "
+   ],
+   "statement_definitions": [
+    "EH_TypeIIEstimate",
+    "EH_Vaughan"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.block_const_le",
+    "ElliottHalberstam.bilinear_largeSieve_block"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.high_vonMangoldt_mul_zeta_eq_zero",
+    "ElliottHalberstam.high_vonMangoldt_mul_zeta_le",
+    "ElliottHalberstam.high_vonMangoldt_mul_zeta_nonneg",
+    "ElliottHalberstam.typeIIBlockBound_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.typeII_le",
+   "slug": "ElliottHalberstam_typeII_le",
+   "module": "ElliottHalberstam.TypeIIEstimate",
+   "source_lines": [
+    191,
+    250
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The type II estimate.**  For `U, V ≥ 1`, the type II term `μ_{>U} * Λ_{>V} * ζ` of\nVaughan's identity satisfies\n`∑_{q ≤ Q} (q/φ(q)) ∑*_χ |∑_{n ≤ N} (μ_{>U} * Λ_{>V} * ζ)(n) χ(n)|`\n`  ≤ (log₂ N + 1) (2 + log(N + 1)) log N · (14N + 9QN/√V + 8QN/√U + 5Q²√N)`. "
+   ],
+   "statement_definitions": [
+    "EH_TypeIIEstimate",
+    "EH_Vaughan"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_weighted_comm",
+    "ElliottHalberstam.typeII_block_le",
+    "ElliottHalberstam.twist_mul"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_dyadic",
+    "ElliottHalberstam.sum_twist_mul",
+    "ElliottHalberstam.sum_typeII_eq"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_psi_twist_le",
+   "slug": "ElliottHalberstam_norm_psi_twist_le",
+   "module": "ElliottHalberstam.PrimitiveSum",
+   "source_lines": [
+    24,
+    76
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Vaughan's identity for a twisted sum: for a non-principal `χ` mod `q`,\n`|ψ(N, χ)| ≤ ψ(V) + U q log N + U q ψ(V) + |type II sum|`. "
+   ],
+   "statement_definitions": [
+    "EH_Vaughan"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_sum_typeI_le_aux",
+    "ElliottHalberstam.norm_sum_typeI_le",
+    "ElliottHalberstam.vaughan_identity"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_primitive_psi_le",
+   "slug": "ElliottHalberstam_sum_primitive_psi_le",
+   "module": "ElliottHalberstam.PrimitiveSum",
+   "source_lines": [
+    95,
+    171
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The average of `|ψ(N, χ)|` over primitive characters.**  For `U, V ≥ 1`,\n`∑_{2 ≤ q ≤ Q} (q/φ(q)) ∑*_χ |∑_{n ≤ N} Λ(n) χ(n)|`\n`  ≤ Q² ψ(V) + Q³ U (log N + ψ(V)) + (log₂ N + 1) · typeIIBlockBound Q U V N`. "
+   ],
+   "statement_definitions": [
+    "EH_TypeIIEstimate"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_psi_twist_le",
+    "ElliottHalberstam.typeII_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.card_primitive_le",
+    "ElliottHalberstam.ne_one_of_isPrimitive"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.block_moduli_le",
+   "slug": "ElliottHalberstam_block_moduli_le",
+   "module": "ElliottHalberstam.LargeModuli",
+   "source_lines": [
+    33,
+    60
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " One dyadic block: `∑_{D < d ≤ 2D} P_N(d)/φ(d) ≤ moduliBlockBound D D U V N`. "
+   ],
+   "statement_definitions": [
+    "EH_LargeModuli"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_primitive_psi_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.primSum_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_large_moduli_le",
+   "slug": "ElliottHalberstam_sum_large_moduli_le",
+   "module": "ElliottHalberstam.LargeModuli",
+   "source_lines": [
+    84,
+    118
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The large moduli.**  For `Q₁, U, V ≥ 1`,\n`∑_{Q₁ < d ≤ Q} P_N(d)/φ(d) ≤ (log₂ Q + 1) · moduliBlockBound Q Q₁ U V N`. "
+   ],
+   "statement_definitions": [
+    "EH_LargeModuli"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.block_moduli_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.moduliBlockBound_mono",
+    "ElliottHalberstam.moduliBlockBound_nonneg",
+    "ElliottHalberstam.primSum_nonneg",
+    "ElliottHalberstam.sum_dyadic"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.totient_mul_psiMod",
+   "slug": "ElliottHalberstam_totient_mul_psiMod",
+   "module": "ElliottHalberstam.CharacterExpansion",
+   "source_lines": [
+    25,
+    40
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `φ(q) ψ(x; q, a) = ∑_χ χ̄(a) ψ(x, χ)` for `a` coprime to `q`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_CharacterExpansion"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_conj_char_mul_char"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.totient_mul_abs_psiMod_sub_le",
+   "slug": "ElliottHalberstam_totient_mul_abs_psiMod_sub_le",
+   "module": "ElliottHalberstam.CharacterExpansion",
+   "source_lines": [
+    50,
+    74
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The character-sum bound for one residue class: for `a` coprime to `q`,\n`φ(q) |ψ(x; q, a) − ψ(x)/φ(q)| ≤ |ψ(x, χ₀) − ψ(x)| + ∑_{χ ≠ χ₀} |ψ(x, χ)|`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_CharacterExpansion"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.totient_mul_psiMod"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.totient_mul_EPsi_le",
+   "slug": "ElliottHalberstam_totient_mul_EPsi_le",
+   "module": "ElliottHalberstam.CharacterExpansion",
+   "source_lines": [
+    76,
+    86
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `φ(q) E_ψ(x; q) ≤ |ψ(x, χ₀) − ψ(x)| + ∑_{χ ≠ χ₀} |ψ(x, χ)|`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_CharacterExpansion"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.totient_mul_abs_psiMod_sub_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_ne_one_le_sum_divisors",
+   "slug": "ElliottHalberstam_sum_ne_one_le_sum_divisors",
+   "module": "ElliottHalberstam.Conductor",
+   "source_lines": [
+    43,
+    59
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Grouping the non-principal characters mod `q` by conductor. "
+   ],
+   "statement_definitions": [
+    "EH_Conductor"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.changeLevel_congr",
+    "ElliottHalberstam.primitivePair_injective"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_inv_totient_multiples_le",
+   "slug": "ElliottHalberstam_sum_inv_totient_multiples_le",
+   "module": "ElliottHalberstam.Conductor",
+   "source_lines": [
+    61,
+    92
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{q ≤ Q, d ∣ q} 1/φ(q) ≤ (1/φ(d)) ∑_{k ≤ Q} 1/φ(k)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_divisors_weight_le",
+   "slug": "ElliottHalberstam_sum_divisors_weight_le",
+   "module": "ElliottHalberstam.Conductor",
+   "source_lines": [
+    94,
+    119
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Interchanging the sum over moduli `q ≤ Q` and over their divisors `d ≥ 2`:\n`∑_{q ≤ Q} (1/φ(q)) ∑_{d ∣ q, d ≥ 2} P(d) ≤ (∑_{k ≤ Q} 1/φ(k)) ∑_{2 ≤ d ≤ Q} P(d)/φ(d)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_inv_totient_multiples_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_psiChar_sub_primitive_le",
+   "slug": "ElliottHalberstam_norm_psiChar_sub_primitive_le",
+   "module": "ElliottHalberstam.PrimitiveReduction",
+   "source_lines": [
+    20,
+    38
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `|ψ(x, χ) − ψ(x, χ*)| ≤ ∑_{n ≤ x, (n, q) > 1} Λ(n)`, where `χ*` is the primitive character\ninducing `χ`. "
+   ],
+   "statement_definitions": [
+    "EH_CharacterExpansion"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_vonMangoldt_dvd_le",
+   "slug": "ElliottHalberstam_sum_vonMangoldt_dvd_le",
+   "module": "ElliottHalberstam.PrimePowers",
+   "source_lines": [
+    19,
+    41
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{n ≤ N, p ∣ n} Λ(n) ≤ log N` for a prime `p`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_vonMangoldt_not_coprime_le",
+   "slug": "ElliottHalberstam_sum_vonMangoldt_not_coprime_le",
+   "module": "ElliottHalberstam.PrimePowers",
+   "source_lines": [
+    43,
+    70
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{n ≤ N, (n, q) > 1} Λ(n) ≤ q log N`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_vonMangoldt_dvd_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_psiChar_one_sub_le",
+   "slug": "ElliottHalberstam_norm_psiChar_one_sub_le",
+   "module": "ElliottHalberstam.Reduction",
+   "source_lines": [
+    21,
+    34
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `|ψ(x, χ₀) − ψ(x)| ≤ ∑_{n ≤ x, (n, q) > 1} Λ(n)` for the principal character `χ₀` mod `q`. "
+   ],
+   "statement_definitions": [
+    "EH_CharacterExpansion"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.EPsi_le_primitive",
+   "slug": "ElliottHalberstam_EPsi_le_primitive",
+   "module": "ElliottHalberstam.Reduction",
+   "source_lines": [
+    37,
+    72
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " One modulus: `E_ψ(x; q) ≤ (1/φ(q)) ∑_{χ ≠ χ₀} |ψ(x, χ*)| + q log x`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_CharacterExpansion"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_psiChar_sub_primitive_le",
+    "ElliottHalberstam.norm_psiChar_one_sub_le",
+    "ElliottHalberstam.totient_mul_EPsi_le",
+    "ElliottHalberstam.sum_vonMangoldt_not_coprime_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_EPsi_le_primitive",
+   "slug": "ElliottHalberstam_sum_EPsi_le_primitive",
+   "module": "ElliottHalberstam.Reduction",
+   "source_lines": [
+    75,
+    100
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Reduction to primitive characters.** "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_CharacterExpansion"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_ne_one_le_sum_divisors",
+    "ElliottHalberstam.EPsi_le_primitive",
+    "ElliottHalberstam.sum_divisors_weight_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.psiChar_eq_sum_psiMod",
+   "slug": "ElliottHalberstam_psiChar_eq_sum_psiMod",
+   "module": "ElliottHalberstam.SmallModuli",
+   "source_lines": [
+    21,
+    34
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `ψ(x, χ) = ∑_{a ∈ (ℤ/q)ˣ} χ(a) ψ(x; q, a)`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_CharacterExpansion"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.psiChar_eq_sum_units",
+   "slug": "ElliottHalberstam_psiChar_eq_sum_units",
+   "module": "ElliottHalberstam.SmallModuli",
+   "source_lines": [
+    36,
+    51
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For non-principal `χ`, `ψ(x, χ) = ∑_a χ(a) (ψ(x; q, a) − ψ(x)/φ(q))`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_CharacterExpansion"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.psiChar_eq_sum_psiMod"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_psiChar_le",
+   "slug": "ElliottHalberstam_norm_psiChar_le",
+   "module": "ElliottHalberstam.SmallModuli",
+   "source_lines": [
+    53,
+    65
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `|ψ(x, χ)| ≤ φ(q) E_ψ(x; q)` for a non-principal character `χ` mod `q`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_CharacterExpansion"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.psiChar_eq_sum_units"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primSum_small_le",
+   "slug": "ElliottHalberstam_primSum_small_le",
+   "module": "ElliottHalberstam.Master",
+   "source_lines": [
+    25,
+    44
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The small moduli: `P_N(d)/φ(d) ≤ d E_ψ(x; d)` for `d ≥ 2`, where `N = ⌊x⌋`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_LargeModuli"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_psiChar_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.EPsi_nonneg",
+    "ElliottHalberstam.card_primitive_le",
+    "ElliottHalberstam.ne_one_of_isPrimitive"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_EPsi_le_master",
+   "slug": "ElliottHalberstam_sum_EPsi_le_master",
+   "module": "ElliottHalberstam.Master",
+   "source_lines": [
+    47,
+    71
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The explicit inequality behind Bombieri–Vinogradov.** "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_LargeModuli"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_large_moduli_le",
+    "ElliottHalberstam.sum_EPsi_le_primitive",
+    "ElliottHalberstam.primSum_small_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.primSum_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.abel_count",
+   "slug": "ElliottHalberstam_abel_count",
+   "module": "ElliottHalberstam.PartialSummation",
+   "source_lines": [
+    30,
+    48
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Abel summation, from the `log`-weighted sums to the counts. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_Ioc_zero_succ"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.abel_log",
+   "slug": "ElliottHalberstam_abel_log",
+   "module": "ElliottHalberstam.PartialSummation",
+   "source_lines": [
+    50,
+    62
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Abel summation, from the counts to the `log`-weighted sums. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_Ioc_zero_succ"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.E_le_ETheta",
+   "slug": "ElliottHalberstam_E_le_ETheta",
+   "module": "ElliottHalberstam.PartialSummation",
+   "source_lines": [
+    133,
+    147
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `E(N; q) ≤ E_ϑ(N; q)/log N + ∑_{2 ≤ n < N} (1/log n − 1/log(n+1)) E_ϑ(n; q)`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ThetaForm"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.abel_count"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.abs_thetaMod_sub_le",
+    "ElliottHalberstam.fErr_one",
+    "ElliottHalberstam.invLog_weight_nonneg",
+    "ElliottHalberstam.log_natCast_pos",
+    "ElliottHalberstam.primeCountingMod_eq",
+    "ElliottHalberstam.primeCounting_eq",
+    "ElliottHalberstam.sum_fErr",
+    "ElliottHalberstam.sum_fErr_mul_log"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.ETheta_le_E",
+   "slug": "ElliottHalberstam_ETheta_le_E",
+   "module": "ElliottHalberstam.PartialSummation",
+   "source_lines": [
+    149,
+    163
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `E_ϑ(N; q) ≤ E(N; q) log N + ∑_{2 ≤ n < N} (log(n+1) − log n) E(n; q)`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ThetaForm"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.abel_log"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.abs_primeCountingMod_sub_le",
+    "ElliottHalberstam.fErr_one",
+    "ElliottHalberstam.log_natCast_pos",
+    "ElliottHalberstam.log_weight_nonneg",
+    "ElliottHalberstam.primeCountingMod_eq",
+    "ElliottHalberstam.primeCounting_eq",
+    "ElliottHalberstam.sum_fErr",
+    "ElliottHalberstam.sum_fErr_mul_log"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.card_class_le",
+   "slug": "ElliottHalberstam_card_class_le",
+   "module": "ElliottHalberstam.Equivalence",
+   "source_lines": [
+    25,
+    40
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A residue class mod `q` contains at most `n/q + 1` of the integers `1, …, n`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_trivial_le",
+   "slug": "ElliottHalberstam_sum_trivial_le",
+   "module": "ElliottHalberstam.Equivalence",
+   "source_lines": [
+    119,
+    173
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The common shape of the two trivial bounds, summed over `q ≤ Q`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.natLog_le",
+    "ElliottHalberstam.sum_inv_totient_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_div_log_rpow_le",
+   "slug": "ElliottHalberstam_exists_div_log_rpow_le",
+   "module": "ElliottHalberstam.Equivalence",
+   "source_lines": [
+    177,
+    214
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_polylog_le_rpow"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.transfer",
+   "slug": "ElliottHalberstam_transfer",
+   "module": "ElliottHalberstam.Equivalence",
+   "source_lines": [
+    218,
+    349
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Abstract form of the partial summation argument. If `E₂(N; q)` is bounded by a weighted sum\nof the `E₁(n; q)`, `2 ≤ n ≤ N`, with total weight `O(log N)`, if `E₁` satisfies the trivial bound\non average over `q`, and if `E₁` satisfies the Elliott–Halberstam bound at level `θ'`, then `E₂`\nsatisfies it at every level `θ < θ'` (with the sum over any `Q ≤ (N + 1)^θ`). "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ElliottHalberstam.exists_div_log_rpow_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.ehLevel_of_ehLevelTheta",
+   "slug": "ElliottHalberstam_ehLevel_of_ehLevelTheta",
+   "module": "ElliottHalberstam.Equivalence",
+   "source_lines": [
+    365,
+    403
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **From the `ϑ` form to the `π` form**, with an arbitrarily small loss in the level. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ThetaForm"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.transfer",
+    "ElliottHalberstam.E_le_ETheta",
+    "ElliottHalberstam.card_class_le",
+    "ElliottHalberstam.sum_trivial_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.ETheta_le_trivial",
+    "ElliottHalberstam.ETheta_nonneg",
+    "ElliottHalberstam.card_class_le_real",
+    "ElliottHalberstam.invLog_weight_nonneg",
+    "ElliottHalberstam.log_natCast_pos",
+    "ElliottHalberstam.sum_Ico_two_sub",
+    "ElliottHalberstam.thetaMod_le",
+    "ElliottHalberstam.thetaMod_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.ehLevelTheta_of_ehLevel",
+   "slug": "ElliottHalberstam_ehLevelTheta_of_ehLevel",
+   "module": "ElliottHalberstam.Equivalence",
+   "source_lines": [
+    405,
+    450
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **From the `π` form to the `ϑ` form**, with an arbitrarily small loss in the level. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ThetaForm"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.card_class_le",
+    "ElliottHalberstam.sum_trivial_le",
+    "ElliottHalberstam.ETheta_le_E",
+    "ElliottHalberstam.transfer",
+    "ElliottHalberstam.exists_div_log_rpow_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.ETheta_floor",
+    "ElliottHalberstam.E_le_trivial",
+    "ElliottHalberstam.E_nonneg",
+    "ElliottHalberstam.card_class_le_real",
+    "ElliottHalberstam.log_natCast_pos",
+    "ElliottHalberstam.log_weight_nonneg",
+    "ElliottHalberstam.primeCountingMod_eq",
+    "ElliottHalberstam.primeCounting_eq",
+    "ElliottHalberstam.sum_Ico_two_sub"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.bombieriVinogradovStatement_iff_psi",
+   "slug": "ElliottHalberstam_bombieriVinogradovStatement_iff_psi",
+   "module": "ElliottHalberstam.Equivalence",
+   "source_lines": [
+    474,
+    490
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The same equivalence for the Bombieri–Vinogradov range `θ < 1/2`: the `π` form of the\nBombieri–Vinogradov statement is equivalent to its `ψ` form. "
+   ],
+   "statement_definitions": [
+    "EH_Basic"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.ehLevelTheta_of_ehLevel",
+    "ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta",
+    "ElliottHalberstam.ehLevel_of_ehLevelTheta"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.EHLevel.mono",
+    "ElliottHalberstam.EHLevelPsi.mono",
+    "ElliottHalberstam.EHLevelTheta.mono",
+    "ElliottHalberstam.EPsi_nonneg",
+    "ElliottHalberstam.ETheta_nonneg",
+    "ElliottHalberstam.E_nonneg",
+    "ElliottHalberstam.sum_EPsi_mono",
+    "ElliottHalberstam.sum_E_mono"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.master_arith",
+   "slug": "ElliottHalberstam_master_arith",
+   "module": "ElliottHalberstam.BombieriVinogradov",
+   "source_lines": [
+    25,
+    92
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The size of the explicit inequality after inserting the parameters, as a function of\n`L = log x`, `a = x^θ`, `b = x^η`, `p = (log x)^B`, `r = √(x^η)`, `s = √x`, and the\nSiegel–Walfisz bound `w`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.bombieriVinogradov_of_siegelWalfisz",
+   "slug": "ElliottHalberstam_bombieriVinogradov_of_siegelWalfisz",
+   "module": "ElliottHalberstam.BombieriVinogradov",
+   "source_lines": [
+    94,
+    266
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Bombieri–Vinogradov, assuming Siegel–Walfisz.**  The Siegel–Walfisz theorem implies the\nBombieri–Vinogradov theorem in the `ψ` form. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_SiegelWalfisz"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.absorb",
+    "ElliottHalberstam.ehLevelPsi_of_nonpos",
+    "ElliottHalberstam.sum_EPsi_le_master",
+    "ElliottHalberstam.sum_inv_totient_le_sq",
+    "ElliottHalberstam.natLog_add_one_le",
+    "ElliottHalberstam.master_arith"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.EPsi_nonneg",
+    "ElliottHalberstam.sum_vonMangoldt_le",
+    "ElliottHalberstam.two_thirds_le_log_two"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_sum_periodic_Ico_add_le",
+   "slug": "ElliottHalberstam_norm_sum_periodic_Ico_add_le",
+   "module": "ElliottHalberstam.DirichletSeriesBounds",
+   "source_lines": [
+    55,
+    72
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A `q`-periodic sequence of mean zero and absolute value at most `1` has partial sums over\n`[a, a + L)` at most `q`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_Ico_period"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_logPowCpow_sub_le",
+   "slug": "ElliottHalberstam_norm_logPowCpow_sub_le",
+   "module": "ElliottHalberstam.DirichletSeriesBounds",
+   "source_lines": [
+    122,
+    183
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The weight is Lipschitz on `[n, n + 1]`, with constant `(j + |s|) (2 + log n)^j / n²`. "
+   ],
+   "statement_definitions": [
+    "EH_DirichletSeriesBounds"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.hasDerivAt_logPowCpow",
+    "ElliottHalberstam.log_le_two_add_log"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_sum_tail_le",
+   "slug": "ElliottHalberstam_norm_sum_tail_le",
+   "module": "ElliottHalberstam.DirichletSeriesBounds",
+   "source_lines": [
+    256,
+    312
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The tail of the series from `N + 1`. "
+   ],
+   "statement_definitions": [
+    "EH_DirichletSeriesBounds"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_sum_periodic_Ico_add_le",
+    "ElliottHalberstam.norm_logPowCpow_sub_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.norm_logPowCpow",
+    "ElliottHalberstam.norm_logPowCpow_le",
+    "ElliottHalberstam.norm_logPowCpow_succ_sub_le",
+    "ElliottHalberstam.norm_sum_mul_le_abel",
+    "ElliottHalberstam.norm_sum_periodic_Ico_le",
+    "ElliottHalberstam.sqrt_div_sq_le",
+    "ElliottHalberstam.sum_mul_eq_abel",
+    "ElliottHalberstam.sum_sqrt_div_sq_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_norm_LSeries_periodic_le",
+   "slug": "ElliottHalberstam_exists_norm_LSeries_periodic_le",
+   "module": "ElliottHalberstam.DirichletSeriesBounds",
+   "source_lines": [
+    314,
+    420
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Dirichlet series of a periodic sequence of mean zero near `Re s = 1`.**  For every `j`\nthere is a constant `C` such that for every modulus `q`, every `f : ZMod q → ℂ` with `∑ f = 0`\nand `|f| ≤ 1`, and every `s` with `Re s ≥ 1`,\n`|∑ₙ f(n) (log n)^j n^{-s}| ≤ C (1 + log (q (j + |s|)))^(j+1)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ElliottHalberstam.norm_sum_tail_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.exists_pow_log_le_sqrt",
+    "ElliottHalberstam.norm_logPowCpow",
+    "ElliottHalberstam.term_periodic_eq"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_cpowPrim_succ_sub_le",
+   "slug": "ElliottHalberstam_norm_cpowPrim_succ_sub_le",
+   "module": "ElliottHalberstam.DirichletSeriesBounds",
+   "source_lines": [
+    455,
+    481
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `n^{-s}` is within `|s|/n²` of `∫ₙ^{n+1} u^{-s} du`. "
+   ],
+   "statement_definitions": [
+    "EH_DirichletSeriesBounds"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_logPowCpow_sub_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.hasDerivAt_cpowPrim"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_sum_cpow_tail_le",
+   "slug": "ElliottHalberstam_norm_sum_cpow_tail_le",
+   "module": "ElliottHalberstam.DirichletSeriesBounds",
+   "source_lines": [
+    483,
+    522
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Partial sums of `∑ n^{-s}` from `N + 1`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_cpowPrim_succ_sub_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.norm_cpowPrim_le",
+    "ElliottHalberstam.sqrt_div_sq_le",
+    "ElliottHalberstam.sum_sqrt_div_sq_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_LSeries_one_le",
+   "slug": "ElliottHalberstam_norm_LSeries_one_le",
+   "module": "ElliottHalberstam.DirichletSeriesBounds",
+   "source_lines": [
+    524,
+    582
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The zeta series near `Re s = 1`.**  For `Re s ≥ 1`, `s ≠ 1`,\n`|∑ₙ n^{-s}| ≤ 2/|s − 1| + 6 (1 + log |s|)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_sum_cpow_tail_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_norm_LSeries_principal_le",
+   "slug": "ElliottHalberstam_exists_norm_LSeries_principal_le",
+   "module": "ElliottHalberstam.DirichletSeriesBounds",
+   "source_lines": [
+    584,
+    638
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The principal character near `Re s = 1`.**  There is a constant `C` such that for every\nmodulus `q` and every `s` with `Re s > 1`,\n`|L(s, χ₀)| ≤ 2/|s − 1| + C (1 + log (q |s|))`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_norm_LSeries_periodic_le",
+    "ElliottHalberstam.norm_LSeries_one_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_norm_LSeries_char_le_zero",
+   "slug": "ElliottHalberstam_exists_norm_LSeries_char_le_zero",
+   "module": "ElliottHalberstam.LFunctionLowerBounds",
+   "source_lines": [
+    34,
+    46
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `|L(s, χ)| ≤ C (1 + log (q |s|))` for non-principal `χ` and `Re s ≥ 1`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_norm_LSeries_periodic_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.exists_norm_LSeries_char_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_norm_LSeries_principal_real_le",
+   "slug": "ElliottHalberstam_exists_norm_LSeries_principal_real_le",
+   "module": "ElliottHalberstam.LFunctionLowerBounds",
+   "source_lines": [
+    48,
+    80
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `|L(σ, χ₀)| ≤ C (1 + log q)/(σ − 1)` for `1 < σ ≤ 2`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_norm_LSeries_principal_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.le_of_three_four_one",
+   "slug": "ElliottHalberstam_le_of_three_four_one",
+   "module": "ElliottHalberstam.LFunctionLowerBounds",
+   "source_lines": [
+    98,
+    152
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The arithmetic behind the 3-4-1 argument. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.one_add_log_le_two_mul",
+   "slug": "ElliottHalberstam_one_add_log_le_two_mul",
+   "module": "ElliottHalberstam.LFunctionLowerBounds",
+   "source_lines": [
+    154,
+    167
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `1 + log (q |s'|) ≤ 2 (1 + log (q |s|))` when `1 ≤ |s'| ≤ 2 |s|`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_le_norm_LSeries_of_sq_ne_one",
+   "slug": "ElliottHalberstam_exists_le_norm_LSeries_of_sq_ne_one",
+   "module": "ElliottHalberstam.LFunctionLowerBounds",
+   "source_lines": [
+    169,
+    207
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Lower bound for `L(s, χ)` when `χ²` is non-principal.** "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_norm_LSeries_principal_real_le",
+    "ElliottHalberstam.exists_norm_LSeries_char_le_zero",
+    "ElliottHalberstam.one_add_log_le_two_mul",
+    "ElliottHalberstam.le_of_three_four_one"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.eq_one_add_add",
+    "ElliottHalberstam.norm_one_add_add_two_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_le_norm_LSeries_of_sq_eq_one",
+   "slug": "ElliottHalberstam_exists_le_norm_LSeries_of_sq_eq_one",
+   "module": "ElliottHalberstam.LFunctionLowerBounds",
+   "source_lines": [
+    209,
+    257
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Lower bound for `L(s, χ)` for real `χ`, away from the real axis.** "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_norm_LSeries_principal_real_le",
+    "ElliottHalberstam.le_of_three_four_one",
+    "ElliottHalberstam.one_add_log_le_two_mul",
+    "ElliottHalberstam.exists_norm_LSeries_principal_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.eq_one_add_add",
+    "ElliottHalberstam.norm_one_add_add_two_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_norm_LFunction_one_sub_le",
+   "slug": "ElliottHalberstam_exists_norm_LFunction_one_sub_le",
+   "module": "ElliottHalberstam.LFunctionLowerBounds",
+   "source_lines": [
+    259,
+    338
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **`L(s, χ)` is Lipschitz near `s = 1`**, with constant `C (1 + log q)²`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_norm_LSeries_periodic_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.exists_norm_LSeries_char_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_le_norm_LSeries_of_siegel",
+   "slug": "ElliottHalberstam_exists_le_norm_LSeries_of_siegel",
+   "module": "ElliottHalberstam.LFunctionLowerBounds",
+   "source_lines": [
+    346,
+    462
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Lower bound for `L(s, χ)` for all non-principal `χ`, assuming Siegel's theorem.** "
+   ],
+   "statement_definitions": [
+    "EH_LFunctionLowerBounds"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_norm_LFunction_one_sub_le",
+    "ElliottHalberstam.exists_le_norm_LSeries_of_sq_eq_one",
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ElliottHalberstam.exists_le_norm_LSeries_of_sq_ne_one"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.LSeries_logMul_iterate_leibniz",
+   "slug": "ElliottHalberstam_LSeries_logMul_iterate_leibniz",
+   "module": "ElliottHalberstam.LogDerivBounds",
+   "source_lines": [
+    34,
+    71
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Leibniz identities.**  If `L(log · g) = L(f) L(g)` on `Re s > 1`, then\n`L(log^{m+1} g) = ∑_{i + j = m} (m choose i) L(log^i f) L(log^j g)` there. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.hasDerivAt_LSeries_logMul_iterate"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_bound_of_leibniz",
+   "slug": "ElliottHalberstam_exists_bound_of_leibniz",
+   "module": "ElliottHalberstam.LogDerivBounds",
+   "source_lines": [
+    73,
+    140
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Solving the Leibniz identities.**  If `W_{m+1} = ∑_{i+j=m} (m choose i) A_i W_j` for\n`m ≤ k`, `|W_j| ≤ P^{j+1}` for `j ≤ k + 1` and `|W_0| ≥ δ`, with `P ≥ 1 ≥ δ > 0`, then\n`|A_k| ≤ c (P²/δ)^{k+1}` with `c` depending only on `k`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_norm_LSeries_vonMangoldt_logPow_le",
+   "slug": "ElliottHalberstam_exists_norm_LSeries_vonMangoldt_logPow_le",
+   "module": "ElliottHalberstam.LogDerivBounds",
+   "source_lines": [
+    150,
+    187
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The Dirichlet series of `Λ χ (log)^k`.**  If `|∑ χ(n) (log n)^j n^{-s}| ≤ P^{j+1}` for\n`j ≤ k + 1` and `|L(s, χ)| ≥ δ`, with `P ≥ 1 ≥ δ > 0`, then\n`|∑ Λ(n) χ(n) (log n)^k n^{-s}| ≤ c (P²/δ)^{k+1}`, with `c` depending only on `k`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.LSeries_logMul_iterate_leibniz",
+    "ElliottHalberstam.exists_bound_of_leibniz"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.logMul_iterate_apply"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_norm_LSeries_vonMangoldt_le_of_siegel",
+   "slug": "ElliottHalberstam_exists_norm_LSeries_vonMangoldt_le_of_siegel",
+   "module": "ElliottHalberstam.LogDerivBounds",
+   "source_lines": [
+    189,
+    290
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The Dirichlet series of `Λ χ (log)^k` near `Re s = 1`, assuming Siegel's theorem.**  For\nevery `k` and `ε > 0` there are `M, c > 0` such that for every non-principal `χ` mod `q` and\nevery `s` with `1 < σ ≤ 2` and `σ − 1 ≤ c q^{-ε}` (`σ = Re s`),\n`|∑ Λ(n) χ(n) (log n)^k n^{-s}| ≤ M ((1 + log (q (k + 1 + |s|)))³ (σ − 1)^{-3/4} q^ε)^{k+1}`. "
+   ],
+   "statement_definitions": [
+    "EH_LFunctionLowerBounds"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_norm_LSeries_periodic_le",
+    "ElliottHalberstam.exists_le_norm_LSeries_of_siegel",
+    "ElliottHalberstam.exists_norm_LSeries_vonMangoldt_logPow_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.exists_norm_LSeries_char_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.re_LSeries_logMul_two",
+   "slug": "ElliottHalberstam_re_LSeries_logMul_two",
+   "module": "ElliottHalberstam.EstermannCore",
+   "source_lines": [
+    35,
+    70
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Real part of the Dirichlet series of `(log)^n a` at `s = 2`, for `a ≥ 0`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.logMul_iterate_apply"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.half_le_residue_mul",
+   "slug": "ElliottHalberstam_half_le_residue_mul",
+   "module": "ElliottHalberstam.EstermannCore",
+   "source_lines": [
+    72,
+    195
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Estermann's inequality.**  See the module docstring. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.re_LSeries_logMul_two"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.iteratedDeriv_div_sub_one"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_term_eq_strip",
+   "slug": "ElliottHalberstam_sum_term_eq_strip",
+   "module": "ElliottHalberstam.LFunctionStrip",
+   "source_lines": [
+    123,
+    140
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Partial summation for the partial sums of the Dirichlet series. "
+   ],
+   "statement_definitions": [
+    "EH_LFunctionStrip"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_mul_eq_abel"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.LFunction_eq_stripSeries",
+   "slug": "ElliottHalberstam_LFunction_eq_stripSeries",
+   "module": "ElliottHalberstam.LFunctionStrip",
+   "source_lines": [
+    168,
+    182
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The L-function in `Re s > 0`.** "
+   ],
+   "statement_definitions": [
+    "EH_LFunctionStrip"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_term_eq_strip",
+    "ElliottHalberstam.norm_sum_periodic_Ico_add_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.LSeries_eq_stripSeries",
+    "ElliottHalberstam.differentiableOn_stripSeries",
+    "ElliottHalberstam.norm_cpowDiff_le",
+    "ElliottHalberstam.norm_periodicSum_le",
+    "ElliottHalberstam.norm_stripTerm_le",
+    "ElliottHalberstam.norm_sum_periodic_Ico_le",
+    "ElliottHalberstam.summable_stripTerm",
+    "ElliottHalberstam.summable_succ_rpow"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_norm_LFunction_le_of_half_le_re",
+   "slug": "ElliottHalberstam_exists_norm_LFunction_le_of_half_le_re",
+   "module": "ElliottHalberstam.LFunctionStrip",
+   "source_lines": [
+    184,
+    195
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Polynomial bound in the half plane `Re s ≥ 1/2`.** "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.LFunction_eq_stripSeries",
+    "ElliottHalberstam.norm_sum_periodic_Ico_add_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.norm_cpowDiff_le",
+    "ElliottHalberstam.norm_periodicSum_le",
+    "ElliottHalberstam.norm_stripSeries_le",
+    "ElliottHalberstam.norm_stripTerm_le",
+    "ElliottHalberstam.norm_sum_periodic_Ico_le",
+    "ElliottHalberstam.summable_succ_rpow"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.fourier_perronFun",
+   "slug": "ElliottHalberstam_fourier_perronFun",
+   "module": "ElliottHalberstam.PerronKernel",
+   "source_lines": [
+    59,
+    88
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The Fourier transform of `perronFun c` is `perronKernel c`. "
+   ],
+   "statement_definitions": [
+    "EH_PerronKernel"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.add_mul_I_ne_zero",
+    "ElliottHalberstam.perronFun_eq_indicator"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.half_le_norm_add_mul_I",
+   "slug": "ElliottHalberstam_half_le_norm_add_mul_I",
+   "module": "ElliottHalberstam.PerronKernel",
+   "source_lines": [
+    90,
+    101
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `|c + 2πiξ| ≥ (1 + |ξ|)/2` for `c ≥ 1`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_perronKernel_le",
+   "slug": "ElliottHalberstam_norm_perronKernel_le",
+   "module": "ElliottHalberstam.PerronKernel",
+   "source_lines": [
+    103,
+    114
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "EH_PerronKernel"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.half_le_norm_add_mul_I"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.integral_cpow_mul_perronKernel",
+   "slug": "ElliottHalberstam_integral_cpow_mul_perronKernel",
+   "module": "ElliottHalberstam.PerronKernel",
+   "source_lines": [
+    135,
+    163
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The kernel formula**: `∫ w^{c + 2πiξ} / ((c + 2πiξ)(c + 1 + 2πiξ)) dξ = (1 − 1/w)₊`. "
+   ],
+   "statement_definitions": [
+    "EH_PerronKernel"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.fourier_perronFun",
+    "ElliottHalberstam.norm_perronKernel_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.continuous_perronFun",
+    "ElliottHalberstam.integrable_perronFun",
+    "ElliottHalberstam.integrable_perronKernel",
+    "ElliottHalberstam.integral_exp_mul_perronKernel",
+    "ElliottHalberstam.measurable_perronKernel",
+    "ElliottHalberstam.perronFun_eq_indicator"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_sum_smooth_le_of_LSeries_bound",
+   "slug": "ElliottHalberstam_norm_sum_smooth_le_of_LSeries_bound",
+   "module": "ElliottHalberstam.PerronKernel",
+   "source_lines": [
+    165,
+    256
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **A Perron-type bound.**  If `∑ |bₙ| n^{-c} < ∞` and\n`|D(c + 2πiξ)| |kernel(ξ)| ≤ G(ξ)` with `G` integrable, where `D` is the Dirichlet series of `b`,\nthen `|∑_{n ≤ y} bₙ (1 − n/y)| ≤ y^c ∫ G`. "
+   ],
+   "statement_definitions": [
+    "EH_PerronKernel"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_perronKernel_le",
+    "ElliottHalberstam.integral_cpow_mul_perronKernel"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.integrable_perronKernel",
+    "ElliottHalberstam.measurable_perronKernel"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.twist_mul_apply",
+   "slug": "ElliottHalberstam_twist_mul_apply",
+   "module": "ElliottHalberstam.SiegelCoefficients",
+   "source_lines": [
+    36,
+    47
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `χ₂ ⋆ χ₁χ₂ = χ₂ · (1 ⋆ χ₁)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.fourCoeff_nonneg",
+   "slug": "ElliottHalberstam_fourCoeff_nonneg",
+   "module": "ElliottHalberstam.SiegelCoefficients",
+   "source_lines": [
+    75,
+    89
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Non-negativity of the coefficients of `ζ L(χ₁) L(χ₂) L(χ₁χ₂)`.** "
+   ],
+   "statement_definitions": [
+    "EH_SiegelCoefficients"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.twist_mul_apply"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.fourCoeff_comm",
+    "ElliottHalberstam.fourCoeff_prime_pow_nonneg",
+    "ElliottHalberstam.isMultiplicative_fourCoeff"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.LSeries_fourCoeff",
+   "slug": "ElliottHalberstam_LSeries_fourCoeff",
+   "module": "ElliottHalberstam.SiegelCoefficients",
+   "source_lines": [
+    118,
+    128
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "EH_SiegelCoefficients"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.LSeriesSummable_toArithmeticFunction",
+    "ElliottHalberstam.LSeries_toArithmeticFunction",
+    "ElliottHalberstam.LSeries_zetaMul"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_nat_pow_le",
+   "slug": "ElliottHalberstam_exists_nat_pow_le",
+   "module": "ElliottHalberstam.SiegelApplication",
+   "source_lines": [
+    36,
+    58
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A choice of `M` with `4 B (3/4)^M ≤ 1/2` and `M ≤ 4 log (8 B) + 2`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.le_of_half_le",
+   "slug": "ElliottHalberstam_le_of_half_le",
+   "module": "ElliottHalberstam.SiegelApplication",
+   "source_lines": [
+    60,
+    108
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The real-variable step. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_residue_lower_bound",
+   "slug": "ElliottHalberstam_exists_residue_lower_bound",
+   "module": "ElliottHalberstam.SiegelApplication",
+   "source_lines": [
+    110,
+    208
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Estermann's inequality for `ζ(s) P(s)`.** "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_nat_pow_le",
+    "ElliottHalberstam.le_of_half_le",
+    "ElliottHalberstam.half_le_residue_mul"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.differentiable_zetaEntire",
+    "ElliottHalberstam.zetaEntire_of_ne",
+    "ElliottHalberstam.zetaEntire_one"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.LFunction_ofReal_im",
+   "slug": "ElliottHalberstam_LFunction_ofReal_im",
+   "module": "ElliottHalberstam.SiegelRealZeros",
+   "source_lines": [
+    31,
+    53
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `L(σ, χ)` is real for real `χ ≠ 1` and real `σ > 0`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.LFunction_eq_stripSeries"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.char_im_eq_zero"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.one_le_re_LSeries_two",
+   "slug": "ElliottHalberstam_one_le_re_LSeries_two",
+   "module": "ElliottHalberstam.SiegelRealZeros",
+   "source_lines": [
+    55,
+    72
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑ a(n) n^{-2}` has real part at least `1` if `a ≥ 0` and `a(1) = 1`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.re_LSeries_logMul_two"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.LFunction_two_re_pos",
+   "slug": "ElliottHalberstam_LFunction_two_re_pos",
+   "module": "ElliottHalberstam.SiegelRealZeros",
+   "source_lines": [
+    74,
+    88
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `L(2, χ) > 0` for a real character `χ ≠ 1`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.one_le_re_LSeries_two"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.LSeriesSummable_toArithmeticFunction",
+    "ElliottHalberstam.LSeries_toArithmeticFunction",
+    "ElliottHalberstam.LSeries_zetaMul"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_zero_of_re_neg",
+   "slug": "ElliottHalberstam_exists_zero_of_re_neg",
+   "module": "ElliottHalberstam.SiegelRealZeros",
+   "source_lines": [
+    90,
+    117
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **A negative value forces a real zero.** "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.LFunction_ofReal_im",
+    "ElliottHalberstam.LFunction_two_re_pos"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.LFunction_one_pos",
+   "slug": "ElliottHalberstam_LFunction_one_pos",
+   "module": "ElliottHalberstam.SiegelRealZeros",
+   "source_lines": [
+    119,
+    136
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `L(1, χ) > 0` for a real character `χ ≠ 1`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.LFunction_ofReal_im",
+    "ElliottHalberstam.exists_zero_of_re_neg"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_norm_LFunction_one_le",
+   "slug": "ElliottHalberstam_exists_norm_LFunction_one_le",
+   "module": "ElliottHalberstam.SiegelRealZeros",
+   "source_lines": [
+    138,
+    170
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `|L(1, χ)| ≤ C (1 + log q)²` for `χ ≠ 1`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_norm_LFunction_one_sub_le",
+    "ElliottHalberstam.exists_norm_LSeries_char_le_zero"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_re_riemannZeta_neg",
+   "slug": "ElliottHalberstam_exists_re_riemannZeta_neg",
+   "module": "ElliottHalberstam.SiegelRealZeros",
+   "source_lines": [
+    172,
+    200
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `Re ζ(β) < 0` for some real `β < 1` arbitrarily close to `1`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_norm_sum_vmLog_smooth_le",
+   "slug": "ElliottHalberstam_exists_norm_sum_vmLog_smooth_le",
+   "module": "ElliottHalberstam.SmoothedSums",
+   "source_lines": [
+    57,
+    230
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Smoothed sums of `Λ χ (log)^k`, assuming Siegel's theorem.** "
+   ],
+   "statement_definitions": [
+    "EH_LFunctionLowerBounds",
+    "EH_SmoothedSums"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ElliottHalberstam.norm_perronKernel_le",
+    "ElliottHalberstam.exists_norm_LSeries_vonMangoldt_le_of_siegel",
+    "ElliottHalberstam.norm_sum_smooth_le_of_LSeries_bound"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.LSeriesSummable_vmLog",
+    "ElliottHalberstam.logMul_iterate_apply",
+    "ElliottHalberstam.norm_add_mul_I_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_sum_le_of_smooth",
+   "slug": "ElliottHalberstam_norm_sum_le_of_smooth",
+   "module": "ElliottHalberstam.UnsmoothedSums",
+   "source_lines": [
+    42,
+    93
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Removing the smoothing.** "
+   ],
+   "statement_definitions": [
+    "EH_UnsmoothedSums"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.mul_smoothSum"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_vmLog_le",
+   "slug": "ElliottHalberstam_norm_vmLog_le",
+   "module": "ElliottHalberstam.UnsmoothedSums",
+   "source_lines": [
+    95,
+    106
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `|χ(n) Λ(n) (log n)^k| ≤ (log n)^{k+1}`. "
+   ],
+   "statement_definitions": [
+    "EH_SmoothedSums"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_norm_sum_vmLog_le",
+   "slug": "ElliottHalberstam_exists_norm_sum_vmLog_le",
+   "module": "ElliottHalberstam.UnsmoothedSums",
+   "source_lines": [
+    109,
+    220
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Sums of `Λ χ (log)^k` with a sharp cutoff, assuming Siegel's theorem.** "
+   ],
+   "statement_definitions": [
+    "EH_LFunctionLowerBounds",
+    "EH_SmoothedSums"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ElliottHalberstam.exists_norm_sum_vmLog_smooth_le",
+    "ElliottHalberstam.norm_vmLog_le",
+    "ElliottHalberstam.norm_sum_le_of_smooth"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.absorb_rpow",
+   "slug": "ElliottHalberstam_absorb_rpow",
+   "module": "ElliottHalberstam.SiegelWalfiszReduction",
+   "source_lines": [
+    37,
+    49
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `L^κ ≤ C x / L^A` for `x > 2`, where `L = log x`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_polylog_le_rpow"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.inv_totient_le",
+   "slug": "ElliottHalberstam_inv_totient_le",
+   "module": "ElliottHalberstam.SiegelWalfiszReduction",
+   "source_lines": [
+    51,
+    80
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `1/φ(q) ≤ 3/√q`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.le_totient_mul"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.two_thirds_le_log_two"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.EPsi_le_trivial",
+   "slug": "ElliottHalberstam_EPsi_le_trivial",
+   "module": "ElliottHalberstam.SiegelWalfiszReduction",
+   "source_lines": [
+    82,
+    119
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The trivial bound: `E_ψ(x; q) ≤ (x/q + 1) log x + 3 x log x / √q`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.inv_totient_le",
+    "ElliottHalberstam.card_class_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.card_class_le_real",
+    "ElliottHalberstam.sum_vonMangoldt_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.siegelWalfisz_of_char",
+   "slug": "ElliottHalberstam_siegelWalfisz_of_char",
+   "module": "ElliottHalberstam.SiegelWalfiszReduction",
+   "source_lines": [
+    122,
+    228
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Siegel–Walfisz from character sums.** "
+   ],
+   "statement_definitions": [
+    "EH_SiegelWalfisz",
+    "EH_SiegelWalfiszReduction"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_vonMangoldt_not_coprime_le",
+    "ElliottHalberstam.absorb_rpow",
+    "ElliottHalberstam.norm_psiChar_one_sub_le",
+    "ElliottHalberstam.EPsi_le_trivial",
+    "ElliottHalberstam.totient_mul_EPsi_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.norm_sum_mul_le_abel_aux",
+   "slug": "ElliottHalberstam_norm_sum_mul_le_abel_aux",
+   "module": "ElliottHalberstam.SiegelWalfiszChar",
+   "source_lines": [
+    30,
+    40
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Abel's inequality, with the partial sums bounded only up to `b`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_mul_eq_abel"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.siegelWalfiszChar_of_siegel",
+   "slug": "ElliottHalberstam_siegelWalfiszChar_of_siegel",
+   "module": "ElliottHalberstam.SiegelWalfiszChar",
+   "source_lines": [
+    51,
+    246
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Siegel's theorem implies the Siegel–Walfisz bound for character sums.** "
+   ],
+   "statement_definitions": [
+    "EH_LFunctionLowerBounds",
+    "EH_SiegelWalfiszReduction"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_norm_sum_vmLog_le",
+    "ElliottHalberstam.absorb",
+    "ElliottHalberstam.norm_sum_mul_le_abel_aux"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.norm_sum_vonMangoldt_char_le",
+    "ElliottHalberstam.sum_vonMangoldt_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sphere_re_norm",
+   "slug": "ElliottHalberstam_sphere_re_norm",
+   "module": "ElliottHalberstam.SiegelTheorem",
+   "source_lines": [
+    30,
+    44
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_two_bound",
+   "slug": "ElliottHalberstam_exists_two_bound",
+   "module": "ElliottHalberstam.SiegelTheorem",
+   "source_lines": [
+    53,
+    87
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Estermann's inequality for `ζ(s) L(s, χ)`.** "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.LFunction_one_pos",
+    "ElliottHalberstam.exists_residue_lower_bound",
+    "ElliottHalberstam.exists_norm_LFunction_le_of_half_le_re",
+    "ElliottHalberstam.sphere_re_norm"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.LSeriesSummable_toArithmeticFunction",
+    "ElliottHalberstam.LSeries_toArithmeticFunction",
+    "ElliottHalberstam.LSeries_zetaMul",
+    "ElliottHalberstam.exists_norm_LFunction_char_le_of_half_le_re",
+    "ElliottHalberstam.mul_rpow_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_four_bound",
+   "slug": "ElliottHalberstam_exists_four_bound",
+   "module": "ElliottHalberstam.SiegelTheorem",
+   "source_lines": [
+    89,
+    162
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Estermann's inequality for `ζ(s) L(s, χ₁) L(s, χ₂) L(s, χ₁χ₂)`.** "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.fourCoeff_nonneg",
+    "ElliottHalberstam.sphere_re_norm",
+    "ElliottHalberstam.exists_residue_lower_bound",
+    "ElliottHalberstam.LSeries_fourCoeff",
+    "ElliottHalberstam.LFunction_one_pos",
+    "ElliottHalberstam.exists_norm_LFunction_le_of_half_le_re"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.LSeriesSummable_fourCoeff",
+    "ElliottHalberstam.LSeriesSummable_toArithmeticFunction",
+    "ElliottHalberstam.exists_norm_LFunction_char_le_of_half_le_re",
+    "ElliottHalberstam.isMultiplicative_fourCoeff",
+    "ElliottHalberstam.mul_rpow_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.LFunction_eq_zero_of_charProd_eq_one",
+   "slug": "ElliottHalberstam_LFunction_eq_zero_of_charProd_eq_one",
+   "module": "ElliottHalberstam.SiegelTheorem",
+   "source_lines": [
+    192,
+    229
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If `χ₁ χ₂` is principal, then `χ₁` and `χ₂` have the same zeros in `(0, 1)`. "
+   ],
+   "statement_definitions": [
+    "EH_SiegelTheorem"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.siegel",
+   "slug": "ElliottHalberstam_siegel",
+   "module": "ElliottHalberstam.SiegelTheorem",
+   "source_lines": [
+    233,
+    331
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Siegel's theorem.** "
+   ],
+   "statement_definitions": [
+    "EH_LFunctionLowerBounds"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_zero_of_re_neg",
+    "ElliottHalberstam.exists_re_riemannZeta_neg",
+    "ElliottHalberstam.LFunction_ofReal_im",
+    "ElliottHalberstam.exists_norm_LFunction_one_le",
+    "ElliottHalberstam.exists_two_bound",
+    "ElliottHalberstam.LFunction_eq_zero_of_charProd_eq_one",
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ElliottHalberstam.LFunction_one_pos",
+    "ElliottHalberstam.exists_four_bound"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.charProd_apply",
+    "ElliottHalberstam.charProd_sq"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.siegelWalfisz",
+   "slug": "ElliottHalberstam_siegelWalfisz",
+   "module": "ElliottHalberstam.SiegelTheorem",
+   "source_lines": [
+    335,
+    336
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **The Siegel–Walfisz theorem.** "
+   ],
+   "statement_definitions": [
+    "EH_SiegelWalfisz"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.siegelWalfiszChar_of_siegel",
+    "ElliottHalberstam.siegelWalfisz_of_char",
+    "ElliottHalberstam.siegel"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.siegelWalfisz_of_siegel"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.bombieriVinogradovPsi",
+   "slug": "ElliottHalberstam_bombieriVinogradovPsi",
+   "module": "ElliottHalberstam.SiegelTheorem",
+   "source_lines": [
+    338,
+    340
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **The Bombieri–Vinogradov theorem** (ψ form). "
+   ],
+   "statement_definitions": [
+    "EH_Basic"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.siegelWalfiszChar_of_siegel",
+    "ElliottHalberstam.bombieriVinogradov_of_siegelWalfisz",
+    "ElliottHalberstam.siegelWalfisz_of_char",
+    "ElliottHalberstam.siegel"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.bombieriVinogradov_of_char",
+    "ElliottHalberstam.bombieriVinogradov_of_siegel"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.bombieriVinogradov",
+   "slug": "ElliottHalberstam_bombieriVinogradov",
+   "module": "ElliottHalberstam.SiegelTheorem",
+   "source_lines": [
+    342,
+    343
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **The Bombieri–Vinogradov theorem** (π form): `EH(θ)` holds for every `θ < 1/2`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.siegelWalfiszChar_of_siegel",
+    "ElliottHalberstam.siegel",
+    "ElliottHalberstam.bombieriVinogradovStatement_iff_psi",
+    "ElliottHalberstam.bombieriVinogradov_of_siegelWalfisz",
+    "ElliottHalberstam.siegelWalfisz_of_char"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.ElliottHalberstamConjecture.bombieriVinogradov",
+    "ElliottHalberstam.ElliottHalberstamConjecturePsi.bombieriVinogradov",
+    "ElliottHalberstam.bombieriVinogradovPi_of_char",
+    "ElliottHalberstam.bombieriVinogradovPi_of_siegel",
+    "ElliottHalberstam.bombieriVinogradovPi_of_siegelWalfisz"
+   ]
+  }
+ ],
+ "solutions": []
+}

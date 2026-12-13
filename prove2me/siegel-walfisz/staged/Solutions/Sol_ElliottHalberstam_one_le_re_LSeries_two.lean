@@ -1,0 +1,27 @@
+import Mathlib
+import Theorems.Thm_ElliottHalberstam_re_LSeries_logMul_two
+
+open Finset Filter Topology
+open ArithmeticFunction hiding log
+open scoped ComplexOrder LSeries.notation
+open DirichletCharacter
+open ElliottHalberstam
+variable {q : ℕ} [NeZero q]
+open ElliottHalberstam in
+theorem solution (a : ArithmeticFunction ℂ) (ha : ∀ n, 0 ≤ a n) (ha1 : a 1 = 1)
+    (hsum : ∀ s : ℂ, 1 < s.re → LSeriesSummable ↗a s) : 1 ≤ (LSeries ↗a 2).re := by
+  set a' : ℕ → ℝ := fun n ↦ (a n).re with ha'
+  have hcoe : (fun n ↦ ((a' n : ℝ) : ℂ)) = ↗a := by
+    funext n
+    refine Complex.ext (by simp [ha']) ?_
+    have := (Complex.nonneg_iff.mp (ha n)).2
+    simp [ha', ← this]
+  have ha'0 : ∀ n, 0 ≤ a' n := fun n ↦ (Complex.nonneg_iff.mp (ha n)).1
+  have habs : LSeries.abscissaOfAbsConv (fun n ↦ ((a' n : ℝ) : ℂ)) ≤ 1 := by
+    rw [hcoe]
+    exact LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable' fun y hy ↦
+      hsum y (by simpa using (by exact_mod_cast hy : (1 : ℝ) < y))
+  have h := (re_LSeries_logMul_two ha'0 habs 0).2 rfl
+  rw [Function.iterate_zero, id, hcoe] at h
+  have h1 : a' 1 = 1 := by rw [ha']; simp [ha1]
+  linarith
