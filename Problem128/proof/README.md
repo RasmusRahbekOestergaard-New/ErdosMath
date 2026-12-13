@@ -337,14 +337,14 @@ folder.
 
 ### Step 1: the exact covered region (`gregions.py`)
 
-**Lemma E (new, paper proof; not formalised).** Let I be an independent set with
+**Lemma E (formalised in Lean: `exists_half_le_of_indep` in `../Erdos128/LemmaE.lean`).** Let I be an independent set with
 x(I) ≥ 1/2 − δ, where δ = 427/10000. Then f(x) ≤ 1/50.
 
 *Proof.* If x(I) ≥ 1/2, a part of I alone is a half with no edge. Otherwise let
 t = 1/2 − x(I) ∈ (0, δ] and R = V ∖ I, so x(R) ≥ 1/2. Take I whole and the fraction
 μ = t/x(R) of every class in R. Edges inside I contribute nothing, so
 e(y) = μ·e(I, R) + μ²·e(R). Here e(I, R) ≤ x(I)·x(R), and e(R) ≤ x(R)²/4 by the weighted
-Mantel inequality (Motzkin–Straus for triangle-free graphs). So
+Mantel inequality (`edgeW_le_sq_div_four` in Lean). So
 e(y) ≤ t·x(I) + t²/4 = t/2 − 3t²/4 ≤ 1/50 for 0 ≤ t ≤ 0.0427. ∎
 
 Each region below is an explicit set given by linear and quadratic inequalities in x, and
@@ -444,7 +444,8 @@ Earlier attempts were worse:
 
 `gpoly.py`, `gsearch2.py`, `gverify2.py`; coverage with `gcoverage.py --pdelta`.
 
-**Lemma E** (paper proof, not yet in Lean). Let δ = 427/10000. If some independent set I has
+**Lemma E** (formalised in Lean as `exists_half_le_of_indep` and `grotzsch_lemmaE` in
+`../Erdos128/LemmaE.lean`). Let δ = 427/10000. If some independent set I has
 x(I) ≥ 1/2 − δ, then f(x) ≤ 1/50.
 
 *Proof.*
@@ -454,7 +455,10 @@ x(I) ≥ 1/2 − δ, then f(x) ≤ 1/50.
 3. Edges inside I are absent. So e(y) = μ·e(I, R) + μ²·e(R).
 4. Every vertex of R has its neighbours in I inside an independent set, so
    μ·e(I, R) ≤ μ·x(R)·x(I) = t·x(I).
-5. By weighted Mantel (Motzkin–Straus), e(R) ≤ x(R)²/4, so μ²·e(R) ≤ t²/4.
+5. By weighted Mantel, e(R) ≤ x(R)²/4, so μ²·e(R) ≤ t²/4. The Lean proof of weighted Mantel
+   (`edgeW_le_sq_div_four`): with d(v) = x(N(v)) and E = Σ x_v d(v) = 2e(x), the two ends of an
+   edge have disjoint neighbourhoods, so d(u) + d(v) ≤ Σx; symmetrising gives
+   Σ x_v d(v)² ≤ (Σx)·E/2, and Cauchy–Schwarz gives E² ≤ (Σx)·Σ x_v d(v)². Hence E ≤ (Σx)²/2.
 6. Hence e(y) ≤ t(1/2 − t) + t²/4 = t/2 − 3t²/4. This is ≤ 1/50 for t ≤ δ. ∎
 
 So only P_δ ∩ F needs a certificate, where P_δ = {x(I) ≤ 1/2 − δ for the 16 maximal

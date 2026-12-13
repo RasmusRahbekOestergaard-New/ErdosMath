@@ -64,6 +64,16 @@ graph** (see `proof/README.md` §2–§3).
 | `Slab.grotzsch_apex_zero` | **apex weight 0**: if the apex has weight 0, some half has `edgeW ≤ 1/50` |
 | `Slab.grotzsch_Hstar` | the explicit half H* for D₅-symmetric weights with `c ≤ 1/6` and `2b + 3c/25 ≤ 7/50` |
 
+`Erdos128/LemmaE.lean` (no `sorry`, no `native_decide`; same three axioms): **Lemma E and weighted
+Mantel** (see `proof/README.md` §9).
+
+| Declaration | Content |
+|---|---|
+| `Slab.edgeW_le_sq_div_four` | **weighted Mantel**: on a triangle-free graph, `edgeW G x ≤ (∑ x)²/4` for `x ≥ 0` |
+| `Slab.exists_half_le_of_indep_bound` | if `I` is independent and `x(I) = 1/2 − t`, `t ≥ 0`, the half "all of `I` plus the fraction `t/x(R)` of the rest" has `edgeW ≤ t(1/2 − t) + t²/4` |
+| `Slab.exists_half_le_of_indep` | **Lemma E**: triangle-free `G`, independent `I` with `x(I) ≥ 1/2 − 427/10000` ⇒ a half with `edgeW ≤ 1/50` |
+| `Slab.grotzsch_lemmaE` | Lemma E for the Grötzsch graph: the certificate search only has to cover `P_δ` |
+
 **Not formalised.** Two parts are computational and are checked only by the Python scripts in
 `proof/`: the 93-cell exact Bernstein certificate for D₅-symmetric Grötzsch weights (§3), and the
 numerical studies (§5–§7: away-region scans, adversarial tests and coverage of the strengthened
