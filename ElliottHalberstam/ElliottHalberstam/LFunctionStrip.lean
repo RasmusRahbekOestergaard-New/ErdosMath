@@ -119,6 +119,7 @@ theorem differentiableOn_stripSeries (Φ : ZMod q → ℂ) (h0 : ∑ i, Φ i = 0
       gcongr
   exact (hd.differentiableAt (hUo.mem_nhds hsU)).differentiableWithinAt
 
+omit [NeZero q] in
 /-- Partial summation for the partial sums of the Dirichlet series. -/
 theorem sum_term_eq_strip (Φ : ZMod q → ℂ) (s : ℂ) (N : ℕ) :
     ∑ n ∈ range (N + 1), LSeries.term (fun n ↦ Φ (n : ZMod q)) s n

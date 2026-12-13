@@ -10,7 +10,7 @@ import ElliottHalberstam.Equivalence
 # Bombieri–Vinogradov, assuming Siegel–Walfisz
 
 `bombieriVinogradov_of_siegelWalfisz`: the Siegel–Walfisz theorem (`SiegelWalfiszStatement`,
-a hypothesis here, not proved) implies the Bombieri–Vinogradov theorem in the `ψ` form
+a hypothesis here, proved in `SiegelTheorem.lean`) implies the Bombieri–Vinogradov theorem in the `ψ` form
 (`BombieriVinogradovStatementPsi`): for every `θ < 1/2` and `A > 0`,
 `∑_{q ≤ x^θ} max_{(a, q) = 1} |ψ(x; q, a) − ψ(x)/φ(q)| ≪_A x / (log x)^A`.
 

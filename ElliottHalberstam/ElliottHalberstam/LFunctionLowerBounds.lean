@@ -15,7 +15,7 @@ Write `σ = Re s`, `t = Im s`, and let `χ` be a non-principal character mod `q`
 * `exists_norm_LFunction_one_sub_le`: `|L(s, χ) − L(1, χ)| ≤ C |s − 1| (1 + log q)²` for
   `1 < σ ≤ 2`, `|t| ≤ 1`.
 * `SiegelStatement`: Siegel's theorem, `L(1, χ) ≥ c(ε) q^{-ε}` for real `χ`.  It is a statement
-  and is **not** proved here.
+  in this file; it is proved in `SiegelTheorem.lean`.
 * `exists_le_norm_LSeries_of_siegel`: assuming `SiegelStatement`, for every `ε > 0` there is
   `c > 0` with `|L(s, χ)| ≥ c (σ − 1)^{3/4} q^{-ε} / (1 + log (q |s|))` for every non-principal
   `χ` mod `q` and every `s` with `1 < σ ≤ 2` and `σ − 1 ≤ c q^{-ε}`.
@@ -337,7 +337,7 @@ theorem exists_norm_LFunction_one_sub_le :
         mul_le_mul_of_nonneg_right (le_max_left _ _) h0
     _ = max (16 * C₁) 1 * ‖s - 1‖ * (1 + Real.log q) ^ 2 := by ring
 
-/-- **Siegel's theorem** (a statement, not proved here): for every `ε > 0` there is `c > 0` such
+/-- **Siegel's theorem** (a statement; proved in `SiegelTheorem.lean`, `siegel`): for every `ε > 0` there is `c > 0` such
 that `L(1, χ) ≥ c q^{-ε}` for every real non-principal character `χ` mod `q`. -/
 def SiegelStatement : Prop :=
   ∀ ε > (0 : ℝ), ∃ c > (0 : ℝ), ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),

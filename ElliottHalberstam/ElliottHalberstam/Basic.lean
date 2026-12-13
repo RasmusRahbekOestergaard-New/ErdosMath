@@ -12,7 +12,7 @@ Write `EH(θ)` for this bound at a fixed level `θ` (`EHLevel θ` below). Then
 
 * the conjecture is `EH(θ)` for every `θ < 1` (`ElliottHalberstamConjecture`);
 * the Bombieri–Vinogradov theorem (1965) is `EH(θ)` for every `θ < 1/2`
-  (`BombieriVinogradovStatement`, stated here, not proved);
+  (`BombieriVinogradovStatement`, stated here, proved in `SiegelTheorem.lean`);
 * the bound fails at the endpoint, with the sum taken over all `q ≤ x`
   (`FriedlanderGranvilleStatement`). In that form the failure is elementary and is proved in
   `ElliottHalberstam/Endpoint.lean`; the theorem of Friedlander and Granville [FG89] is the much
@@ -75,7 +75,8 @@ def ElliottHalberstamConjecture : Prop :=
   ∀ θ : ℝ, θ < 1 → EHLevel θ
 
 /-- **The Bombieri–Vinogradov theorem**, as a statement: `EH(θ)` holds for every `θ < 1/2`.
-This is a theorem (Bombieri, A. I. Vinogradov, 1965) but it is not proved here. -/
+This is a theorem (Bombieri, A. I. Vinogradov, 1965) and it is proved in `SiegelTheorem.lean`
+(`bombieriVinogradov`). -/
 def BombieriVinogradovStatement : Prop :=
   ∀ θ : ℝ, θ < 1 / 2 → EHLevel θ
 
@@ -158,7 +159,8 @@ def EHLevelPsi (θ : ℝ) : Prop :=
 def ElliottHalberstamConjecturePsi : Prop :=
   ∀ θ : ℝ, θ < 1 → EHLevelPsi θ
 
-/-- The Bombieri–Vinogradov theorem in the `ψ` form, as a statement (not proved here). -/
+/-- The Bombieri–Vinogradov theorem in the `ψ` form, as a statement (proved in
+`SiegelTheorem.lean`, `bombieriVinogradovPsi`). -/
 def BombieriVinogradovStatementPsi : Prop :=
   ∀ θ : ℝ, θ < 1 / 2 → EHLevelPsi θ
 
