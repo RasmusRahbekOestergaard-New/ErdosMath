@@ -393,6 +393,20 @@ Bombieri–Vinogradov is now formalised here unconditionally (`bombieriVinogrado
 Siegel–Walfisz theorem and Siegel's theorem. This is EH(θ) for θ < 1/2 and does not prove the
 conjecture.
 
+## Bounded gaps between primes
+
+`ElliottHalberstam/PrimeGapsBridge.lean` proves, with no `sorry`, the Bombieri–Vinogradov
+hypothesis `BombieriVinogradov` of [AxiomMath/PrimeGapsLib](https://github.com/AxiomMath/PrimeGapsLib)
+(copied verbatim as `PrimeGapsChallenge.BombieriVinogradov`) from `bombieriVinogradov`:
+
+| Theorem | Statement |
+|---|---|
+| `primeGapsBombieriVinogradov` | PrimeGapsLib's form of Bombieri–Vinogradov: real x ≥ 3, A ≥ 1, q ≤ x^θ |
+| `E_le_succ` | The trivial bound E(n; q) ≤ n + 1 |
+
+With it, [`BoundedGaps`](../BoundedGaps) proves p_{n+1} − p_n ≤ 246 for infinitely many n,
+unconditionally.
+
 ## Prior art
 
 The π form is the statement `ElliottHalberstamConjecture.elliott_halberstam` of
