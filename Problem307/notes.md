@@ -247,15 +247,16 @@ Checks:
 |---:|---:|---:|---:|---:|
 | 61 | 450 | 18,487,014,488 | 0 | 22 s |
 | 62 | 450 | 689,256,277,624 | 0 | 17.5 min |
+| 62 | 500 | 3,359,771,989,520 | 0 | 65 min |
 | 63 | 420 | 707,396,174,812 | 0 | 32 min |
 | 64 | 400 | 236,259,606,954 | 0 | 18 min |
 
-So no solution has exactly 62 primes all ≤ 450, exactly 63 primes all ≤ 420, or exactly 64 primes all
+So no solution has exactly 62 primes all ≤ 500, exactly 63 primes all ≤ 420, or exactly 64 primes all
 ≤ 400. Earlier runs covered every size only with every prime ≤ 359. Level 61 is covered far more
 strongly by Bonfioli: every 61-prime solution has its largest prime above 10⁸. Our k = 61 row is only
 a cross-check.
 
-Cost grows by about 15× for every 50 added to X (level 62: 4.7 min single-core at X = 400, about
-70 min at X = 450). So X ≈ 500 at level 62 would take about 4–5 h on 4 cores. Going much further
-needs the core/tail structure: at most 3 primes of a 62-set can exceed H ≈ 3200 (T₅₈ + 4/3200 < 2). That turns the large
+The X = 500 run at level 62 checked about 3.4·10¹² sets (106·10⁹ DFS nodes) in 65 min on 4 cores.
+That is 4.9× the sets of X = 450 and 3.7× the time, faster than the earlier extrapolation of 4–5 h.
+Going much further needs the core/tail structure: at most 3 primes of a 62-set can exceed H ≈ 3200 (T₅₈ + 4/3200 < 2). That turns the large
 primes into a 3-XOR problem per core, as in Bonfioli's level-61 height bound.

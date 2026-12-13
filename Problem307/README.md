@@ -28,7 +28,7 @@ re-derivation and cross-check, documented as such.
 | Parity: if \|P\| and \|Q\| are both odd then 2 ∉ P ∪ Q and \|P ∪ Q\| ≥ 1412; otherwise 2 is in one set and the other set has even size | `notes.md` §4 (from `earlier_runs/Erdos307_125_Per_Side`) | proof on paper |
 | Level-60 lemmas: Jacobi kill, tail bound r ≤ num P | `Erdos307/Sixty.lean` | proved |
 | No solution with exactly 60 primes (independent replication of Bonfioli) | `search/`, `scripts/*case2*`, `notes.md` §7 | **done: no solution with exactly 60 primes, so \|P ∪ Q\| ≥ 61** (computer-assisted, not formalised) |
-| No solution with exactly 62 primes all ≤ 450, 63 primes all ≤ 420, or 64 primes all ≤ 400 | `search/bounded.c`, `notes.md` §8 | computer search (Legendre filter, 0 survivors) |
+| No solution with exactly 62 primes all ≤ 500, 63 primes all ≤ 420, or 64 primes all ≤ 400 | `search/bounded.c`, `notes.md` §8 | computer search (Legendre filter, 0 survivors) |
 
 `card_ge_60` uses the axioms `propext`, `Classical.choice`, `Quot.sound` and the `native_decide`
 evaluation of `check_59`, which is a depth-first search of about 3·10⁷ nodes, proved sound in Lean
