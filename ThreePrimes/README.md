@@ -20,13 +20,14 @@ the older, ineffective route instead, so that the result depends on nothing outs
 
 ## Status
 
-Stages 1 and 2 of 4 are done.
+Stages 1 and 2 of 4 are done, and stage 3 is done apart from the prime number theorem with an error term, which is stated as a hypothesis for now.
 
 | Stage | Content | Status |
 |---|---|---|
 | 1 | Statement; discrete circle method; Parseval; removing prime powers | Done |
 | 2 | Vinogradov's bound for `S(N, α)` when `|α − a/q| ≤ 1/q²` (Vaughan's identity, type I and type II sums) | Done |
-| 3 | Major arcs: `S(N, a/q + β)` from Siegel–Walfisz and Ramanujan sums, for `q ≤ (log N)^B` | Planned |
+| 3 | Major arcs: `S(N, a/q + β) ≈ (μ(q)/φ(q)) T(N, β)` from Siegel–Walfisz and Ramanujan sums | Done, assuming `PNTStatement` |
+| 3b | The prime number theorem with an error term, `ψ(x) = x + O(x/(log x)^A)` (`PNTStatement`) | Planned |
 | 4 | Minor arcs (Dirichlet approximation, Parseval), singular series `𝔖(N) ≫ 1` for odd `N`, and `R(N) ≥ c N²` | Planned |
 
 ## Stage 1 (proved)
@@ -79,7 +80,32 @@ It is proved from `vaughan_identity` in the Elliott–Halberstam folder. The typ
 dyadically, with blocks where `N/m ≤ V` vanishing. With `U = V = N^{2/5}` this is the classical
 `|S(N, α)| ≪ (N/√q + N^{4/5} + √(Nq)) (log N)^3`.
 
-## Plan for stages 3–4
+## Stage 3 (proved, assuming `PNTStatement`)
+
+`ThreePrimes/Ramanujan.lean`: `c_q(n) = ∑_{(b,q)=1} e(nb/q)` satisfies
+`c_q(n) = ∑_{d ∣ q, d ∣ n} d μ(q/d)` (`ram_eq_sum_divisors`). In particular `c_q(a) = μ(q)` for
+`(a, q) = 1`.
+
+`ThreePrimes/MajorArcs.lean`: `norm_S_sub_major_le`. With `T(N, β) = ∑_{n ≤ N} e(nβ)`, if
+`|ψ(m; q, b) − m/φ(q)| ≤ E` for `m ≤ N` and `(b, q) = 1`, then for `(a, q) = 1`
+
+```
+|S(N, a/q + β) − (μ(q)/φ(q)) T(N, β)| ≤ φ(q) E (1 + 2π|β|N) + q log N.
+```
+
+`ThreePrimes/PsiBounds.lean`: our Siegel–Walfisz theorem compares `ψ(x; q, b)` with
+`ψ(x)/φ(q)`. To compare with `x/φ(q)` we also need the prime number theorem with an error term:
+
+```lean
+def PNTStatement : Prop :=
+  ∀ A : ℝ, 0 < A → ∃ C > 0, ∀ x : ℝ, 2 < x → |Chebyshev.psi x - x| ≤ C * x / Real.log x ^ A
+```
+
+Neither Mathlib nor the Elliott–Halberstam folder has this, because the latter's Siegel–Walfisz
+covers only non-principal characters. Assuming it, `exists_norm_S_sub_major_le` gives
+`E = C N/(log N)^A` for any `A`. Stage 3b will prove `PNTStatement` with the same Perron method.
+
+## Plan for stage 4
 
 Take `M = 2N + 1`, `P = (log N)^B` and split the `j < M` into major arcs (`j/M` within `P/N`
 of some `a/q` with `q ≤ P`) and minor arcs (the rest).
