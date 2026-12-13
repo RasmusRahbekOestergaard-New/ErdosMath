@@ -19,3 +19,5 @@ import ElliottHalberstam.Decoupling
 import ElliottHalberstam.DyadicBlock
 import ElliottHalberstam.TypeIIEstimate
 import ElliottHalberstam.PrimitiveSum
+import ElliottHalberstam.SmallModuli
+import ElliottHalberstam.PrimePowers
