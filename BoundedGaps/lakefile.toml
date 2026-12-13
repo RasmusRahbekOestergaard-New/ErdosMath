@@ -1,0 +1,22 @@
+name = "BoundedGaps"
+defaultTargets = ["BoundedGaps"]
+
+[[require]]
+name = "PrimeGapsLib"
+git = "https://github.com/AxiomMath/PrimeGapsLib"
+rev = "1faa7b14e82ddebc2772dfb9153922f01b106477"
+
+[[require]]
+name = "ElliottHalberstam"
+path = "../ElliottHalberstam"
+
+# Mathlib is pinned to the revision PrimeGapsLib uses (it comes last, so its own dependency
+# versions take precedence). PrimeGapsLib and PrimeNumberTheoremAnd then build unchanged, and
+# ElliottHalberstam is compiled against this Mathlib as well.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "288f16d9a07189233a9bc5e1c143c38d1f3f4d37"
+
+[[lean_lib]]
+name = "BoundedGaps"
