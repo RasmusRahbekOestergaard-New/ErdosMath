@@ -318,7 +318,7 @@ Results, all with 0 survivors (none even passes (L) at the core primes):
 | 7 | 103 | 3 s |
 | 8 | 0 | – |
 
-Total: about 3.4 h on 4 cores. Outputs are in `data/coretail/`.
+Total: 610,079,689,236 cores, about 3.4 h on 4 cores. Outputs are in `data/coretail/`.
 
 So, together with §8: **no solution of #307 has exactly 62 primes, all ≤ 100,000.** This is
 computer-assisted and uses the Legendre filter only, so no exact square test was ever needed. The number of
