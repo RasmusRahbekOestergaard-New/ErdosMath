@@ -248,7 +248,7 @@ Siegel–Walfisz for the moduli d ≤ Q₁. The steps of the proof:
 ## Towards a proof of Siegel–Walfisz
 
 The aim is to remove the hypothesis `SiegelWalfiszStatement`. The plan has five stages. The first
-two are done.
+three are done; the third and everything after it assume Siegel's theorem, which is stage 5.
 
 1. **Reduction to character sums (done).**
    [`ElliottHalberstam/SiegelWalfiszReduction.lean`](ElliottHalberstam/SiegelWalfiszReduction.lean)
@@ -270,9 +270,20 @@ two are done.
    |L(s, χ₀)| ≤ 2/|s − 1| + C (1 + log(q |s|)) (`exists_norm_LSeries_principal_le`), and for the
    zeta series |∑ n^{-s}| ≤ 2/|s − 1| + 6 (1 + log |s|) (`norm_LSeries_one_le`). The proofs are
    partial summation.
-3. **Lower bounds for |L(s, χ)| for Re s > 1** from the 3-4-1 inequality (which is in Mathlib).
-   For χ² ≠ 1 this is unconditional. For real χ it needs a lower bound for L(1, χ), that is,
-   Siegel's theorem, which will be taken as a hypothesis at this stage (not done).
+3. **Lower bounds for |L(s, χ)| for Re s > 1 (done, assuming Siegel's theorem for real χ).**
+   [`ElliottHalberstam/LFunctionLowerBounds.lean`](ElliottHalberstam/LFunctionLowerBounds.lean).
+   Write σ = Re s, t = Im s, with 1 < σ ≤ 2. From the 3-4-1 inequality
+   |L(σ, χ₀)|³ |L(σ + it, χ)|⁴ |L(σ + 2it, χ²)| ≥ 1 (in Mathlib) and stage 2:
+   * if χ² ≠ 1 then |L(s, χ)| ≥ c (σ − 1)^{3/4}/(1 + log(q|s|))
+     (`exists_le_norm_LSeries_of_sq_ne_one`, unconditional);
+   * if χ² = 1 and |t| ≥ τ then |L(s, χ)| ≥ c (σ − 1)^{3/4} τ/(1 + log(q|s|))
+     (`exists_le_norm_LSeries_of_sq_eq_one`, unconditional).
+
+   Near the real axis a real character needs a lower bound for L(1, χ). `SiegelStatement` records
+   Siegel's theorem, L(1, χ) ≥ c(ε) q^{−ε} for real non-principal χ. It is **not** proved. With
+   |L(s, χ) − L(1, χ)| ≤ C |s − 1| (1 + log q)² (`exists_norm_LFunction_one_sub_le`) it gives,
+   for every non-principal χ and σ − 1 ≤ c q^{−ε},
+   |L(s, χ)| ≥ c (σ − 1)^{3/4} q^{−ε}/(1 + log(q|s|)) (`exists_le_norm_LSeries_of_siegel`).
 4. **From L-function bounds to ψ(x, χ)** (not done). The sum ∑ Λ(n) χ(n) (log n)^k (1 − n/x) is
    an absolutely convergent integral of a Dirichlet series against x^s/(s(s+1)) on the line
    Re s = 1 + 1/log x. That Dirichlet series is a polynomial in the quantities bounded in stages
@@ -316,7 +327,7 @@ methods stop:
 
 Bombieri–Vinogradov is now formalised here assuming Siegel–Walfisz (see above). Making it
 unconditional needs a formal proof of the Siegel–Walfisz theorem, which is a large project in
-the analytic theory of Dirichlet L-functions (stages 1 and 2 of 5 are done, see above). Neither step proves the conjecture.
+the analytic theory of Dirichlet L-functions (stages 1 to 3 of 5 are done, see above). Neither step proves the conjecture.
 
 ## Prior art
 
