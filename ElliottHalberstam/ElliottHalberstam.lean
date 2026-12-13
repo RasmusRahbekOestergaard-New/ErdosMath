@@ -23,3 +23,5 @@ import ElliottHalberstam.SmallModuli
 import ElliottHalberstam.PrimePowers
 import ElliottHalberstam.Conductor
 import ElliottHalberstam.Reduction
+import ElliottHalberstam.LargeModuli
+import ElliottHalberstam.Master
