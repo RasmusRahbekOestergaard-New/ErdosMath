@@ -21,3 +21,5 @@ import ElliottHalberstam.TypeIIEstimate
 import ElliottHalberstam.PrimitiveSum
 import ElliottHalberstam.SmallModuli
 import ElliottHalberstam.PrimePowers
+import ElliottHalberstam.Conductor
+import ElliottHalberstam.Reduction
