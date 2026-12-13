@@ -56,6 +56,11 @@ the circle without ergodic transference. All four theorems are proved in
 `[propext, Classical.choice, Quot.sound]`.
 -/
 
+/- NOTE: every `sorry` in this file is intentional. This is the statement file for the
+Palomar comparator (`comparator.json`), which checks that `Solution.lean` proves exactly these
+statements using only `propext`, `Classical.choice` and `Quot.sound`. The proofs are in
+`Erdos/Problem995/Final.lean`. Do not fill these in. -/
+
 @[expose] public section
 
 open MeasureTheory Filter Asymptotics Set
@@ -82,14 +87,14 @@ def Erdos995Statement : Prop :=
       partialSum n f α =o[Filter.atTop] fun N => (N : ℝ) * Real.sqrt (Real.log (Real.log N))
 
 /-- Disproof of Erdős Problem #995 (`¬ Erdos995Statement`). -/
-theorem erdos995_disproof : ¬ Erdos995Statement := by sorry
+theorem erdos995_disproof : ¬ Erdos995Statement := by sorry  -- intentional, see NOTE above
 
 /-- Sharp universal upper bound: for every sequence of positive integers `n` and every
 `f ∈ L²([0, 1])`, `∑_{k < N} f({α n_k}) = o(N √(log N))` for Lebesgue-a.e. `α ∈ [0, 1]`. -/
 theorem erdos995_sharp_upper (n : ℕ → ℕ) (hn : ∀ k, 0 < n k) (f : ℝ → ℝ)
     (hf : MemLp f 2 (volume.restrict (Icc (0 : ℝ) 1))) :
     ∀ᵐ α ∂(volume.restrict (Icc (0 : ℝ) 1)),
-      partialSum n f α =o[atTop] fun N => (N : ℝ) * Real.sqrt (Real.log N) := by sorry
+      partialSum n f α =o[atTop] fun N => (N : ℝ) * Real.sqrt (Real.log N) := by sorry  -- intentional, see NOTE above
 
 /-- Sharp matching lower bound: for every gauge `b = o(√(log N))`, there exist a lacunary
 sequence `n` and a mean-zero `f ∈ L²([0, 1])` such that the normalized partial sums have
@@ -99,7 +104,7 @@ theorem erdos995_general_lower (b : ℕ → ℝ)
     ∃ (n : ℕ → ℕ), IsLacunary n ∧ ∃ (f : ℝ → ℝ),
       MemLp f 2 (volume.restrict (Icc (0 : ℝ) 1)) ∧ (∫ x in (0 : ℝ)..1, f x) = 0 ∧
       ∀ᵐ α ∂(volume.restrict (Icc (0 : ℝ) 1)), atTop.limsup (fun N => (((partialSum n f α N) /
-        ((N : ℝ) * max 1 (b N)) : ℝ) : EReal)) = ⊤ := by sorry
+        ((N : ℝ) * max 1 (b N)) : ℝ) : EReal)) = ⊤ := by sorry  -- intentional, see NOTE above
 
 /-- Quantitative double-log lower bound matching `erdos_995.variants.erdos_lower_bound`
 in `google-deepmind/formal-conjectures`: there is one pair `(n, f)` (lacunary `n`, mean-zero
@@ -112,6 +117,6 @@ theorem erdos995_erdos_lower_bound :
       MemLp f 2 (volume.restrict (Icc (0 : ℝ) 1)) ∧ (∫ x in (0 : ℝ)..1, f x) = 0 ∧
       ∀ ε > (0 : ℝ), ∀ᵐ α ∂(volume.restrict (Icc (0 : ℝ) 1)),
         atTop.limsup (fun N => (((partialSum n f α N) /
-          ((N : ℝ) * (Real.log (Real.log N)) ^ ((1 : ℝ) / 2 - ε)) : ℝ) : EReal)) = ⊤ := by sorry
+          ((N : ℝ) * (Real.log (Real.log N)) ^ ((1 : ℝ) / 2 - ε)) : ℝ) : EReal)) = ⊤ := by sorry  -- intentional, see NOTE above
 
 end Erdos995

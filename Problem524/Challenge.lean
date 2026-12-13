@@ -69,6 +69,11 @@ Every theorem below is proved unconditionally in `Solution.lean` using only Lean
 axioms (`propext`, `Classical.choice`, `Quot.sound`).
 -/
 
+/- NOTE: every `sorry` in this file is intentional. This is the statement file for the
+Palomar comparator (`comparator.json`), which checks that `Solution.lean` proves exactly these
+statements using only `propext`, `Classical.choice` and `Quot.sound`. The proofs are in
+`Erdos/Problem524/Final.lean`. Do not fill these in. -/
+
 @[expose] public section
 
 open MeasureTheory Filter Set
@@ -129,7 +134,7 @@ noncomputable def elementaryLowerScale (n : ℕ) : ℝ := envelopeThreshold enve
 theorem erdos524_upperEnvelope :
     ∀ᵐ t ∂volume.restrict (Ioo 0 1),
       limsup (fun n => polyMax (coefficients (binaryCode t)) n / lilScale n) atTop = 1 := by
-  sorry
+  sorry  -- intentional, see NOTE above
 
 /-- Unconditional `Θ(1)` constant-factor elementary lower envelope bounds for
 Erdős Problem #524: deterministic constants `0 < c ≤ C` such that for Lebesgue-a.e.
@@ -139,7 +144,7 @@ theorem erdos524_theta1_bounds :
     ∃ c C : ℝ, 0 < c ∧ c ≤ C ∧ ∀ᵐ t ∂volume.restrict (Ioo 0 1),
       (∀ᶠ n in atTop, c * elementaryLowerScale n ≤ polyMax (coefficients (binaryCode t)) n) ∧
       (∃ᶠ n in atTop, polyMax (coefficients (binaryCode t)) n ≤ C * elementaryLowerScale n) := by
-  sorry
+  sorry  -- intentional, see NOTE above
 
 /-- Unconditional `Θ(1)` constant-factor `liminf` theorem for Erdős Problem #524. -/
 theorem erdos524_theta1_liminf :
@@ -148,7 +153,7 @@ theorem erdos524_theta1_liminf :
         atTop ∧
       liminf (fun n => polyMax (coefficients (binaryCode t)) n / elementaryLowerScale n)
         atTop ≤ C := by
-  sorry
+  sorry  -- intentional, see NOTE above
 
 /-- Combined unconditional Erdős Problem #524 `Θ(1)` theorem: upper envelope `= 1`
 and lower envelope bounded between deterministic `0 < c ≤ C` on one full-measure set. -/
@@ -159,7 +164,7 @@ theorem erdos524_theta1 :
         atTop ∧
       liminf (fun n => polyMax (coefficients (binaryCode t)) n / elementaryLowerScale n)
         atTop ≤ C := by
-  sorry
+  sorry  -- intentional, see NOTE above
 
 /-- Unconditional exact deterministic constant lower envelope for Erdős Problem #524:
 there exists a single deterministic `K > 0` such that for Lebesgue-a.e. `t ∈ (0, 1)`,
@@ -168,7 +173,7 @@ theorem erdos524_theta1_exact_liminf :
     ∃ K : ℝ, 0 < K ∧ ∀ᵐ t ∂volume.restrict (Ioo 0 1),
       liminf (fun n => polyMax (coefficients (binaryCode t)) n / elementaryLowerScale n)
         atTop = K := by
-  sorry
+  sorry  -- intentional, see NOTE above
 
 /-- Combined unconditional exact-constant theorem for Erdős Problem #524: there exists
 a single deterministic `K > 0` such that on one full-measure subset of `(0, 1)`, the
@@ -178,7 +183,7 @@ theorem erdos524_exactConstant :
       limsup (fun n => polyMax (coefficients (binaryCode t)) n / lilScale n) atTop = 1 ∧
       liminf (fun n => polyMax (coefficients (binaryCode t)) n / elementaryLowerScale n)
         atTop = K := by
-  sorry
+  sorry  -- intentional, see NOTE above
 
 /-- Unconditional two-sided raw threshold characterization of the lower envelope
 of Erdős Problem #524 for Lebesgue-a.e. `t ∈ (0, 1)`. -/
@@ -188,7 +193,7 @@ theorem erdos524_lowerEnvelope_bounds :
         envelopeThreshold a n ≤ polyMax (coefficients (binaryCode t)) n) ∧
       (∀ a : ℝ, 0 < a → a < envelopeCritical → ∃ᶠ n in atTop,
         polyMax (coefficients (binaryCode t)) n ≤ envelopeThreshold a n) := by
-  sorry
+  sorry  -- intentional, see NOTE above
 
 /-- Unconditional sharp logarithmic lower envelope for Erdős Problem #524:
 `liminf_{n → ∞} log (M_n(t) / √n) / (log log n)^{1/3} = -(3 π² / 4)^{1/3}` a.e. -/
@@ -197,7 +202,7 @@ theorem erdos524_lowerEnvelope :
       liminf (fun n => Real.log (polyMax (coefficients (binaryCode t)) n / Real.sqrt n) /
         (Real.log (Real.log n)) ^ ((1 : ℝ) / 3)) atTop =
           -((3 * Real.pi ^ 2 / 4) ^ ((1 : ℝ) / 3)) := by
-  sorry
+  sorry  -- intentional, see NOTE above
 
 /-- Combined unconditional Erdős Problem #524 theorem: sharp Salem–Zygmund upper envelope
 and sharp logarithmic lower envelope simultaneously a.e. on `(0, 1)`. -/
@@ -207,6 +212,6 @@ theorem erdos524 :
       liminf (fun n => Real.log (polyMax (coefficients (binaryCode t)) n / Real.sqrt n) /
         (Real.log (Real.log n)) ^ ((1 : ℝ) / 3)) atTop =
           -((3 * Real.pi ^ 2 / 4) ^ ((1 : ℝ) / 3)) := by
-  sorry
+  sorry  -- intentional, see NOTE above
 
 end Erdos.Problem524

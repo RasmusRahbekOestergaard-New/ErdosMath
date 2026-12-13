@@ -20,10 +20,13 @@ $\liminf_n \log(M_n(t)/\sqrt n)/(\log\log n)^{1/3} = -(3\pi^2/4)^{1/3}$ a.e.
 Palomar registry as `PALOMAR-2026-12-09-000027` and linked from
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/524.lean).
 
-We changed nothing in the Lean sources. The only changes are:
+We changed no Lean code. The only changes are:
 
 - the upstream `README.md` was renamed to [`UPSTREAM_README.md`](UPSTREAM_README.md), and this file was added;
 - the upstream `.github/` CI folder was left out.
+- in `Challenge.lean` we added comments only: a NOTE explaining that its `sorry`s are
+  intentional, and `-- intentional, see NOTE above` after each `sorry`. Its line in
+  `verification/source-snapshot.sha256` was updated to match (upstream hash: `8e59e31670e1…`).
 
 [`LICENSE`](LICENSE), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and
 [`CITATION.cff`](CITATION.cff) are kept as published. The modules under `Erdos/Problem520/`,
