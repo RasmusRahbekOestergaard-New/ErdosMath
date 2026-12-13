@@ -1,7 +1,6 @@
 # Earlier runs (Rasmus' packages)
 
 These packages are from earlier sessions, copied here unchanged. Each has its own README; most also have a REPORT.
-These three packages are from earlier sessions, copied here unchanged. Each has its own README and REPORT.
 
 | Folder | Contents | Main result |
 |---|---|---|
@@ -15,6 +14,3 @@ These three packages are from earlier sessions, copied here unchanged. Each has 
 
 The exhaustive searches here limit the size of *every* prime. The level-60 search in `../search/` and
 `../notes.md` §7 instead allows the largest prime r to be arbitrarily large.
-
-These searches limit the size of *every* prime. The level-60 search in `../search/` and `../notes.md`
-§7 instead allows the largest prime r to be arbitrarily large.

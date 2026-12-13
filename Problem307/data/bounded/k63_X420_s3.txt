@@ -1,0 +1,1 @@
+DONE k 63 X 420 primes 81 shard 3/4 sets 176857357572 L-survivors 0 nodes 54540387587
