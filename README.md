@@ -18,6 +18,7 @@ and the table below says where each one stands.
 | [1182](Problem1182) | Partial | Lean (complete) | Lean: R(K₃,G) ≥ 2n − 1, Chvátal's theorem (trees are good), F(n) ≥ n − 1, the host criterion, Kₙ not good; computer-checked new upper bounds F(17) ≤ 42, F(18) ≤ 40, F(19) ≤ 48, F(20) ≤ 50 |
 | [1188](Problem1188) | Exposition | Lean (complete) | Solved by Snyder (F(x) = exp(x^{1+o(1)})), though the site still lists it as open; copy of Will Blair's Lean proof (MIT), checked against the exact formal-conjectures statement, and our exact counts F(x) = 0 for x ≤ 11 and 24 for 12 ≤ x ≤ 21 |
 | [Bounded gaps](BoundedGaps) | Exposition | Lean (complete) | Not an Erdős problem: p_{n+1} − p_n ≤ 246 infinitely often (Polymath 8b) and ≤ 600 (Maynard), unconditionally in Lean, by feeding our Bombieri–Vinogradov proof into AxiomMath's PrimeGapsLib (Apache 2.0), which formalises the sieve with BV as a hypothesis |
+| [Bounded gaps research](BoundedGapsResearch) | Survey | Computer check | Not an Erdős problem: survey of the 2026 bounded prime gap claims (246 down to a claimed 176), Maynard's M_k and narrow admissible tuples recomputed, and ranked ideas for lowering the bound |
 | [Elliott–Halberstam](ElliottHalberstam) | Statement | Lean (complete) | Not an Erdős problem: Lean statement of the open Elliott–Halberstam conjecture (π and ψ forms, level θ, Bombieri–Vinogradov), with the elementary structural lemmas proved, a proof that the bound fails when summed over all q ≤ x, the equivalence of the π, ϑ and ψ forms of the conjecture, the large sieve inequality in both its additive form and its form for primitive Dirichlet characters, and unconditional proofs of Siegel's theorem L(1, χ) ≥ c(ε) q^{−ε} for real characters, the Siegel–Walfisz theorem and the Bombieri–Vinogradov theorem (EH(θ) for every θ < 1/2) |
 
 ## Categories
@@ -30,6 +31,7 @@ and the table below says where each one stands.
 | Computation | A computed value or record |
 | Exposition | Explaining or formalising someone else's solution |
 | Statement | A precise Lean statement of an open problem, with only elementary lemmas proved |
+| Survey | A research note on an open problem: literature, computations and ideas, no new theorem |
 
 ## Verification
 
