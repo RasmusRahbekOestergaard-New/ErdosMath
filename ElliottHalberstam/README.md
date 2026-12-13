@@ -511,7 +511,8 @@ methods stop:
 * **θ slightly above 1/2.** Bombieri–Friedlander–Iwaniec, Zhang and Polymath 8a go beyond 1/2
   (up to about 1/2 + 7/300), but only for a fixed residue or for smooth moduli, without the
   maximum over a. They rely on Deligne's bounds for Kloosterman-type sums. None of this gives
-  EH(θ) as stated for any θ > 1/2.
+  EH(θ) as stated for any θ > 1/2. The [`Kloosterman`](../Kloosterman) folder starts on the
+  exponential sums these results need.
 * **θ near 1.** Nothing is known. Friedlander–Granville shows the statement cannot be pushed to
   q ≤ x/(log x)^B, so any proof has to use the x^θ cutoff.
 
