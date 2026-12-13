@@ -47,3 +47,4 @@ import ElliottHalberstam.LargeConductor
 import ElliottHalberstam.BarbanDavenportHalberstam
 import ElliottHalberstam.CharacterOffDiagonal
 import ElliottHalberstam.ResidueMeanSquare
+import ElliottHalberstam.Level05005
