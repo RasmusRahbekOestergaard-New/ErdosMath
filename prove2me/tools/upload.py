@@ -20,10 +20,22 @@ pkg = sys.argv[1]; LIVE = '--live' in sys.argv
 man = json.load(open(os.path.join(pkg, 'upload_manifest.json')))
 STATE = os.path.join(pkg, 'upload_state.json')
 state = json.load(open(STATE)) if os.path.exists(STATE) else {'definitions': {}, 'theorems': {}, 'solutions': {}}
-def save(): json.dump(state, open(STATE, 'w'), indent=1)
+import threading
+from concurrent.futures import ThreadPoolExecutor
+LOCK = threading.RLock()
+WORKERS = 8  # parallel jobs; the server allows 100 queued publish jobs per account
+def setp(d, k, v=None, delete=False):
+    with LOCK:
+        if delete: d.pop(k, None)
+        else: d[k] = v
+        save()
+def save():
+    with LOCK:
+        tmp = STATE + '.tmp'; json.dump(state, open(tmp, 'w'), indent=1); os.replace(tmp, STATE)
 
 _token = {'value': None, 'at': 0}
 def token():
+  with LOCK:
     if time.time() - _token['at'] > 50 * 60:  # access tokens last one hour
         key = os.environ['PROVE2ME_API_KEY']
         r = call('POST', '/agent/refresh', {'api_key': key}, auth=False)
@@ -80,25 +92,25 @@ def publish(kind, key, path, body):
             r = call_retry('POST', path, body)
             if r.get('errors'): raise SystemExit(f'{key} rejected before queueing: {json.dumps(r["errors"])[:2000]}')
             jid = r.get('job_id') or r['jobs'][0]['job_id']
-            pend[pk] = jid; save()
+            setp(pend, pk, jid)
         j = poll(f'/publish-jobs/{pend[pk]}', ('PUBLISHED',), ('FAILED', 'ERROR'), 5)
         if j['status'] == 'PUBLISHED':
-            del pend[pk]; save(); return j
+            setp(pend, pk, delete=True); return j
         if j['status'] == 'FAILED':
             raise SystemExit(f'publish job {pend[pk]} FAILED: {j.get("error_message", "")[:2000]}')
-        del pend[pk]; save()  # ERROR: resubmit
+        setp(pend, pk, delete=True)  # ERROR: resubmit
     raise SystemExit(f'{key}: publish job kept returning ERROR')
 
 def verify(key, form):
     pend = state.setdefault('pending', {})
     pk = f'solutions:{key}'
     if pk not in pend:
-        pend[pk] = call_retry('POST', '/verify', form=form)['submission_id']; save()
+        setp(pend, pk, call_retry('POST', '/verify', form=form)['submission_id'])
     j = poll('/verify?' + urllib.parse.urlencode({'submission_id': pend[pk]}),
              ('ACCEPTED', 'SKETCH_ACCEPTED'), ('CE', 'WA', 'SORRY', 'FAILED', 'ERROR'), 15)
     if j.get('status') not in ('ACCEPTED', 'SKETCH_ACCEPTED'):
         raise SystemExit(f'submission {pend[pk]} {j.get("status")}: {json.dumps(j)[:2000]}')
-    del pend[pk]; save(); return j
+    setp(pend, pk, delete=True); return j
 
 def theorem_id(name):
     if name in state['theorems']: return state['theorems'][name]
@@ -113,34 +125,58 @@ def step(kind, key, payload_desc, fn):
         print(f'skip {kind} {key} (already uploaded)'); return
     if not LIVE:
         print(f'[dry run] {kind}: {payload_desc}'); return
-    state[kind][key] = fn(); save(); print(f'done {kind} {key} -> {state[kind][key]}')
+    setp(state[kind], key, fn()); print(f'done {kind} {key} -> {state[kind][key]}')
 
-# 1. definitions, dependencies first
-done_defs, defs = set(), {d['definition_name']: d for d in man['definitions']}
-def def_order(n, out):
-    if n in out: return
-    for d in defs[n]['depends_on']: def_order(d, out)
-    out.append(n)
-order = []
-for n in defs: def_order(n, order)
-for n in order:
-    d = defs[n]
-    body = {k: d[k] for k in ('definition_name', 'definition_title', 'definition', 'natural_language_statement', 'source', 'tags', 'env')}
-    step('definitions', n, f"{n} ({len(d['definition'])} chars)",
-         lambda n=n, body=body: publish('definitions', n, '/submit-definition', body).get('definition_id', 'ok'))
+def waves(names, deps):
+    """Group names into waves: every name comes after all of its dependencies."""
+    level = {}
+    def lv(n):
+        if n not in level:
+            level[n] = 0
+            level[n] = 1 + max([lv(d) for d in deps(n) if d in names] or [-1])
+        return level[n]
+    for n in names: lv(n)
+    return [[n for n in names if level[n] == k] for k in range(max(level.values(), default=-1) + 1)]
 
-# 2. theorem statements, leaves first (manifest order)
+def run_wave(jobs):
+    """jobs: list of (kind, key, desc, fn). Runs them in parallel; stops the run on the first failure."""
+    if not LIVE:
+        for j in jobs: step(*j)
+        return
+    with ThreadPoolExecutor(WORKERS) as ex:
+        futs = [ex.submit(step, *j) for j in jobs]
+        for f in futs: f.result()
+
+# 1. definitions, in waves of their imports
+defs = {d['definition_name']: d for d in man['definitions']}
+for wave in waves(list(defs), lambda n: defs[n]['depends_on']):
+    jobs = []
+    for n in wave:
+        d = defs[n]
+        body = {k: d[k] for k in ('definition_name', 'definition_title', 'definition', 'natural_language_statement', 'source', 'tags', 'env')}
+        jobs.append(('definitions', n, f"{n} ({len(d['definition'])} chars)",
+                     lambda n=n, body=body: publish('definitions', n, '/submit-definition', body).get('definition_id', 'ok')))
+    run_wave(jobs)
+
+# 2. theorem statements: they import only definitions, so all can go in parallel
+jobs = []
 for t in man['theorems']:
     body = {k: t[k] for k in ('theorem_name', 'theorem_title', 'formal_statement', 'natural_language_statement', 'preamble', 'source', 'tags', 'env', 'private')}
-    step('theorems', t['theorem_name'], f"{t['theorem_name']}" + (' [target]' if t['is_target'] else ''),
-         lambda t=t, body=body: publish('theorems', t['theorem_name'], '/submit-problem', body)['theorem_id'])
+    jobs.append(('theorems', t['theorem_name'], f"{t['theorem_name']}" + (' [target]' if t['is_target'] else ''),
+                 lambda t=t, body=body: publish('theorems', t['theorem_name'], '/submit-problem', body)['theorem_id']))
+run_wave(jobs)
 
-# 3. solutions, leaves first
-for s in man['solutions']:
-    text = open(os.path.join(pkg, 'staged', s['file']), encoding='utf-8').read()
-    step('solutions', s['theorem_name'], f"{s['file']}",
-         lambda s=s, text=text: verify(s['theorem_name'], {
-             'theorem_id': theorem_id(s['theorem_name']), 'file': (os.path.basename(s['file']), text),
-             'proof_type': s['proof_type'], 'explanation': s['explanation']}).get('status'))
+# 3. solutions, in waves: a solution goes after the solutions of the theorems it imports
+sols = {s['theorem_name']: s for s in man['solutions']}
+for wave in waves(list(sols), lambda n: sols[n]['imports_theorems']):
+    jobs = []
+    for n in wave:
+        s = sols[n]
+        text = open(os.path.join(pkg, 'staged', s['file']), encoding='utf-8').read()
+        jobs.append(('solutions', n, f"{s['file']}",
+                     lambda s=s, text=text: verify(s['theorem_name'], {
+                         'theorem_id': theorem_id(s['theorem_name']), 'file': (os.path.basename(s['file']), text),
+                         'proof_type': s['proof_type'], 'explanation': s['explanation']}).get('status')))
+    run_wave(jobs)
 
 print('dry run finished: nothing was sent' if not LIVE else 'upload finished')

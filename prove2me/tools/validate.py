@@ -11,7 +11,7 @@ cfg = json.load(open(sys.argv[1]))
 _base = os.path.dirname(os.path.abspath(sys.argv[1]))
 for _k in ('project_dir', 'graph', 'out_dir', 'overrides'):
     if cfg.get(_k) and not os.path.isabs(cfg[_k]): cfg[_k] = os.path.normpath(os.path.join(_base, cfg[_k]))
-OUT = cfg['out_dir']; SRC = cfg['project_dir']; PFX = cfg['prefix']
+OUT = cfg['out_dir']; SRC = cfg['project_dir']; PFX = cfg['prefix']; ROOT = cfg.get('root_module', PFX)
 plan = json.load(open(os.path.join(OUT, 'plan.json')))
 TMP = '/tmp/p2m/validate'; os.makedirs(TMP, exist_ok=True)
 lake = os.path.expanduser('~/.elan/bin/lake')
@@ -51,13 +51,13 @@ def dump(cwd, imports, pairs, outf):
 
 thms = plan['theorems']
 defs = [d for b in plan['definitions'] for d in b['declarations']]
-od = dump(SRC, [PFX], [('DEF:' + d, orig_name(d)) for d in defs], TMP + '/odefs.json')
+od = dump(SRC, [ROOT], [('DEF:' + d, orig_name(d)) for d in defs], TMP + '/odefs.json')
 sd = dump(OUT, ['Definitions.Def_' + b['definition_name'] for b in plan['definitions']], [('DEF:' + d, d) for d in defs], TMP + '/sdefs.json')
 od = {apply_renames(k): apply_renames(v) for k, v in od.items()}
 dbad = [k for k in od if od[k] != sd.get(k)]
 for k in dbad: print('DEFINITION MISMATCH', k)
 print(f'definitions: {len(defs) - len(dbad)}/{len(defs)} identical (type and body)')
-orig = dump(SRC, [PFX], [(t['theorem_name'], orig_name(t['theorem_name'])) for t in thms], TMP + '/orig.json')
+orig = dump(SRC, [ROOT], [(t['theorem_name'], orig_name(t['theorem_name'])) for t in thms], TMP + '/orig.json')
 stub = dump(OUT, ['Theorems.Thm_' + t['slug'] for t in thms], [(t['theorem_name'], t['theorem_name']) for t in thms], TMP + '/stub.json')
 bad = 0
 for t in thms:
@@ -65,6 +65,18 @@ for t in thms:
     if apply_renames(orig[k]) != stub[k]:
         bad += 1; print('STATEMENT MISMATCH', k); print('  orig:', orig[k][:400]); print('  stub:', stub[k][:400])
 print(f'statements: {len(thms) - bad}/{len(thms)} identical')
+
+# items reused from earlier packages: the published text must still match the current source
+pbad = 0
+pt, pdd = plan.get('published_theorems_used', []), plan.get('published_decls_used', [])
+if pt or pdd:
+    pimps = sorted({'Theorems.Thm_' + t.replace('.', '_') for t in pt} | {'Definitions.Def_' + b for b in plan.get('published_bundles_used', [])})
+    po = dump(SRC, [ROOT], [('DEF:' + d, orig_name(d)) for d in pdd] + [(t, orig_name(t)) for t in pt], TMP + '/porig.json')
+    ps = dump(OUT, pimps, [('DEF:' + d, d) for d in pdd] + [(t, t) for t in pt], TMP + '/pstaged.json')
+    for k in po:
+        if apply_renames(po[k]) != ps.get(k):
+            pbad += 1; print('PUBLISHED ITEM CHANGED', k)
+    print(f'published items reused: {len(po) - pbad}/{len(po)} still match the source')
 
 CHECK = r'''
 open Lean Meta
@@ -92,4 +104,4 @@ with cf.ThreadPoolExecutor(4) as ex:
     for slug, err in ex.map(check, thms):
         if err: fails += 1; print('SOLUTION FAIL', slug, err)
 print(f'solutions: {len(thms) - fails}/{len(thms)} prove their stub with standard axioms')
-sys.exit(1 if bad or fails or dbad else 0)
+sys.exit(1 if bad or fails or dbad or pbad else 0)

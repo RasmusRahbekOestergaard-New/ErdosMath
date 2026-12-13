@@ -1,0 +1,431 @@
+{
+ "definitions": [
+  {
+   "definition_name": "BDH_BarbanDavenportHalberstam",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "declarations": [
+    "ElliottHalberstam.BarbanDavenportHalberstamStatement",
+    "ElliottHalberstam.bdhCoeff",
+    "ElliottHalberstam.primSq",
+    "ElliottHalberstam.varianceBDH"
+   ],
+   "imports_definitions": [
+    "EH_SiegelTheorem"
+   ],
+   "lines": [
+    46,
+    65,
+    298,
+    41
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "ElliottHalberstam.sum_isUnit_eq",
+   "slug": "ElliottHalberstam_sum_isUnit_eq",
+   "module": "ElliottHalberstam.LargeSieveCharacters",
+   "source_lines": [
+    239,
+    251
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_vonMangoldt_not_coprime_le_card",
+   "slug": "ElliottHalberstam_sum_vonMangoldt_not_coprime_le_card",
+   "module": "ElliottHalberstam.PrimePowers",
+   "source_lines": [
+    43,
+    62
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{n ≤ N, (n, q) > 1} Λ(n) ≤ ω(q) log N`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_vonMangoldt_dvd_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_char_mul_dev",
+   "slug": "ElliottHalberstam_sum_char_mul_dev",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "source_lines": [
+    70,
+    84
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{a mod q} χ(a) (ψ(x; q, a) − ψ(x)/φ(q)) = c_χ`. "
+   ],
+   "statement_definitions": [
+    "BDH_BarbanDavenportHalberstam",
+    "EH_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_char_mul_psiMod"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_units_sq_eq",
+   "slug": "ElliottHalberstam_sum_units_sq_eq",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "source_lines": [
+    86,
+    99
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Parseval**: `φ(q) ∑_{(a, q) = 1} (ψ(x; q, a) − ψ(x)/φ(q))² = ∑_χ |c_χ|²`. "
+   ],
+   "statement_definitions": [
+    "BDH_BarbanDavenportHalberstam",
+    "EH_Basic"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_characters_normSq",
+    "ElliottHalberstam.sum_isUnit_eq",
+    "ElliottHalberstam.sum_char_mul_dev"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_units_sq_le",
+   "slug": "ElliottHalberstam_sum_units_sq_le",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "source_lines": [
+    101,
+    154
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " One modulus: `∑_a (ψ(x; q, a) − ψ(x)/φ(q))² ≤ (2/φ(q)) ∑_{χ ≠ χ₀} |ψ(x, χ*)|² + 2 T²`, where\n`T = ∑_{n ≤ x, (n, q) > 1} Λ(n)`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_CharacterExpansion"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_units_sq_eq",
+    "ElliottHalberstam.norm_psiChar_one_sub_le",
+    "ElliottHalberstam.norm_psiChar_sub_primitive_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_multiples_eq",
+   "slug": "ElliottHalberstam_sum_multiples_eq",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "source_lines": [
+    158,
+    173
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{q ≤ Q, d ∣ q} g(q) = ∑_{k ≤ Q/d} g(d k)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_divisors_weight_le_prime",
+   "slug": "ElliottHalberstam_sum_divisors_weight_le_prime",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "source_lines": [
+    175,
+    218
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Interchanging the sum over moduli `q ≤ Q` and over their divisors `d ≥ 2`, keeping the\ncofactor `k = q/d`:\n`∑_{q ≤ Q} (1/φ(q)) ∑_{d ∣ q, d ≥ 2} P(d) ≤ ∑_{k ≤ Q} (1/φ(k)) ∑_{2 ≤ d ≤ Q/k} P(d)/φ(d)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_multiples_eq"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_Ico_inv_mul_succ",
+   "slug": "ElliottHalberstam_sum_Ico_inv_mul_succ",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "source_lines": [
+    222,
+    232
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{Q₁ < d ≤ R} 1/(d(d+1))`, telescoped. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_Ioc_div_le",
+   "slug": "ElliottHalberstam_sum_Ioc_div_le",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "source_lines": [
+    234,
+    288
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Partial summation.** If `a ≥ 0` and `∑_{d ≤ r} a(d) ≤ α + β r²` for every `r`, then\n`∑_{Q₁ < d ≤ R} a(d)/d ≤ 2α/Q₁ + 2βR`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_Ico_inv_mul_succ"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_primSq_le",
+   "slug": "ElliottHalberstam_sum_primSq_le",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "source_lines": [
+    305,
+    327
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The large sieve for characters applied to `Λ`:\n`∑_{d ≤ r} (d/φ(d)) ∑*_{χ mod d} |ψ(x, χ)|² ≤ (4N + 5r² + 4) ∑_{n ≤ N} Λ(n)²`, `N = ⌊x⌋`. "
+   ],
+   "statement_definitions": [
+    "BDH_BarbanDavenportHalberstam"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.largeSieve_characters"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_Ioc_zero_eq_sum_range"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_vonMangoldt_sq_le",
+   "slug": "ElliottHalberstam_sum_vonMangoldt_sq_le",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "source_lines": [
+    329,
+    347
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{n ≤ x} Λ(n)² ≤ 7 x log x` for `x ≥ 1` (Chebyshev). "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_sum_inv_totient_div_le",
+   "slug": "ElliottHalberstam_exists_sum_inv_totient_div_le",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "source_lines": [
+    351,
+    373
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_k 1/(k φ(k))` converges. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.inv_totient_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.log_cube_le",
+   "slug": "ElliottHalberstam_log_cube_le",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "source_lines": [
+    384,
+    398
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `(log x)³ ≤ 27 x` for `x ≥ 0`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.inv_totient_mul_primSq_le",
+   "slug": "ElliottHalberstam_inv_totient_mul_primSq_le",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "source_lines": [
+    400,
+    424
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Siegel–Walfisz for the small conductors: `(1/φ(d)) ∑*_{χ mod d} |ψ(x, χ)|² ≤ (C x/(log x)^B)²`. "
+   ],
+   "statement_definitions": [
+    "BDH_BarbanDavenportHalberstam",
+    "EH_CharacterExpansion"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.ne_one_of_isPrimitive"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_vonMangoldt_not_coprime_le_sq",
+   "slug": "ElliottHalberstam_sum_vonMangoldt_not_coprime_le_sq",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "source_lines": [
+    428,
+    445
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{n ≤ x, (n, q) > 1} Λ(n) ≤ 3 (log x)²` for `1 ≤ q ≤ x`, `x > 2`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.natLog_add_one_le",
+    "ElliottHalberstam.sum_vonMangoldt_not_coprime_le_card"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.varianceBDH_le_primSq",
+   "slug": "ElliottHalberstam_varianceBDH_le_primSq",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "source_lines": [
+    447,
+    478
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Steps 1 and 2: `V(x, Q) ≤ 2 ∑_{k ≤ Q} (1/φ(k)) ∑_{2 ≤ d ≤ Q/k} P(d)/φ(d) + 18 Q (log x)⁴`,\nwith `P(d) = ∑*_{χ mod d} |ψ(x, χ)|²`. "
+   ],
+   "statement_definitions": [
+    "BDH_BarbanDavenportHalberstam"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_vonMangoldt_not_coprime_le_sq",
+    "ElliottHalberstam.sum_units_sq_le",
+    "ElliottHalberstam.sum_ne_one_le_sum_divisors",
+    "ElliottHalberstam.sum_divisors_weight_le_prime"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.primSq_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.barbanDavenportHalberstam",
+   "slug": "ElliottHalberstam_barbanDavenportHalberstam",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "source_lines": [
+    480,
+    610
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **The Barban–Davenport–Halberstam theorem.** For every `A > 0` there is `C` with\n`∑_{q ≤ Q} ∑_{(a, q) = 1} (ψ(x; q, a) − ψ(x)/φ(q))² ≤ C (x Q log x + x² / (log x)^A)`\nfor all `x > 2` and `Q ≤ x`. "
+   ],
+   "statement_definitions": [
+    "BDH_BarbanDavenportHalberstam"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.log_cube_le",
+    "ElliottHalberstam.sum_vonMangoldt_sq_le",
+    "ElliottHalberstam.sum_inv_totient_le_sq",
+    "ElliottHalberstam.siegelWalfiszChar_of_siegel",
+    "ElliottHalberstam.varianceBDH_le_primSq",
+    "ElliottHalberstam.inv_totient_mul_primSq_le",
+    "ElliottHalberstam.sum_primSq_le",
+    "ElliottHalberstam.exists_sum_inv_totient_div_le",
+    "ElliottHalberstam.siegel",
+    "ElliottHalberstam.sum_Ioc_div_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.half_le_max_one_floor",
+    "ElliottHalberstam.primSq_nonneg",
+    "ElliottHalberstam.two_thirds_le_log_two"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.barbanDavenportHalberstam_range",
+   "slug": "ElliottHalberstam_barbanDavenportHalberstam_range",
+   "module": "ElliottHalberstam.BarbanDavenportHalberstam",
+   "source_lines": [
+    612,
+    628
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Barban–Davenport–Halberstam** in the range `x/(log x)^A ≤ Q ≤ x`:\n`∑_{q ≤ Q} ∑_{(a, q) = 1} (ψ(x; q, a) − ψ(x)/φ(q))² ≤ C x Q log x`. "
+   ],
+   "statement_definitions": [
+    "BDH_BarbanDavenportHalberstam"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.barbanDavenportHalberstam"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.two_thirds_le_log_two"
+   ]
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [
+  "EH_Basic",
+  "EH_CharacterExpansion",
+  "EH_Conductor",
+  "EH_LFunctionLowerBounds",
+  "EH_SiegelWalfiszReduction"
+ ],
+ "published_theorems_used": [
+  "ElliottHalberstam.inv_totient_le",
+  "ElliottHalberstam.largeSieve_characters",
+  "ElliottHalberstam.natLog_add_one_le",
+  "ElliottHalberstam.norm_psiChar_one_sub_le",
+  "ElliottHalberstam.norm_psiChar_sub_primitive_le",
+  "ElliottHalberstam.siegel",
+  "ElliottHalberstam.siegelWalfiszChar_of_siegel",
+  "ElliottHalberstam.sum_characters_normSq",
+  "ElliottHalberstam.sum_inv_totient_le_sq",
+  "ElliottHalberstam.sum_ne_one_le_sum_divisors",
+  "ElliottHalberstam.sum_vonMangoldt_dvd_le"
+ ],
+ "published_decls_used": [
+  "ElliottHalberstam.CharPair",
+  "ElliottHalberstam.SiegelStatement",
+  "ElliottHalberstam.SiegelWalfiszCharStatement",
+  "ElliottHalberstam.primitivePair",
+  "ElliottHalberstam.psiChar",
+  "ElliottHalberstam.psiMod"
+ ]
+}

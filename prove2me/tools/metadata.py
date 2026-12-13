@@ -42,7 +42,7 @@ def md_from_doc(doc):
     return out
 
 def src_link(module, a, b):
-    path = REL + '/' + module.replace('.', '/') + '.lean'
+    path = cfg.get('source_rels', {}).get(module.split('.')[0], REL) + '/' + module.replace('.', '/') + '.lean'
     return f'{REPO}/blob/{SHA}/{path}#L{a}-L{b}'
 
 def title_from(name, doc):
@@ -85,7 +85,8 @@ order, seen = [], set()
 def visit(n):
     if n in seen: return
     seen.add(n)
-    for d in th[n]['proof_imports_theorems']: visit(d)
+    for d in th[n]['proof_imports_theorems']:
+        if d in th: visit(d)  # others were published by an earlier package
     order.append(n)
 for n in th: visit(n)
 

@@ -1,0 +1,462 @@
+{
+ "tag": "barban-davenport-halberstam",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "BDH_BarbanDavenportHalberstam",
+   "definition_title": "Barban–Davenport–Halberstam variance and character sums",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_SiegelTheorem\n\nopen Finset ArithmeticFunction\n\nnamespace ElliottHalberstam\n\nopen scoped Classical\n\n/-- `V(x, Q) = ∑_{q ≤ Q} ∑_{(a, q) = 1} (ψ(x; q, a) − ψ(x)/φ(q))²`. -/\nnoncomputable def varianceBDH (x : ℝ) (Q : ℕ) : ℝ :=\n  ∑ q ∈ Icc 1 Q, ∑ a ∈ range q with Nat.Coprime a q,\n    (psiMod x q a - Chebyshev.psi x / (q.totient : ℝ)) ^ 2\n\n/-- **The Barban–Davenport–Halberstam theorem**, as a statement: for every `A > 0` there is `C`\nwith `V(x, Q) ≤ C (x Q log x + x² / (log x)^A)` for all real `x > 2` and natural `Q ≤ x`. -/\ndef BarbanDavenportHalberstamStatement : Prop :=\n  ∀ A : ℝ, 0 < A → ∃ C > (0 : ℝ), ∀ x : ℝ, 2 < x → ∀ Q : ℕ, (Q : ℝ) ≤ x →\n    varianceBDH x Q ≤ C * (x * Q * Real.log x + x ^ 2 / Real.log x ^ A)\n\n/-- The coefficient `c_χ = ψ(x, χ) − [χ = χ₀] ψ(x)`. -/\n\nnoncomputable def bdhCoeff (x : ℝ) {q : ℕ} (χ : DirichletCharacter ℂ q) : ℂ :=\n  psiChar x χ - if χ = 1 then (Chebyshev.psi x : ℂ) else 0\n\n/-- The sum of `|ψ(x, χ)|²` over the primitive characters mod `d`. -/\nnoncomputable def primSq (x : ℝ) (d : ℕ) : ℝ :=\n  ∑ χ : DirichletCharacter ℂ d with χ.IsPrimitive, ‖psiChar x χ‖ ^ 2\n\nend ElliottHalberstam\n",
+   "natural_language_statement": "Definitions for the Barban–Davenport–Halberstam theorem. Here $\\Lambda$ is the von Mangoldt function, $\\psi(x) = \\sum_{n \\le x} \\Lambda(n)$, $\\psi(x; q, a) = \\sum_{n \\le x,\\ n \\equiv a \\ (q)} \\Lambda(n)$ (`psiMod`), $\\psi(x, \\chi) = \\sum_{n \\le x} \\chi(n)\\Lambda(n)$ (`psiChar`) and $\\varphi$ is Euler's totient.\n\n- `varianceBDH x Q` is the variance $V(x, Q) = \\sum_{q \\le Q} \\sum_{a \\bmod q,\\ (a, q) = 1} \\big(\\psi(x; q, a) - \\psi(x)/\\varphi(q)\\big)^2$ (`varianceBDH`).\n- `BarbanDavenportHalberstamStatement` is the statement: for every $A > 0$ there is $C > 0$ with $V(x, Q) \\le C\\,\\big(xQ\\log x + x^2/(\\log x)^A\\big)$ for all real $x > 2$ and natural $Q \\le x$.\n- `bdhCoeff x χ` is $c_\\chi = \\psi(x, \\chi) - [\\chi = \\chi_0]\\,\\psi(x)$.\n- `primSq x d` is $\\sum_{\\chi \\bmod d \\text{ primitive}} |\\psi(x, \\chi)|^2$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_SiegelTheorem"
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "ElliottHalberstam.sum_isUnit_eq",
+   "theorem_title": "Sums over units of ZMod q as sums over coprime residues",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_LargeSieveCharacters\n\nopen Finset\nvariable {q : ℕ} [NeZero q]\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_isUnit_eq (g : ZMod q → ℝ) :\n    ∑ j : ZMod q with IsUnit j, g j = ∑ b ∈ range q with Nat.Coprime b q, g (b : ZMod q) := by sorry",
+   "natural_language_statement": "For $q \\in \\mathbb N$ and any $g : \\mathbb Z/q\\mathbb Z \\to \\mathbb R$,\n$$\\sum_{j \\in (\\mathbb Z/q\\mathbb Z)^\\times} g(j) = \\sum_{0 \\le b < q,\\ (b, q) = 1} g(b \\bmod q).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/LargeSieveCharacters.lean#L239-L251",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_vonMangoldt_not_coprime_le_card",
+   "theorem_title": "Prime powers sharing a factor with q, counted by prime factors",
+   "preamble": "import Mathlib\n\nopen Finset ArithmeticFunction\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_vonMangoldt_not_coprime_le_card {q : ℕ} (hq : q ≠ 0) (N : ℕ) :\n    ∑ n ∈ Ioc 0 N with ¬ Nat.Coprime n q, Λ n ≤ q.primeFactors.card * Real.log N := by sorry",
+   "natural_language_statement": "For $q \\ne 0$ and $N \\in \\mathbb N$,\n$$\\sum_{0 < n \\le N,\\ (n, q) > 1} \\Lambda(n) \\le \\omega(q)\\,\\log N,$$\nwhere $\\omega(q)$ is the number of distinct prime factors of $q$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/PrimePowers.lean#L43-L62",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_char_mul_dev",
+   "theorem_title": "Character transform of the deviation from the mean",
+   "preamble": "import Mathlib\nimport Definitions.Def_BDH_BarbanDavenportHalberstam\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\nopen scoped Classical\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_char_mul_dev {q : ℕ} [NeZero q] (x : ℝ) (χ : DirichletCharacter ℂ q) :\n    ∑ j : ZMod q, χ j * ((psiMod x q j : ℂ) - (Chebyshev.psi x : ℂ) / q.totient) =\n      bdhCoeff x χ := by sorry",
+   "natural_language_statement": "Let $q \\ge 1$, $x \\in \\mathbb R$ and $\\chi$ a Dirichlet character mod $q$. Here $\\Lambda$ is the von Mangoldt function, $\\psi(x) = \\sum_{n \\le x} \\Lambda(n)$, $\\psi(x; q, a) = \\sum_{n \\le x,\\ n \\equiv a \\ (q)} \\Lambda(n)$ (`psiMod`), $\\psi(x, \\chi) = \\sum_{n \\le x} \\chi(n)\\Lambda(n)$ (`psiChar`) and $\\varphi$ is Euler's totient. Then\n$$\\sum_{j \\bmod q} \\chi(j)\\Big(\\psi(x; q, j) - \\frac{\\psi(x)}{\\varphi(q)}\\Big) = \\psi(x, \\chi) - [\\chi = \\chi_0]\\,\\psi(x).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L70-L84",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_units_sq_eq",
+   "theorem_title": "Parseval for the deviations mod q",
+   "preamble": "import Mathlib\nimport Definitions.Def_BDH_BarbanDavenportHalberstam\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\nopen scoped Classical\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_units_sq_eq {q : ℕ} [NeZero q] (x : ℝ) :\n    (q.totient : ℝ) * ∑ a ∈ range q with Nat.Coprime a q,\n        (psiMod x q a - Chebyshev.psi x / (q.totient : ℝ)) ^ 2 =\n      ∑ χ : DirichletCharacter ℂ q, ‖bdhCoeff x χ‖ ^ 2 := by sorry",
+   "natural_language_statement": "Let $q \\ge 1$ and $x \\in \\mathbb R$. Here $\\Lambda$ is the von Mangoldt function, $\\psi(x) = \\sum_{n \\le x} \\Lambda(n)$, $\\psi(x; q, a) = \\sum_{n \\le x,\\ n \\equiv a \\ (q)} \\Lambda(n)$ (`psiMod`), $\\psi(x, \\chi) = \\sum_{n \\le x} \\chi(n)\\Lambda(n)$ (`psiChar`) and $\\varphi$ is Euler's totient. With $c_\\chi = \\psi(x, \\chi) - [\\chi = \\chi_0]\\psi(x)$,\n$$\\varphi(q) \\sum_{a \\bmod q,\\ (a, q) = 1} \\Big(\\psi(x; q, a) - \\frac{\\psi(x)}{\\varphi(q)}\\Big)^2 = \\sum_{\\chi \\bmod q} |c_\\chi|^2.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L86-L99",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_units_sq_le",
+   "theorem_title": "Deviations mod q bounded by primitive character sums",
+   "preamble": "import Mathlib\nimport Definitions.Def_BDH_BarbanDavenportHalberstam\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\nopen scoped Classical\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_units_sq_le {q : ℕ} [NeZero q] (x : ℝ) :\n    ∑ a ∈ range q with Nat.Coprime a q,\n        (psiMod x q a - Chebyshev.psi x / (q.totient : ℝ)) ^ 2 ≤\n      2 * ((q.totient : ℝ))⁻¹ *\n          ∑ χ ∈ (univ.erase (1 : DirichletCharacter ℂ q)),\n            ‖psiChar x χ.primitiveCharacter‖ ^ 2 +\n        2 * (∑ n ∈ Ioc (0 : ℕ) ⌊x⌋₊ with ¬ Nat.Coprime n q, Λ n) ^ 2 := by sorry",
+   "natural_language_statement": "Let $q \\ge 1$ and $x \\in \\mathbb R$. Here $\\Lambda$ is the von Mangoldt function, $\\psi(x) = \\sum_{n \\le x} \\Lambda(n)$, $\\psi(x; q, a) = \\sum_{n \\le x,\\ n \\equiv a \\ (q)} \\Lambda(n)$ (`psiMod`), $\\psi(x, \\chi) = \\sum_{n \\le x} \\chi(n)\\Lambda(n)$ (`psiChar`) and $\\varphi$ is Euler's totient. Writing $\\chi^*$ for the primitive character inducing $\\chi$,\n$$\\sum_{(a, q) = 1} \\Big(\\psi(x; q, a) - \\frac{\\psi(x)}{\\varphi(q)}\\Big)^2 \\le \\frac{2}{\\varphi(q)} \\sum_{\\chi \\ne \\chi_0} |\\psi(x, \\chi^*)|^2 + 2\\Big(\\sum_{0 < n \\le x,\\ (n, q) > 1} \\Lambda(n)\\Big)^2.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L101-L154",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_multiples_eq",
+   "theorem_title": "Summing over the multiples of d",
+   "preamble": "import Mathlib\nimport Definitions.Def_BDH_BarbanDavenportHalberstam\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\nopen scoped Classical\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_multiples_eq {d : ℕ} (hd : 0 < d) (Q : ℕ) (g : ℕ → ℝ) :\n    ∑ q ∈ Icc 1 Q with d ∣ q, g q = ∑ k ∈ Icc 1 (Q / d), g (d * k) := by sorry",
+   "natural_language_statement": "For $d \\ge 1$, $Q \\in \\mathbb N$ and $g : \\mathbb N \\to \\mathbb R$,\n$$\\sum_{1 \\le q \\le Q,\\ d \\mid q} g(q) = \\sum_{1 \\le k \\le \\lfloor Q/d \\rfloor} g(dk).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L158-L173",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_divisors_weight_le_prime",
+   "theorem_title": "Swapping the order in a divisor-weighted sum",
+   "preamble": "import Mathlib\nimport Definitions.Def_BDH_BarbanDavenportHalberstam\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\nopen scoped Classical\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_divisors_weight_le_prime (Q : ℕ) (P : ℕ → ℝ) (hP : ∀ d, 0 ≤ P d) :\n    ∑ q ∈ Icc 1 Q, ((q.totient : ℝ))⁻¹ * ∑ d ∈ q.divisors with 2 ≤ d, P d ≤\n      ∑ k ∈ Icc 1 Q, ((k.totient : ℝ))⁻¹ *\n        ∑ d ∈ Icc 2 (Q / k), ((d.totient : ℝ))⁻¹ * P d := by sorry",
+   "natural_language_statement": "For $Q \\in \\mathbb N$ and $P : \\mathbb N \\to \\mathbb R_{\\ge 0}$,\n$$\\sum_{q \\le Q} \\frac{1}{\\varphi(q)} \\sum_{d \\mid q,\\ d \\ge 2} P(d) \\le \\sum_{k \\le Q} \\frac{1}{\\varphi(k)} \\sum_{2 \\le d \\le Q/k} \\frac{P(d)}{\\varphi(d)}.$$\n\n_Role:_ uses $\\varphi(dk) \\ge \\varphi(d)\\varphi(k)$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L175-L218",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_Ico_inv_mul_succ",
+   "theorem_title": "A telescoping sum of 1/(d(d+1))",
+   "preamble": "import Mathlib\nimport Definitions.Def_BDH_BarbanDavenportHalberstam\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\nopen scoped Classical\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_Ico_inv_mul_succ {Q₁ : ℕ} (hQ₁ : 1 ≤ Q₁) {R : ℕ} (hR : Q₁ ≤ R) :\n    ∑ d ∈ Ico Q₁ R, (1 : ℝ) / ((d : ℝ) * (d + 1)) = 1 / Q₁ - 1 / R := by sorry",
+   "natural_language_statement": "For natural numbers $1 \\le Q_1 \\le R$,\n$$\\sum_{Q_1 \\le d < R} \\frac{1}{d(d+1)} = \\frac{1}{Q_1} - \\frac{1}{R}.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L222-L232",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_Ioc_div_le",
+   "theorem_title": "Partial summation against 1/d",
+   "preamble": "import Mathlib\nimport Definitions.Def_BDH_BarbanDavenportHalberstam\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\nopen scoped Classical\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_Ioc_div_le (a : ℕ → ℝ) (ha : ∀ d, 0 ≤ a d) {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β)\n    (hL : ∀ r : ℕ, ∑ d ∈ Icc 1 r, a d ≤ α + β * (r : ℝ) ^ 2) {Q₁ : ℕ} (hQ₁ : 1 ≤ Q₁) (R : ℕ) :\n    ∑ d ∈ Ioc Q₁ R, a d / d ≤ 2 * α / Q₁ + 2 * β * R := by sorry",
+   "natural_language_statement": "Let $a : \\mathbb N \\to \\mathbb R_{\\ge 0}$ and $\\alpha, \\beta \\ge 0$ with $\\sum_{1 \\le d \\le r} a(d) \\le \\alpha + \\beta r^2$ for every $r$. Then for $Q_1 \\ge 1$ and every $R$,\n$$\\sum_{Q_1 < d \\le R} \\frac{a(d)}{d} \\le \\frac{2\\alpha}{Q_1} + 2\\beta R.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L234-L288",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_primSq_le",
+   "theorem_title": "The large sieve for primitive characters",
+   "preamble": "import Mathlib\nimport Definitions.Def_BDH_BarbanDavenportHalberstam\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\nopen scoped Classical\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_primSq_le (x : ℝ) (r : ℕ) :\n    ∑ d ∈ Icc 1 r, (d : ℝ) / d.totient * primSq x d ≤\n      (4 * ⌊x⌋₊ + 5 * (r : ℝ) ^ 2 + 4) * ∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n ^ 2 := by sorry",
+   "natural_language_statement": "For $x \\in \\mathbb R$ and $r \\in \\mathbb N$, with $N = \\lfloor x \\rfloor$,\n$$\\sum_{1 \\le d \\le r} \\frac{d}{\\varphi(d)} \\sum_{\\chi \\bmod d \\text{ primitive}} |\\psi(x, \\chi)|^2 \\le (4N + 5r^2 + 4) \\sum_{0 < n \\le N} \\Lambda(n)^2.$$\n\n_Role:_ the multiplicative large sieve inequality with explicit constants, applied to $\\Lambda$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L305-L327",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_vonMangoldt_sq_le",
+   "theorem_title": "The sum of Λ(n)² up to x",
+   "preamble": "import Mathlib\nimport Definitions.Def_BDH_BarbanDavenportHalberstam\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\nopen scoped Classical\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_vonMangoldt_sq_le {x : ℝ} (hx : 1 ≤ x) :\n    ∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n ^ 2 ≤ 7 * x * Real.log x := by sorry",
+   "natural_language_statement": "For real $x \\ge 1$,\n$$\\sum_{0 < n \\le x} \\Lambda(n)^2 \\le 7\\,x\\log x.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L329-L347",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_sum_inv_totient_div_le",
+   "theorem_title": "The series Σ 1/(k φ(k)) converges",
+   "preamble": "import Mathlib\nimport Definitions.Def_BDH_BarbanDavenportHalberstam\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\nopen scoped Classical\n",
+   "formal_statement": "theorem ElliottHalberstam.exists_sum_inv_totient_div_le :\n    ∃ K : ℝ, ∀ Q : ℕ, ∑ k ∈ Icc 1 Q, ((k.totient : ℝ))⁻¹ / k ≤ K := by sorry",
+   "natural_language_statement": "There is a constant $K$ such that for every $Q \\in \\mathbb N$,\n$$\\sum_{1 \\le k \\le Q} \\frac{1}{k\\,\\varphi(k)} \\le K.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L351-L373",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.log_cube_le",
+   "theorem_title": "(log x)³ ≤ 27x",
+   "preamble": "import Mathlib\nimport Definitions.Def_BDH_BarbanDavenportHalberstam\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\nopen scoped Classical\n",
+   "formal_statement": "theorem ElliottHalberstam.log_cube_le {x : ℝ} (hx : 0 ≤ x) : Real.log x ^ 3 ≤ 27 * x := by sorry",
+   "natural_language_statement": "For every real $x \\ge 0$, $(\\log x)^3 \\le 27x$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L384-L398",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.inv_totient_mul_primSq_le",
+   "theorem_title": "Small moduli via Siegel–Walfisz",
+   "preamble": "import Mathlib\nimport Definitions.Def_BDH_BarbanDavenportHalberstam\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\nopen scoped Classical\n",
+   "formal_statement": "theorem ElliottHalberstam.inv_totient_mul_primSq_le {B C : ℝ}\n    (hSW : ∀ x : ℝ, 2 < x → ∀ q : ℕ, 1 ≤ q → (q : ℝ) ≤ Real.log x ^ B →\n      ∀ χ : DirichletCharacter ℂ q, χ ≠ 1 → ‖psiChar x χ‖ ≤ C * x / Real.log x ^ B)\n    {x : ℝ} (hx : 2 < x) {d : ℕ} (hd : 2 ≤ d) (hdB : (d : ℝ) ≤ Real.log x ^ B) :\n    ((d.totient : ℝ))⁻¹ * primSq x d ≤ (C * x / Real.log x ^ B) ^ 2 := by sorry",
+   "natural_language_statement": "Let $B, C \\in \\mathbb R$ and assume the Siegel–Walfisz-type bound: $|\\psi(x, \\chi)| \\le C x/(\\log x)^B$ for all $x > 2$, all $1 \\le q \\le (\\log x)^B$ and all non-principal characters $\\chi$ mod $q$. Then for $x > 2$ and $2 \\le d \\le (\\log x)^B$,\n$$\\frac{1}{\\varphi(d)} \\sum_{\\chi \\bmod d \\text{ primitive}} |\\psi(x, \\chi)|^2 \\le \\Big(\\frac{Cx}{(\\log x)^B}\\Big)^2.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L400-L424",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_vonMangoldt_not_coprime_le_sq",
+   "theorem_title": "Prime powers not coprime to q are negligible",
+   "preamble": "import Mathlib\nimport Definitions.Def_BDH_BarbanDavenportHalberstam\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\nopen scoped Classical\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_vonMangoldt_not_coprime_le_sq {x : ℝ} (hx : 2 < x) {q : ℕ} (hq : 1 ≤ q)\n    (hqx : (q : ℝ) ≤ x) :\n    ∑ n ∈ Ioc (0 : ℕ) ⌊x⌋₊ with ¬ Nat.Coprime n q, Λ n ≤ 3 * Real.log x ^ 2 := by sorry",
+   "natural_language_statement": "For real $x > 2$ and $1 \\le q \\le x$,\n$$\\sum_{0 < n \\le x,\\ (n, q) > 1} \\Lambda(n) \\le 3(\\log x)^2.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L428-L445",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.varianceBDH_le_primSq",
+   "theorem_title": "Reducing the variance to primitive characters",
+   "preamble": "import Mathlib\nimport Definitions.Def_BDH_BarbanDavenportHalberstam\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\nopen scoped Classical\n",
+   "formal_statement": "theorem ElliottHalberstam.varianceBDH_le_primSq {x : ℝ} (hx : 2 < x) {Q : ℕ} (hQ : (Q : ℝ) ≤ x) :\n    varianceBDH x Q ≤\n      2 * ∑ k ∈ Icc 1 Q, ((k.totient : ℝ))⁻¹ *\n          ∑ d ∈ Icc 2 (Q / k), ((d.totient : ℝ))⁻¹ * primSq x d +\n        18 * Real.log x ^ 4 * Q := by sorry",
+   "natural_language_statement": "For real $x > 2$ and natural $Q \\le x$, with $V(x, Q) = \\sum_{q \\le Q} \\sum_{a \\bmod q,\\ (a, q) = 1} \\big(\\psi(x; q, a) - \\psi(x)/\\varphi(q)\\big)^2$ (`varianceBDH`) and $\\Pi(x, d) = \\sum_{\\chi \\bmod d \\text{ primitive}} |\\psi(x, \\chi)|^2$,\n$$V(x, Q) \\le 2 \\sum_{k \\le Q} \\frac{1}{\\varphi(k)} \\sum_{2 \\le d \\le Q/k} \\frac{\\Pi(x, d)}{\\varphi(d)} + 18(\\log x)^4\\,Q.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L447-L478",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.barbanDavenportHalberstam",
+   "theorem_title": "The Barban–Davenport–Halberstam theorem",
+   "preamble": "import Mathlib\nimport Definitions.Def_BDH_BarbanDavenportHalberstam\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\nopen scoped Classical\n",
+   "formal_statement": "theorem ElliottHalberstam.barbanDavenportHalberstam : BarbanDavenportHalberstamStatement := by sorry",
+   "natural_language_statement": "Here $\\Lambda$ is the von Mangoldt function, $\\psi(x) = \\sum_{n \\le x} \\Lambda(n)$, $\\psi(x; q, a) = \\sum_{n \\le x,\\ n \\equiv a \\ (q)} \\Lambda(n)$ (`psiMod`), $\\psi(x, \\chi) = \\sum_{n \\le x} \\chi(n)\\Lambda(n)$ (`psiChar`) and $\\varphi$ is Euler's totient. Let $V(x, Q) = \\sum_{q \\le Q} \\sum_{a \\bmod q,\\ (a, q) = 1} \\big(\\psi(x; q, a) - \\psi(x)/\\varphi(q)\\big)^2$ (`varianceBDH`). For every $A > 0$ there is $C > 0$ such that for all real $x > 2$ and natural $Q \\le x$,\n$$V(x, Q) \\le C\\Big(xQ\\log x + \\frac{x^2}{(\\log x)^A}\\Big).$$\n\n_Reference:_ Barban (1964), Davenport–Halberstam (1966); see Davenport, *Multiplicative Number Theory*, ch. 29. Unconditional; the proof uses the large sieve and the Siegel–Walfisz theorem.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L480-L610",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.barbanDavenportHalberstam_range",
+   "theorem_title": "Barban–Davenport–Halberstam in the range Q ≥ x/(log x)^A",
+   "preamble": "import Mathlib\nimport Definitions.Def_BDH_BarbanDavenportHalberstam\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\nopen scoped Classical\n",
+   "formal_statement": "theorem ElliottHalberstam.barbanDavenportHalberstam_range {A : ℝ} (hA : 0 < A) :\n    ∃ C > (0 : ℝ), ∀ x : ℝ, 2 < x → ∀ Q : ℕ, x / Real.log x ^ A ≤ Q → (Q : ℝ) ≤ x →\n      varianceBDH x Q ≤ C * (x * Q * Real.log x) := by sorry",
+   "natural_language_statement": "Here $\\Lambda$ is the von Mangoldt function, $\\psi(x) = \\sum_{n \\le x} \\Lambda(n)$, $\\psi(x; q, a) = \\sum_{n \\le x,\\ n \\equiv a \\ (q)} \\Lambda(n)$ (`psiMod`), $\\psi(x, \\chi) = \\sum_{n \\le x} \\chi(n)\\Lambda(n)$ (`psiChar`) and $\\varphi$ is Euler's totient. Let $V(x, Q) = \\sum_{q \\le Q} \\sum_{a \\bmod q,\\ (a, q) = 1} \\big(\\psi(x; q, a) - \\psi(x)/\\varphi(q)\\big)^2$ (`varianceBDH`) and $A > 0$. There is $C > 0$ such that for all real $x > 2$ and natural $Q$ with $x/(\\log x)^A \\le Q \\le x$,\n$$V(x, Q) \\le C\\,xQ\\log x.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L612-L628",
+   "tags": [
+    "barban-davenport-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "ElliottHalberstam.sum_isUnit_eq",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_isUnit_eq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/LargeSieveCharacters.lean#L239-L251).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_vonMangoldt_not_coprime_le_card",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_vonMangoldt_not_coprime_le_card.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/PrimePowers.lean#L43-L62). The proof uses the platform theorems `ElliottHalberstam.sum_vonMangoldt_dvd_le`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_vonMangoldt_dvd_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_char_mul_dev",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_char_mul_dev.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L70-L84). Helper lemmas inlined: `sum_char_mul_psiMod`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_units_sq_eq",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_units_sq_eq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L86-L99). The proof uses the platform theorems `ElliottHalberstam.sum_characters_normSq`, `ElliottHalberstam.sum_isUnit_eq`, `ElliottHalberstam.sum_char_mul_dev`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_characters_normSq",
+    "ElliottHalberstam.sum_isUnit_eq",
+    "ElliottHalberstam.sum_char_mul_dev"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_units_sq_le",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_units_sq_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L101-L154). The proof uses the platform theorems `ElliottHalberstam.sum_units_sq_eq`, `ElliottHalberstam.norm_psiChar_one_sub_le`, `ElliottHalberstam.norm_psiChar_sub_primitive_le`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_units_sq_eq",
+    "ElliottHalberstam.norm_psiChar_one_sub_le",
+    "ElliottHalberstam.norm_psiChar_sub_primitive_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_multiples_eq",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_multiples_eq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L158-L173).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_divisors_weight_le_prime",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_divisors_weight_le_prime.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L175-L218). The proof uses the platform theorems `ElliottHalberstam.sum_multiples_eq`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_multiples_eq"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_Ico_inv_mul_succ",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_Ico_inv_mul_succ.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L222-L232).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_Ioc_div_le",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_Ioc_div_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L234-L288). The proof uses the platform theorems `ElliottHalberstam.sum_Ico_inv_mul_succ`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_Ico_inv_mul_succ"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_primSq_le",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_primSq_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L305-L327). The proof uses the platform theorems `ElliottHalberstam.largeSieve_characters`. Helper lemmas inlined: `sum_Ioc_zero_eq_sum_range`.",
+   "imports_theorems": [
+    "ElliottHalberstam.largeSieve_characters"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_vonMangoldt_sq_le",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_vonMangoldt_sq_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L329-L347).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exists_sum_inv_totient_div_le",
+   "file": "Solutions/Sol_ElliottHalberstam_exists_sum_inv_totient_div_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L351-L373). The proof uses the platform theorems `ElliottHalberstam.inv_totient_le`.",
+   "imports_theorems": [
+    "ElliottHalberstam.inv_totient_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.log_cube_le",
+   "file": "Solutions/Sol_ElliottHalberstam_log_cube_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L384-L398).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.inv_totient_mul_primSq_le",
+   "file": "Solutions/Sol_ElliottHalberstam_inv_totient_mul_primSq_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L400-L424). Helper lemmas inlined: `ne_one_of_isPrimitive`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_vonMangoldt_not_coprime_le_sq",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_vonMangoldt_not_coprime_le_sq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L428-L445). The proof uses the platform theorems `ElliottHalberstam.natLog_add_one_le`, `ElliottHalberstam.sum_vonMangoldt_not_coprime_le_card`.",
+   "imports_theorems": [
+    "ElliottHalberstam.natLog_add_one_le",
+    "ElliottHalberstam.sum_vonMangoldt_not_coprime_le_card"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.varianceBDH_le_primSq",
+   "file": "Solutions/Sol_ElliottHalberstam_varianceBDH_le_primSq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L447-L478). The proof uses the platform theorems `ElliottHalberstam.sum_vonMangoldt_not_coprime_le_sq`, `ElliottHalberstam.sum_units_sq_le`, `ElliottHalberstam.sum_ne_one_le_sum_divisors`, `ElliottHalberstam.sum_divisors_weight_le_prime`. Helper lemmas inlined: `primSq_nonneg`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_vonMangoldt_not_coprime_le_sq",
+    "ElliottHalberstam.sum_units_sq_le",
+    "ElliottHalberstam.sum_ne_one_le_sum_divisors",
+    "ElliottHalberstam.sum_divisors_weight_le_prime"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.barbanDavenportHalberstam",
+   "file": "Solutions/Sol_ElliottHalberstam_barbanDavenportHalberstam.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L480-L610). The proof uses the platform theorems `ElliottHalberstam.log_cube_le`, `ElliottHalberstam.sum_vonMangoldt_sq_le`, `ElliottHalberstam.sum_inv_totient_le_sq`, `ElliottHalberstam.siegelWalfiszChar_of_siegel`, `ElliottHalberstam.varianceBDH_le_primSq`, `ElliottHalberstam.inv_totient_mul_primSq_le`, `ElliottHalberstam.sum_primSq_le`, `ElliottHalberstam.exists_sum_inv_totient_div_le`, `ElliottHalberstam.siegel`, `ElliottHalberstam.sum_Ioc_div_le`. Helper lemmas inlined: `half_le_max_one_floor`, `primSq_nonneg`, `two_thirds_le_log_two`.",
+   "imports_theorems": [
+    "ElliottHalberstam.log_cube_le",
+    "ElliottHalberstam.sum_vonMangoldt_sq_le",
+    "ElliottHalberstam.sum_inv_totient_le_sq",
+    "ElliottHalberstam.siegelWalfiszChar_of_siegel",
+    "ElliottHalberstam.varianceBDH_le_primSq",
+    "ElliottHalberstam.inv_totient_mul_primSq_le",
+    "ElliottHalberstam.sum_primSq_le",
+    "ElliottHalberstam.exists_sum_inv_totient_div_le",
+    "ElliottHalberstam.siegel",
+    "ElliottHalberstam.sum_Ioc_div_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.barbanDavenportHalberstam_range",
+   "file": "Solutions/Sol_ElliottHalberstam_barbanDavenportHalberstam_range.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/BarbanDavenportHalberstam.lean#L612-L628). The proof uses the platform theorems `ElliottHalberstam.barbanDavenportHalberstam`. Helper lemmas inlined: `two_thirds_le_log_two`.",
+   "imports_theorems": [
+    "ElliottHalberstam.barbanDavenportHalberstam"
+   ]
+  }
+ ]
+}

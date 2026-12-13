@@ -1,0 +1,2309 @@
+{
+ "definitions": [
+  {
+   "definition_name": "TP_ThreePrimes_CircleMethod",
+   "module": "ThreePrimes.CircleMethod",
+   "declarations": [
+    "ThreePrimes.R",
+    "ThreePrimes.S",
+    "ThreePrimes.e"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    49,
+    46,
+    26
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_Ramanujan",
+   "module": "ThreePrimes.Ramanujan",
+   "declarations": [
+    "ThreePrimes.ram"
+   ],
+   "imports_definitions": [
+    "TP_ThreePrimes_CircleMethod"
+   ],
+   "lines": [
+    21
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_MajorArcs",
+   "module": "ThreePrimes.MajorArcs",
+   "declarations": [
+    "ThreePrimes.T"
+   ],
+   "imports_definitions": [
+    "EH_UnsmoothedSums",
+    "EH_SiegelWalfiszReduction",
+    "TP_ThreePrimes_Ramanujan"
+   ],
+   "lines": [
+    28
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_CircleShift",
+   "module": "ThreePrimes.CircleShift",
+   "declarations": [
+    "ThreePrimes.K3"
+   ],
+   "imports_definitions": [
+    "TP_ThreePrimes_MajorArcs"
+   ],
+   "lines": [
+    24
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_TypeII",
+   "module": "ThreePrimes.TypeII",
+   "declarations": [
+    "ThreePrimes.innerII"
+   ],
+   "imports_definitions": [
+    "EH_UnsmoothedSums",
+    "EH_SiegelWalfiszReduction",
+    "TP_ThreePrimes_CircleMethod"
+   ],
+   "lines": [
+    26
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_Vinogradov",
+   "module": "ThreePrimes.Vinogradov",
+   "declarations": [
+    "ThreePrimes.TI",
+    "ThreePrimes.WII"
+   ],
+   "imports_definitions": [
+    "TP_ThreePrimes_TypeII"
+   ],
+   "lines": [
+    35,
+    39
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_Arcs",
+   "module": "ThreePrimes.Arcs",
+   "declarations": [
+    "ThreePrimes.arc",
+    "ThreePrimes.arcIdx",
+    "ThreePrimes.minor"
+   ],
+   "imports_definitions": [
+    "TP_ThreePrimes_CircleShift",
+    "TP_ThreePrimes_Vinogradov"
+   ],
+   "lines": [
+    32,
+    28,
+    36
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_SingularSeries",
+   "module": "ThreePrimes.SingularSeries",
+   "declarations": [
+    "ThreePrimes.bnd",
+    "ThreePrimes.gDiv",
+    "ThreePrimes.invTot3",
+    "ThreePrimes.primesLE",
+    "ThreePrimes.sF"
+   ],
+   "imports_definitions": [
+    "TP_ThreePrimes_Ramanujan"
+   ],
+   "lines": [
+    160,
+    28,
+    53,
+    245,
+    65
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_Assembly",
+   "module": "ThreePrimes.Assembly",
+   "declarations": [
+    "ThreePrimes.Lambda2",
+    "ThreePrimes.cq"
+   ],
+   "imports_definitions": [
+    "TP_ThreePrimes_Arcs",
+    "TP_ThreePrimes_SingularSeries"
+   ],
+   "lines": [
+    28,
+    31
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_PsiBounds",
+   "module": "ThreePrimes.PsiBounds",
+   "declarations": [
+    "ThreePrimes.PNTStatement"
+   ],
+   "imports_definitions": [
+    "EH_SiegelTheorem",
+    "TP_ThreePrimes_MajorArcs"
+   ],
+   "lines": [
+    27
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_Reduction",
+   "module": "ThreePrimes.Reduction",
+   "declarations": [
+    "ThreePrimes.ProperPrimePow",
+    "ThreePrimes.ThreePrimesStatement",
+    "ThreePrimes.instDecidablePredNatProperPrimePow"
+   ],
+   "imports_definitions": [
+    "TP_ThreePrimes_CircleMethod"
+   ],
+   "lines": [
+    25,
+    20,
+    28
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_ZetaPole",
+   "module": "ThreePrimes.ZetaPole",
+   "declarations": [
+    "ThreePrimes.poleB",
+    "ThreePrimes.vmSub",
+    "ThreePrimes.zetaG",
+    "ThreePrimes.zetaGU"
+   ],
+   "imports_definitions": [
+    "EH_LFunctionLowerBounds"
+   ],
+   "lines": [
+    59,
+    78,
+    32,
+    62
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_ZetaLogSeries",
+   "module": "ThreePrimes.ZetaLogSeries",
+   "declarations": [
+    "ThreePrimes.logPrim"
+   ],
+   "imports_definitions": [
+    "EH_LFunctionLowerBounds"
+   ],
+   "lines": [
+    28
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_ZetaDBound",
+   "module": "ThreePrimes.ZetaDBound",
+   "declarations": [
+    "ThreePrimes.vmSubLog"
+   ],
+   "imports_definitions": [
+    "EH_SmoothedSums",
+    "TP_ThreePrimes_ZetaPole",
+    "TP_ThreePrimes_ZetaLogSeries"
+   ],
+   "lines": [
+    30
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_PNT",
+   "module": "ThreePrimes.PNT",
+   "declarations": [
+    "ThreePrimes.logInvPow"
+   ],
+   "imports_definitions": [
+    "TP_ThreePrimes_PsiBounds",
+    "TP_ThreePrimes_ZetaDBound"
+   ],
+   "lines": [
+    67
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "ElliottHalberstam.exists_pow_log_le_sqrt",
+   "slug": "ElliottHalberstam_exists_pow_log_le_sqrt",
+   "module": "ElliottHalberstam.DirichletSeriesBounds",
+   "source_lines": [
+    225,
+    235
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_polylog_le_rpow"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.LSeriesSummable_vmLog",
+   "slug": "ElliottHalberstam_LSeriesSummable_vmLog",
+   "module": "ElliottHalberstam.SmoothedSums",
+   "source_lines": [
+    33,
+    43
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "EH_SmoothedSums"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.logMul_iterate_apply"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_e_int_mul_div",
+   "slug": "ThreePrimes_sum_e_int_mul_div",
+   "module": "ThreePrimes.CircleMethod",
+   "source_lines": [
+    61,
+    78
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Orthogonality of additive characters modulo `M`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_CircleMethod"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.dvd_iff_eq_zero_of_abs_lt",
+   "slug": "ThreePrimes_dvd_iff_eq_zero_of_abs_lt",
+   "module": "ThreePrimes.CircleMethod",
+   "source_lines": [
+    80,
+    92
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For `|k| < M`, `M ∣ k` only when `k = 0`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.S_cube_mul_e",
+   "slug": "ThreePrimes_S_cube_mul_e",
+   "module": "ThreePrimes.CircleMethod",
+   "source_lines": [
+    94,
+    106
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The summand of `S³ e(-Nα)` at `α = j/M`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_CircleMethod"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ThreePrimes.e_add"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.circle_identity",
+   "slug": "ThreePrimes_circle_identity",
+   "module": "ThreePrimes.CircleMethod",
+   "source_lines": [
+    108,
+    142
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The circle method identity**: `M R(N) = ∑_{j < M} S(N, j/M)³ e(-Nj/M)` for `M > 2N`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_CircleMethod"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.S_cube_mul_e",
+    "ThreePrimes.dvd_iff_eq_zero_of_abs_lt",
+    "ThreePrimes.sum_e_int_mul_div"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.parseval",
+   "slug": "ThreePrimes_parseval",
+   "module": "ThreePrimes.CircleMethod",
+   "source_lines": [
+    144,
+    190
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Parseval**: `∑_{j < M} |S(N, j/M)|² = M ∑_{n ≤ N} Λ(n)²` for `M > N`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_CircleMethod"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.dvd_iff_eq_zero_of_abs_lt",
+    "ThreePrimes.sum_e_int_mul_div"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.e_add",
+    "ThreePrimes.e_neg"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.ram_eq_sum_divisors",
+   "slug": "ThreePrimes_ram_eq_sum_divisors",
+   "module": "ThreePrimes.Ramanujan",
+   "source_lines": [
+    42,
+    112
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Ramanujan sums**: `c_q(n) = ∑_{d ∣ q, d ∣ n} d μ(q/d)`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_Ramanujan"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.sum_e_int_mul_div"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.sum_divisors_moebius"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.ram_of_isCoprime",
+   "slug": "ThreePrimes_ram_of_isCoprime",
+   "module": "ThreePrimes.Ramanujan",
+   "source_lines": [
+    114,
+    130
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `c_q(a) = μ(q)` for `(a, q) = 1`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_Ramanujan"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.ram_eq_sum_divisors"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_inv_le_one_add_log",
+   "slug": "ThreePrimes_sum_inv_le_one_add_log",
+   "module": "ThreePrimes.Spacing",
+   "source_lines": [
+    30,
+    44
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{j ≤ J} 1/j ≤ 1 + log J`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_inv_le_one_add_log"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_min_spaced_le",
+   "slug": "ThreePrimes_sum_min_spaced_le",
+   "module": "ThreePrimes.Spacing",
+   "source_lines": [
+    46,
+    157
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Spaced points.** If the `x_r` are `δ`-separated modulo `1`, with `0 < δ ≤ 1`, then\n`∑_r min(Y, 1/‖x_r‖) ≤ 2Y + (2/δ)(1 + log(1/δ))`. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.sum_inv_le_one_add_log"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.distInt_le_abs_sub_intCast",
+    "ElliottHalberstam.distInt_le_half",
+    "ElliottHalberstam.distInt_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.le_distInt_mul",
+   "slug": "ThreePrimes_le_distInt_mul",
+   "module": "ThreePrimes.Spacing",
+   "source_lines": [
+    159,
+    194
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Points near `a/q`.** If `|α − a/q| ≤ 1/q²` with `(a, q) = 1`, then `‖αd‖ ≥ 1/(2q)` for\n`0 < |d| ≤ q/2`. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_min_block_le",
+   "slug": "ThreePrimes_sum_min_block_le",
+   "module": "ThreePrimes.Spacing",
+   "source_lines": [
+    196,
+    225
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " One block of `⌊q/2⌋` consecutive integers. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.sum_min_spaced_le",
+    "ThreePrimes.le_distInt_mul"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_min_blocks_le",
+   "slug": "ThreePrimes_sum_min_blocks_le",
+   "module": "ThreePrimes.Spacing",
+   "source_lines": [
+    227,
+    256
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `n` blocks of `⌊q/2⌋` consecutive integers. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.sum_min_block_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_min_Ioc_le",
+   "slug": "ThreePrimes_sum_min_Ioc_le",
+   "module": "ThreePrimes.Spacing",
+   "source_lines": [
+    258,
+    301
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The basic lemma.** If `|α − a/q| ≤ 1/q²` with `(a, q) = 1` and `q ≥ 2`, then\n`∑_{A < h ≤ A + K} min(Y, 1/‖αh‖) ≤ (4K/q + 1)(2Y + 4q(1 + log 2q))`. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.sum_min_blocks_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_Ioc_e_eq",
+   "slug": "ThreePrimes_sum_Ioc_e_eq",
+   "module": "ThreePrimes.ExpSums",
+   "source_lines": [
+    31,
+    41
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{a < n ≤ b} e(nβ) = e((a+1)β) ∑_{k < b - a} e(kβ)`. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve",
+    "TP_ThreePrimes_CircleMethod"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ThreePrimes.e_add",
+    "ThreePrimes.e_eq_eC"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_log_e_le_aux",
+   "slug": "ThreePrimes_norm_sum_log_e_le_aux",
+   "module": "ThreePrimes.ExpSums",
+   "source_lines": [
+    52,
+    86
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Partial summation against `log`. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve",
+    "TP_ThreePrimes_CircleMethod"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_sum_mul_le_abel_aux"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.e_eq_eC"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_log_e_mul_distInt_le",
+   "slug": "ThreePrimes_norm_sum_log_e_mul_distInt_le",
+   "module": "ThreePrimes.ExpSums",
+   "source_lines": [
+    95,
+    107
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "EH_LargeSieve",
+    "TP_ThreePrimes_CircleMethod"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_dirichlet_mul_le",
+    "ThreePrimes.norm_sum_log_e_le_aux"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.distInt_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_conv_mul_weight",
+   "slug": "ThreePrimes_sum_conv_mul_weight",
+   "module": "ThreePrimes.ExpSums",
+   "source_lines": [
+    109,
+    147
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{n ≤ N} (f * g)(n) w(n) = ∑_{m ≤ N} f(m) ∑_{k ≤ N/m} g(k) w(mk)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_typeI_le",
+   "slug": "ThreePrimes_sum_typeI_le",
+   "module": "ThreePrimes.ExpSums",
+   "source_lines": [
+    149,
+    298
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Type I sums.** If `|α − a/q| ≤ 1/q²` with `(a, q) = 1`, `q ≥ 2`, and `G(m) ≤ K N/m`,\n`G(m) ‖αm‖ ≤ K` for `1 ≤ m ≤ U`, then\n`∑_{m ≤ U} G(m) ≤ K ((4U/q + 1) 4q(1 + log 2q) + 4q + (8N/q)(1 + log U))`. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.sum_min_spaced_le",
+    "ThreePrimes.le_distInt_mul",
+    "ThreePrimes.sum_inv_le_one_add_log"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_vonMangoldt_dvd_le",
+   "slug": "ThreePrimes_sum_vonMangoldt_dvd_le",
+   "module": "ThreePrimes.MajorArcs",
+   "source_lines": [
+    41,
+    74
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Prime powers `p^k ≤ N` of a fixed prime `p` carry total weight at most `log N`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_vonMangoldt_dvd_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_vonMangoldt_not_coprime_le",
+   "slug": "ThreePrimes_sum_vonMangoldt_not_coprime_le",
+   "module": "ThreePrimes.MajorArcs",
+   "source_lines": [
+    76,
+    111
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{n ≤ N, (n, q) > 1} Λ(n) ≤ q log N`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_vonMangoldt_not_coprime_le",
+    "ThreePrimes.sum_vonMangoldt_dvd_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_res_sub_le",
+   "slug": "ThreePrimes_norm_sum_res_sub_le",
+   "module": "ThreePrimes.MajorArcs",
+   "source_lines": [
+    113,
+    157
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Partial summation for one residue class. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "TP_ThreePrimes_CircleMethod",
+    "TP_ThreePrimes_MajorArcs"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_sum_mul_le_abel_aux"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.e_add",
+    "ThreePrimes.norm_e",
+    "ThreePrimes.norm_e_sub_one_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_S_sub_major_le",
+   "slug": "ThreePrimes_norm_S_sub_major_le",
+   "module": "ThreePrimes.MajorArcs",
+   "source_lines": [
+    159,
+    262
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Major arcs.** If `(a, q) = 1` and `|ψ(m; q, b) − m/φ(q)| ≤ E` for all `m ≤ N` and all\n`b` prime to `q`, then `|S(N, a/q + β) − (μ(q)/φ(q)) T(N, β)| ≤ φ(q) E (1 + 2π|β|N) + q log N`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "TP_ThreePrimes_CircleMethod",
+    "TP_ThreePrimes_MajorArcs"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.sum_vonMangoldt_not_coprime_le",
+    "ThreePrimes.norm_sum_res_sub_le",
+    "ThreePrimes.ram_of_isCoprime"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.eC_intCast",
+    "ThreePrimes.e_add",
+    "ThreePrimes.e_eq_eC",
+    "ThreePrimes.norm_e"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.T_cube_identity",
+   "slug": "ThreePrimes_T_cube_identity",
+   "module": "ThreePrimes.CircleShift",
+   "source_lines": [
+    59,
+    94
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Shifted circle identity** for `T`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_CircleMethod",
+    "TP_ThreePrimes_CircleShift",
+    "TP_ThreePrimes_MajorArcs"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.dvd_iff_eq_zero_of_abs_lt",
+    "ThreePrimes.sum_e_int_mul_div"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.T_cube_mul_e",
+    "ThreePrimes.e_add",
+    "ThreePrimes.e_zero"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.T_parseval",
+   "slug": "ThreePrimes_T_parseval",
+   "module": "ThreePrimes.CircleShift",
+   "source_lines": [
+    96,
+    138
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Shifted Parseval** for `T`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_MajorArcs"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.dvd_iff_eq_zero_of_abs_lt",
+    "ThreePrimes.sum_e_int_mul_div"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.e_add",
+    "ThreePrimes.e_neg",
+    "ThreePrimes.e_zero"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.K3_ge",
+   "slug": "ThreePrimes_K3_ge",
+   "module": "ThreePrimes.CircleShift",
+   "source_lines": [
+    140,
+    167
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `K₃(N) ≥ ⌊N/3⌋²`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_CircleShift"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_normSq_inner_eq",
+   "slug": "ThreePrimes_sum_normSq_inner_eq",
+   "module": "ThreePrimes.TypeII",
+   "source_lines": [
+    45,
+    93
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Expanding the square. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_CircleMethod",
+    "TP_ThreePrimes_TypeII"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ThreePrimes.e_add",
+    "ThreePrimes.e_neg"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_norm_innerII_le",
+   "slug": "ThreePrimes_sum_norm_innerII_le",
+   "module": "ThreePrimes.TypeII",
+   "source_lines": [
+    95,
+    144
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For fixed `k`, the sum over `k'` of the inner sums. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_TypeII"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.sum_Ioc_e_eq",
+    "ElliottHalberstam.norm_dirichlet_mul_le",
+    "ThreePrimes.sum_min_Ioc_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.distInt_nonneg",
+    "ThreePrimes.filter_eq_Ioc",
+    "ThreePrimes.norm_e",
+    "ThreePrimes.norm_innerII_le",
+    "ThreePrimes.norm_sum_Ioc_e_le",
+    "ThreePrimes.norm_sum_Ioc_e_mul_distInt_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.typeII_sq_le",
+   "slug": "ThreePrimes_typeII_sq_le",
+   "module": "ThreePrimes.TypeII",
+   "source_lines": [
+    146,
+    197
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Davenport's type II bound.** If `|α − a/q| ≤ 1/q²` with `(a, q) = 1`, `q ≥ 2`,\n`|a_m| ≤ A` and `|b_k| ≤ B`, then with `K = N/M₁`,\n`|∑_{M₁ < m ≤ M₂} a_m ∑_{k ≤ N/m} b_k e(mkα)|² ≤\n  (M₂ − M₁) A² · B² K (4K/q + 1)(2(M₂ − M₁) + 4q(1 + log 2q))`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_CircleMethod"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.sum_norm_innerII_le",
+    "ThreePrimes.sum_normSq_inner_eq"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.S_vaughan",
+   "slug": "ThreePrimes_S_vaughan",
+   "module": "ThreePrimes.Vinogradov",
+   "source_lines": [
+    47,
+    65
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Vaughan's identity applied to `S(N, α)`. "
+   ],
+   "statement_definitions": [
+    "EH_Vaughan",
+    "TP_ThreePrimes_CircleMethod"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.vaughan_identity"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.S_eq_sum_Ioc"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_low_le",
+   "slug": "ThreePrimes_norm_sum_low_le",
+   "module": "ThreePrimes.Vinogradov",
+   "source_lines": [
+    74,
+    98
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The first term: `|∑_{n ≤ N} Λ_{≤V}(n) e(nα)| ≤ V log N`. "
+   ],
+   "statement_definitions": [
+    "EH_Vaughan",
+    "TP_ThreePrimes_CircleMethod"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ThreePrimes.norm_e",
+    "ThreePrimes.vonMangoldt_le_log_of_le'"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_typeI_log_le",
+   "slug": "ThreePrimes_norm_sum_typeI_log_le",
+   "module": "ThreePrimes.Vinogradov",
+   "source_lines": [
+    109,
+    165
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The type I sum with `log`. "
+   ],
+   "statement_definitions": [
+    "EH_Vaughan",
+    "TP_ThreePrimes_CircleMethod",
+    "TP_ThreePrimes_Vinogradov"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.sum_typeI_le",
+    "ThreePrimes.sum_conv_mul_weight",
+    "ThreePrimes.norm_sum_log_e_mul_distInt_le",
+    "ThreePrimes.norm_sum_log_e_le_aux"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.distInt_nonneg",
+    "ElliottHalberstam.norm_eC",
+    "ThreePrimes.e_mul_comm",
+    "ThreePrimes.norm_moebius_le_one",
+    "ThreePrimes.norm_sum_log_e_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_lowconv_le",
+   "slug": "ThreePrimes_norm_lowconv_le",
+   "module": "ThreePrimes.Vinogradov",
+   "source_lines": [
+    167,
+    182
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The coefficients `μ_{≤U} * Λ_{≤V}`: bounded by `log m`. "
+   ],
+   "statement_definitions": [
+    "EH_Vaughan"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_typeI_conv_le",
+   "slug": "ThreePrimes_norm_sum_typeI_conv_le",
+   "module": "ThreePrimes.Vinogradov",
+   "source_lines": [
+    198,
+    263
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The type I sum `μ_{≤U} * Λ_{≤V} * 1`. "
+   ],
+   "statement_definitions": [
+    "EH_Vaughan",
+    "TP_ThreePrimes_CircleMethod",
+    "TP_ThreePrimes_Vinogradov"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.sum_Ioc_e_eq",
+    "ThreePrimes.sum_typeI_le",
+    "ThreePrimes.sum_conv_mul_weight",
+    "ElliottHalberstam.norm_dirichlet_mul_le",
+    "ThreePrimes.norm_lowconv_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.distInt_nonneg",
+    "ThreePrimes.e_mul_comm",
+    "ThreePrimes.lowconv_eq_zero",
+    "ThreePrimes.norm_e",
+    "ThreePrimes.norm_sum_Ioc_e_le",
+    "ThreePrimes.norm_sum_Ioc_e_mul_distInt_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.typeII_block_real",
+   "slug": "ThreePrimes_typeII_block_real",
+   "module": "ThreePrimes.Vinogradov",
+   "source_lines": [
+    265,
+    308
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The real inequality behind one dyadic block of the type II sum. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_Vinogradov"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_typeII_le",
+   "slug": "ThreePrimes_norm_sum_typeII_le",
+   "module": "ThreePrimes.Vinogradov",
+   "source_lines": [
+    310,
+    427
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The type II sum `μ_{>U} * Λ_{>V} * 1`. "
+   ],
+   "statement_definitions": [
+    "EH_Vaughan",
+    "TP_ThreePrimes_CircleMethod",
+    "TP_ThreePrimes_Vinogradov"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.typeII_sq_le",
+    "ThreePrimes.sum_conv_mul_weight",
+    "ThreePrimes.typeII_block_real"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.high_vonMangoldt_mul_zeta_eq_zero",
+    "ElliottHalberstam.high_vonMangoldt_mul_zeta_le",
+    "ElliottHalberstam.high_vonMangoldt_mul_zeta_nonneg",
+    "ElliottHalberstam.sum_dyadic",
+    "ThreePrimes.norm_moebius_le_one"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_S_le",
+   "slug": "ThreePrimes_norm_S_le",
+   "module": "ThreePrimes.Vinogradov",
+   "source_lines": [
+    429,
+    454
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Vinogradov's bound** for `S(N, α) = ∑_{n ≤ N} Λ(n) e(nα)`, for any `1 ≤ U, V` with\n`UV ≤ N`, when `|α − a/q| ≤ 1/q²`, `(a, q) = 1` and `q ≥ 2`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_CircleMethod",
+    "TP_ThreePrimes_Vinogradov"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.S_vaughan",
+    "ThreePrimes.norm_sum_typeI_log_le",
+    "ThreePrimes.norm_sum_typeII_le",
+    "ThreePrimes.norm_sum_typeI_conv_le",
+    "ThreePrimes.norm_sum_low_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.one_div_le_distInt",
+   "slug": "ThreePrimes_one_div_le_distInt",
+   "module": "ThreePrimes.Arcs",
+   "source_lines": [
+    67,
+    79
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `‖m/n‖ ≥ 1/n` when `n ∤ m`. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.distInt_frac_sub_ge",
+   "slug": "ThreePrimes_distInt_frac_sub_ge",
+   "module": "ThreePrimes.Arcs",
+   "source_lines": [
+    81,
+    132
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Distinct reduced fractions with denominators at most `P` are `1/P²` apart. "
+   ],
+   "statement_definitions": [
+    "EH_LargeSieve",
+    "TP_ThreePrimes_Arcs"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.one_div_le_distInt"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.mem_arcIdx"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.arcs_disjoint",
+   "slug": "ThreePrimes_arcs_disjoint",
+   "module": "ThreePrimes.Arcs",
+   "source_lines": [
+    134,
+    155
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The major arcs are disjoint when `2 L P² < N`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_Arcs"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.distInt_frac_sub_ge"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.distInt_le_abs_sub_intCast",
+    "ThreePrimes.distInt_sub_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_range_eq_minor_add_arcs",
+   "slug": "ThreePrimes_sum_range_eq_minor_add_arcs",
+   "module": "ThreePrimes.Arcs",
+   "source_lines": [
+    157,
+    172
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Decomposition** of a sum over `j < M` into minor and major arcs. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_Arcs"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.arcs_disjoint"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.minor_approx",
+   "slug": "ThreePrimes_minor_approx",
+   "module": "ThreePrimes.Arcs",
+   "source_lines": [
+    174,
+    239
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Minor arcs**: a point off the major arcs has a rational approximation `a/q` with\n`P < q`, `qL ≤ N` and `|j/M − a/q| ≤ 1/q²`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_Arcs"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.distInt_le_abs_sub_intCast",
+    "ThreePrimes.mem_arcIdx"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.gDiv_mul_moebius_eq_ram",
+   "slug": "ThreePrimes_gDiv_mul_moebius_eq_ram",
+   "module": "ThreePrimes.SingularSeries",
+   "source_lines": [
+    78,
+    89
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `(g * μ)(q) = c_q(−N)`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_Ramanujan",
+    "TP_ThreePrimes_SingularSeries"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.ram_eq_sum_divisors"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.gDiv_apply"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.abs_sF_le",
+   "slug": "ThreePrimes_abs_sF_le",
+   "module": "ThreePrimes.SingularSeries",
+   "source_lines": [
+    114,
+    124
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `|f(q)| ≤ 1/φ(q)²`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_SingularSeries"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.gDiv_mul_moebius_eq_ram"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.abs_gDiv_mul_moebius_le",
+    "ThreePrimes.invTot3_apply",
+    "ThreePrimes.norm_e",
+    "ThreePrimes.norm_ram_le",
+    "ThreePrimes.sF_apply"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sF_prime",
+   "slug": "ThreePrimes_sF_prime",
+   "module": "ThreePrimes.SingularSeries",
+   "source_lines": [
+    126,
+    143
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The value at a prime: `f(p) = (1 − p [p ∣ N]) / (p − 1)³`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_SingularSeries"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ThreePrimes.gDiv_apply",
+    "ThreePrimes.invTot3_apply",
+    "ThreePrimes.sF_apply"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.prod_one_sub_inv_sq",
+   "slug": "ThreePrimes_prod_one_sub_inv_sq",
+   "module": "ThreePrimes.SingularSeries",
+   "source_lines": [
+    145,
+    158
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∏_{2 ≤ m ≤ K} (1 − 1/m²) = (K+1)/(2K)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sq_sF_prod_mul_le",
+   "slug": "ThreePrimes_sq_sF_prod_mul_le",
+   "module": "ThreePrimes.SingularSeries",
+   "source_lines": [
+    192,
+    210
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `f(∏ t)² (∏ t)³ ≤ 16` for a set of primes `t`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_SingularSeries"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.abs_sF_le"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.cube_le_bnd",
+    "ThreePrimes.gDiv_apply",
+    "ThreePrimes.invTot3_apply",
+    "ThreePrimes.isMultiplicative_gDiv",
+    "ThreePrimes.isMultiplicative_invTot3",
+    "ThreePrimes.isMultiplicative_sF",
+    "ThreePrimes.prod_bnd_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_inv_mul_sqrt_le",
+   "slug": "ThreePrimes_sum_inv_mul_sqrt_le",
+   "module": "ThreePrimes.SingularSeries",
+   "source_lines": [
+    212,
+    243
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `1/(K √K) ≤ 2/√(K−1) − 2/√K`, summed: `∑_{P < q ≤ K} q^{-3/2} ≤ 2/√P`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_Icc_sF_eq",
+   "slug": "ThreePrimes_sum_Icc_sF_eq",
+   "module": "ThreePrimes.SingularSeries",
+   "source_lines": [
+    248,
+    279
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{q ≤ P} f(q)` is the part of `∏_{p ≤ P} (1 + f(p))` with `∏ t ≤ P`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_SingularSeries"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ThreePrimes.invTot3_apply",
+    "ThreePrimes.sF_apply"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.abs_tail_le",
+   "slug": "ThreePrimes_abs_tail_le",
+   "module": "ThreePrimes.SingularSeries",
+   "source_lines": [
+    289,
+    340
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The tail: `|∑_{t, ∏ t > P} f(∏ t)| ≤ 8/√P`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_SingularSeries"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.sq_sF_prod_mul_le",
+    "ThreePrimes.sum_inv_mul_sqrt_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.one_le_prod_one_add_sF",
+   "slug": "ThreePrimes_one_le_prod_one_add_sF",
+   "module": "ThreePrimes.SingularSeries",
+   "source_lines": [
+    342,
+    406
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For odd `N`: `∏_{p ≤ P} (1 + f(p)) ≥ 1`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_SingularSeries"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.prod_one_sub_inv_sq",
+    "ThreePrimes.sF_prime"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.half_le_sum_sF",
+   "slug": "ThreePrimes_half_le_sum_sF",
+   "module": "ThreePrimes.SingularSeries",
+   "source_lines": [
+    408,
+    422
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The singular series is bounded below**: `∑_{q ≤ P} f(q) ≥ 1/2` for odd `N`, `P ≥ 256`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_SingularSeries"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.sum_Icc_sF_eq",
+    "ThreePrimes.abs_tail_le",
+    "ThreePrimes.one_le_prod_one_add_sF"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.gDiv_apply",
+    "ThreePrimes.invTot3_apply",
+    "ThreePrimes.isMultiplicative_gDiv",
+    "ThreePrimes.isMultiplicative_invTot3",
+    "ThreePrimes.isMultiplicative_sF",
+    "ThreePrimes.prod_one_add_sF_eq"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_arcIdx_main",
+   "slug": "ThreePrimes_sum_arcIdx_main",
+   "module": "ThreePrimes.Assembly",
+   "source_lines": [
+    52,
+    62
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The main term: `∑_{(q, a)} c(q)³ e(−Na/q) = ∑_{q ≤ P} c(q)³ c_q(−N)`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_Arcs",
+    "TP_ThreePrimes_Assembly",
+    "TP_ThreePrimes_CircleMethod",
+    "TP_ThreePrimes_Ramanujan"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.M_R_ge",
+   "slug": "ThreePrimes_M_R_ge",
+   "module": "ThreePrimes.Assembly",
+   "source_lines": [
+    64,
+    211
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The circle method**, with the arc estimates as hypotheses. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_Arcs",
+    "TP_ThreePrimes_Assembly",
+    "TP_ThreePrimes_CircleMethod",
+    "TP_ThreePrimes_CircleShift",
+    "TP_ThreePrimes_MajorArcs",
+    "TP_ThreePrimes_Ramanujan"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.sum_Ioc_e_eq",
+    "ThreePrimes.sum_range_eq_minor_add_arcs",
+    "ThreePrimes.circle_identity",
+    "ThreePrimes.sum_arcIdx_main",
+    "ElliottHalberstam.norm_dirichlet_mul_le",
+    "ThreePrimes.T_parseval",
+    "ThreePrimes.parseval",
+    "ThreePrimes.T_cube_identity"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.card_arcIdx_le",
+    "ThreePrimes.e_add",
+    "ThreePrimes.norm_T_le",
+    "ThreePrimes.norm_cq_le",
+    "ThreePrimes.norm_cube_sub_le",
+    "ThreePrimes.norm_e",
+    "ThreePrimes.norm_sum_Ioc_e_mul_distInt_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.abs_psiMod_sub_le",
+   "slug": "ThreePrimes_abs_psiMod_sub_le",
+   "module": "ThreePrimes.PsiBounds",
+   "source_lines": [
+    42,
+    66
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `|ψ(x; q, b) − x/φ(q)| ≤ C x/(log x)^A` for `(b, q) = 1`, assuming the prime number theorem\nwith an error term. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "TP_ThreePrimes_PsiBounds"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.siegelWalfisz"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_psiMod_uniform",
+   "slug": "ThreePrimes_exists_psiMod_uniform",
+   "module": "ThreePrimes.PsiBounds",
+   "source_lines": [
+    68,
+    137
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The bound of `abs_psiMod_sub_le`, uniformly for `m ≤ N`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "TP_ThreePrimes_PsiBounds"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.abs_psiMod_sub_le"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.psiMod_le_psi",
+    "ThreePrimes.psiMod_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_S_sub_major_le",
+   "slug": "ThreePrimes_exists_norm_S_sub_major_le",
+   "module": "ThreePrimes.PsiBounds",
+   "source_lines": [
+    139,
+    149
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Major arcs**, assuming the prime number theorem with an error term: for every `A > 0`,\n`|S(N, a/q + β) − (μ(q)/φ(q)) T(N, β)| ≤ φ(q) (C N/(log N)^A)(1 + 2π|β|N) + q log N`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_CircleMethod",
+    "TP_ThreePrimes_MajorArcs",
+    "TP_ThreePrimes_PsiBounds"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.norm_S_sub_major_le",
+    "ThreePrimes.exists_psiMod_uniform"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.card_properPrimePow_le",
+   "slug": "ThreePrimes_card_properPrimePow_le",
+   "module": "ThreePrimes.Reduction",
+   "source_lines": [
+    30,
+    61
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " At most `√N · log₂ N` prime powers `p^k ≤ N` with `k ≥ 2`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_Reduction"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_triple_first_le",
+   "slug": "ThreePrimes_sum_triple_first_le",
+   "module": "ThreePrimes.Reduction",
+   "source_lines": [
+    63,
+    85
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Triples `a + b + c = N` whose first entry satisfies `P`: at most `#P · N`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.R_le_of_no_prime_triple",
+   "slug": "ThreePrimes_R_le_of_no_prime_triple",
+   "module": "ThreePrimes.Reduction",
+   "source_lines": [
+    94,
+    193
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If `N` is not a sum of three primes, only proper prime powers contribute to `R(N)`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_CircleMethod"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.card_properPrimePow_le",
+    "ThreePrimes.sum_triple_first_le"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.vonMangoldt_le_log_of_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.natLog_two_le",
+   "slug": "ThreePrimes_natLog_two_le",
+   "module": "ThreePrimes.Reduction",
+   "source_lines": [
+    200,
+    212
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `log₂ N ≤ 2 log N`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.eventually_log_pow_le_sqrt",
+   "slug": "ThreePrimes_eventually_log_pow_le_sqrt",
+   "module": "ThreePrimes.Reduction",
+   "source_lines": [
+    214,
+    226
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `6 (log N)^4 ≤ ε √N` for all large `N`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.threePrimes_of_R_lower",
+   "slug": "ThreePrimes_threePrimes_of_R_lower",
+   "module": "ThreePrimes.Reduction",
+   "source_lines": [
+    228,
+    264
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Reduction**: a lower bound `R(N) ≥ c N²` for large odd `N` implies the three-primes\ntheorem. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_CircleMethod",
+    "TP_ThreePrimes_Reduction"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.natLog_two_le",
+    "ThreePrimes.R_le_of_no_prime_triple",
+    "ThreePrimes.eventually_log_pow_le_sqrt"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.natSqrt_le_sqrt"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.TI_le",
+   "slug": "ThreePrimes_TI_le",
+   "module": "ThreePrimes.Conditional",
+   "source_lines": [
+    29,
+    58
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Bound for the type I quantity of `norm_S_le`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_Vinogradov"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.WII_le",
+   "slug": "ThreePrimes_WII_le",
+   "module": "ThreePrimes.Conditional",
+   "source_lines": [
+    73,
+    100
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Bound for the type II quantity of `norm_S_le`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_Vinogradov"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_S_minor_le",
+   "slug": "ThreePrimes_norm_S_minor_le",
+   "module": "ThreePrimes.Conditional",
+   "source_lines": [
+    102,
+    232
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Minor arcs**: `|S(N, j/M)| ≤ 173 λ³ N / √P` with `λ = 1 + log 2N`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_Arcs",
+    "TP_ThreePrimes_CircleMethod"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.minor_approx",
+    "ThreePrimes.TI_le",
+    "ThreePrimes.natLog_two_le",
+    "ThreePrimes.norm_S_le",
+    "ThreePrimes.WII_le"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.TI_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_major_le",
+   "slug": "ThreePrimes_norm_major_le",
+   "module": "ThreePrimes.Conditional",
+   "source_lines": [
+    247,
+    288
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Major arcs**, in the form needed by `M_R_ge`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_Arcs",
+    "TP_ThreePrimes_Assembly",
+    "TP_ThreePrimes_CircleMethod",
+    "TP_ThreePrimes_MajorArcs"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.eC_intCast",
+    "ThreePrimes.S_add_int",
+    "ThreePrimes.T_add_int",
+    "ThreePrimes.e_add",
+    "ThreePrimes.e_eq_eC",
+    "ThreePrimes.e_intCast_mul",
+    "ThreePrimes.mem_arcIdx"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.K3_ge_sq",
+   "slug": "ThreePrimes_K3_ge_sq",
+   "module": "ThreePrimes.Conditional",
+   "source_lines": [
+    294,
+    304
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `⌊N/3⌋ ≥ N/4` for `N ≥ 8`, so `K₃(N) ≥ N²/16`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_CircleShift"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.K3_ge"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.err_minor_le",
+   "slug": "ThreePrimes_err_minor_le",
+   "module": "ThreePrimes.Conditional",
+   "source_lines": [
+    306,
+    338
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Error term 1 (minor arcs) is at most `M N²/192`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.err_major_le",
+   "slug": "ThreePrimes_err_major_le",
+   "module": "ThreePrimes.Conditional",
+   "source_lines": [
+    340,
+    400
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Error term 2 (major arcs) is at most `M N²/192`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.R_lower_of_PNT",
+   "slug": "ThreePrimes_R_lower_of_PNT",
+   "module": "ThreePrimes.Conditional",
+   "source_lines": [
+    412,
+    547
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The lower bound** `R(N) ≥ N²/64` for large odd `N`, assuming the prime number theorem\nwith error term. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_CircleMethod",
+    "TP_ThreePrimes_PsiBounds"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.K3_ge_sq",
+    "ThreePrimes.err_minor_le",
+    "ThreePrimes.M_R_ge",
+    "ThreePrimes.norm_S_minor_le",
+    "ThreePrimes.half_le_sum_sF",
+    "ThreePrimes.exists_norm_S_sub_major_le",
+    "ThreePrimes.norm_major_le",
+    "ThreePrimes.err_major_le",
+    "ThreePrimes.gDiv_mul_moebius_eq_ram"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.err_tail_le",
+    "ThreePrimes.invTot3_apply",
+    "ThreePrimes.moebius_cube",
+    "ThreePrimes.re_singular_ge",
+    "ThreePrimes.sF_apply",
+    "ThreePrimes.term_eq_sF",
+    "ThreePrimes.vonMangoldt_le_log_of_le",
+    "ThreePrimes.Λ2_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.poleB_eq_LSeries",
+   "slug": "ThreePrimes_poleB_eq_LSeries",
+   "module": "ThreePrimes.ZetaPole",
+   "source_lines": [
+    91,
+    117
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `B(s) = ∑ (Λ(n) − 1) n^{-s}` for `Re s > 1`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_ZetaPole"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ThreePrimes.zetaG_of_ne",
+    "ThreePrimes.zetaG_one"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_LSeries_vmSub_le_of_im_le",
+   "slug": "ThreePrimes_exists_norm_LSeries_vmSub_le_of_im_le",
+   "module": "ThreePrimes.ZetaPole",
+   "source_lines": [
+    132,
+    152
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Near the pole**: for every `k` and `T` there is `C` with\n`|∑ (Λ(n) − 1) (log n)^k n^{-s}| ≤ C` for `1 < Re s ≤ 2`, `|Im s| ≤ T`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ThreePrimes.poleB_eq_LSeries"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.EHLevel.mono",
+    "ElliottHalberstam.EHLevelPsi.mono",
+    "ElliottHalberstam.EHLevelTheta.mono",
+    "ElliottHalberstam.EPsi_nonneg",
+    "ElliottHalberstam.ETheta_nonneg",
+    "ElliottHalberstam.E_nonneg",
+    "ElliottHalberstam.logMul_iterate_apply",
+    "ElliottHalberstam.sum_EPsi_mono",
+    "ElliottHalberstam.sum_E_mono",
+    "ThreePrimes.LSeriesSummable_vmSub",
+    "ThreePrimes.abscissaOfAbsConv_vmSub_le",
+    "ThreePrimes.differentiableOn_poleB",
+    "ThreePrimes.differentiable_zetaG",
+    "ThreePrimes.isOpen_zetaGU",
+    "ThreePrimes.iteratedDeriv_poleB",
+    "ThreePrimes.logMul_iterate_vmSub",
+    "ThreePrimes.zetaG_ne_zero",
+    "ThreePrimes.zetaG_of_ne",
+    "ThreePrimes.zetaG_one"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_logPrim_le",
+   "slug": "ThreePrimes_norm_logPrim_le",
+   "module": "ThreePrimes.ZetaLogSeries",
+   "source_lines": [
+    80,
+    126
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `|logPrim_j(u)| ≤ (j+1)! (1 + log u)^j u^{1-σ}` when `|s − 1| ≥ 1`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_ZetaLogSeries"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ThreePrimes.norm_cpow_one_sub_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_logPrim_succ_sub_le",
+   "slug": "ThreePrimes_norm_logPrim_succ_sub_le",
+   "module": "ThreePrimes.ZetaLogSeries",
+   "source_lines": [
+    128,
+    155
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " One step of the comparison with the integral. "
+   ],
+   "statement_definitions": [
+    "EH_DirichletSeriesBounds",
+    "TP_ThreePrimes_ZetaLogSeries"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_logPowCpow_sub_le"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.cpow_one_sub_eq",
+    "ThreePrimes.hasDerivAt_cpow_one_sub",
+    "ThreePrimes.hasDerivAt_logPrim"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_LSeries_logPow_le",
+   "slug": "ThreePrimes_exists_norm_LSeries_logPow_le",
+   "module": "ThreePrimes.ZetaLogSeries",
+   "source_lines": [
+    172,
+    386
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The log-weighted zeta series off the real axis.**  For `Re s > 1`, `|Im s| ≥ 1`,\n`|∑ (log n)^j n^{-s}| ≤ C (1 + log |s|)^{j+1}`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ThreePrimes.norm_logPrim_le",
+    "ElliottHalberstam.exists_pow_log_le_sqrt",
+    "ThreePrimes.norm_logPrim_succ_sub_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.logMul_iterate_apply",
+    "ElliottHalberstam.norm_logPowCpow",
+    "ElliottHalberstam.sqrt_div_sq_le",
+    "ElliottHalberstam.sum_sqrt_div_sq_le",
+    "ThreePrimes.LSeriesSummable_logPow",
+    "ThreePrimes.term_logPow_eq"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_LSeries_vmLog_one_le",
+   "slug": "ThreePrimes_exists_norm_LSeries_vmLog_one_le",
+   "module": "ThreePrimes.ZetaDBound",
+   "source_lines": [
+    53,
+    117
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `|∑ Λ(n)(log n)^k n^{-s}| ≪ ((1 + log |s|)^3 (σ − 1)^{-3/4})^{k+1}` for `|Im s| ≥ 1`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_norm_LSeries_vonMangoldt_logPow_le",
+    "ThreePrimes.exists_norm_LSeries_logPow_le",
+    "ElliottHalberstam.exists_le_norm_LSeries_of_sq_eq_one"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.one_char_apply"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_LSeries_vmSubLog_le",
+   "slug": "ThreePrimes_exists_norm_LSeries_vmSubLog_le",
+   "module": "ThreePrimes.ZetaDBound",
+   "source_lines": [
+    119,
+    167
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The Dirichlet series of `(Λ − 1)(log)^k`.** "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_ZetaDBound"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.exists_norm_LSeries_vmSub_le_of_im_le",
+    "ElliottHalberstam.LSeriesSummable_vmLog",
+    "ThreePrimes.exists_norm_LSeries_vmLog_one_le",
+    "ThreePrimes.exists_norm_LSeries_logPow_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.logMul_iterate_apply",
+    "ThreePrimes.LSeriesSummable_logPow",
+    "ThreePrimes.LSeriesSummable_vmLog_one",
+    "ThreePrimes.LSeries_vmSubLog_eq",
+    "ThreePrimes.one_char_apply"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_sum_vmSubLog_smooth_le",
+   "slug": "ThreePrimes_exists_norm_sum_vmSubLog_smooth_le",
+   "module": "ThreePrimes.PNTSums",
+   "source_lines": [
+    31,
+    143
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Smoothed sums of `(Λ − 1)(log)^k`.** "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_ZetaDBound"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.LSeriesSummable_vmLog",
+    "ThreePrimes.exists_norm_LSeries_vmSubLog_le",
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ElliottHalberstam.norm_perronKernel_le",
+    "ElliottHalberstam.norm_sum_smooth_le_of_LSeries_bound"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.logMul_iterate_apply",
+    "ElliottHalberstam.norm_add_mul_I_le",
+    "ThreePrimes.LSeriesSummable_logPow",
+    "ThreePrimes.LSeriesSummable_vmLog_one",
+    "ThreePrimes.LSeriesSummable_vmSubLog",
+    "ThreePrimes.one_char_apply"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_vmSubLog_le",
+   "slug": "ThreePrimes_norm_vmSubLog_le",
+   "module": "ThreePrimes.PNTSums",
+   "source_lines": [
+    145,
+    157
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The trivial bound `|(Λ(n) − 1)(log n)^k| ≤ (1 + log n)^{k+1}`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_ZetaDBound"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_sum_vmSubLog_le",
+   "slug": "ThreePrimes_exists_norm_sum_vmSubLog_le",
+   "module": "ThreePrimes.PNTSums",
+   "source_lines": [
+    160,
+    268
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Sums of `(Λ − 1)(log)^k` with a sharp cutoff.** "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_ZetaDBound"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.exists_norm_sum_vmSubLog_smooth_le",
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ElliottHalberstam.norm_sum_le_of_smooth",
+    "ThreePrimes.norm_vmSubLog_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_sum_vmSubLog_le_of_le",
+   "slug": "ThreePrimes_exists_norm_sum_vmSubLog_le_of_le",
+   "module": "ThreePrimes.PNT",
+   "source_lines": [
+    26,
+    65
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The bound of `exists_norm_sum_vmSubLog_le` for every cutoff `m ≤ y`. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_ZetaDBound"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.exists_norm_sum_vmSubLog_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_sum_vmSub_le",
+   "slug": "ThreePrimes_exists_norm_sum_vmSub_le",
+   "module": "ThreePrimes.PNT",
+   "source_lines": [
+    82,
+    213
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `|∑_{n ≤ x} (Λ(n) − 1)| ≤ C x / (log x)^A` for `x ≥ e`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_sum_mul_le_abel_aux",
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ThreePrimes.exists_norm_sum_vmSubLog_le_of_le",
+    "ThreePrimes.norm_vmSubLog_le"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.logInvPow_antitone",
+    "ThreePrimes.logInvPow_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.pnt",
+   "slug": "ThreePrimes_pnt",
+   "module": "ThreePrimes.PNT",
+   "source_lines": [
+    215,
+    267
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **The prime number theorem with error term `x / (log x)^A`.** "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_PsiBounds"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ThreePrimes.exists_norm_sum_vmSub_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ThreePrimes.threePrimes",
+   "slug": "ThreePrimes_threePrimes",
+   "module": "ThreePrimes.Main",
+   "source_lines": [
+    19,
+    22
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Vinogradov's three-primes theorem**: every sufficiently large odd number is a sum of\nthree primes. "
+   ],
+   "statement_definitions": [
+    "TP_ThreePrimes_Reduction"
+   ],
+   "proof_imports_theorems": [
+    "ThreePrimes.pnt",
+    "ThreePrimes.R_lower_of_PNT",
+    "ThreePrimes.threePrimes_of_R_lower"
+   ],
+   "inlined_helpers": [
+    "ThreePrimes.threePrimes_of_PNT"
+   ]
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [
+  "EH_Basic",
+  "EH_DirichletSeriesBounds",
+  "EH_LargeSieve",
+  "EH_PerronKernel",
+  "EH_SiegelWalfisz",
+  "EH_SmoothedSums",
+  "EH_ThetaForm",
+  "EH_UnsmoothedSums",
+  "EH_Vaughan"
+ ],
+ "published_theorems_used": [
+  "ElliottHalberstam.exists_le_norm_LSeries_of_sq_eq_one",
+  "ElliottHalberstam.exists_norm_LSeries_vonMangoldt_logPow_le",
+  "ElliottHalberstam.exists_polylog_le_rpow",
+  "ElliottHalberstam.norm_dirichlet_mul_le",
+  "ElliottHalberstam.norm_logPowCpow_sub_le",
+  "ElliottHalberstam.norm_perronKernel_le",
+  "ElliottHalberstam.norm_sum_le_of_smooth",
+  "ElliottHalberstam.norm_sum_mul_le_abel_aux",
+  "ElliottHalberstam.norm_sum_smooth_le_of_LSeries_bound",
+  "ElliottHalberstam.siegelWalfisz",
+  "ElliottHalberstam.sum_inv_le_one_add_log",
+  "ElliottHalberstam.sum_vonMangoldt_dvd_le",
+  "ElliottHalberstam.sum_vonMangoldt_not_coprime_le",
+  "ElliottHalberstam.vaughan_identity"
+ ],
+ "published_decls_used": [
+  "ElliottHalberstam.BombieriVinogradovStatement",
+  "ElliottHalberstam.E",
+  "ElliottHalberstam.EHLevel",
+  "ElliottHalberstam.EHLevelPsi",
+  "ElliottHalberstam.EHLevelTheta",
+  "ElliottHalberstam.EPsi",
+  "ElliottHalberstam.ETheta",
+  "ElliottHalberstam.SiegelWalfiszStatement",
+  "ElliottHalberstam.distInt",
+  "ElliottHalberstam.eC",
+  "ElliottHalberstam.high",
+  "ElliottHalberstam.high_apply",
+  "ElliottHalberstam.logPowCpow",
+  "ElliottHalberstam.low",
+  "ElliottHalberstam.low_apply",
+  "ElliottHalberstam.perronKernel",
+  "ElliottHalberstam.primeCountingMod",
+  "ElliottHalberstam.psiMod",
+  "ElliottHalberstam.smoothSum",
+  "ElliottHalberstam.thetaMod",
+  "ElliottHalberstam.vmLog"
+ ]
+}

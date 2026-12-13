@@ -1,0 +1,35 @@
+{
+ "project_dir": "../../HollandLeinhardt",
+ "prefix": "HollandLeinhardt",
+ "roots": [
+  "HollandLeinhardt.integral_H_eq",
+  "HollandLeinhardt.variance_H",
+  "HollandLeinhardt.covariance_H",
+  "HollandLeinhardt.dyad_mean",
+  "HollandLeinhardt.dyad_variance",
+  "HollandLeinhardt.dyad_covariance",
+  "HollandLeinhardt.triad_mean",
+  "HollandLeinhardt.triad_variance",
+  "HollandLeinhardt.triad_covariance",
+  "HollandLeinhardt.card_isoClass_two",
+  "HollandLeinhardt.card_isoClass_three"
+ ],
+ "def_prefix": "HL",
+ "source_rel": "HollandLeinhardt",
+ "tag": "holland-leinhardt-subgraph-counts",
+ "auto_ascii": true,
+ "project_title": "Holland and Leinhardt's theorem on subgraph counts in random digraphs",
+ "graph": "graph.jsonl",
+ "out_dir": "staged",
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "source_sha": "a48c8f23aeab9596649b05fdbb6f8873ef018bde",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "extra_nodes": [
+  "HollandLeinhardt.card_pairsWith",
+  "HollandLeinhardt.card_filter_inter_eq"
+ ]
+}
