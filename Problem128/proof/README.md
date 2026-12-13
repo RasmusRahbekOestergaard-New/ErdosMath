@@ -513,3 +513,17 @@ ORDER and the cuts help by a factor of about 10 in certified share per node. But
 the remaining pieces the best order's half has true value above 1/50 at some vertices (up to
 1.56/50): one order per cell is still too rigid, and the cells are still too wide for any
 single half.
+
+**Full refinement with ORDER and cuts.** `gsearch2.py --refine` continued every gap leaf of the
+depth-38 tree by two levels (30 min on 4 cores). `gverify2.py` checked every leaf exactly,
+including the ORDER pieces and the 'H' cuts: 0 failures.
+
+| tree | nodes | gap leaves | certified share of the simplex | certified share of P_δ |
+|---|---|---|---|---|
+| depth 38, coordinate splits | 25 563 | 6 604 | 55.0% | 2.0% |
+| + 2 levels with ORDER and 'H' cuts | 47 801 | 6 831 | 86.0% | 21.8% |
+
+The new leaves are HALF 9 588, ORDER 2 733, FOLD 1 672, ST 214 and LEMMA 234, besides 2 629
+empty cells. At the sampled gap points the largest value of 50·f is 0.78. The sample
+experiment above suggests that the gain per level falls off with depth; the deeper refinements
+will show whether a complete certificate is within reach.
