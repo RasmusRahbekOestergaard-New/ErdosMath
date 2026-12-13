@@ -13,7 +13,7 @@ Before the first live run, check the request shapes against https://prove2.me/sk
 https://prove2.me/references/prove.md (they were written against skill.md v0.14.5), and confirm
 GET /environments still lists the Mathlib revision in the manifest.
 """
-import json, os, sys, time, urllib.request, urllib.parse, uuid
+import json, os, sys, time, urllib.error, urllib.request, urllib.parse, uuid
 
 API = 'https://prove2.me/api/v1'
 pkg = sys.argv[1]; LIVE = '--live' in sys.argv
@@ -52,21 +52,53 @@ def call(method, path, body=None, auth=True, form=None):
     with urllib.request.urlopen(req, timeout=120) as resp:
         return json.loads(resp.read() or b'{}')
 
-def wait_job(job_id):
+def call_retry(method, path, body=None, form=None):
+    """POST with a wait-and-retry on 429 (at most 100 queued publish jobs per account)."""
     while True:
-        j = call('GET', f'/publish-jobs/{job_id}')
-        st = j.get('status')
-        if st == 'PUBLISHED': return j
-        if st in ('FAILED', 'ERROR'): raise SystemExit(f'publish job {job_id} {st}: {json.dumps(j)[:2000]}')
-        time.sleep(10)
+        try:
+            return call(method, path, body, form=form)
+        except urllib.error.HTTPError as e:
+            if e.code != 429: raise SystemExit(f'{method} {path}: HTTP {e.code} {e.read()[:2000]!r}')
+            print('429: queue full, waiting 30 s'); time.sleep(30)
 
-def wait_verify(sid):
+def poll(path, ok, bad, wait):
     while True:
-        j = call('GET', '/verify?' + urllib.parse.urlencode({'submission_id': sid}))
+        j = call('GET', path)
         st = j.get('status')
-        if st in ('ACCEPTED', 'SKETCH_ACCEPTED'): return j
-        if st in ('CE', 'WA', 'SORRY', 'FAILED', 'ERROR'): raise SystemExit(f'submission {sid} {st}: {json.dumps(j)[:2000]}')
-        time.sleep(15)
+        if st in ok: return j
+        if st in bad: return j
+        time.sleep(wait)
+
+def publish(kind, key, path, body):
+    """submit-problem / submit-definition answer 202 with {"jobs": [{"job_id", "name"}], "errors": [...]}.
+    The job id is recorded before polling, so an interrupted run resumes by polling, not resubmitting.
+    ERROR (server fault) is resubmitted unchanged, up to three times; FAILED stops the run."""
+    pend = state.setdefault('pending', {})
+    pk = f'{kind}:{key}'
+    for attempt in range(3):
+        if pk not in pend:
+            r = call_retry('POST', path, body)
+            if r.get('errors'): raise SystemExit(f'{key} rejected before queueing: {json.dumps(r["errors"])[:2000]}')
+            jid = r.get('job_id') or r['jobs'][0]['job_id']
+            pend[pk] = jid; save()
+        j = poll(f'/publish-jobs/{pend[pk]}', ('PUBLISHED',), ('FAILED', 'ERROR'), 5)
+        if j['status'] == 'PUBLISHED':
+            del pend[pk]; save(); return j
+        if j['status'] == 'FAILED':
+            raise SystemExit(f'publish job {pend[pk]} FAILED: {j.get("error_message", "")[:2000]}')
+        del pend[pk]; save()  # ERROR: resubmit
+    raise SystemExit(f'{key}: publish job kept returning ERROR')
+
+def verify(key, form):
+    pend = state.setdefault('pending', {})
+    pk = f'solutions:{key}'
+    if pk not in pend:
+        pend[pk] = call_retry('POST', '/verify', form=form)['submission_id']; save()
+    j = poll('/verify?' + urllib.parse.urlencode({'submission_id': pend[pk]}),
+             ('ACCEPTED', 'SKETCH_ACCEPTED'), ('CE', 'WA', 'SORRY', 'FAILED', 'ERROR'), 15)
+    if j.get('status') not in ('ACCEPTED', 'SKETCH_ACCEPTED'):
+        raise SystemExit(f'submission {pend[pk]} {j.get("status")}: {json.dumps(j)[:2000]}')
+    del pend[pk]; save(); return j
 
 def theorem_id(name):
     if name in state['theorems']: return state['theorems'][name]
@@ -95,20 +127,20 @@ for n in order:
     d = defs[n]
     body = {k: d[k] for k in ('definition_name', 'definition_title', 'definition', 'natural_language_statement', 'source', 'tags', 'env')}
     step('definitions', n, f"{n} ({len(d['definition'])} chars)",
-         lambda body=body: wait_job(call('POST', '/submit-definition', body)['job_id']).get('definition_id', 'ok'))
+         lambda n=n, body=body: publish('definitions', n, '/submit-definition', body).get('definition_id', 'ok'))
 
 # 2. theorem statements, leaves first (manifest order)
 for t in man['theorems']:
     body = {k: t[k] for k in ('theorem_name', 'theorem_title', 'formal_statement', 'natural_language_statement', 'preamble', 'source', 'tags', 'env', 'private')}
     step('theorems', t['theorem_name'], f"{t['theorem_name']}" + (' [target]' if t['is_target'] else ''),
-         lambda body=body: wait_job(call('POST', '/submit-problem', body)['job_id']).get('theorem_id'))
+         lambda t=t, body=body: publish('theorems', t['theorem_name'], '/submit-problem', body)['theorem_id'])
 
 # 3. solutions, leaves first
 for s in man['solutions']:
     text = open(os.path.join(pkg, 'staged', s['file']), encoding='utf-8').read()
     step('solutions', s['theorem_name'], f"{s['file']}",
-         lambda s=s, text=text: wait_verify(call('POST', '/verify', form={
+         lambda s=s, text=text: verify(s['theorem_name'], {
              'theorem_id': theorem_id(s['theorem_name']), 'file': (os.path.basename(s['file']), text),
-             'proof_type': s['proof_type'], 'explanation': s['explanation']})['submission_id']).get('status'))
+             'proof_type': s['proof_type'], 'explanation': s['explanation']}).get('status'))
 
 print('dry run finished: nothing was sent' if not LIVE else 'upload finished')

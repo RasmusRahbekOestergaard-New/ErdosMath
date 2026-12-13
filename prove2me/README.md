@@ -77,12 +77,16 @@ and has not been run.
 
 ## Before uploading
 
-* Most theorem descriptions (152 of 160 for `siegel-walfisz`, 127 of 128 for `rudin`) are drafts
-  converted from the Lean docstrings. The headline theorems have hand-written statements in
-  `overrides.json`. Read and improve the drafts before
-  publishing: uploaded items cannot be edited.
-* Check `upload.py` against the current `skill.md`. The request shapes come from skill.md
-  v0.14.5, and the field names of the auth and job responses were not documented there.
+* Every theorem and definition has a hand-written title and statement in `overrides.json`
+  (KaTeX, variables explained, the main formula in display math, and a one-line _Role_). All
+  3412 formulas render without errors in KaTeX. Uploaded items cannot be edited, so read
+  them once more before publishing.
+* `upload.py` follows the upload playbook in
+  [prove2me/prove2me_workspace](https://github.com/prove2me/prove2me_workspace)
+  (`references/upload_full_project.md`): `submit-problem` and `submit-definition` answer with
+  `jobs[].job_id`, which is polled at `/publish-jobs/:id`; job and submission ids are saved in
+  `upload_state.json` before polling, so an interrupted run resumes without resubmitting;
+  `ERROR` jobs are resubmitted, `FAILED` stops the run, and a `429` waits and retries.
 * Names with primes, subscripts or Greek letters were renamed, because Prove2Me only accepts
   plain ASCII names. In `siegel-walfisz` there are three, set in `config.json`
   (`norm_sum_typeI'_le` → `norm_sum_typeI_le_aux`, `norm_sum_mul_le_abel'` →
