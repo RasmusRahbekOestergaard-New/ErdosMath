@@ -170,20 +170,42 @@ def refine(old_tree, outdir, workers):
     nfail = 0
     t0 = time.time()
     os.makedirs(outdir, exist_ok=True)
-    with Pool(workers) as pool:
-        for i, (k, out, stats, fails, dt) in enumerate(pool.imap_unordered(
-                run_job, [(p, lo.tolist(), hi.tolist(), d, cuts) for p, lo, hi, cuts, d in gaps], chunksize=4)):
-            results[k] = out
+    # checkpoint: every finished gap leaf is appended to parts.jsonl as [index, encoded subtree,
+    # stats, number of new gaps]; a restarted run skips the leaves already there
+    ckpt = os.path.join(outdir, 'parts.jsonl')
+    if os.path.exists(ckpt):
+        good = []
+        with open(ckpt) as fh:
+            for line in fh:
+                try:
+                    good.append(json.loads(line))
+                except json.JSONDecodeError:
+                    break                   # torn last line from an interrupted write
+        for k, enc, stats, nf in good:
+            results[k] = enc
+            for a, b in stats.items():
+                tot[a] = tot.get(a, 0) + b
+            nfail += nf
+        with open(ckpt, 'w') as fh:
+            for row in good:
+                fh.write(json.dumps(row) + '\n')
+        print(f'resuming: {len(results)} gap leaves already done', flush=True)
+    todo = [(p, lo.tolist(), hi.tolist(), d, cuts) for p, lo, hi, cuts, d in gaps if p not in results]
+    with Pool(workers) as pool, open(ckpt, 'a') as ck:
+        for i, (k, out, stats, fails, dt) in enumerate(pool.imap_unordered(run_job, todo, chunksize=1)):
+            enc = [encode(kk) for kk in out]
+            results[k] = enc
+            ck.write(json.dumps([k, enc, stats, len(fails)]) + '\n'); ck.flush()
             for a, b in stats.items():
                 tot[a] = tot.get(a, 0) + b
             nfail += len(fails)
-            if (i + 1) % 200 == 0 or i == len(gaps) - 1:
-                print(f'[{time.time() - t0:7.0f}s] {i + 1}/{len(gaps)}  new nodes {sum(tot.values())}  {tot}  fails {nfail}', flush=True)
+            if (i + 1) % 200 == 0 or i == len(todo) - 1:
+                print(f'[{time.time() - t0:7.0f}s] {len(results)}/{len(gaps)}  new nodes {sum(tot.values())}  {tot}  fails {nfail}', flush=True)
     with open(os.path.join(outdir, 'tree.jsonl'), 'w') as fh:
         for p, nd in enumerate(nodes):
             if p in results:
                 for kk in results[p]:
-                    fh.write(json.dumps(encode(kk)) + '\n')
+                    fh.write(json.dumps(kk) + '\n')
             else:
                 fh.write(json.dumps(nd) + '\n')
     print('done', tot, 'fails', nfail, f'{time.time() - t0:.0f}s', flush=True)
