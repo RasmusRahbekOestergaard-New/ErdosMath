@@ -439,3 +439,77 @@ Earlier attempts were worse:
   inside a cell.
 * Or find a structural reduction of the dimension before any cell computation, as §5 already
   suggested.
+
+## 9. Polytope cells: cutting along the Lemma E hyperplanes (option 1)
+
+`gpoly.py`, `gsearch2.py`, `gverify2.py`; coverage with `gcoverage.py --pdelta`.
+
+**Lemma E** (paper proof, not yet in Lean). Let δ = 427/10000. If some independent set I has
+x(I) ≥ 1/2 − δ, then f(x) ≤ 1/50.
+
+*Proof.*
+1. Put t = 1/2 − x(I) ∈ [0, δ] (if x(I) ≥ 1/2, take a half inside I: it spans no edge).
+2. Take the half y = x on I, plus the fraction μ = t / x(R) of every other class, where R is
+   the complement of I.
+3. Edges inside I are absent. So e(y) = μ·e(I, R) + μ²·e(R).
+4. Every vertex of R has its neighbours in I inside an independent set, so
+   μ·e(I, R) ≤ μ·x(R)·x(I) = t·x(I).
+5. By weighted Mantel (Motzkin–Straus), e(R) ≤ x(R)²/4, so μ²·e(R) ≤ t²/4.
+6. Hence e(y) ≤ t(1/2 − t) + t²/4 = t/2 − 3t²/4. This is ≤ 1/50 for t ≤ δ. ∎
+
+So only P_δ ∩ F needs a certificate, where P_δ = {x(I) ≤ 1/2 − δ for the 16 maximal
+independent sets I} (4.5% of the simplex) and F is the D₅ fundamental domain.
+
+**Cells.** A cell is K' = B ∩ {Σx = 1} ∩ {x(I) ≤ 1/2 − δ} ∩ F ∩ {cuts}, for a dyadic box B.
+* Linear bounds over K' are Lagrangian: min a·x ≥ greedy_min(a + Σλ_k g_k) − Σλ_k c_k for any
+  λ ≥ 0. The search finds λ by an LP; the verifier rounds λ to rationals (dyadic 2⁻⁴⁰, and
+  also the nearest fraction with denominator ≤ 2¹⁶, because some optima lie exactly on a cut)
+  and evaluates the bound in exact arithmetic.
+* Empty cells are proved empty by Farkas multipliers.
+* The certificates are LEMMA, FOLD, HALF and ST from §8, with every linear bound taken over K'.
+* New: **ORDER(π)**, the half filled greedily along a vertex order π. On the piece
+  x(v₁..v_{k−1}) ≤ 1/2 ≤ x(v₁..v_k) it is the half ({v₁..v_{k−1}}, v_k), which is feasible on
+  the whole piece. The pieces cover the cell, and each piece gets its own HALF bound.
+* New: **'H' nodes** cut a cell along x(S) = 1/2, at the middle breakpoint of the best order.
+  They are used only in cells of width ≤ 1/8.
+
+**Results.** Coordinate splits only (no ORDER, no cuts); every leaf checked exactly with
+0 failures, after the rounding fix above.
+
+| depth | nodes | gap leaves | certified share of the simplex | certified share of P_δ |
+|---|---|---|---|---|
+| 30 | 1 919 | 367 | 17.1% | 0.26% |
+| 34 | 6 545 | 1 122 | 38.6% | 1.26% |
+| 38 | 25 563 | 6 604 | 55.0% | 2.03% |
+
+(The box tree of §8 needed 465 069 nodes for 51.9% of the simplex.) Outside P_δ the
+polytope cells are cheap, but inside P_δ they barely make progress.
+
+**Pointwise everything works.** At 1 826 sampled points of P_δ ∩ F, each point is certified
+by a single certificate:
+* LEMMA at 61% of the points, FOLD at 34%, a HALF (S, p) at the rest;
+* the best HALF or ST alone has value ≤ 0.772/50 at every point.
+
+So the gap is only the loss from bounding a certificate over a whole cell.
+
+**Where the loss is.** At depth 44 a cell in P_δ has coordinate widths about 1/16 but ℓ1
+diameter about 0.5. Then x(S) varies by about 0.3 inside the cell, and no fixed half (S, p) or
+(S, T) is feasible on all of it. When a candidate is feasible, its McCormick bound is often
+fine (50·bound 0.39 or 0.78 in the cells inspected).
+
+Refining a volume-weighted sample of 60 depth-38 gap leaves (1 905 sample points of P_δ):
+
+| rule | extra levels | nodes | gap leaves left | share of the sampled volume certified |
+|---|---|---|---|---|
+| halve widest side | +6 | 5 540 | 2 176 | 2.5% |
+| halve widest tightened side | +6 | 5 532 | 2 172 | 2.6% |
+| widest Lagrangian range | +6 | 6 290 | 2 444 | 2.7% |
+| + ORDER | +6 | 4 568 | 1 348 | 14.2% |
+| + ORDER + 'H' cuts | +6 | 1 982 | 487 | 29.1% |
+| + ORDER + 'H' cuts | +10 | 13 366 | 4 335 | 34.4% |
+
+ORDER and the cuts help by a factor of about 10 in certified share per node. But from +6 to
++10 the gap leaves still grow by ×9 while the certified share grows only from 29% to 34%. In
+the remaining pieces the best order's half has true value above 1/50 at some vertices (up to
+1.56/50): one order per cell is still too rigid, and the cells are still too wide for any
+single half.
