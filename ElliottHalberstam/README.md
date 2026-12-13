@@ -356,6 +356,38 @@ The constants are not effective, as always with Siegel's theorem.
      product ζ(s)L(s, χ) is used instead). The same file states the unconditional theorems
      `siegelWalfisz`, `bombieriVinogradovPsi` and `bombieriVinogradov`.
 
+## The Barban–Davenport–Halberstam theorem
+
+[`ElliottHalberstam/BarbanDavenportHalberstam.lean`](ElliottHalberstam/BarbanDavenportHalberstam.lean)
+proves the mean-square companion of Bombieri–Vinogradov, with no `sorry`. Write
+
+V(x, Q) = ∑_{q ≤ Q} ∑_{(a, q) = 1} (ψ(x; q, a) − ψ(x)/φ(q))² (`varianceBDH`).
+
+> `barbanDavenportHalberstam : BarbanDavenportHalberstamStatement`: for every A > 0 there is C
+> with V(x, Q) ≤ C (x Q log x + x²/(log x)^A) for all real x > 2 and natural Q ≤ x.
+>
+> `barbanDavenportHalberstam_range`: V(x, Q) ≤ C x Q log x for x/(log x)^A ≤ Q ≤ x.
+
+```
+'ElliottHalberstam.barbanDavenportHalberstam' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The main term is ψ(x)/φ(q), as in the rest of this folder. The textbook form with x/φ(q) also
+needs the prime number theorem with error x/(log x)^A, which is not in Mathlib.
+
+| Step | Lemma |
+|---|---|
+| Parseval: φ(q) ∑_a (ψ(x; q, a) − ψ(x)/φ(q))² = ∑_χ \|ψ(x, χ) − [χ = χ₀] ψ(x)\|² | `sum_units_sq_eq` |
+| Pass to primitive characters, losing 2 (∑_{n ≤ x, (n,q) > 1} Λ(n))² ≤ 18 (log x)⁴ per modulus | `sum_units_sq_le`, `sum_vonMangoldt_not_coprime_le_sq` |
+| Group by conductor d with q = d k: ∑_{q ≤ Q} (1/φ(q)) ∑_{d ∣ q} P(d) ≤ ∑_{k ≤ Q} (1/φ(k)) ∑_{d ≤ Q/k} P(d)/φ(d) | `sum_divisors_weight_le'` |
+| Conductors d ≤ (log x)^{A+3}: Siegel–Walfisz | `inv_totient_mul_primSq_le` |
+| Large sieve applied to Λ: ∑_{d ≤ r} (d/φ(d)) ∑*_χ \|ψ(x, χ)\|² ≤ (4N + 5r² + 4) ∑ Λ(n)² | `sum_primSq_le` |
+| Partial summation: if ∑_{d ≤ r} a_d ≤ α + βr² then ∑_{Q₁ < d ≤ R} a_d/d ≤ 2α/Q₁ + 2βR | `sum_Ioc_div_le` |
+| ∑ Λ(n)² ≤ 7 x log x (Chebyshev's bound from Mathlib), and ∑_k 1/(k φ(k)) < ∞ | `sum_vonMangoldt_sq_le`, `exists_sum_inv_totient_div_le` |
+
+Keeping the cofactor k (rather than bounding ∑_{k ≤ Q} 1/φ(k) by (log Q)² up front, as the
+Bombieri–Vinogradov reduction does) and Chebyshev's bound are what give the sharp factor log x.
+
 ## The endpoint is elementary in the form usually written down
 
 `ElliottHalberstam/Endpoint.lean` proves `FriedlanderGranvilleStatement`, which formal-conjectures
@@ -516,6 +548,10 @@ lake build
 
 * P. D. T. A. Elliott and H. Halberstam, *A conjecture in prime number theory*, Symposia
   Mathematica IV (1968/69), 59–72.
+* M. B. Barban, *The "large sieve" method and its applications in the theory of numbers*, Russian
+  Math. Surveys 21 (1966), 49–103; H. Davenport and H. Halberstam, *Primes in arithmetic
+  progressions*, Michigan Math. J. 13 (1966), 485–489; H. Davenport, *Multiplicative Number
+  Theory*, ch. 29.
 * J. Friedlander and A. Granville, *Limitations to the equi-distribution of primes I*, Ann. of
   Math. 129 (1989), 363–382.
 * D. H. J. Polymath, *Variants of the Selberg sieve, and bounded intervals containing many primes*,

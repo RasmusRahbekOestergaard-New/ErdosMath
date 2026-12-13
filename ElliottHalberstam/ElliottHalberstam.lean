@@ -44,3 +44,4 @@ import ElliottHalberstam.SiegelTheorem
 import ElliottHalberstam.PrimeGapsBridge
 import ElliottHalberstam.PrimitiveCancellation
 import ElliottHalberstam.LargeConductor
+import ElliottHalberstam.BarbanDavenportHalberstam
