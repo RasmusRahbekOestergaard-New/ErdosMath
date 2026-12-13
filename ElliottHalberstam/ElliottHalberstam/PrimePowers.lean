@@ -40,9 +40,9 @@ theorem sum_vonMangoldt_dvd_le {p : ℕ} (hp : p.Prime) (N : ℕ) :
     _ ≤ Real.log N :=
         Real.log_le_log (by exact_mod_cast pow_pos hp.pos K) (by exact_mod_cast hpK)
 
-/-- `∑_{n ≤ N, (n, q) > 1} Λ(n) ≤ q log N`. -/
-theorem sum_vonMangoldt_not_coprime_le {q : ℕ} (hq : q ≠ 0) (N : ℕ) :
-    ∑ n ∈ Ioc 0 N with ¬ Nat.Coprime n q, Λ n ≤ q * Real.log N := by
+/-- `∑_{n ≤ N, (n, q) > 1} Λ(n) ≤ ω(q) log N`. -/
+theorem sum_vonMangoldt_not_coprime_le_card {q : ℕ} (hq : q ≠ 0) (N : ℕ) :
+    ∑ n ∈ Ioc 0 N with ¬ Nat.Coprime n q, Λ n ≤ q.primeFactors.card * Real.log N := by
   calc ∑ n ∈ Ioc 0 N with ¬ Nat.Coprime n q, Λ n
       ≤ ∑ n ∈ Ioc 0 N, ∑ p ∈ q.primeFactors, (if p ∣ n then Λ n else 0) := by
         rw [sum_filter]
@@ -60,13 +60,17 @@ theorem sum_vonMangoldt_not_coprime_le {q : ℕ} (hq : q ≠ 0) (N : ℕ) :
     _ ≤ ∑ _p ∈ q.primeFactors, Real.log N :=
         sum_le_sum fun p hp ↦ sum_vonMangoldt_dvd_le (Nat.prime_of_mem_primeFactors hp) N
     _ = q.primeFactors.card * Real.log N := by rw [sum_const, nsmul_eq_mul]
-    _ ≤ q * Real.log N := by
-        refine mul_le_mul_of_nonneg_right ?_ (Real.log_natCast_nonneg N)
-        have h : q.primeFactors.card ≤ (Ioc 0 q).card :=
-          card_le_card fun p hp ↦ mem_Ioc.2
-            ⟨(Nat.prime_of_mem_primeFactors hp).pos, Nat.le_of_dvd (Nat.pos_of_ne_zero hq)
-              (Nat.dvd_of_mem_primeFactors hp)⟩
-        rw [Nat.card_Ioc] at h
-        exact_mod_cast h
+
+/-- `∑_{n ≤ N, (n, q) > 1} Λ(n) ≤ q log N`. -/
+theorem sum_vonMangoldt_not_coprime_le {q : ℕ} (hq : q ≠ 0) (N : ℕ) :
+    ∑ n ∈ Ioc 0 N with ¬ Nat.Coprime n q, Λ n ≤ q * Real.log N := by
+  refine (sum_vonMangoldt_not_coprime_le_card hq N).trans ?_
+  refine mul_le_mul_of_nonneg_right ?_ (Real.log_natCast_nonneg N)
+  have h : q.primeFactors.card ≤ (Ioc 0 q).card :=
+    card_le_card fun p hp ↦ mem_Ioc.2
+      ⟨(Nat.prime_of_mem_primeFactors hp).pos, Nat.le_of_dvd (Nat.pos_of_ne_zero hq)
+        (Nat.dvd_of_mem_primeFactors hp)⟩
+  rw [Nat.card_Ioc] at h
+  exact_mod_cast h
 
 end ElliottHalberstam
