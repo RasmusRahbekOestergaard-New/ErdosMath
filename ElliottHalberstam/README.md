@@ -18,7 +18,7 @@ between primes of at most 12 (Polymath 8b).
 |---|---|
 | `EHLevel θ` | EH(θ), the bound above at a fixed level θ, with π(x; q, a) |
 | `ElliottHalberstamConjecture` | EH(θ) for every θ < 1 (open, stated as a `Prop`) |
-| `BombieriVinogradovStatement` | EH(θ) for every θ < 1/2 (a theorem, stated, not proved) |
+| `BombieriVinogradovStatement` | EH(θ) for every θ < 1/2 (**proved assuming the Siegel–Walfisz theorem**, see below) |
 | `FriedlanderGranvilleStatement` | Failure with the sum over all q ≤ x (**proved**, see below) |
 | `FriedlanderGranvilleStrongStatement` | Failure already with the sum over q ≤ x/(log x)^B, for every B: the real Friedlander–Granville theorem (stated, not proved) |
 | `EHLevelPsi θ`, `ElliottHalberstamConjecturePsi`, `BombieriVinogradovStatementPsi` | The same with ψ(x; q, a) = ∑_{n ≤ x, n ≡ a} Λ(n) and ψ(x)/φ(q), the form used by GPY, Maynard and Polymath |
@@ -156,11 +156,35 @@ form used for the type II sums in Bombieri–Vinogradov (`bilinear_largeSieve_ch
 
 [`ElliottHalberstam/SiegelWalfisz.lean`](ElliottHalberstam/SiegelWalfisz.lean) records the
 Siegel–Walfisz theorem as a statement (`SiegelWalfiszStatement`). It is not proved; it is the
-hypothesis a conditional Bombieri–Vinogradov will take.
+hypothesis of the conditional Bombieri–Vinogradov theorem below.
 
-### First steps of Bombieri–Vinogradov
+## Bombieri–Vinogradov, assuming Siegel–Walfisz
 
-Bombieri–Vinogradov itself is not proved here. Two of its opening steps are:
+[`ElliottHalberstam/BombieriVinogradov.lean`](ElliottHalberstam/BombieriVinogradov.lean) proves
+
+> `bombieriVinogradov_of_siegelWalfisz : SiegelWalfiszStatement → BombieriVinogradovStatementPsi`,
+> `bombieriVinogradovPi_of_siegelWalfisz : SiegelWalfiszStatement → BombieriVinogradovStatement`:
+> if the Siegel–Walfisz theorem holds, then for every θ < 1/2 and A > 0,
+> ∑_{q ≤ x^θ} max_{(a, q) = 1} |ψ(x; q, a) − ψ(x)/φ(q)| ≪_A x / (log x)^A, and the same with π.
+
+```
+'ElliottHalberstam.bombieriVinogradov_of_siegelWalfisz' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+This is a conditional theorem. The hypothesis `SiegelWalfiszStatement` is a true theorem of
+analytic number theory, but it is not in Mathlib and is not proved here (it needs the zero-free
+region for Dirichlet L-functions and Siegel's theorem on exceptional zeros). Everything else in
+the proof is formalised, with no `sorry` and no extra axioms. It is still far from the
+Elliott–Halberstam conjecture, which asks for the same bound for every θ < 1.
+
+The unconditional core is the explicit inequality `sum_EPsi_le_master`
+([`ElliottHalberstam/Master.lean`](ElliottHalberstam/Master.lean)): for all real x, N = ⌊x⌋ and
+Q, Q₁, U, V ≥ 1,
+
+∑_{q ≤ Q} E_ψ(x; q) ≤ (∑_{k ≤ Q} 1/φ(k)) · (∑_{2 ≤ d ≤ Q₁} d E_ψ(x; d) + (log₂ Q + 1) · `moduliBlockBound Q Q₁ U V N`) + Q² log N.
+
+The theorem follows with Q = ⌊x^θ⌋, U = V = ⌈x^η⌉, η = (1 − 2θ)/3, Q₁ = ⌈(log x)^{A + 6}⌉, and
+Siegel–Walfisz for the moduli d ≤ Q₁. The steps of the proof:
 
 * [`ElliottHalberstam/CharacterExpansion.lean`](ElliottHalberstam/CharacterExpansion.lean):
   with ψ(x, χ) = ∑_{n ≤ x} Λ(n) χ(n) (`psiChar`), for a coprime to q,
@@ -205,10 +229,21 @@ Bombieri–Vinogradov itself is not proved here. Two of its opening steps are:
   ∑_{2 ≤ q ≤ Q} q/φ(q) ∑_{χ primitive} |ψ(N, χ)|
   ≤ Q² ψ(V) + Q³ U (log N + ψ(V)) + (log₂ N + 1)(2 + log(N + 1)) log N · (14N + 9QN/√V + 8QN/√U + 5Q²√N).
   With U = V = N^{1/3}-ish this is the classical bound (N + N^{5/6} Q + N^{1/2} Q²) times logarithms.
-
-Still missing for the theorem:
-grouping the characters mod q by their conductor, and the final assembly with Siegel–Walfisz
-for the small moduli.
+* [`ElliottHalberstam/SmallModuli.lean`](ElliottHalberstam/SmallModuli.lean): for non-principal χ
+  mod q, |ψ(x, χ)| ≤ φ(q) E_ψ(x; q) (`norm_psiChar_le`). This is how Siegel–Walfisz enters.
+* [`ElliottHalberstam/PrimePowers.lean`](ElliottHalberstam/PrimePowers.lean):
+  ∑_{n ≤ N, (n, q) > 1} Λ(n) ≤ q log N (`sum_vonMangoldt_not_coprime_le`).
+* [`ElliottHalberstam/Conductor.lean`](ElliottHalberstam/Conductor.lean): a character mod q is
+  determined by its conductor and its primitive character (`primitivePair_injective`), which
+  groups the characters mod q by conductor (`sum_ne_one_le_sum_divisors`,
+  `sum_divisors_weight_le`).
+* [`ElliottHalberstam/Reduction.lean`](ElliottHalberstam/Reduction.lean): the reduction to
+  primitive characters (`sum_EPsi_le_primitive`),
+  ∑_{q ≤ Q} E_ψ(x; q) ≤ (∑_{k ≤ Q} 1/φ(k)) ∑_{2 ≤ d ≤ Q} (1/φ(d)) ∑_{χ primitive mod d} |ψ(x, χ)| + Q² log x.
+* [`ElliottHalberstam/LargeModuli.lean`](ElliottHalberstam/LargeModuli.lean): the moduli
+  Q₁ < d ≤ Q, split into dyadic ranges (`sum_large_moduli_le`).
+* [`ElliottHalberstam/Asymptotics.lean`](ElliottHalberstam/Asymptotics.lean): the elementary
+  estimates for the final step, including L^k x^β ≤ C x/L^A for β < 1 (`absorb`).
 
 ## The endpoint is elementary in the form usually written down
 
@@ -230,8 +265,7 @@ irregularities of primes in progressions (Maier's method). That is recorded as
 We have no proof of the conjecture and no idea that goes beyond the literature. Where the known
 methods stop:
 
-* **θ < 1/2 (Bombieri–Vinogradov).** The proof uses the large sieve inequality (proved above in
-  its additive form), a combinatorial
+* **θ < 1/2 (Bombieri–Vinogradov).** The proof (formalised above, assuming Siegel–Walfisz) uses the large sieve inequality, a combinatorial
   identity for Λ (Vaughan), and the Siegel–Walfisz theorem for small moduli. The large sieve
   bounds ∑_{q ≤ Q} ∑_χ |∑_{n ≤ N} a_n χ(n)|² by (N + Q²)∑|a_n|², and the Q² term is what
   caps the method at Q = x^{1/2}. Reaching θ = 1/2 this way is as strong as the generalised
@@ -244,9 +278,9 @@ methods stop:
 * **θ near 1.** Nothing is known. Friedlander–Granville shows the statement cannot be pushed to
   q ≤ x/(log x)^B, so any proof has to use the x^θ cutoff.
 
-What can realistically be formalised next: Bombieri–Vinogradov conditional on Siegel–Walfisz
-(which is not in Mathlib), using the large sieve for characters above together with Vaughan's
-identity. It is a substantial project, and it does not prove the conjecture.
+Bombieri–Vinogradov is now formalised here assuming Siegel–Walfisz (see above). Making it
+unconditional needs a formal proof of the Siegel–Walfisz theorem, which is a large project in
+the analytic theory of Dirichlet L-functions. Neither step proves the conjecture.
 
 ## Prior art
 

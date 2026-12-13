@@ -25,3 +25,5 @@ import ElliottHalberstam.Conductor
 import ElliottHalberstam.Reduction
 import ElliottHalberstam.LargeModuli
 import ElliottHalberstam.Master
+import ElliottHalberstam.Asymptotics
+import ElliottHalberstam.BombieriVinogradov
