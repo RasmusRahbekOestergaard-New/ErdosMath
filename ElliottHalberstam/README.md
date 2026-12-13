@@ -431,6 +431,68 @@ does not extend the known range of levels.
 
 To check the reduction separately, run `lake build ElliottHalberstam.PrimitiveCancellation`.
 
+## Stage 7 — Removing small conductors
+
+[`LargeConductor.lean`](ElliottHalberstam/LargeConductor.lean) reduces the full conjecture to a
+sum over large moduli and large conductors. The estimate on that remaining sum is open.
+
+For a nonprincipal character χ modulo q write f(χ) for its conductor and χ* for its primitive
+inducer. With $D=\lfloor (\log x)^B\rfloor$, the quantity `ELarge x D q` for q ≥ 1 is
+
+$$
+E_{>D}(x,q)=\max_{(a,q)=1}\frac{1}{\varphi(q)}
+\left|\sum_{\substack{\chi\bmod q,\ \chi\ne\chi_0 \\ f(\chi)>D}}
+\overline{\chi(a)}\,\psi(x,\chi^*)\right|.
+$$
+
+The phase is evaluated at the original modulus. A small conductor can occur even for
+a large modulus, so the two cutoffs serve different purposes.
+
+### What the proof removes
+
+1. `primitiveWave_split` partitions the sum at D. The small side includes equality.
+2. `sum_smallConductorMass_le` groups the discarded terms by primitive conductor and
+   sums over multiples of that conductor. For all natural D and Q, the total discarded
+   mass is at most
+   $\left(\sum_{k\le Q}1/\varphi(k)\right)\sum_{2\le d\le D}d E_\psi(x,d)$.
+3. `smallConductorMass_saving` uses Siegel–Walfisz with exponent $A+2B+2$.
+   The factor $D^2$ costs at most $(\log x)^{2B}$ and the reciprocal totient sum costs
+   at most $8(\log x)^2$. Thus for $x>2$, $Q\le x$, $0\le D\le(\log x)^B$, $A>0$ and $B\ge0$,
+   `sum_abs_EPrimitive_sub_ELarge_saving` gives
+   $\sum_{q\le Q}|E_*(x,q)-E_{>D}(x,q)|\le K_{A,B}x/(\log x)^A$.
+   The two maxima may occur at different residues.
+4. `largeConductorBound_iff_tail` uses Bombieri–Vinogradov to remove all
+   $q\le x^\sigma$ for any fixed $\sigma<1/2$.
+
+### Remaining estimate
+
+Fix, for example, $\sigma=0.49$. The theorem
+`elliottHalberstamConjecture_iff_largeConductorTail` proves that the original π
+conjecture is equivalent to the following assertion. For every $1/2<\theta<1$ and
+$A>0$ there exist $B>0$ and $C>0$ such that for every real $x>2$,
+
+$$
+\sum_{x^\sigma<q\le x^\theta} E_{>\lfloor(\log x)^B\rfloor}(x,q)
+\le C\frac{x}{(\log x)^A}.
+$$
+
+B and C may depend on the exponents and must be fixed before choosing x.
+The level 1/2 follows from any larger level by monotonicity. The result gives
+no new unconditional level at or above 1/2.
+
+### Verification
+
+Run the following from the directory containing `lakefile.toml`.
+
+```sh
+lake exe cache get
+lake build
+lake env lean Stage7Audit.lean
+```
+
+The audit lists the axioms of every theorem in the module and checks concrete
+examples at level 0.49.
+
 ## How far a proof of the conjecture itself can get
 
 We have no proof of the conjecture and no idea that goes beyond the literature. Where the known
