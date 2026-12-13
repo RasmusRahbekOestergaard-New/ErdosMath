@@ -245,6 +245,31 @@ Siegel–Walfisz for the moduli d ≤ Q₁. The steps of the proof:
 * [`ElliottHalberstam/Asymptotics.lean`](ElliottHalberstam/Asymptotics.lean): the elementary
   estimates for the final step, including L^k x^β ≤ C x/L^A for β < 1 (`absorb`).
 
+## Towards a proof of Siegel–Walfisz
+
+The aim is to remove the hypothesis `SiegelWalfiszStatement`. The plan has five stages. Only the
+first is done.
+
+1. **Reduction to character sums (done).**
+   [`ElliottHalberstam/SiegelWalfiszReduction.lean`](ElliottHalberstam/SiegelWalfiszReduction.lean)
+   states `SiegelWalfiszCharStatement`: for every A > 0 there is C with
+   |ψ(x, χ)| ≤ C x/(log x)^A for all x > 2, all q ≤ (log x)^A and all non-principal χ mod q.
+   It proves `siegelWalfisz_of_char : SiegelWalfiszCharStatement → SiegelWalfiszStatement`, and
+   hence `bombieriVinogradov_of_char` and `bombieriVinogradovPi_of_char`. For q ≤ (log x)^(2A+2)
+   the character expansion gives φ(q) E_ψ(x; q) ≤ ∑_{χ ≠ 1} |ψ(x, χ)|. For larger q the trivial
+   bound E_ψ(x; q) ≤ (x/q + 1) log x + 3 x log x/√q (`EPsi_le_trivial`) is enough. No prime
+   number theorem is needed, because the main term in E_ψ is ψ(x)/φ(q) and not x/φ(q).
+2. **Bounds for L(s, χ) and L′/L near Re s = 1**, uniform in the modulus (not done).
+3. **The classical zero-free region** for L(s, χ), allowing one exceptional real zero of a real
+   character (not done).
+4. **Siegel's theorem**: the exceptional zero β satisfies β ≤ 1 − c(ε) q^{−ε} (not done).
+5. **ψ(x, χ) with an error term** from the zero-free region, giving
+   `SiegelWalfiszCharStatement` (not done).
+
+Stages 2 to 5 are the analytic theory of Dirichlet L-functions and are much larger than
+everything above. Mathlib has the L-functions, their continuation and their non-vanishing on
+Re s ≥ 1, but no zero-free region.
+
 ## The endpoint is elementary in the form usually written down
 
 `ElliottHalberstam/Endpoint.lean` proves `FriedlanderGranvilleStatement`, which formal-conjectures
@@ -280,7 +305,7 @@ methods stop:
 
 Bombieri–Vinogradov is now formalised here assuming Siegel–Walfisz (see above). Making it
 unconditional needs a formal proof of the Siegel–Walfisz theorem, which is a large project in
-the analytic theory of Dirichlet L-functions. Neither step proves the conjecture.
+the analytic theory of Dirichlet L-functions (stage 1 of 5 is done, see above). Neither step proves the conjecture.
 
 ## Prior art
 
