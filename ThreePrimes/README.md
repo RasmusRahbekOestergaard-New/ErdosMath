@@ -20,7 +20,7 @@ the older, ineffective route instead, so that the result depends on nothing outs
 
 ## Status
 
-Stages 1 and 2 of 4 are done, and stage 3 is done apart from the prime number theorem with an error term, which is stated as a hypothesis for now.
+All four stages are done, so the theorem is proved assuming the prime number theorem with an error term (`threePrimes_of_PNT : PNTStatement → ThreePrimesStatement`). Stage 3b, which proves that hypothesis, is what is left.
 
 | Stage | Content | Status |
 |---|---|---|
@@ -28,7 +28,7 @@ Stages 1 and 2 of 4 are done, and stage 3 is done apart from the prime number th
 | 2 | Vinogradov's bound for `S(N, α)` when `|α − a/q| ≤ 1/q²` (Vaughan's identity, type I and type II sums) | Done |
 | 3 | Major arcs: `S(N, a/q + β) ≈ (μ(q)/φ(q)) T(N, β)` from Siegel–Walfisz and Ramanujan sums | Done, assuming `PNTStatement` |
 | 3b | The prime number theorem with an error term, `ψ(x) = x + O(x/(log x)^A)` (`PNTStatement`) | Planned |
-| 4 | Minor arcs (Dirichlet approximation, Parseval), singular series `𝔖(N) ≫ 1` for odd `N`, and `R(N) ≥ c N²` | Planned |
+| 4 | Minor arcs (Dirichlet approximation, Parseval), singular series `𝔖(N) ≥ 1/2` for odd `N`, and `R(N) ≥ N²/64` | Done, assuming `PNTStatement` |
 
 ## Stage 1 (proved)
 
@@ -105,20 +105,48 @@ Neither Mathlib nor the Elliott–Halberstam folder has this, because the latter
 covers only non-principal characters. Assuming it, `exists_norm_S_sub_major_le` gives
 `E = C N/(log N)^A` for any `A`. Stage 3b will prove `PNTStatement` with the same Perron method.
 
-## Plan for stage 4
+## Stage 4 (proved, assuming `PNTStatement`)
 
-Take `M = 2N + 1`, `P = (log N)^B` and split the `j < M` into major arcs (`j/M` within `P/N`
-of some `a/q` with `q ≤ P`) and minor arcs (the rest).
+`ThreePrimes/SingularSeries.lean`: `re_singular_ge`. For odd `N` and `P ≥ 256`,
 
-- **Minor arcs.** By Dirichlet, each minor `j/M` has `|j/M − a/q| ≤ 1/(qQ)` with
-  `P < q ≤ Q = N/P`. Vinogradov's bound then gives `|S| ≪ N (log N)^4 / √P`, and with Parseval
-  `∑_minor |S|³ ≤ max|S| · M ∑ Λ² ≪ M N² (log N)^{5 − B/2}`, which is `o(M N²)` for `B > 10`.
-  The bound on `|S|` is `norm_S_le` from stage 2.
-- **Major arcs.** For `(a, q) = 1`, `S(N, a/q) = (μ(q)/φ(q)) ψ(N) + O(N/(log N)^A)` by
-  Siegel–Walfisz and `∑_{b mod q, (b,q)=1} e(ab/q) = μ(q)`, and partial summation extends this to
-  `|β| ≤ P/N`. Summing the main terms over the major arcs gives `𝔖(N) N² / 2 + o(N²)` times `M`.
-- **Singular series.** `𝔖(N) = ∏_{p ∣ N} (1 − 1/(p−1)²) ∏_{p ∤ N} (1 + 1/(p−1)³)`, which is at
-  least `∏_p (1 − 1/(p−1)²)` restricted to odd `p` for odd `N`, a positive constant.
+```
+Re ∑_{q ≤ P} (μ(q)/φ(q))³ c_q(−N) ≥ 1/2.
+```
+
+The summand `f(q) = μ(q) c_q(N)/φ(q)³` is multiplicative, so `∏_{p ≤ P} (1 + f(p))` expands
+into `∑_{q ≤ P} f(q)` plus terms with `q > P`. Those are at most `8/√P` in total, since
+`|f(q)| ≤ 4 q^{-3/2}`. At primes `f(p) = (1 − p[p ∣ N])/(p − 1)³`, so for odd `N` the product
+is at least `2 ∏_{2 ≤ m ≤ P} (1 − 1/m²) ≥ 1`.
+
+`ThreePrimes/CircleShift.lean`: the circle identity and Parseval for the model sum
+`T(N, β) = ∑_{n ≤ N} e(nβ)` at the shifted points `j/M − θ`. These are
+`∑_{j<M} T³ e(−N(j/M − θ)) = M K₃(N)`, where `K₃(N) ≥ ⌊N/3⌋²` counts the ways of writing
+`N = a + b + c`, and `∑_{j<M} |T|² = MN`.
+
+`ThreePrimes/Arcs.lean`: the major arc around `a/q` (`q ≤ P`) is
+`{j < M : ‖j/M − a/q‖ ≤ L/N}`. The arcs are disjoint when `2LP² < N` (`arcs_disjoint`). On the
+minor arcs, Dirichlet's theorem gives `a/q` with `P < q ≤ N/L` and `|j/M − a/q| ≤ 1/q²`
+(`minor_approx`).
+
+`ThreePrimes/Assembly.lean`: `M_R_ge`, the circle method with the arc estimates as
+hypotheses. If `|S| ≤ S_max` on the minor arcs and `|S − (μ(q)/φ(q)) T| ≤ δ` on the major arcs,
+then
+
+```
+M R(N) ≥ M K₃(N) Re 𝔖_P(N) − S_max M ∑Λ² − P² (3/2) δ (M ∑Λ² + MN) − P² (N/2L) MN.
+```
+
+`ThreePrimes/Conditional.lean`: fix `λ = 1 + log 2N`, `P = ⌊λ¹²⌋`, `L = P³`, `U = V = P²` and
+`M = 2N + 1`. Vinogradov's bound gives `S_max = 173 λ³ N/√P` (`norm_S_minor_le`), and stage 3
+with `A = 80` gives `δ = P(CN/(log N)⁸⁰)(1 + 2πL) + P log N`. Each error term is then at most
+`MN²/192`, while the main term is at least `MN²/32`. So `R(N) ≥ N²/64` for large odd `N`
+(`R_lower_of_PNT`), and `threePrimes_of_PNT` follows from stage 1.
+
+```lean
+theorem threePrimes_of_PNT (hPNT : PNTStatement) : ThreePrimesStatement
+```
+
+`#print axioms threePrimes_of_PNT` gives `[propext, Classical.choice, Quot.sound]`.
 
 ## Building
 

@@ -7,3 +7,8 @@ import ThreePrimes.Vinogradov
 import ThreePrimes.Ramanujan
 import ThreePrimes.MajorArcs
 import ThreePrimes.PsiBounds
+import ThreePrimes.SingularSeries
+import ThreePrimes.CircleShift
+import ThreePrimes.Arcs
+import ThreePrimes.Assembly
+import ThreePrimes.Conditional
