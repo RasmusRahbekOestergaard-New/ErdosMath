@@ -258,5 +258,77 @@ a cross-check.
 
 The X = 500 run at level 62 checked about 3.4·10¹² sets (106·10⁹ DFS nodes) in 65 min on 4 cores.
 That is 4.9× the sets of X = 450 and 3.7× the time, faster than the earlier extrapolation of 4–5 h.
-Going much further needs the core/tail structure: at most 3 primes of a 62-set can exceed H ≈ 3200 (T₅₈ + 4/3200 < 2). That turns the large
-primes into a 3-XOR problem per core, as in Bonfioli's level-61 height bound.
+Going much further needs the core/tail structure of §9.
+
+## 9. Core/tail search at level 62: no solution with all primes ≤ 10⁵
+
+`search/coretail.c` extends §8 at level 62 from "all primes ≤ 500" to **all primes ≤ B = 100,000**.
+
+**Split.** Write S = C ∪ T, where C = S ∩ {p ≤ 500} is the core and T is the set of the j primes of S
+in (500, B], the tail. j = 0 is the X = 500 row of §8. A 62-set has j ≤ 7: the 54 smallest
+primes plus the 8 smallest primes above 500 have reciprocal sum below 2, and the program finds 0
+cores for j = 8. Mass also forces small primes into every core. For example, every core with j = 1
+contains all primes ≤ 67, and every core with j = 4 contains all primes ≤ 97.
+
+**The tail is solved, not listed.** For the core primes p ∈ C, condition (L) of §8 reads
+
+    Σ_{t∈T} V[t] = Σ_{c∈C} L[c]   on the coordinates of C,
+
+where V[t] ∈ GF(2)^94 records the Legendre symbols (t | p) for the odd primes p ≤ 500. So for each core
+the tail must solve an XOR equation with j unknowns.
+
+* The core is enumerated depth-first, with mass pruning that uses the j smallest possible tail
+  primes.
+* The first j − 2 tail primes are looped over, with mass pruning.
+* The last tail prime is found by a hash lookup. The key is the bits of the forced small primes,
+  and the bucket holds tail primes in increasing order, so the mass bound is a cut-off.
+* The last two tail primes are found either by that loop or, when it is cheaper, by scanning one
+  bucket of a table of all 45.1 million pairs of tail primes. That table is keyed by the XOR of
+  their signatures on the first 25 odd primes. A core that lacks one of those 25 primes uses the
+  loop instead.
+* (L) at the tail primes themselves is checked on every hit.
+* Survivors would go to `scripts/check_bounded.py`.
+
+Checks (`scripts/validate_coretail.sh`, with `bounded.c` as the reference):
+
+* **Counts.** For k = 60, core ≤ 300, B = 1000, the core/tail counts over all j plus `bounded 60 300`
+  add up to exactly the 347,478,580 sets of `bounded 60 1000`.
+* **Survivors.** With a lowered threshold, so that (L)-survivors exist, the union over all j of the
+  core/tail survivors plus the j = 0 survivors equals the survivor list of `bounded k B`:
+  * k = 20, core ≤ 80, B = 400, threshold 1.68: 430 survivors, identical;
+  * k = 20, core ≤ 150, B = 400, threshold 1.70: 11 survivors, identical.
+
+  This was repeated with hash widths 2, 3, 5, 10 and pair-key widths 9, 12, so that the hash
+  lookup, the pair table (more than 200,000 uses, with and without a mass restriction) and the
+  linear fallback are all exercised.
+* **Level-62 cores.** For every j = 1, …, 7 the number of level-62 cores in the table below equals
+  the `bounded` count of sets of 62 − j primes ≤ 500 with sum > 2 − (the reciprocals of the j
+  smallest primes above 500).
+
+Results, all with 0 survivors (none even passes (L) at the core primes):
+
+| j | cores | time (4 cores) |
+|---:|---:|---:|
+| 1 | 539,899,194,525 | 47 min |
+| 2 | 64,618,897,300 | 71 min |
+| 3 | 5,272,084,253 | 56 min |
+| 4 | 281,752,146 | 27 min |
+| 5 | 7,679,356 | 4.6 min |
+| 6 | 81,553 | 9 s |
+| 7 | 103 | 3 s |
+| 8 | 0 | – |
+
+Total: about 3.4 h on 4 cores. Outputs are in `data/coretail/`.
+
+So, together with §8: **no solution of #307 has exactly 62 primes, all ≤ 100,000.** This is
+computer-assisted and uses the Legendre filter only, so no exact square test was ever needed. The number of
+(core, tail) sets is about 10¹⁶–10¹⁷. "sets" in the outputs counts them exactly except for pairs
+found through the pair table under a mass restriction (reported as "uncounted"). The condition
+has about 60 bits, so finding nothing is the expected outcome.
+
+**Why not B = 10⁶.** The cost is set by the 1.8·10⁸ cores of 60 primes ≤ 500 whose reciprocal sum
+already exceeds 2. For those, any pair of tail primes satisfies the mass condition. At B = 10⁵ the
+pair table holds all 4.5·10⁷ pairs. At B = 10⁶ it would need 3·10⁹ pairs (24 GB), and the loop
+over the smaller tail prime costs about 100 CPU-hours for j = 2 alone. Pushing much further needs
+the large primes treated as in Bonfioli's level-61 work, for example with the Legendre sieve of §7 per core,
+rather than listed.

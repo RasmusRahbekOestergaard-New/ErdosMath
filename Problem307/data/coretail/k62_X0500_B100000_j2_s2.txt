@@ -1,0 +1,1 @@
+DONE k 62 X0 500 B 100000 j 2 shard 2/4 cores 16154563265 sets 1986154631120677 Lcore 0 L-survivors 0 fallback 0 nodes 18381329511 pairtable 1 pairpath 15002382216 uncounted 14958335364 GB 20 GB2 25
