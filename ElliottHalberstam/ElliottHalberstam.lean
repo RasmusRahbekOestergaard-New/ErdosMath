@@ -45,3 +45,5 @@ import ElliottHalberstam.PrimeGapsBridge
 import ElliottHalberstam.PrimitiveCancellation
 import ElliottHalberstam.LargeConductor
 import ElliottHalberstam.BarbanDavenportHalberstam
+import ElliottHalberstam.CharacterOffDiagonal
+import ElliottHalberstam.ResidueMeanSquare
