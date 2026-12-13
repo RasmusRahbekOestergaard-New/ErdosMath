@@ -1,0 +1,23 @@
+{
+ "project_dir": "../../Kloosterman",
+ "prefix": "Kloosterman",
+ "roots": [
+  "Kloosterman.norm_kloosterman_le_rpow",
+  "Kloosterman.sum_norm_sq_kloosterman",
+  "Kloosterman.sum_norm_pow_four_kloosterman"
+ ],
+ "def_prefix": "Kl",
+ "source_rel": "Kloosterman",
+ "tag": "kloosterman-sums",
+ "auto_ascii": true,
+ "project_title": "Kloosterman sums and Kloosterman's bound",
+ "graph": "graph.jsonl",
+ "out_dir": "staged",
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "source_sha": "a48c8f23aeab9596649b05fdbb6f8873ef018bde",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ }
+}
