@@ -1,5 +1,7 @@
 # The Elliott–Halberstam conjecture in Lean
 
+[Stage 8 results and remaining estimate](Stage8.md) · [Lean audit](Stage8Audit.lean)
+
 Not an Erdős problem, but close to several of them: the Elliott–Halberstam conjecture says that the
 primes are well distributed in arithmetic progressions on average over moduli q up to x^θ, for every
 θ < 1. Writing π(x; q, a) for the number of primes p ≤ x with p ≡ a (mod q),
