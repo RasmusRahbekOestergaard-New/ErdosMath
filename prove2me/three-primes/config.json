@@ -1,0 +1,40 @@
+{
+ "project_dir": "../../ThreePrimes",
+ "prefix": "ThreePrimes",
+ "prefixes": {
+  "ElliottHalberstam": "../../ElliottHalberstam"
+ },
+ "source_rels": {
+  "ElliottHalberstam": "ElliottHalberstam",
+  "ThreePrimes": "ThreePrimes"
+ },
+ "roots": [
+  "ThreePrimes.threePrimes",
+  "ThreePrimes.pnt"
+ ],
+ "def_prefix": "TP",
+ "bundle_full_module": true,
+ "source_rel": "ThreePrimes",
+ "tag": "vinogradov-three-primes",
+ "renames": {
+  "norm_sum_typeI'_le": "norm_sum_typeI_le_aux",
+  "exists_norm_LSeries_char_le₀": "exists_norm_LSeries_char_le_zero",
+  "norm_sum_mul_le_abel'": "norm_sum_mul_le_abel_aux",
+  "sum_divisors_weight_le'": "sum_divisors_weight_le_prime",
+  "Λ2": "Lambda2"
+ },
+ "published": [
+  "../siegel-walfisz",
+  "../bdh"
+ ],
+ "project_title": "Vinogradov's three-primes theorem and the prime number theorem with an error term",
+ "graph": "graph.jsonl",
+ "out_dir": "staged",
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "source_sha": "a48c8f23aeab9596649b05fdbb6f8873ef018bde",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ }
+}

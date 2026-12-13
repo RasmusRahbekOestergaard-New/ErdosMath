@@ -1,0 +1,2309 @@
+{
+ "tag": "vinogradov-three-primes",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "TP_ThreePrimes_CircleMethod",
+   "definition_title": "Exponential sums over primes for the circle method",
+   "definition": "import Mathlib\n\nopen Finset Complex ArithmeticFunction\n\nnamespace ThreePrimes\n\n/-- `e(x) = exp(2πix)`. -/\nnoncomputable def e (x : ℝ) : ℂ := Complex.exp (2 * Real.pi * I * x)\n\n/-- `S(N, α) = ∑_{1 ≤ n ≤ N} Λ(n) e(nα)`. -/\nnoncomputable def S (N : ℕ) (α : ℝ) : ℂ := ∑ n ∈ Icc 1 N, (Λ n : ℂ) * e (n * α)\n\n/-- `R(N) = ∑_{a + b + c = N} Λ(a) Λ(b) Λ(c)`. -/\nnoncomputable def R (N : ℕ) : ℝ :=\n  ∑ a ∈ Icc 1 N, ∑ b ∈ Icc 1 N, ∑ c ∈ Icc 1 N,\n    if a + b + c = N then Λ a * Λ b * Λ c else 0\n\nend ThreePrimes\n",
+   "natural_language_statement": "- `e x` is $e(x) = e^{2\\pi i x}$.\n- `S N α` is the exponential sum $S(N, \\alpha) = \\sum_{1 \\le n \\le N} \\Lambda(n) e(n\\alpha)$.\n- `R N` is the weighted number of representations $R(N) = \\sum_{a + b + c = N,\\ a, b, c \\ge 1} \\Lambda(a)\\Lambda(b)\\Lambda(c)$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleMethod.lean",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  },
+  {
+   "definition_name": "TP_ThreePrimes_Ramanujan",
+   "definition_title": "The Ramanujan sum",
+   "definition": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta\n\nnamespace ThreePrimes\n\n/-- The Ramanujan sum `c_q(n) = ∑_{b < q, (b, q) = 1} e(nb/q)`. -/\nnoncomputable def ram (q : ℕ) (n : ℤ) : ℂ :=\n  ∑ b ∈ (range q).filter (fun b ↦ Nat.Coprime b q), e (n * b / q)\n\nend ThreePrimes\n",
+   "natural_language_statement": "`ram q n` is the Ramanujan sum $c_q(n) = \\sum_{0 \\le b < q,\\ (b, q) = 1} e(nb/q)$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Ramanujan.lean",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "TP_ThreePrimes_CircleMethod"
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_MajorArcs",
+   "definition_title": "The geometric exponential sum T(N, β)",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_UnsmoothedSums\nimport Definitions.Def_EH_SiegelWalfiszReduction\nimport Definitions.Def_TP_ThreePrimes_Ramanujan\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius\n\nnamespace ThreePrimes\n\n/-- `T(N, β) = ∑_{n ≤ N} e(nβ)`. -/\nnoncomputable def T (N : ℕ) (β : ℝ) : ℂ := ∑ n ∈ Ioc 0 N, e (n * β)\n\nend ThreePrimes\n",
+   "natural_language_statement": "`T N β` is $T(N, \\beta) = \\sum_{1 \\le n \\le N} e(n\\beta)$, the model for $S(N, a/q + \\beta)$ on a major arc.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/MajorArcs.lean",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_UnsmoothedSums",
+    "EH_SiegelWalfiszReduction",
+    "TP_ThreePrimes_Ramanujan"
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_CircleShift",
+   "definition_title": "The number of compositions of N into three parts",
+   "definition": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_MajorArcs\n\nopen Finset ArithmeticFunction ElliottHalberstam\n\nnamespace ThreePrimes\n\n/-- `K₃(N) = #{(a, b, c) ∈ [1, N]³ : a + b + c = N}`. -/\nnoncomputable def K3 (N : ℕ) : ℝ :=\n  ∑ a ∈ Ioc 0 N, ∑ b ∈ Ioc 0 N, ∑ c ∈ Ioc 0 N, if a + b + c = N then (1 : ℝ) else 0\n\nend ThreePrimes\n",
+   "natural_language_statement": "`K3 N` is $K_3(N) = \\#\\{(a, b, c) \\in [1, N]^3 : a + b + c = N\\}$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleShift.lean",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "TP_ThreePrimes_MajorArcs"
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_TypeII",
+   "definition_title": "The inner sum in the type II estimate",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_UnsmoothedSums\nimport Definitions.Def_EH_SiegelWalfiszReduction\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset Complex ElliottHalberstam\n\nnamespace ThreePrimes\n\n/-- The inner sum `∑_{M₁ < m ≤ M₂, mk ≤ N, mk' ≤ N} e(m(k − k')α)`. -/\nnoncomputable def innerII (α : ℝ) (N M₁ M₂ k k' : ℕ) : ℂ :=\n  ∑ m ∈ (Ioc M₁ M₂).filter (fun m ↦ m * k ≤ N ∧ m * k' ≤ N),\n    e (m * (α * ((k : ℝ) - k')))\n\nend ThreePrimes\n",
+   "natural_language_statement": "`innerII α N M₁ M₂ k k'` is $\\sum_{M_1 < m \\le M_2,\\ mk \\le N,\\ mk' \\le N} e\\big(m(k - k')\\alpha\\big)$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/TypeII.lean",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_UnsmoothedSums",
+    "EH_SiegelWalfiszReduction",
+    "TP_ThreePrimes_CircleMethod"
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_Vinogradov",
+   "definition_title": "The type I and type II bounds in Vinogradov's estimate",
+   "definition": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_TypeII\n\nopen Finset Complex ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta\n\nnamespace ThreePrimes\n\n/-- The type I quantity. -/\nnoncomputable def TI (q N U : ℕ) : ℝ :=\n  (4 * U / q + 1) * (4 * q * (1 + Real.log (2 * q))) + 4 * q + 8 * N / q * (1 + Real.log U)\n\n/-- The type II quantity. -/\nnoncomputable def WII (q N U V : ℕ) : ℝ :=\n  8 * N / q + 16 * N * (1 + Real.log (2 * q)) / U + 2 * N / V + 4 * q * (1 + Real.log (2 * q))\n\nend ThreePrimes\n",
+   "natural_language_statement": "- `TI q N U` is $T_I(q, N, U) = (4U/q + 1)\\cdot 4q(1 + \\log 2q) + 4q + (8N/q)(1 + \\log U)$ (`TI`).\n- `WII q N U V` is $W_{II}(q, N, U, V) = 8N/q + 16N(1 + \\log 2q)/U + 2N/V + 4q(1 + \\log 2q)$ (`WII`).",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "TP_ThreePrimes_TypeII"
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_Arcs",
+   "definition_title": "Major and minor arcs on a discrete circle",
+   "definition": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_CircleShift\nimport Definitions.Def_TP_ThreePrimes_Vinogradov\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen scoped Classical\n\nnamespace ThreePrimes\n\n/-- Index set of the major arcs: `1 ≤ q ≤ P`, `0 ≤ a < q`, `(a, q) = 1`. -/\ndef arcIdx (P : ℕ) : Finset (Σ _ : ℕ, ℕ) :=\n  (Icc 1 P).sigma fun q ↦ (range q).filter fun a ↦ Nat.Coprime a q\n\n/-- The major arc around `a/q`, as a set of `j < M`. -/\nnoncomputable def arc (M N L : ℕ) (x : Σ _ : ℕ, ℕ) : Finset ℕ :=\n  (range M).filter fun j ↦ distInt ((j : ℝ) / M - (x.2 : ℝ) / x.1) ≤ (L : ℝ) / N\n\n/-- The minor arcs. -/\nnoncomputable def minor (M N L P : ℕ) : Finset ℕ :=\n  (range M).filter fun j ↦ ∀ x ∈ arcIdx P, j ∉ arc M N L x\n\nend ThreePrimes\n",
+   "natural_language_statement": "Let $\\mathcal I_P = \\{(q, a) : 1 \\le q \\le P,\\ 0 \\le a < q,\\ (a, q) = 1\\}$ (`arcIdx`). For $M, N, L$, the major arc around $a/q$ is $\\mathfrak M(q, a) = \\{0 \\le j < M : \\|j/M - a/q\\| \\le L/N\\}$ (`arc`), and the minor arcs $\\mathfrak m$ are the $j < M$ in no major arc (`minor`).",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Arcs.lean",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "TP_ThreePrimes_CircleShift",
+    "TP_ThreePrimes_Vinogradov"
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_SingularSeries",
+   "definition_title": "Ingredients of the singular series",
+   "definition": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Ramanujan\n\nopen Finset ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius\n\nnamespace ThreePrimes\n\n/-- `d ↦ d [d ∣ N]`. -/\ndef gDiv (N : ℕ) : ArithmeticFunction ℝ :=\n  ⟨fun d ↦ if d ≠ 0 ∧ d ∣ N then (d : ℝ) else 0, by simp⟩\n\n/-- `n ↦ φ(n)⁻³`. -/\nnoncomputable def invTot3 : ArithmeticFunction ℝ :=\n  ⟨fun n ↦ ((n.totient : ℝ) ^ 3)⁻¹, by simp⟩\n\n/-- The summand `μ(q) c_q(N) φ(q)⁻³` of the singular series. -/\nnoncomputable def sF (N : ℕ) : ArithmeticFunction ℝ :=\n  pmul (pmul (μ : ArithmeticFunction ℝ) (gDiv N * (μ : ArithmeticFunction ℝ))) invTot3\n\n/-- The bound `p³/(p−1)⁴ ≤ b(p)` with `b(2) = 8`, `b(3) = 2`, `b(p) = 1` otherwise. -/\nnoncomputable def bnd (p : ℕ) : ℝ := if p = 2 then 8 else if p = 3 then 2 else 1\n\n/-- The primes up to `P`. -/\ndef primesLE (P : ℕ) : Finset ℕ := (Icc 1 P).filter Nat.Prime\n\nend ThreePrimes\n",
+   "natural_language_statement": "- `gDiv N` is the arithmetic function $d \\mapsto d\\,[d \\mid N]$.\n- `invTot3` is $n \\mapsto \\varphi(n)^{-3}$.\n- `sF N` is the summand $\\mathfrak s_N(q) = \\mu(q)\\,(\\mathrm{gDiv}_N * \\mu)(q)/\\varphi(q)^3 = \\mu(q)c_q(-N)/\\varphi(q)^3$ of the singular series.\n- `bnd p` is $8$ for $p = 2$, $2$ for $p = 3$ and $1$ otherwise (a bound for $p^3/(p - 1)^4$).\n- `primesLE P` is the set of primes $\\le P$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "TP_ThreePrimes_Ramanujan"
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_Assembly",
+   "definition_title": "Major-arc coefficients and the sum of Λ²",
+   "definition": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Arcs\nimport Definitions.Def_TP_ThreePrimes_SingularSeries\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius Classical\n\nnamespace ThreePrimes\n\n/-- `c(q) = μ(q)/φ(q)`. -/\nnoncomputable def cq (q : ℕ) : ℂ := ((μ q : ℤ) : ℂ) / q.totient\n\n/-- `∑_{n ≤ N} Λ(n)²`. -/\nnoncomputable def Lambda2 (N : ℕ) : ℝ := ∑ n ∈ Icc 1 N, Λ n ^ 2\n\nend ThreePrimes\n",
+   "natural_language_statement": "- `cq q` is $\\mu(q)/\\varphi(q)$.\n- `Lambda2 N` is $\\sum_{1 \\le n \\le N} \\Lambda(n)^2$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Assembly.lean",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "TP_ThreePrimes_Arcs",
+    "TP_ThreePrimes_SingularSeries"
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_PsiBounds",
+   "definition_title": "The prime number theorem with error term (statement)",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_SiegelTheorem\nimport Definitions.Def_TP_ThreePrimes_MajorArcs\n\nopen Finset ArithmeticFunction ElliottHalberstam Filter Asymptotics\nopen scoped ArithmeticFunction.Moebius\n\nnamespace ThreePrimes\n\n/-- **The prime number theorem with an error term**: `ψ(x) = x + O(x/(log x)^A)` for every\n`A > 0`. -/\ndef PNTStatement : Prop :=\n  ∀ A : ℝ, 0 < A → ∃ C > (0 : ℝ), ∀ x : ℝ, 2 < x → |Chebyshev.psi x - x| ≤ C * x / Real.log x ^ A\n\nend ThreePrimes\n",
+   "natural_language_statement": "`PNTStatement`: for every $A > 0$ there is $C > 0$ with $|\\psi(x) - x| \\le C x/(\\log x)^A$ for all real $x > 2$, where $\\psi$ is Chebyshev's function.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PsiBounds.lean",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_SiegelTheorem",
+    "TP_ThreePrimes_MajorArcs"
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_Reduction",
+   "definition_title": "Vinogradov's three-primes theorem (statement)",
+   "definition": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset ArithmeticFunction Filter Asymptotics\n\nnamespace ThreePrimes\n\n/-- **Vinogradov's three-primes theorem**: every sufficiently large odd number is a sum of\nthree primes. -/\ndef ThreePrimesStatement : Prop :=\n  ∃ N₀ : ℕ, ∀ N ≥ N₀, Odd N → ∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧ p + q + r = N\n\n/-- A prime power that is not prime. -/\ndef ProperPrimePow (n : ℕ) : Prop := IsPrimePow n ∧ ¬ n.Prime\n\ninstance : DecidablePred ProperPrimePow := fun n ↦ by unfold ProperPrimePow; infer_instance\n\nend ThreePrimes\n",
+   "natural_language_statement": "- `ThreePrimesStatement`: there is $N_0$ such that every odd $N \\ge N_0$ is a sum $p + q + r$ of three primes.\n- `ProperPrimePow n`: $n$ is a prime power but not a prime.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Reduction.lean",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "TP_ThreePrimes_CircleMethod"
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_ZetaPole",
+   "definition_title": "Removing the pole of ζ at s = 1",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_LFunctionLowerBounds\n\nopen Complex Filter Topology LSeries\n\nopen scoped ArithmeticFunction.vonMangoldt\n\nnamespace ThreePrimes\n\n/-- `G(s) = (s − 1) ζ(s)`, with `G(1) = 1`. -/\nnoncomputable def zetaG : ℂ → ℂ := Function.update (fun s ↦ (s - 1) * riemannZeta s) 1 1\n\n/-- `B(s) = −G'(s)/G(s) − (G(s) − 1)/(s − 1)`. -/\nnoncomputable def poleB (s : ℂ) : ℂ := -deriv zetaG s / zetaG s - dslope zetaG 1 s\n\n/-- The zero-free set of `G`. -/\ndef zetaGU : Set ℂ := {s | zetaG s ≠ 0}\n\n/-- The coefficients `Λ(n) − 1`. -/\nnoncomputable def vmSub : ℕ → ℂ := fun n ↦ (Λ n : ℂ) - 1\n\nend ThreePrimes\n",
+   "natural_language_statement": "- `zetaG` is $G(s) = (s - 1)\\zeta(s)$, with $G(1) = 1$.\n- `poleB s` is $B(s) = -G'(s)/G(s) - (G(s) - 1)/(s - 1)$.\n- `zetaGU` is the set where $G(s) \\ne 0$.\n- `vmSub n` is $\\Lambda(n) - 1$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaPole.lean",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_LFunctionLowerBounds"
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_ZetaLogSeries",
+   "definition_title": "An antiderivative of (log u)^j u^(-s)",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_LFunctionLowerBounds\n\nopen Finset Filter Topology\n\nnamespace ThreePrimes\n\nopen ElliottHalberstam\n\n/-- An antiderivative of `(log u)^j u^{-s}`. -/\nnoncomputable def logPrim (s : ℂ) : ℕ → ℝ → ℂ\n  | 0, u => (u : ℂ) ^ (1 - s) / (1 - s)\n  | j + 1, u => ((Real.log u : ℝ) : ℂ) ^ (j + 1) * (u : ℂ) ^ (1 - s) / (1 - s) -\n      ((j + 1 : ℕ) : ℂ) / (1 - s) * logPrim s j u\n\nend ThreePrimes\n",
+   "natural_language_statement": "`logPrim s j u` is defined by $F_0(u) = u^{1-s}/(1 - s)$ and $F_{j+1}(u) = (\\log u)^{j+1}u^{1-s}/(1 - s) - \\frac{j + 1}{1 - s}F_j(u)$, so that $F_j'(u) = (\\log u)^j u^{-s}$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaLogSeries.lean",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_LFunctionLowerBounds"
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_ZetaDBound",
+   "definition_title": "The coefficients (Λ(n) − 1)(log n)^k",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_SmoothedSums\nimport Definitions.Def_TP_ThreePrimes_ZetaPole\nimport Definitions.Def_TP_ThreePrimes_ZetaLogSeries\n\nopen Finset\n\nopen scoped ArithmeticFunction.vonMangoldt\n\nnamespace ThreePrimes\n\nopen ElliottHalberstam\n\n/-- The coefficients `(Λ(n) − 1)(log n)^k`. -/\nnoncomputable def vmSubLog (k : ℕ) (n : ℕ) : ℂ := ((Λ n : ℂ) - 1) * ((Real.log n : ℝ) : ℂ) ^ k\n\nend ThreePrimes\n",
+   "natural_language_statement": "`vmSubLog k n` is $v_k(n) = (\\Lambda(n) - 1)(\\log n)^k$ (`vmSubLog`).",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaDBound.lean",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_SmoothedSums",
+    "TP_ThreePrimes_ZetaPole",
+    "TP_ThreePrimes_ZetaLogSeries"
+   ]
+  },
+  {
+   "definition_name": "TP_ThreePrimes_PNT",
+   "definition_title": "The weight (log n)^(−k)",
+   "definition": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_PsiBounds\nimport Definitions.Def_TP_ThreePrimes_ZetaDBound\n\nopen Finset\n\nopen scoped ArithmeticFunction.vonMangoldt\n\nnamespace ThreePrimes\n\nopen ElliottHalberstam\n\n/-- The weight `(log n)^{-k}`. -/\nnoncomputable def logInvPow (k : ℕ) (n : ℕ) : ℝ := (Real.log n ^ k)⁻¹\n\nend ThreePrimes\n",
+   "natural_language_statement": "`logInvPow k n` is $(\\log n)^{-k}$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PNT.lean",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "TP_ThreePrimes_PsiBounds",
+    "TP_ThreePrimes_ZetaDBound"
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "ElliottHalberstam.exists_pow_log_le_sqrt",
+   "theorem_title": "Powers of log are o(√x)",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_DirichletSeriesBounds\n\nopen Finset\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.exists_pow_log_le_sqrt (j : ℕ) :\n    ∃ K ≥ (1 : ℝ), ∀ x : ℝ, 1 ≤ x → (2 + Real.log x) ^ j ≤ K * √x := by sorry",
+   "natural_language_statement": "For every $j \\in \\mathbb N$ there is $K \\ge 1$ such that $(2 + \\log x)^j \\le K\\sqrt x$ for all real $x \\ge 1$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/DirichletSeriesBounds.lean#L225-L235",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.LSeriesSummable_vmLog",
+   "theorem_title": "Absolute convergence of Σ χ(n)Λ(n)(log n)^k n^(−s)",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_SmoothedSums\n\nopen Finset MeasureTheory\nopen scoped ArithmeticFunction.vonMangoldt\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.LSeriesSummable_vmLog (k : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) {s : ℂ}\n    (hs : 1 < s.re) : LSeriesSummable (vmLog k χ) s := by sorry",
+   "natural_language_statement": "For $k \\in \\mathbb N$, a Dirichlet character $\\chi$ and $\\operatorname{Re} s > 1$, the Dirichlet series $\\sum_n \\chi(n)\\Lambda(n)(\\log n)^k n^{-s}$ converges absolutely.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/SmoothedSums.lean#L33-L43",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_e_int_mul_div",
+   "theorem_title": "Orthogonality of the M-th roots of unity",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset Complex ArithmeticFunction\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_e_int_mul_div {M : ℕ} (hM : 0 < M) (k : ℤ) :\n    ∑ j ∈ range M, e (k * j / M) = if (M : ℤ) ∣ k then (M : ℂ) else 0 := by sorry",
+   "natural_language_statement": "For $M \\ge 1$ and $k \\in \\mathbb Z$, with $e(x) = e^{2\\pi i x}$,\n$$\\sum_{0 \\le j < M} e(kj/M) = \\begin{cases} M & M \\mid k,\\\\ 0 & \\text{otherwise.}\\end{cases}$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleMethod.lean#L61-L78",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.dvd_iff_eq_zero_of_abs_lt",
+   "theorem_title": "A multiple of M smaller than M is zero",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset Complex ArithmeticFunction\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.dvd_iff_eq_zero_of_abs_lt {M : ℕ} {k : ℤ} (hk : |k| < M) : (M : ℤ) ∣ k ↔ k = 0 := by sorry",
+   "natural_language_statement": "If $k \\in \\mathbb Z$ and $|k| < M$, then $M \\mid k \\iff k = 0$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleMethod.lean#L80-L92",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.S_cube_mul_e",
+   "theorem_title": "Expanding S(N, α)³",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset Complex ArithmeticFunction\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.S_cube_mul_e (N M j : ℕ) :\n    S N (j / M) ^ 3 * e (-(N * j / M)) =\n      ∑ a ∈ Icc 1 N, ∑ b ∈ Icc 1 N, ∑ c ∈ Icc 1 N,\n        ((Λ a * Λ b * Λ c : ℝ) : ℂ) * e (((a : ℝ) + b + c - N) * j / M) := by sorry",
+   "natural_language_statement": "With $S(N, \\alpha) = \\sum_{1 \\le n \\le N} \\Lambda(n) e(n\\alpha)$, for all $N, M, j$,\n$$S(N, j/M)^3\\, e(-Nj/M) = \\sum_{a, b, c = 1}^{N} \\Lambda(a)\\Lambda(b)\\Lambda(c)\\, e\\big((a + b + c - N)j/M\\big).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleMethod.lean#L94-L106",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.circle_identity",
+   "theorem_title": "The discrete circle method identity",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset Complex ArithmeticFunction\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.circle_identity {N M : ℕ} (hM : 2 * N < M) :\n    (M : ℂ) * R N = ∑ j ∈ range M, S N (j / M) ^ 3 * e (-(N * j / M)) := by sorry",
+   "natural_language_statement": "With $S(N, \\alpha) = \\sum_{1 \\le n \\le N} \\Lambda(n) e(n\\alpha)$ and $R(N) = \\sum_{a + b + c = N,\\ a, b, c \\ge 1} \\Lambda(a)\\Lambda(b)\\Lambda(c)$, if $M > 2N$ then\n$$M\\,R(N) = \\sum_{0 \\le j < M} S(N, j/M)^3\\, e(-Nj/M).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleMethod.lean#L108-L142",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.parseval",
+   "theorem_title": "Parseval for S(N, α) on M points",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset Complex ArithmeticFunction\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.parseval {N M : ℕ} (hM : N < M) :\n    ∑ j ∈ range M, ‖S N (j / M)‖ ^ 2 = M * ∑ n ∈ Icc 1 N, Λ n ^ 2 := by sorry",
+   "natural_language_statement": "With $S(N, \\alpha) = \\sum_{1 \\le n \\le N} \\Lambda(n) e(n\\alpha)$, if $M > N$ then\n$$\\sum_{0 \\le j < M} |S(N, j/M)|^2 = M \\sum_{1 \\le n \\le N} \\Lambda(n)^2.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleMethod.lean#L144-L190",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.ram_eq_sum_divisors",
+   "theorem_title": "Ramanujan sums as divisor sums",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Ramanujan\n\nopen Finset ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.ram_eq_sum_divisors {q : ℕ} (hq : 0 < q) (n : ℤ) :\n    ram q n = ∑ d ∈ q.divisors.filter (fun d : ℕ ↦ (d : ℤ) ∣ n), (d : ℂ) * ((μ (q / d) : ℤ) : ℂ) := by sorry",
+   "natural_language_statement": "For $q \\ge 1$ and $n \\in \\mathbb Z$, the Ramanujan sum $c_q(n) = \\sum_{(b, q) = 1} e(nb/q)$ satisfies\n$$c_q(n) = \\sum_{d \\mid q,\\ d \\mid n} d\\,\\mu(q/d).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Ramanujan.lean#L42-L112",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.ram_of_isCoprime",
+   "theorem_title": "Ramanujan sums at arguments coprime to q",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Ramanujan\n\nopen Finset ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.ram_of_isCoprime {q : ℕ} (hq : 0 < q) {a : ℤ} (ha : IsCoprime a q) :\n    ram q a = ((μ q : ℤ) : ℂ) := by sorry",
+   "natural_language_statement": "For $q \\ge 1$ and $a \\in \\mathbb Z$ coprime to $q$, $c_q(a) = \\mu(q)$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Ramanujan.lean#L114-L130",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_inv_le_one_add_log",
+   "theorem_title": "The harmonic sum bound",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_LargeSieve\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_inv_le_one_add_log (J : ℕ) : ∑ j ∈ Icc 1 J, (1 : ℝ) / j ≤ 1 + Real.log J := by sorry",
+   "natural_language_statement": "For every $J \\in \\mathbb N$, $\\sum_{1 \\le j \\le J} 1/j \\le 1 + \\log J$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Spacing.lean#L30-L44",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_min_spaced_le",
+   "theorem_title": "Sums of min(Y, 1/‖x‖) over well-spaced points",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_LargeSieve\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_min_spaced_le {ι : Type*} [DecidableEq ι] (x : ι → ℝ) (s : Finset ι) {δ : ℝ}\n    (hδ : 0 < δ) (hδ1 : δ ≤ 1)\n    (hsep : ∀ r ∈ s, ∀ r' ∈ s, r ≠ r' → δ ≤ distInt (x r - x r')) {Y : ℝ} (hY : 0 ≤ Y)\n    (g : ι → ℝ) (hgY : ∀ r ∈ s, g r ≤ Y) (hgd : ∀ r ∈ s, g r * distInt (x r) ≤ 1) :\n    ∑ r ∈ s, g r ≤ 2 * Y + 2 / δ * (1 + Real.log (1 / δ)) := by sorry",
+   "natural_language_statement": "Let $0 < \\delta \\le 1$, let $(x_r)_{r \\in s}$ be points with $\\|x_r - x_{r'}\\| \\ge \\delta$ for $r \\ne r'$ ($\\|\\cdot\\|$ the distance to the nearest integer), and let $Y \\ge 0$ and $g$ satisfy $g(r) \\le Y$ and $g(r)\\|x_r\\| \\le 1$ on $s$. Then\n$$\\sum_{r \\in s} g(r) \\le 2Y + \\frac 2\\delta\\Big(1 + \\log\\frac 1\\delta\\Big).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Spacing.lean#L46-L157",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.le_distInt_mul",
+   "theorem_title": "Multiples of a well-approximated α stay away from integers",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_LargeSieve\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.le_distInt_mul {α : ℝ} {a : ℤ} {q : ℕ} (hq : 1 ≤ q) (hcop : IsCoprime a q)\n    (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) {d : ℤ} (hd0 : d ≠ 0) (hdq : 2 * |d| ≤ q) :\n    1 / (2 * q) ≤ distInt (α * d) := by sorry",
+   "natural_language_statement": "Let $q \\ge 1$, $(a, q) = 1$ and $|\\alpha - a/q| \\le 1/q^2$. If $d \\in \\mathbb Z$, $d \\ne 0$ and $2|d| \\le q$, then $\\|\\alpha d\\| \\ge 1/(2q)$, where $\\|\\cdot\\|$ is the distance to the nearest integer.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Spacing.lean#L159-L194",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_min_block_le",
+   "theorem_title": "The min(Y, 1/‖αh‖) sum over a block of length q/2",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_LargeSieve\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_min_block_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 2 ≤ q) (hcop : IsCoprime a q)\n    (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) {Y : ℝ} (hY : 0 ≤ Y) (g : ℤ → ℝ)\n    (hgY : ∀ h, g h ≤ Y) (hgd : ∀ h, g h * distInt (α * h) ≤ 1) (B : ℤ) (t : Finset ℤ)\n    (ht : t ⊆ Ioc B (B + (q / 2 : ℕ))) :\n    ∑ h ∈ t, g h ≤ 2 * Y + 4 * q * (1 + Real.log (2 * q)) := by sorry",
+   "natural_language_statement": "Here $e(x) = e^{2\\pi i x}$, $\\|x\\|$ is the distance from $x$ to the nearest integer (`distInt`), and $\\alpha$ is close to a reduced fraction: $(a, q) = 1$, $q \\ge 2$ and $|\\alpha - a/q| \\le 1/q^2$. Let $Y \\ge 0$ and $g : \\mathbb Z \\to \\mathbb R$ with $g(h) \\le Y$ and $g(h)\\|\\alpha h\\| \\le 1$ for all $h$. For every $B$ and every $t \\subseteq (B, B + \\lfloor q/2 \\rfloor]$,\n$$\\sum_{h \\in t} g(h) \\le 2Y + 4q(1 + \\log 2q).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Spacing.lean#L196-L225",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_min_blocks_le",
+   "theorem_title": "The min(Y, 1/‖αh‖) sum over n blocks",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_LargeSieve\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_min_blocks_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 2 ≤ q) (hcop : IsCoprime a q)\n    (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) {Y : ℝ} (hY : 0 ≤ Y) (g : ℤ → ℝ)\n    (hgY : ∀ h, g h ≤ Y) (hgd : ∀ h, g h * distInt (α * h) ≤ 1) (A : ℤ) (n : ℕ) :\n    ∑ h ∈ Ioc A (A + n * (q / 2 : ℕ)), g h ≤\n      n * (2 * Y + 4 * q * (1 + Real.log (2 * q))) := by sorry",
+   "natural_language_statement": "Here $e(x) = e^{2\\pi i x}$, $\\|x\\|$ is the distance from $x$ to the nearest integer (`distInt`), and $\\alpha$ is close to a reduced fraction: $(a, q) = 1$, $q \\ge 2$ and $|\\alpha - a/q| \\le 1/q^2$. Let $Y \\ge 0$ and $g : \\mathbb Z \\to \\mathbb R$ with $g(h) \\le Y$ and $g(h)\\|\\alpha h\\| \\le 1$. For all $A \\in \\mathbb Z$, $n \\in \\mathbb N$,\n$$\\sum_{A < h \\le A + n\\lfloor q/2 \\rfloor} g(h) \\le n\\big(2Y + 4q(1 + \\log 2q)\\big).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Spacing.lean#L227-L256",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_min_Ioc_le",
+   "theorem_title": "The min(Y, 1/‖αh‖) sum over an interval",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_LargeSieve\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_min_Ioc_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 2 ≤ q) (hcop : IsCoprime a q)\n    (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) {Y : ℝ} (hY : 0 ≤ Y) (g : ℤ → ℝ)\n    (hg0 : ∀ h, 0 ≤ g h) (hgY : ∀ h, g h ≤ Y) (hgd : ∀ h, g h * distInt (α * h) ≤ 1)\n    (A : ℤ) (K : ℕ) :\n    ∑ h ∈ Ioc A (A + K), g h ≤\n      (4 * K / q + 1) * (2 * Y + 4 * q * (1 + Real.log (2 * q))) := by sorry",
+   "natural_language_statement": "Here $e(x) = e^{2\\pi i x}$, $\\|x\\|$ is the distance from $x$ to the nearest integer (`distInt`), and $\\alpha$ is close to a reduced fraction: $(a, q) = 1$, $q \\ge 2$ and $|\\alpha - a/q| \\le 1/q^2$. Let $Y \\ge 0$ and $g : \\mathbb Z \\to \\mathbb R$ with $0 \\le g(h) \\le Y$ and $g(h)\\|\\alpha h\\| \\le 1$. For all $A \\in \\mathbb Z$, $K \\in \\mathbb N$,\n$$\\sum_{A < h \\le A + K} g(h) \\le \\Big(\\frac{4K}{q} + 1\\Big)\\big(2Y + 4q(1 + \\log 2q)\\big).$$\n\n_Role:_ the standard lemma behind Vinogradov's type I and type II estimates.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Spacing.lean#L258-L301",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_Ioc_e_eq",
+   "theorem_title": "Shifting a geometric exponential sum",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_UnsmoothedSums\nimport Definitions.Def_EH_SiegelWalfiszReduction\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset Complex ArithmeticFunction ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_Ioc_e_eq (a b : ℕ) (β : ℝ) :\n    ∑ n ∈ Ioc a b, e (n * β) = e ((a + 1 : ℕ) * β) * ∑ k ∈ range (b - a), eC (k * β) := by sorry",
+   "natural_language_statement": "For $a, b \\in \\mathbb N$ and $\\beta \\in \\mathbb R$,\n$$\\sum_{a < n \\le b} e(n\\beta) = e\\big((a + 1)\\beta\\big) \\sum_{0 \\le k < b - a} e(k\\beta).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ExpSums.lean#L31-L41",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_log_e_le_aux",
+   "theorem_title": "Partial summation with log n weights",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_UnsmoothedSums\nimport Definitions.Def_EH_SiegelWalfiszReduction\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset Complex ArithmeticFunction ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.norm_sum_log_e_le_aux (X : ℕ) (β : ℝ) {B : ℝ}\n    (hB : ∀ m, m ≤ X + 1 → ‖∑ n ∈ range m, eC (n * β)‖ ≤ B) :\n    ‖∑ n ∈ Ioc 0 X, (Real.log n : ℂ) * e (n * β)‖ ≤ B * (2 * Real.log (X + 1)) := by sorry",
+   "natural_language_statement": "Let $X \\in \\mathbb N$, $\\beta \\in \\mathbb R$, and suppose $\\big|\\sum_{0 \\le n < m} e(n\\beta)\\big| \\le B$ for all $m \\le X + 1$. Then\n$$\\Big|\\sum_{1 \\le n \\le X} \\log n\\; e(n\\beta)\\Big| \\le 2B\\log(X + 1).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ExpSums.lean#L52-L86",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_log_e_mul_distInt_le",
+   "theorem_title": "The log-weighted geometric sum is ≪ log X / ‖β‖",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_UnsmoothedSums\nimport Definitions.Def_EH_SiegelWalfiszReduction\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset Complex ArithmeticFunction ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.norm_sum_log_e_mul_distInt_le (X : ℕ) (β : ℝ) :\n    ‖∑ n ∈ Ioc 0 X, (Real.log n : ℂ) * e (n * β)‖ * (2 * distInt β) ≤ 2 * Real.log (X + 1) := by sorry",
+   "natural_language_statement": "For $X \\in \\mathbb N$ and $\\beta \\in \\mathbb R$,\n$$\\Big|\\sum_{1 \\le n \\le X} \\log n\\; e(n\\beta)\\Big| \\cdot 2\\|\\beta\\| \\le 2\\log(X + 1).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ExpSums.lean#L95-L107",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_conv_mul_weight",
+   "theorem_title": "Opening a Dirichlet convolution in a weighted sum",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_UnsmoothedSums\nimport Definitions.Def_EH_SiegelWalfiszReduction\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset Complex ArithmeticFunction ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_conv_mul_weight (f g : ArithmeticFunction ℝ) (w : ℕ → ℂ) (N : ℕ) :\n    ∑ n ∈ Ioc 0 N, ((f * g) n : ℂ) * w n =\n      ∑ m ∈ Ioc 0 N, (f m : ℂ) * ∑ k ∈ Ioc 0 (N / m), (g k : ℂ) * w (m * k) := by sorry",
+   "natural_language_statement": "For arithmetic functions $f, g$, any $w : \\mathbb N \\to \\mathbb C$ and $N \\in \\mathbb N$,\n$$\\sum_{1 \\le n \\le N} (f * g)(n)\\, w(n) = \\sum_{1 \\le m \\le N} f(m) \\sum_{1 \\le k \\le N/m} g(k)\\, w(mk).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ExpSums.lean#L109-L147",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_typeI_le",
+   "theorem_title": "The type I sum bound",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_UnsmoothedSums\nimport Definitions.Def_EH_SiegelWalfiszReduction\nimport Definitions.Def_TP_ThreePrimes_CircleMethod\n\nopen Finset Complex ArithmeticFunction ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_typeI_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 2 ≤ q) (hcop : IsCoprime a q)\n    (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) {N U : ℕ} {K : ℝ} (hK : 0 < K) (G : ℕ → ℝ)\n    (hGN : ∀ m ∈ Ioc 0 U, G m ≤ K * (N / m)) (hGd : ∀ m ∈ Ioc 0 U, G m * distInt (α * m) ≤ K) :\n    ∑ m ∈ Ioc 0 U, G m ≤\n      K * ((4 * U / q + 1) * (4 * q * (1 + Real.log (2 * q))) + 4 * q +\n        8 * N / q * (1 + Real.log U)) := by sorry",
+   "natural_language_statement": "Here $e(x) = e^{2\\pi i x}$, $\\|x\\|$ is the distance from $x$ to the nearest integer (`distInt`), and $\\alpha$ is close to a reduced fraction: $(a, q) = 1$, $q \\ge 2$ and $|\\alpha - a/q| \\le 1/q^2$. Let $N, U \\in \\mathbb N$, $K > 0$ and $G$ with $G(m) \\le KN/m$ and $G(m)\\|\\alpha m\\| \\le K$ for $1 \\le m \\le U$. Then\n$$\\sum_{1 \\le m \\le U} G(m) \\le K\\Big(\\big(\\tfrac{4U}{q} + 1\\big)4q(1 + \\log 2q) + 4q + \\tfrac{8N}{q}(1 + \\log U)\\Big).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ExpSums.lean#L149-L298",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_vonMangoldt_dvd_le",
+   "theorem_title": "Prime powers of one prime up to N",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_MajorArcs\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_vonMangoldt_dvd_le {p : ℕ} (hp : p.Prime) (N : ℕ) :\n    ∑ n ∈ (Ioc 0 N).filter (fun n ↦ p ∣ n), Λ n ≤ Real.log N := by sorry",
+   "natural_language_statement": "For a prime $p$ and $N \\in \\mathbb N$, $\\sum_{1 \\le n \\le N,\\ p \\mid n} \\Lambda(n) \\le \\log N$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/MajorArcs.lean#L41-L74",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_vonMangoldt_not_coprime_le",
+   "theorem_title": "Prime powers sharing a factor with q, crude bound",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_MajorArcs\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_vonMangoldt_not_coprime_le {q : ℕ} (hq : 0 < q) (N : ℕ) :\n    ∑ n ∈ (Ioc 0 N).filter (fun n ↦ ¬ Nat.Coprime n q), Λ n ≤ q * Real.log N := by sorry",
+   "natural_language_statement": "For $q \\ge 1$ and $N \\in \\mathbb N$, $\\sum_{1 \\le n \\le N,\\ (n, q) > 1} \\Lambda(n) \\le q\\log N$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/MajorArcs.lean#L76-L111",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_res_sub_le",
+   "theorem_title": "Exponential sums over one residue class by partial summation",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_MajorArcs\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.norm_sum_res_sub_le (q : ℕ) (b : ℕ) (N : ℕ) (β : ℝ) {E : ℝ}\n    (hE : ∀ m ≤ N, |psiMod m q b - m / q.totient| ≤ E) :\n    ‖∑ n ∈ (Ioc 0 N).filter (fun n ↦ n % q = b % q), (Λ n : ℂ) * e (n * β) -\n      (1 / q.totient : ℂ) * T N β‖ ≤ E * (1 + 2 * Real.pi * |β| * N) := by sorry",
+   "natural_language_statement": "Let $q, b, N \\in \\mathbb N$, $\\beta \\in \\mathbb R$, and suppose $|\\psi(m; q, b) - m/\\varphi(q)| \\le E$ for all $m \\le N$. With $T(N, \\beta) = \\sum_{1 \\le n \\le N} e(n\\beta)$,\n$$\\Big|\\sum_{1 \\le n \\le N,\\ n \\equiv b \\ (q)} \\Lambda(n)e(n\\beta) - \\frac{T(N, \\beta)}{\\varphi(q)}\\Big| \\le E\\,(1 + 2\\pi|\\beta|N).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/MajorArcs.lean#L113-L157",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_S_sub_major_le",
+   "theorem_title": "S(N, a/q + β) on a major arc",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_MajorArcs\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.norm_S_sub_major_le {q : ℕ} (hq : 0 < q) {a : ℤ} (ha : IsCoprime a q) (N : ℕ) (β : ℝ)\n    {E : ℝ} (hE : ∀ b ∈ (range q).filter (fun b ↦ Nat.Coprime b q), ∀ m ≤ N,\n      |psiMod m q b - m / q.totient| ≤ E) :\n    ‖S N (a / q + β) - (((μ q : ℤ) : ℂ) / q.totient) * T N β‖ ≤\n      q.totient * (E * (1 + 2 * Real.pi * |β| * N)) + q * Real.log N := by sorry",
+   "natural_language_statement": "Let $q \\ge 1$, $(a, q) = 1$, $N \\in \\mathbb N$, $\\beta \\in \\mathbb R$, and suppose $|\\psi(m; q, b) - m/\\varphi(q)| \\le E$ for every $b$ coprime to $q$ and every $m \\le N$. With $S(N, \\alpha) = \\sum_{1 \\le n \\le N} \\Lambda(n) e(n\\alpha)$ and $T(N, \\beta) = \\sum_{1 \\le n \\le N} e(n\\beta)$,\n$$\\Big|S(N, a/q + \\beta) - \\frac{\\mu(q)}{\\varphi(q)}T(N, \\beta)\\Big| \\le \\varphi(q)\\,E\\,(1 + 2\\pi|\\beta|N) + q\\log N.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/MajorArcs.lean#L159-L262",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.T_cube_identity",
+   "theorem_title": "The circle identity for T(N, β)",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_CircleShift\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.T_cube_identity {N M : ℕ} (hM : 2 * N < M) (θ : ℝ) :\n    ∑ j ∈ range M, T N (j / M - θ) ^ 3 * e (-(N * (j / M - θ))) = M * K3 N := by sorry",
+   "natural_language_statement": "With $T(N, \\beta) = \\sum_{1 \\le n \\le N} e(n\\beta)$ and $K_3(N) = \\#\\{(a, b, c) \\in [1, N]^3 : a + b + c = N\\}$, if $M > 2N$ then for every $\\theta \\in \\mathbb R$\n$$\\sum_{0 \\le j < M} T(N, j/M - \\theta)^3\\, e\\big(-N(j/M - \\theta)\\big) = M\\,K_3(N).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleShift.lean#L59-L94",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.T_parseval",
+   "theorem_title": "Parseval for T(N, β)",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_CircleShift\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.T_parseval {N M : ℕ} (hM : N < M) (θ : ℝ) :\n    ∑ j ∈ range M, ‖T N (j / M - θ)‖ ^ 2 = M * N := by sorry",
+   "natural_language_statement": "With $T(N, \\beta) = \\sum_{1 \\le n \\le N} e(n\\beta)$, if $M > N$ then for every $\\theta$, $\\sum_{0 \\le j < M} |T(N, j/M - \\theta)|^2 = MN$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleShift.lean#L96-L138",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.K3_ge",
+   "theorem_title": "A lower bound for compositions into three parts",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_CircleShift\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.K3_ge (N : ℕ) : ((N / 3 : ℕ) : ℝ) ^ 2 ≤ K3 N := by sorry",
+   "natural_language_statement": "For every $N$, $\\lfloor N/3 \\rfloor^2 \\le K_3(N)$, where $K_3(N) = \\#\\{(a, b, c) \\in [1, N]^3 : a + b + c = N\\}$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleShift.lean#L140-L167",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_normSq_inner_eq",
+   "theorem_title": "Expanding the square in the type II sum",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_TypeII\n\nopen Finset Complex ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_normSq_inner_eq (α : ℝ) (N M₁ M₂ : ℕ) (hM1 : 1 ≤ M₁) (b : ℕ → ℂ) :\n    ((∑ m ∈ Ioc M₁ M₂, ‖∑ k ∈ Ioc 0 (N / m), b k * e (((m * k : ℕ) : ℝ) * α)‖ ^ 2 : ℝ) : ℂ) =\n      ∑ k ∈ Ioc 0 (N / M₁), ∑ k' ∈ Ioc 0 (N / M₁),\n        b k * (starRingEnd ℂ) (b k') * innerII α N M₁ M₂ k k' := by sorry",
+   "natural_language_statement": "For $\\alpha \\in \\mathbb R$, $N, M_1, M_2$ with $M_1 \\ge 1$ and $b : \\mathbb N \\to \\mathbb C$,\n$$\\sum_{M_1 < m \\le M_2} \\Big|\\sum_{1 \\le k \\le N/m} b_k\\, e(mk\\alpha)\\Big|^2 = \\sum_{k, k' \\le N/M_1} b_k \\overline{b_{k'}}\\, I(k, k'),$$\nwhere $I(k, k') = \\sum_{M_1 < m \\le M_2,\\ mk, mk' \\le N} e\\big(m(k - k')\\alpha\\big)$ (`innerII`).",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/TypeII.lean#L45-L93",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_norm_innerII_le",
+   "theorem_title": "Bounding the inner type II sums",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_TypeII\n\nopen Finset Complex ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_norm_innerII_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 2 ≤ q) (hcop : IsCoprime a q)\n    (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) (N M₁ M₂ K k : ℕ) (hk : 0 < k) :\n    ∑ k' ∈ Ioc 0 K, ‖innerII α N M₁ M₂ k k'‖ ≤\n      (4 * K / q + 1) * (2 * (M₂ - M₁ : ℕ) + 4 * q * (1 + Real.log (2 * q))) := by sorry",
+   "natural_language_statement": "Here $e(x) = e^{2\\pi i x}$, $\\|x\\|$ is the distance from $x$ to the nearest integer (`distInt`), and $\\alpha$ is close to a reduced fraction: $(a, q) = 1$, $q \\ge 2$ and $|\\alpha - a/q| \\le 1/q^2$. With $I(k, k')$ as in `innerII`, for $N, M_1, M_2, K$ and $k \\ge 1$,\n$$\\sum_{1 \\le k' \\le K} |I(k, k')| \\le \\Big(\\frac{4K}{q} + 1\\Big)\\big(2(M_2 - M_1) + 4q(1 + \\log 2q)\\big).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/TypeII.lean#L95-L144",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.typeII_sq_le",
+   "theorem_title": "The type II bilinear estimate",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_TypeII\n\nopen Finset Complex ElliottHalberstam\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.typeII_sq_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 2 ≤ q) (hcop : IsCoprime a q)\n    (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) (N M₁ M₂ : ℕ) (hM1 : 1 ≤ M₁) {A B : ℝ}\n    (am b : ℕ → ℂ) (ha : ∀ m, ‖am m‖ ≤ A) (hb : ∀ k, ‖b k‖ ≤ B) :\n    ‖∑ m ∈ Ioc M₁ M₂, am m * ∑ k ∈ Ioc 0 (N / m), b k * e (((m * k : ℕ) : ℝ) * α)‖ ^ 2 ≤\n      ((M₂ - M₁ : ℕ) * A ^ 2) * (B ^ 2 * (N / M₁ : ℕ) * ((4 * (N / M₁ : ℕ) / q + 1) *\n        (2 * (M₂ - M₁ : ℕ) + 4 * q * (1 + Real.log (2 * q))))) := by sorry",
+   "natural_language_statement": "Here $e(x) = e^{2\\pi i x}$, $\\|x\\|$ is the distance from $x$ to the nearest integer (`distInt`), and $\\alpha$ is close to a reduced fraction: $(a, q) = 1$, $q \\ge 2$ and $|\\alpha - a/q| \\le 1/q^2$. Let $M_1 \\ge 1$, $|a_m| \\le A$ and $|b_k| \\le B$. With $K = \\lfloor N/M_1 \\rfloor$ and $H = M_2 - M_1$,\n$$\\Big|\\sum_{M_1 < m \\le M_2} a_m \\sum_{1 \\le k \\le N/m} b_k e(mk\\alpha)\\Big|^2 \\le HA^2 \\cdot B^2 K\\Big(\\frac{4K}{q} + 1\\Big)\\big(2H + 4q(1 + \\log 2q)\\big).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/TypeII.lean#L146-L197",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.S_vaughan",
+   "theorem_title": "Vaughan's identity for S(N, α)",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Vinogradov\n\nopen Finset Complex ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.S_vaughan (N U V : ℕ) (α : ℝ) :\n    S N α = ∑ n ∈ Ioc 0 N, (low Λ V n : ℂ) * e (n * α)\n      + ∑ n ∈ Ioc 0 N, ((low (μ : ArithmeticFunction ℝ) U * ArithmeticFunction.log) n : ℂ) * e (n * α)\n      - ∑ n ∈ Ioc 0 N, ((low (μ : ArithmeticFunction ℝ) U * low Λ V *\n          (ζ : ArithmeticFunction ℝ)) n : ℂ) * e (n * α)\n      + ∑ n ∈ Ioc 0 N, ((high (μ : ArithmeticFunction ℝ) U * high Λ V *\n          (ζ : ArithmeticFunction ℝ)) n : ℂ) * e (n * α) := by sorry",
+   "natural_language_statement": "Here $f_{\\le U}$ and $f_{>U}$ are $f$ restricted to $n \\le U$ and to $n > U$ (`low`, `high`), $*$ is Dirichlet convolution and $\\mathbf 1$ the constant function. For all $N, U, V$ and $\\alpha$, with $S(N, \\alpha) = \\sum_{1 \\le n \\le N} \\Lambda(n) e(n\\alpha)$ and $\\Sigma[f] = \\sum_{1 \\le n \\le N} f(n)e(n\\alpha)$,\n$$S(N, \\alpha) = \\Sigma[\\Lambda_{\\le V}] + \\Sigma[\\mu_{\\le U} * \\log] - \\Sigma[\\mu_{\\le U} * \\Lambda_{\\le V} * \\mathbf 1] + \\Sigma[\\mu_{>U} * \\Lambda_{>V} * \\mathbf 1].$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean#L47-L65",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_low_le",
+   "theorem_title": "The trivial part of Vaughan's identity",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Vinogradov\n\nopen Finset Complex ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.norm_sum_low_le (N V : ℕ) (α : ℝ) :\n    ‖∑ n ∈ Ioc 0 N, (low Λ V n : ℂ) * e (n * α)‖ ≤ V * Real.log N := by sorry",
+   "natural_language_statement": "For all $N, V$ and $\\alpha$, $\\big|\\sum_{1 \\le n \\le \\min(N, V)} \\Lambda(n)e(n\\alpha)\\big| \\le V\\log N$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean#L74-L98",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_typeI_log_le",
+   "theorem_title": "The type I term μ_{≤U} * log",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Vinogradov\n\nopen Finset Complex ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.norm_sum_typeI_log_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 2 ≤ q) (hcop : IsCoprime a q)\n    (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) {N U : ℕ} (hN : 1 ≤ N) (hU : U ≤ N) :\n    ‖∑ n ∈ Ioc 0 N, ((low (μ : ArithmeticFunction ℝ) U * ArithmeticFunction.log) n : ℂ) * e (n * α)‖ ≤\n      4 * Real.log (N + 1) * TI q N U := by sorry",
+   "natural_language_statement": "Here $e(x) = e^{2\\pi i x}$, $\\|x\\|$ is the distance from $x$ to the nearest integer (`distInt`), and $\\alpha$ is close to a reduced fraction: $(a, q) = 1$, $q \\ge 2$ and $|\\alpha - a/q| \\le 1/q^2$. Here $f_{\\le U}$ and $f_{>U}$ are $f$ restricted to $n \\le U$ and to $n > U$ (`low`, `high`), $*$ is Dirichlet convolution and $\\mathbf 1$ the constant function. If $1 \\le N$ and $U \\le N$, then with $T_I(q, N, U) = (4U/q + 1)\\cdot 4q(1 + \\log 2q) + 4q + (8N/q)(1 + \\log U)$ (`TI`),\n$$\\Big|\\sum_{1 \\le n \\le N} (\\mu_{\\le U} * \\log)(n)\\, e(n\\alpha)\\Big| \\le 4\\log(N + 1)\\,T_I(q, N, U).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean#L109-L165",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_lowconv_le",
+   "theorem_title": "A bound for μ_{≤U} * Λ_{≤V}",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Vinogradov\n\nopen Finset Complex ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.norm_lowconv_le (U V m : ℕ) :\n    |(low (μ : ArithmeticFunction ℝ) U * low Λ V) m| ≤ Real.log m := by sorry",
+   "natural_language_statement": "For all $U, V, m$, $|(\\mu_{\\le U} * \\Lambda_{\\le V})(m)| \\le \\log m$, where $f_{\\le U}$ is $f$ restricted to $n \\le U$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean#L167-L182",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_typeI_conv_le",
+   "theorem_title": "The type I term μ_{≤U} * Λ_{≤V} * 1",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Vinogradov\n\nopen Finset Complex ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.norm_sum_typeI_conv_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 2 ≤ q) (hcop : IsCoprime a q)\n    (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) {N U V : ℕ} (hN : 1 ≤ N) (hUV : U * V ≤ N) :\n    ‖∑ n ∈ Ioc 0 N, ((low (μ : ArithmeticFunction ℝ) U * low Λ V *\n        (ζ : ArithmeticFunction ℝ)) n : ℂ) * e (n * α)‖ ≤\n      Real.log (N + 1) * TI q N (U * V) := by sorry",
+   "natural_language_statement": "Here $e(x) = e^{2\\pi i x}$, $\\|x\\|$ is the distance from $x$ to the nearest integer (`distInt`), and $\\alpha$ is close to a reduced fraction: $(a, q) = 1$, $q \\ge 2$ and $|\\alpha - a/q| \\le 1/q^2$. Here $f_{\\le U}$ and $f_{>U}$ are $f$ restricted to $n \\le U$ and to $n > U$ (`low`, `high`), $*$ is Dirichlet convolution and $\\mathbf 1$ the constant function. If $N \\ge 1$ and $UV \\le N$, then with $T_I$ as in `TI`,\n$$\\Big|\\sum_{1 \\le n \\le N} (\\mu_{\\le U} * \\Lambda_{\\le V} * \\mathbf 1)(n)\\, e(n\\alpha)\\Big| \\le \\log(N + 1)\\,T_I(q, N, UV).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean#L198-L263",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.typeII_block_real",
+   "theorem_title": "The type II bound on one dyadic block",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Vinogradov\n\nopen Finset Complex ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.typeII_block_real {N U V q : ℕ} (hq : 2 ≤ q) (hU : 1 ≤ U) (hV : 1 ≤ V) {M k : ℝ}\n    (hM0 : 0 < M) (hk0 : 0 ≤ k) (hMk : M * k ≤ N) (hMU : (U : ℝ) ≤ M) (hMV : M * V ≤ N) :\n    M * k * ((4 * k / q + 1) * (2 * M + 4 * q * (1 + Real.log (2 * q)))) ≤ N * WII q N U V := by sorry",
+   "natural_language_statement": "Let $q \\ge 2$, $U, V \\ge 1$, and reals $M > 0$, $k \\ge 0$ with $Mk \\le N$, $U \\le M$ and $MV \\le N$. With $W_{II}(q, N, U, V) = 8N/q + 16N(1 + \\log 2q)/U + 2N/V + 4q(1 + \\log 2q)$ (`WII`),\n$$Mk\\Big(\\frac{4k}{q} + 1\\Big)\\big(2M + 4q(1 + \\log 2q)\\big) \\le N\\,W_{II}(q, N, U, V).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean#L265-L308",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_typeII_le",
+   "theorem_title": "The type II term μ_{>U} * Λ_{>V} * 1",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Vinogradov\n\nopen Finset Complex ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.norm_sum_typeII_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 2 ≤ q) (hcop : IsCoprime a q)\n    (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) {N U V : ℕ} (hU : 1 ≤ U) (hV : 1 ≤ V) :\n    ‖∑ n ∈ Ioc 0 N, ((high (μ : ArithmeticFunction ℝ) U * high Λ V *\n        (ζ : ArithmeticFunction ℝ)) n : ℂ) * e (n * α)‖ ≤\n      (Nat.log 2 N + 1) * (Real.log N * √(N * WII q N U V)) := by sorry",
+   "natural_language_statement": "Here $e(x) = e^{2\\pi i x}$, $\\|x\\|$ is the distance from $x$ to the nearest integer (`distInt`), and $\\alpha$ is close to a reduced fraction: $(a, q) = 1$, $q \\ge 2$ and $|\\alpha - a/q| \\le 1/q^2$. Here $f_{\\le U}$ and $f_{>U}$ are $f$ restricted to $n \\le U$ and to $n > U$ (`low`, `high`), $*$ is Dirichlet convolution and $\\mathbf 1$ the constant function. For $U, V \\ge 1$, with $W_{II}$ as in `WII`,\n$$\\Big|\\sum_{1 \\le n \\le N} (\\mu_{>U} * \\Lambda_{>V} * \\mathbf 1)(n)\\, e(n\\alpha)\\Big| \\le (\\lfloor\\log_2 N\\rfloor + 1)\\log N\\sqrt{N\\,W_{II}(q, N, U, V)}.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean#L310-L427",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_S_le",
+   "theorem_title": "Vinogradov's estimate for S(N, α)",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Vinogradov\n\nopen Finset Complex ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.norm_S_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 2 ≤ q) (hcop : IsCoprime a q)\n    (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) {N U V : ℕ} (hN : 1 ≤ N) (hU : 1 ≤ U) (hV : 1 ≤ V)\n    (hUV : U * V ≤ N) :\n    ‖S N α‖ ≤ V * Real.log N + 4 * Real.log (N + 1) * TI q N U +\n      Real.log (N + 1) * TI q N (U * V) +\n      (Nat.log 2 N + 1) * (Real.log N * √(N * WII q N U V)) := by sorry",
+   "natural_language_statement": "Here $e(x) = e^{2\\pi i x}$, $\\|x\\|$ is the distance from $x$ to the nearest integer (`distInt`), and $\\alpha$ is close to a reduced fraction: $(a, q) = 1$, $q \\ge 2$ and $|\\alpha - a/q| \\le 1/q^2$. For $N, U, V \\ge 1$ with $UV \\le N$, with $S(N, \\alpha) = \\sum_{1 \\le n \\le N} \\Lambda(n) e(n\\alpha)$, $T_I(q, N, U) = (4U/q + 1)\\cdot 4q(1 + \\log 2q) + 4q + (8N/q)(1 + \\log U)$ (`TI`) and $W_{II}(q, N, U, V) = 8N/q + 16N(1 + \\log 2q)/U + 2N/V + 4q(1 + \\log 2q)$ (`WII`),\n$$|S(N, \\alpha)| \\le V\\log N + 4\\log(N + 1)T_I(q, N, U) + \\log(N + 1)T_I(q, N, UV) + (\\lfloor\\log_2 N\\rfloor + 1)\\log N\\sqrt{N W_{II}(q, N, U, V)}.$$\n\n_Reference:_ Vinogradov (1937), in Vaughan's form; see Davenport, *Multiplicative Number Theory*, ch. 25.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean#L429-L454",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.one_div_le_distInt",
+   "theorem_title": "A non-integer m/n is at least 1/n from the integers",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Arcs\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen scoped Classical\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.one_div_le_distInt {n : ℕ} (hn : 0 < n) {m : ℤ} (hm : ¬ (n : ℤ) ∣ m) :\n    1 / (n : ℝ) ≤ distInt ((m : ℝ) / n) := by sorry",
+   "natural_language_statement": "If $n \\ge 1$ and $n \\nmid m$, then $\\|m/n\\| \\ge 1/n$, where $\\|\\cdot\\|$ is the distance to the nearest integer.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Arcs.lean#L67-L79",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.distInt_frac_sub_ge",
+   "theorem_title": "Farey fractions with denominator ≤ P are 1/P² apart",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Arcs\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen scoped Classical\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.distInt_frac_sub_ge {P : ℕ} {x y : Σ _ : ℕ, ℕ} (hx : x ∈ arcIdx P) (hy : y ∈ arcIdx P)\n    (hxy : x ≠ y) : 1 / (P : ℝ) ^ 2 ≤ distInt ((x.2 : ℝ) / x.1 - (y.2 : ℝ) / y.1) := by sorry",
+   "natural_language_statement": "Let $(q, a) \\ne (q', a')$ be two reduced fractions with $1 \\le q, q' \\le P$, $0 \\le a < q$, $0 \\le a' < q'$. Then $\\|a/q - a'/q'\\| \\ge 1/P^2$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Arcs.lean#L81-L132",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.arcs_disjoint",
+   "theorem_title": "The major arcs are disjoint",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Arcs\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen scoped Classical\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.arcs_disjoint {M N L P : ℕ} (hP : 1 ≤ P) (hLP : 2 * L * P ^ 2 < N) :\n    (arcIdx P : Set (Σ _ : ℕ, ℕ)).PairwiseDisjoint (arc M N L) := by sorry",
+   "natural_language_statement": "Let $\\mathcal I_P = \\{(q, a) : 1 \\le q \\le P,\\ 0 \\le a < q,\\ (a, q) = 1\\}$ (`arcIdx`). For $M, N, L$, the major arc around $a/q$ is $\\mathfrak M(q, a) = \\{0 \\le j < M : \\|j/M - a/q\\| \\le L/N\\}$ (`arc`), and the minor arcs $\\mathfrak m$ are the $j < M$ in no major arc (`minor`). If $P \\ge 1$ and $2LP^2 < N$, the major arcs $\\mathfrak M(q, a)$, $(q, a) \\in \\mathcal I_P$, are pairwise disjoint.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Arcs.lean#L134-L155",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_range_eq_minor_add_arcs",
+   "theorem_title": "Splitting the circle into major and minor arcs",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Arcs\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen scoped Classical\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_range_eq_minor_add_arcs {M N L P : ℕ} (hP : 1 ≤ P) (hLP : 2 * L * P ^ 2 < N)\n    (g : ℕ → ℂ) :\n    ∑ j ∈ range M, g j = ∑ j ∈ minor M N L P, g j + ∑ x ∈ arcIdx P, ∑ j ∈ arc M N L x, g j := by sorry",
+   "natural_language_statement": "Let $\\mathcal I_P = \\{(q, a) : 1 \\le q \\le P,\\ 0 \\le a < q,\\ (a, q) = 1\\}$ (`arcIdx`). For $M, N, L$, the major arc around $a/q$ is $\\mathfrak M(q, a) = \\{0 \\le j < M : \\|j/M - a/q\\| \\le L/N\\}$ (`arc`), and the minor arcs $\\mathfrak m$ are the $j < M$ in no major arc (`minor`). If $P \\ge 1$ and $2LP^2 < N$, then for every $g : \\mathbb N \\to \\mathbb C$\n$$\\sum_{0 \\le j < M} g(j) = \\sum_{j \\in \\mathfrak m} g(j) + \\sum_{(q, a) \\in \\mathcal I_P} \\sum_{j \\in \\mathfrak M(q, a)} g(j).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Arcs.lean#L157-L172",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.minor_approx",
+   "theorem_title": "Points on the minor arcs have a large Dirichlet denominator",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Arcs\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen scoped Classical\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.minor_approx {M N L P j : ℕ} (hj : j ∈ minor M N L P) (hL : 1 ≤ L) (hLN : L ≤ N) :\n    ∃ a : ℤ, ∃ q : ℕ, P < q ∧ q * L ≤ N ∧ IsCoprime a q ∧\n      |(j : ℝ) / M - a / q| ≤ 1 / (q : ℝ) ^ 2 := by sorry",
+   "natural_language_statement": "Let $\\mathcal I_P = \\{(q, a) : 1 \\le q \\le P,\\ 0 \\le a < q,\\ (a, q) = 1\\}$ (`arcIdx`). For $M, N, L$, the major arc around $a/q$ is $\\mathfrak M(q, a) = \\{0 \\le j < M : \\|j/M - a/q\\| \\le L/N\\}$ (`arc`), and the minor arcs $\\mathfrak m$ are the $j < M$ in no major arc (`minor`). If $j \\in \\mathfrak m$ and $1 \\le L \\le N$, there are $a \\in \\mathbb Z$ and $q$ with $P < q$, $qL \\le N$, $(a, q) = 1$ and $|j/M - a/q| \\le 1/q^2$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Arcs.lean#L174-L239",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.gDiv_mul_moebius_eq_ram",
+   "theorem_title": "The Ramanujan sum as a convolution",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_SingularSeries\n\nopen Finset ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.gDiv_mul_moebius_eq_ram {q : ℕ} (hq : 0 < q) (N : ℕ) :\n    (((gDiv N * (μ : ArithmeticFunction ℝ)) q : ℝ) : ℂ) = ram q (-(N : ℤ)) := by sorry",
+   "natural_language_statement": "For $q \\ge 1$ and $N \\in \\mathbb N$, $\\sum_{d \\mid q,\\ d \\mid N} d\\,\\mu(q/d) = c_q(-N)$, the Ramanujan sum.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L78-L89",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.abs_sF_le",
+   "theorem_title": "The terms of the singular series are ≤ 1/φ(q)²",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_SingularSeries\n\nopen Finset ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.abs_sF_le (N q : ℕ) : |sF N q| ≤ 1 / (q.totient : ℝ) ^ 2 := by sorry",
+   "natural_language_statement": "Let $\\mathfrak s_N(q) = \\mu(q)\\,c_q(-N)/\\varphi(q)^3$ (`sF`), where $c_q(n)$ is the Ramanujan sum, so that $\\sum_q \\mathfrak s_N(q)$ is the singular series of the ternary Goldbach problem. For all $N, q$, $|\\mathfrak s_N(q)| \\le 1/\\varphi(q)^2$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L114-L124",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sF_prime",
+   "theorem_title": "The singular series at a prime",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_SingularSeries\n\nopen Finset ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sF_prime {p : ℕ} (hp : p.Prime) (N : ℕ) :\n    sF N p = (1 - if p ∣ N then (p : ℝ) else 0) / ((p : ℝ) - 1) ^ 3 := by sorry",
+   "natural_language_statement": "Let $\\mathfrak s_N(q) = \\mu(q)\\,c_q(-N)/\\varphi(q)^3$ (`sF`), where $c_q(n)$ is the Ramanujan sum, so that $\\sum_q \\mathfrak s_N(q)$ is the singular series of the ternary Goldbach problem. For a prime $p$,\n$$\\mathfrak s_N(p) = \\frac{1 - p\\,[p \\mid N]}{(p - 1)^3}.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L126-L143",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.prod_one_sub_inv_sq",
+   "theorem_title": "A telescoping product",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_SingularSeries\n\nopen Finset ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.prod_one_sub_inv_sq (K : ℕ) (hK : 1 ≤ K) :\n    ∏ m ∈ Icc 2 K, (1 - 1 / (m : ℝ) ^ 2) = ((K : ℝ) + 1) / (2 * K) := by sorry",
+   "natural_language_statement": "For $K \\ge 1$, $\\prod_{m = 2}^{K} (1 - 1/m^2) = (K + 1)/(2K)$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L145-L158",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sq_sF_prod_mul_le",
+   "theorem_title": "Squarefree terms of the singular series",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_SingularSeries\n\nopen Finset ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sq_sF_prod_mul_le (N : ℕ) (t : Finset ℕ) (ht : ∀ p ∈ t, p.Prime) :\n    sF N (∏ p ∈ t, p) ^ 2 * ((∏ p ∈ t, p : ℕ) : ℝ) ^ 3 ≤ 16 := by sorry",
+   "natural_language_statement": "Let $\\mathfrak s_N(q) = \\mu(q)\\,c_q(-N)/\\varphi(q)^3$ (`sF`), where $c_q(n)$ is the Ramanujan sum, so that $\\sum_q \\mathfrak s_N(q)$ is the singular series of the ternary Goldbach problem. For every finite set $t$ of primes, with $q = \\prod_{p \\in t} p$, $\\mathfrak s_N(q)^2\\, q^3 \\le 16$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L192-L210",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_inv_mul_sqrt_le",
+   "theorem_title": "The tail of Σ q^(−3/2)",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_SingularSeries\n\nopen Finset ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_inv_mul_sqrt_le (P : ℕ) (hP : 1 ≤ P) (K : ℕ) :\n    ∑ q ∈ Ioc P K, 1 / ((q : ℝ) * Real.sqrt q) ≤ 2 / Real.sqrt P := by sorry",
+   "natural_language_statement": "For $P \\ge 1$ and every $K$, $\\sum_{P < q \\le K} q^{-3/2} \\le 2/\\sqrt P$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L212-L243",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_Icc_sF_eq",
+   "theorem_title": "The truncated singular series as a sum over squarefree q",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_SingularSeries\n\nopen Finset ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_Icc_sF_eq (N P : ℕ) :\n    ∑ q ∈ Icc 1 P, sF N q =\n      ∑ t ∈ (primesLE P).powerset.filter (fun t ↦ ∏ p ∈ t, p ≤ P), sF N (∏ p ∈ t, p) := by sorry",
+   "natural_language_statement": "Let $\\mathfrak s_N(q) = \\mu(q)\\,c_q(-N)/\\varphi(q)^3$ (`sF`), where $c_q(n)$ is the Ramanujan sum, so that $\\sum_q \\mathfrak s_N(q)$ is the singular series of the ternary Goldbach problem. For all $N, P$,\n$$\\sum_{1 \\le q \\le P} \\mathfrak s_N(q) = \\sum_{t \\subseteq \\{p \\le P\\},\\ \\prod_{p \\in t} p \\le P} \\mathfrak s_N\\Big(\\prod_{p \\in t} p\\Big).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L248-L279",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.abs_tail_le",
+   "theorem_title": "The tail of the singular series",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_SingularSeries\n\nopen Finset ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.abs_tail_le (N P : ℕ) (hP : 1 ≤ P) :\n    |∑ t ∈ (primesLE P).powerset.filter (fun t ↦ ¬ ∏ p ∈ t, p ≤ P), sF N (∏ p ∈ t, p)| ≤\n      8 / Real.sqrt P := by sorry",
+   "natural_language_statement": "Let $\\mathfrak s_N(q) = \\mu(q)\\,c_q(-N)/\\varphi(q)^3$ (`sF`), where $c_q(n)$ is the Ramanujan sum, so that $\\sum_q \\mathfrak s_N(q)$ is the singular series of the ternary Goldbach problem. For $P \\ge 1$,\n$$\\Big|\\sum_{t \\subseteq \\{p \\le P\\},\\ \\prod_{p \\in t} p > P} \\mathfrak s_N\\Big(\\prod_{p \\in t} p\\Big)\\Big| \\le \\frac{8}{\\sqrt P}.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L289-L340",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.one_le_prod_one_add_sF",
+   "theorem_title": "The Euler product of the singular series is ≥ 1 for odd N",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_SingularSeries\n\nopen Finset ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.one_le_prod_one_add_sF {N : ℕ} (hN : Odd N) {P : ℕ} (hP : 2 ≤ P) :\n    1 ≤ ∏ p ∈ primesLE P, (1 + sF N p) := by sorry",
+   "natural_language_statement": "Let $\\mathfrak s_N(q) = \\mu(q)\\,c_q(-N)/\\varphi(q)^3$ (`sF`), where $c_q(n)$ is the Ramanujan sum, so that $\\sum_q \\mathfrak s_N(q)$ is the singular series of the ternary Goldbach problem. If $N$ is odd and $P \\ge 2$, then $\\prod_{p \\le P} (1 + \\mathfrak s_N(p)) \\ge 1$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L342-L406",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.half_le_sum_sF",
+   "theorem_title": "The singular series is at least 1/2 for odd N",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_SingularSeries\n\nopen Finset ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.half_le_sum_sF {N : ℕ} (hN : Odd N) {P : ℕ} (hP : 256 ≤ P) :\n    1 / 2 ≤ ∑ q ∈ Icc 1 P, sF N q := by sorry",
+   "natural_language_statement": "Let $\\mathfrak s_N(q) = \\mu(q)\\,c_q(-N)/\\varphi(q)^3$ (`sF`), where $c_q(n)$ is the Ramanujan sum, so that $\\sum_q \\mathfrak s_N(q)$ is the singular series of the ternary Goldbach problem. If $N$ is odd and $P \\ge 256$, then $\\sum_{1 \\le q \\le P} \\mathfrak s_N(q) \\ge 1/2$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L408-L422",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_arcIdx_main",
+   "theorem_title": "Summing the main terms over the major arcs",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Assembly\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius Classical\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_arcIdx_main (N P : ℕ) :\n    ∑ x ∈ arcIdx P, cq x.1 ^ 3 * e (-(N * ((x.2 : ℝ) / x.1))) =\n      ∑ q ∈ Icc 1 P, cq q ^ 3 * ram q (-(N : ℤ)) := by sorry",
+   "natural_language_statement": "With $\\mathcal I_P$ the reduced fractions $a/q$, $1 \\le q \\le P$ (`arcIdx`), $c(q) = \\mu(q)/\\varphi(q)$ and $c_q$ the Ramanujan sum,\n$$\\sum_{(q, a) \\in \\mathcal I_P} c(q)^3 e(-Na/q) = \\sum_{1 \\le q \\le P} c(q)^3\\, c_q(-N).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Assembly.lean#L52-L62",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.M_R_ge",
+   "theorem_title": "The lower bound for R(N) from major and minor arcs",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Assembly\n\nopen Finset ArithmeticFunction ElliottHalberstam\nopen scoped ArithmeticFunction.Moebius Classical\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.M_R_ge {N M L P : ℕ} (hM : 2 * N < M) (hP : 1 ≤ P) (hLP : 2 * L * P ^ 2 < N)\n    (hL : 1 ≤ L) {Smax δ : ℝ} (hS0 : 0 ≤ Smax) (hδ0 : 0 ≤ δ)\n    (hmin : ∀ j ∈ minor M N L P, ‖S N (j / M)‖ ≤ Smax)\n    (hmaj : ∀ x ∈ arcIdx P, ∀ j ∈ arc M N L x,\n      ‖S N (j / M) - cq x.1 * T N (j / M - x.2 / x.1)‖ ≤ δ) :\n    M * K3 N * (∑ q ∈ Icc 1 P, cq q ^ 3 * ram q (-(N : ℤ))).re -\n        (Smax * (M * Lambda2 N) + P ^ 2 * (3 / 2 * δ * (M * Lambda2 N + M * N)) +\n          P ^ 2 * (N / (2 * L) * (M * N))) ≤ M * R N := by sorry",
+   "natural_language_statement": "Let $\\mathcal I_P = \\{(q, a) : 1 \\le q \\le P,\\ 0 \\le a < q,\\ (a, q) = 1\\}$ (`arcIdx`). For $M, N, L$, the major arc around $a/q$ is $\\mathfrak M(q, a) = \\{0 \\le j < M : \\|j/M - a/q\\| \\le L/N\\}$ (`arc`), and the minor arcs $\\mathfrak m$ are the $j < M$ in no major arc (`minor`). Let $M > 2N$, $P, L \\ge 1$, $2LP^2 < N$, and $S_{\\max}, \\delta \\ge 0$ with $|S(N, j/M)| \\le S_{\\max}$ on $\\mathfrak m$ and $|S(N, j/M) - c(q)T(N, j/M - a/q)| \\le \\delta$ on each $\\mathfrak M(q, a)$, where $c(q) = \\mu(q)/\\varphi(q)$. With $\\Lambda_2 = \\sum_{n \\le N}\\Lambda(n)^2$,\n$$M K_3(N)\\operatorname{Re}\\sum_{q \\le P} c(q)^3c_q(-N) - \\Big(S_{\\max}M\\Lambda_2 + \\tfrac32P^2\\delta(M\\Lambda_2 + MN) + P^2\\tfrac{N}{2L}MN\\Big) \\le M R(N).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Assembly.lean#L64-L211",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.abs_psiMod_sub_le",
+   "theorem_title": "PNT in progressions with error (log x)^(−A), uniformly in q",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_PsiBounds\n\nopen Finset ArithmeticFunction ElliottHalberstam Filter Asymptotics\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.abs_psiMod_sub_le (hPNT : PNTStatement) {A : ℝ} (hA : 0 < A) :\n    ∃ C > (0 : ℝ), ∀ x : ℝ, 2 < x → ∀ q : ℕ, 1 ≤ q → ∀ b : ℕ, Nat.Coprime b q →\n      |psiMod x q b - x / q.totient| ≤ C * x / Real.log x ^ A := by sorry",
+   "natural_language_statement": "Assume $\\mathrm{PNT}$ is the statement that for every $A > 0$ there is $C$ with $|\\psi(x) - x| \\le Cx/(\\log x)^A$ for all $x > 2$ (`PNTStatement`). Then for every $A > 0$ there is $C > 0$ with\n$$\\Big|\\psi(x; q, b) - \\frac{x}{\\varphi(q)}\\Big| \\le \\frac{Cx}{(\\log x)^A}$$\nfor all $x > 2$, $q \\ge 1$ and $b$ coprime to $q$.\n\n_Role:_ combines PNT with the Siegel–Walfisz theorem; for large $q$ the bound is trivial.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PsiBounds.lean#L42-L66",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_psiMod_uniform",
+   "theorem_title": "PNT in progressions, uniform up to N",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_PsiBounds\n\nopen Finset ArithmeticFunction ElliottHalberstam Filter Asymptotics\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.exists_psiMod_uniform (hPNT : PNTStatement) {A : ℝ} (hA : 0 < A) :\n    ∃ C > (0 : ℝ), ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ q : ℕ, 1 ≤ q → ∀ b : ℕ, Nat.Coprime b q →\n      ∀ m ≤ N, |psiMod m q b - m / q.totient| ≤ C * N / Real.log N ^ A := by sorry",
+   "natural_language_statement": "Assume $\\mathrm{PNT}$ is the statement that for every $A > 0$ there is $C$ with $|\\psi(x) - x| \\le Cx/(\\log x)^A$ for all $x > 2$ (`PNTStatement`). For every $A > 0$ there are $C > 0$ and $N_0$ such that for $N \\ge N_0$, $q \\ge 1$, $(b, q) = 1$ and $m \\le N$,\n$$\\Big|\\psi(m; q, b) - \\frac{m}{\\varphi(q)}\\Big| \\le \\frac{CN}{(\\log N)^A}.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PsiBounds.lean#L68-L137",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_S_sub_major_le",
+   "theorem_title": "S(N, α) on the major arcs, assuming PNT",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_PsiBounds\n\nopen Finset ArithmeticFunction ElliottHalberstam Filter Asymptotics\nopen scoped ArithmeticFunction.Moebius\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.exists_norm_S_sub_major_le (hPNT : PNTStatement) {A : ℝ} (hA : 0 < A) :\n    ∃ C > (0 : ℝ), ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ q : ℕ, 1 ≤ q → ∀ a : ℤ, IsCoprime a q → ∀ β : ℝ,\n      ‖S N (a / q + β) - (((μ q : ℤ) : ℂ) / q.totient) * T N β‖ ≤\n        q.totient * (C * N / Real.log N ^ A * (1 + 2 * Real.pi * |β| * N)) +\n          q * Real.log N := by sorry",
+   "natural_language_statement": "Assume $\\mathrm{PNT}$ is the statement that for every $A > 0$ there is $C$ with $|\\psi(x) - x| \\le Cx/(\\log x)^A$ for all $x > 2$ (`PNTStatement`). For every $A > 0$ there are $C > 0$ and $N_0$ such that for $N \\ge N_0$, $q \\ge 1$, $(a, q) = 1$ and $\\beta \\in \\mathbb R$, with $S(N, \\alpha) = \\sum_{1 \\le n \\le N} \\Lambda(n) e(n\\alpha)$ and $T(N, \\beta) = \\sum_{1 \\le n \\le N} e(n\\beta)$,\n$$\\Big|S(N, a/q + \\beta) - \\frac{\\mu(q)}{\\varphi(q)}T(N, \\beta)\\Big| \\le \\varphi(q)\\frac{CN}{(\\log N)^A}(1 + 2\\pi|\\beta|N) + q\\log N.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PsiBounds.lean#L139-L149",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.card_properPrimePow_le",
+   "theorem_title": "Counting proper prime powers",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Reduction\n\nopen Finset ArithmeticFunction Filter Asymptotics\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.card_properPrimePow_le (N : ℕ) :\n    ((Icc 1 N).filter ProperPrimePow).card ≤ Nat.sqrt N * Nat.log 2 N := by sorry",
+   "natural_language_statement": "The number of $n \\le N$ that are prime powers but not primes is at most $\\lfloor\\sqrt N\\rfloor\\lfloor\\log_2 N\\rfloor$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Reduction.lean#L30-L61",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_triple_first_le",
+   "theorem_title": "Triples whose first entry lies in a set",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Reduction\n\nopen Finset ArithmeticFunction Filter Asymptotics\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.sum_triple_first_le (N : ℕ) (P : ℕ → Prop) [DecidablePred P] :\n    ∑ a ∈ Icc 1 N, ∑ b ∈ Icc 1 N, ∑ c ∈ Icc 1 N,\n      (if a + b + c = N ∧ P a then (1 : ℝ) else 0) ≤ ((Icc 1 N).filter P).card * N := by sorry",
+   "natural_language_statement": "For $N \\in \\mathbb N$ and a predicate $P$, the number of $(a, b, c) \\in [1, N]^3$ with $a + b + c = N$ and $P(a)$ is at most $N \\cdot \\#\\{n \\le N : P(n)\\}$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Reduction.lean#L63-L85",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.R_le_of_no_prime_triple",
+   "theorem_title": "If N is not a sum of three primes, R(N) is small",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Reduction\n\nopen Finset ArithmeticFunction Filter Asymptotics\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.R_le_of_no_prime_triple (N : ℕ)\n    (h : ¬ ∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧ p + q + r = N) :\n    R N ≤ 3 * ((Nat.sqrt N * Nat.log 2 N : ℕ) * N) * Real.log N ^ 3 := by sorry",
+   "natural_language_statement": "With $R(N) = \\sum_{a + b + c = N,\\ a, b, c \\ge 1} \\Lambda(a)\\Lambda(b)\\Lambda(c)$, if $N$ is not a sum of three primes then\n$$R(N) \\le 3\\lfloor\\sqrt N\\rfloor\\lfloor\\log_2 N\\rfloor\\, N(\\log N)^3.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Reduction.lean#L94-L193",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.natLog_two_le",
+   "theorem_title": "⌊log₂ N⌋ ≤ 2 log N",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Reduction\n\nopen Finset ArithmeticFunction Filter Asymptotics\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.natLog_two_le (N : ℕ) : (Nat.log 2 N : ℝ) ≤ 2 * Real.log N := by sorry",
+   "natural_language_statement": "For every $N \\in \\mathbb N$, $\\lfloor\\log_2 N\\rfloor \\le 2\\log N$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Reduction.lean#L200-L212",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.eventually_log_pow_le_sqrt",
+   "theorem_title": "6 (log N)⁴ ≤ ε√N eventually",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Reduction\n\nopen Finset ArithmeticFunction Filter Asymptotics\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.eventually_log_pow_le_sqrt {ε : ℝ} (hε : 0 < ε) :\n    ∀ᶠ N : ℕ in atTop, 6 * Real.log N ^ 4 ≤ ε * Real.sqrt N := by sorry",
+   "natural_language_statement": "For every $\\varepsilon > 0$, $6(\\log N)^4 \\le \\varepsilon\\sqrt N$ for all sufficiently large $N$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Reduction.lean#L214-L226",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.threePrimes_of_R_lower",
+   "theorem_title": "A lower bound R(N) ≫ N² gives three primes",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Reduction\n\nopen Finset ArithmeticFunction Filter Asymptotics\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.threePrimes_of_R_lower\n    (h : ∃ c > (0 : ℝ), ∃ N₀ : ℕ, ∀ N ≥ N₀, Odd N → c * (N : ℝ) ^ 2 ≤ R N) :\n    ThreePrimesStatement := by sorry",
+   "natural_language_statement": "With $R(N) = \\sum_{a + b + c = N,\\ a, b, c \\ge 1} \\Lambda(a)\\Lambda(b)\\Lambda(c)$: if there are $c > 0$ and $N_0$ with $R(N) \\ge cN^2$ for all odd $N \\ge N_0$, then every sufficiently large odd number is a sum of three primes.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Reduction.lean#L228-L264",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.TI_le",
+   "theorem_title": "Simplifying the type I bound",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Assembly\nimport Definitions.Def_TP_ThreePrimes_PsiBounds\nimport Definitions.Def_TP_ThreePrimes_Reduction\n\nopen Finset ArithmeticFunction ElliottHalberstam Filter\nopen scoped ArithmeticFunction.Moebius Classical\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.TI_le {q N U : ℕ} {p : ℝ} (hp : 0 < p) (hpq : p ≤ q) (hq : 1 ≤ q) (hqN : q ≤ N)\n    (hU : 1 ≤ U) (hUN : U ≤ N) :\n    TI q N U ≤ (1 + Real.log (2 * N)) * (16 * U + 8 * q + 8 * N / p) := by sorry",
+   "natural_language_statement": "Let $0 < p \\le q$, $1 \\le q \\le N$ and $1 \\le U \\le N$. With $T_I(q, N, U) = (4U/q + 1)\\cdot 4q(1 + \\log 2q) + 4q + (8N/q)(1 + \\log U)$ (`TI`),\n$$T_I(q, N, U) \\le (1 + \\log 2N)\\Big(16U + 8q + \\frac{8N}{p}\\Big).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Conditional.lean#L29-L58",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.WII_le",
+   "theorem_title": "Simplifying the type II bound",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Assembly\nimport Definitions.Def_TP_ThreePrimes_PsiBounds\nimport Definitions.Def_TP_ThreePrimes_Reduction\n\nopen Finset ArithmeticFunction ElliottHalberstam Filter\nopen scoped ArithmeticFunction.Moebius Classical\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.WII_le {q N U V : ℕ} {p : ℝ} (hp : 0 < p) (hpq : p ≤ q) (hq : 1 ≤ q) (hqN : q ≤ N)\n    (hU : 1 ≤ U) (hV : 1 ≤ V) :\n    WII q N U V ≤ (1 + Real.log (2 * N)) * (8 * N / p + 16 * N / U + 2 * N / V + 4 * q) := by sorry",
+   "natural_language_statement": "Let $0 < p \\le q$, $1 \\le q \\le N$ and $U, V \\ge 1$. With $W_{II}(q, N, U, V) = 8N/q + 16N(1 + \\log 2q)/U + 2N/V + 4q(1 + \\log 2q)$ (`WII`),\n$$W_{II}(q, N, U, V) \\le (1 + \\log 2N)\\Big(\\frac{8N}{p} + \\frac{16N}{U} + \\frac{2N}{V} + 4q\\Big).$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Conditional.lean#L73-L100",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_S_minor_le",
+   "theorem_title": "S(N, α) on the minor arcs",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Assembly\nimport Definitions.Def_TP_ThreePrimes_PsiBounds\nimport Definitions.Def_TP_ThreePrimes_Reduction\n\nopen Finset ArithmeticFunction ElliottHalberstam Filter\nopen scoped ArithmeticFunction.Moebius Classical\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.norm_S_minor_le {M N P j : ℕ} (hP : 2 ≤ P) (hPN : 2 * P ^ 5 < N)\n    (hj : j ∈ minor M N (P ^ 3) P) :\n    ‖S N (j / M)‖ ≤ 173 * (1 + Real.log (2 * N)) ^ 3 * N / Real.sqrt P := by sorry",
+   "natural_language_statement": "Let $\\mathcal I_P = \\{(q, a) : 1 \\le q \\le P,\\ 0 \\le a < q,\\ (a, q) = 1\\}$ (`arcIdx`). For $M, N, L$, the major arc around $a/q$ is $\\mathfrak M(q, a) = \\{0 \\le j < M : \\|j/M - a/q\\| \\le L/N\\}$ (`arc`), and the minor arcs $\\mathfrak m$ are the $j < M$ in no major arc (`minor`). Take $L = P^3$. If $P \\ge 2$, $2P^5 < N$ and $j \\in \\mathfrak m$, then with $S(N, \\alpha) = \\sum_{1 \\le n \\le N} \\Lambda(n) e(n\\alpha)$,\n$$|S(N, j/M)| \\le \\frac{173\\,(1 + \\log 2N)^3\\,N}{\\sqrt P}.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Conditional.lean#L102-L232",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_major_le",
+   "theorem_title": "The major-arc approximation on each arc",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Assembly\nimport Definitions.Def_TP_ThreePrimes_PsiBounds\nimport Definitions.Def_TP_ThreePrimes_Reduction\n\nopen Finset ArithmeticFunction ElliottHalberstam Filter\nopen scoped ArithmeticFunction.Moebius Classical\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.norm_major_le {C A : ℝ} {N M L P : ℕ} (hN : 1 ≤ N)\n    (hmaj : ∀ q : ℕ, 1 ≤ q → ∀ a : ℤ, IsCoprime a q → ∀ β : ℝ,\n      ‖S N (a / q + β) - (((μ q : ℤ) : ℂ) / q.totient) * T N β‖ ≤\n        q.totient * (C * N / Real.log N ^ A * (1 + 2 * Real.pi * |β| * N)) + q * Real.log N)\n    (hC : 0 ≤ C) {x : Σ _ : ℕ, ℕ} (hx : x ∈ arcIdx P) {j : ℕ} (hj : j ∈ arc M N L x) :\n    ‖S N (j / M) - cq x.1 * T N (j / M - x.2 / x.1)‖ ≤\n      P * (C * N / Real.log N ^ A * (1 + 2 * Real.pi * L)) + P * Real.log N := by sorry",
+   "natural_language_statement": "Let $\\mathcal I_P = \\{(q, a) : 1 \\le q \\le P,\\ 0 \\le a < q,\\ (a, q) = 1\\}$ (`arcIdx`). For $M, N, L$, the major arc around $a/q$ is $\\mathfrak M(q, a) = \\{0 \\le j < M : \\|j/M - a/q\\| \\le L/N\\}$ (`arc`), and the minor arcs $\\mathfrak m$ are the $j < M$ in no major arc (`minor`). Let $N \\ge 1$, $C \\ge 0$, and assume $|S(N, a/q + \\beta) - \\frac{\\mu(q)}{\\varphi(q)}T(N, \\beta)| \\le \\varphi(q)\\frac{CN}{(\\log N)^A}(1 + 2\\pi|\\beta|N) + q\\log N$ for all $q \\ge 1$, $(a, q) = 1$, $\\beta$. Then for $(q, a) \\in \\mathcal I_P$ and $j \\in \\mathfrak M(q, a)$, with $c(q) = \\mu(q)/\\varphi(q)$,\n$$|S(N, j/M) - c(q)T(N, j/M - a/q)| \\le P\\frac{CN}{(\\log N)^A}(1 + 2\\pi L) + P\\log N.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Conditional.lean#L247-L288",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.K3_ge_sq",
+   "theorem_title": "K₃(N) ≥ N²/16",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Assembly\nimport Definitions.Def_TP_ThreePrimes_PsiBounds\nimport Definitions.Def_TP_ThreePrimes_Reduction\n\nopen Finset ArithmeticFunction ElliottHalberstam Filter\nopen scoped ArithmeticFunction.Moebius Classical\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.K3_ge_sq (N : ℕ) (hN : 8 ≤ N) : (N : ℝ) ^ 2 / 16 ≤ K3 N := by sorry",
+   "natural_language_statement": "For $N \\ge 8$, $K_3(N) = \\#\\{(a, b, c) \\in [1, N]^3 : a + b + c = N\\} \\ge N^2/16$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Conditional.lean#L294-L304",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.err_minor_le",
+   "theorem_title": "The minor-arc error is small (numerics)",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Assembly\nimport Definitions.Def_TP_ThreePrimes_PsiBounds\nimport Definitions.Def_TP_ThreePrimes_Reduction\n\nopen Finset ArithmeticFunction ElliottHalberstam Filter\nopen scoped ArithmeticFunction.Moebius Classical\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.err_minor_le {lam n m P Q2 : ℝ} (hlam : 100000 ≤ lam) (hP : lam ^ 12 / 2 ≤ P)\n    (hn : 0 < n) (hm : 0 < m) (hQ2 : Q2 ≤ n * lam ^ 2) :\n    173 * lam ^ 3 * n / Real.sqrt P * (m * Q2) ≤ m * n ^ 2 / 192 := by sorry",
+   "natural_language_statement": "For reals $\\lambda \\ge 10^5$, $P \\ge \\lambda^{12}/2$, $n, m > 0$ and $Q_2 \\le n\\lambda^2$,\n$$\\frac{173\\lambda^3 n}{\\sqrt P}\\, mQ_2 \\le \\frac{mn^2}{192}.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Conditional.lean#L306-L338",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.err_major_le",
+   "theorem_title": "The major-arc error is small (numerics)",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Assembly\nimport Definitions.Def_TP_ThreePrimes_PsiBounds\nimport Definitions.Def_TP_ThreePrimes_Reduction\n\nopen Finset ArithmeticFunction ElliottHalberstam Filter\nopen scoped ArithmeticFunction.Moebius Classical\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.err_major_le {lam ℓ n m P C δ Q2 : ℝ} (hlam1 : 1 ≤ lam) (hlam2ℓ : lam ≤ 2 * ℓ)\n    (hP0 : 0 < P) (hPle : P ≤ lam ^ 12) (hC : 0 ≤ C) (hK6 : 24 * 384 * C * 2 ^ 80 ≤ lam ^ 6)\n    (hpoly : 1152 * lam ^ 60 ≤ n) (hn : 0 < n) (hm : 0 < m) (hQ2 : Q2 ≤ n * lam ^ 2)\n    (hδ0 : 0 ≤ δ) (hδle : δ ≤ 8 * (C * n / ℓ ^ 80) * P ^ 4 + P * lam) :\n    P ^ 2 * (3 / 2 * δ * (m * Q2 + m * n)) ≤ m * n ^ 2 / 192 := by sorry",
+   "natural_language_statement": "For reals with $1 \\le \\lambda \\le 2\\ell$, $0 < P \\le \\lambda^{12}$, $C \\ge 0$, $24 \\cdot 384 \\cdot C \\cdot 2^{80} \\le \\lambda^6$, $1152\\lambda^{60} \\le n$, $n, m > 0$, $Q_2 \\le n\\lambda^2$ and $0 \\le \\delta \\le 8(Cn/\\ell^{80})P^4 + P\\lambda$,\n$$P^2 \\cdot \\tfrac32\\delta(mQ_2 + mn) \\le \\frac{mn^2}{192}.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Conditional.lean#L340-L400",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.R_lower_of_PNT",
+   "theorem_title": "PNT with error term implies R(N) ≫ N² for odd N",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Assembly\nimport Definitions.Def_TP_ThreePrimes_PsiBounds\nimport Definitions.Def_TP_ThreePrimes_Reduction\n\nopen Finset ArithmeticFunction ElliottHalberstam Filter\nopen scoped ArithmeticFunction.Moebius Classical\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.R_lower_of_PNT (hPNT : PNTStatement) :\n    ∃ c > (0 : ℝ), ∃ N₀ : ℕ, ∀ N ≥ N₀, Odd N → c * (N : ℝ) ^ 2 ≤ R N := by sorry",
+   "natural_language_statement": "Assume $\\mathrm{PNT}$ is the statement that for every $A > 0$ there is $C$ with $|\\psi(x) - x| \\le Cx/(\\log x)^A$ for all $x > 2$ (`PNTStatement`). Then there are $c > 0$ and $N_0$ such that $R(N) = \\sum_{a + b + c = N,\\ a, b, c \\ge 1} \\Lambda(a)\\Lambda(b)\\Lambda(c)$ satisfies $R(N) \\ge cN^2$ for every odd $N \\ge N_0$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Conditional.lean#L412-L547",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.poleB_eq_LSeries",
+   "theorem_title": "−(ζ'/ζ)(s) − ζ(s) as a Dirichlet series",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_ZetaPole\n\nopen Complex Filter Topology LSeries\nopen scoped ArithmeticFunction.vonMangoldt\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.poleB_eq_LSeries {s : ℂ} (hs : 1 < s.re) : poleB s = LSeries vmSub s := by sorry",
+   "natural_language_statement": "Let $G(s) = (s - 1)\\zeta(s)$ and $B(s) = -G'(s)/G(s) - (G(s) - 1)/(s - 1)$ (`poleB`). For $\\operatorname{Re} s > 1$,\n$$B(s) = \\sum_{n \\ge 1} \\frac{\\Lambda(n) - 1}{n^s}.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaPole.lean#L91-L117",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_LSeries_vmSub_le_of_im_le",
+   "theorem_title": "Σ (Λ(n) − 1)(log n)^k n^(−s) is bounded near s = 1",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_ZetaPole\n\nopen Complex Filter Topology LSeries\nopen scoped ArithmeticFunction.vonMangoldt\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.exists_norm_LSeries_vmSub_le_of_im_le (k : ℕ) (T : ℝ) :\n    ∃ C : ℝ, ∀ s : ℂ, 1 < s.re → s.re ≤ 2 → |s.im| ≤ T →\n      ‖LSeries (fun n ↦ ((Λ n : ℂ) - 1) * ((Real.log n : ℝ) : ℂ) ^ k) s‖ ≤ C := by sorry",
+   "natural_language_statement": "For $k \\in \\mathbb N$ and $T \\ge 0$ there is $C$ with\n$$\\Big|\\sum_n \\frac{(\\Lambda(n) - 1)(\\log n)^k}{n^s}\\Big| \\le C$$\nfor all $1 < \\operatorname{Re} s \\le 2$, $|\\operatorname{Im} s| \\le T$.\n\n_Role:_ the pole of $-\\zeta'/\\zeta$ at $s = 1$ cancels against that of $\\zeta$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaPole.lean#L132-L152",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_logPrim_le",
+   "theorem_title": "Bounding the antiderivative of (log u)^j u^(−s)",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_ZetaLogSeries\n\nopen Finset Filter Topology\nopen ThreePrimes\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ThreePrimes.norm_logPrim_le {s : ℂ} (hs : 1 ≤ s.re) (hs1 : 1 ≤ ‖s - 1‖) (j : ℕ) {u : ℝ}\n    (hu : 1 ≤ u) :\n    ‖logPrim s j u‖ ≤ (j + 1).factorial * (1 + Real.log u) ^ j * u ^ (1 - s.re) := by sorry",
+   "natural_language_statement": "Let $F_j$ be the antiderivative of $(\\log u)^j u^{-s}$ (`logPrim`). If $\\operatorname{Re} s \\ge 1$, $|s - 1| \\ge 1$ and $u \\ge 1$, then\n$$|F_j(u)| \\le (j + 1)!\\,(1 + \\log u)^j\\,u^{1 - \\operatorname{Re} s}.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaLogSeries.lean#L80-L126",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_logPrim_succ_sub_le",
+   "theorem_title": "Comparing the sum and the integral of (log u)^j u^(−s)",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_ZetaLogSeries\n\nopen Finset Filter Topology\nopen ThreePrimes\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ThreePrimes.norm_logPrim_succ_sub_le {s : ℂ} (hs : 1 ≤ s.re) (hs1 : s ≠ 1) (j : ℕ) {n : ℕ}\n    (hn : 1 ≤ n) :\n    ‖logPrim s j ((n : ℝ) + 1) - logPrim s j n - logPowCpow j s n‖ ≤\n      (j + ‖s‖) * (2 + Real.log n) ^ j / (n : ℝ) ^ 2 := by sorry",
+   "natural_language_statement": "Let $F_j$ be the antiderivative of $(\\log u)^j u^{-s}$ (`logPrim`). If $\\operatorname{Re} s \\ge 1$, $s \\ne 1$ and $n \\ge 1$, then\n$$\\big|F_j(n + 1) - F_j(n) - (\\log n)^j n^{-s}\\big| \\le \\frac{(j + |s|)(2 + \\log n)^j}{n^2}.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaLogSeries.lean#L128-L155",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_LSeries_logPow_le",
+   "theorem_title": "Σ (log n)^j n^(−s) away from the real axis",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_ZetaLogSeries\n\nopen Finset Filter Topology\nopen ThreePrimes\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ThreePrimes.exists_norm_LSeries_logPow_le (j : ℕ) :\n    ∃ C > (0 : ℝ), ∀ s : ℂ, 1 < s.re → 1 ≤ |s.im| →\n      ‖LSeries (fun n : ℕ ↦ ((Real.log n : ℝ) : ℂ) ^ j) s‖ ≤ C * (1 + Real.log ‖s‖) ^ (j + 1) := by sorry",
+   "natural_language_statement": "For $j \\in \\mathbb N$ there is $C > 0$ with\n$$\\Big|\\sum_n \\frac{(\\log n)^j}{n^s}\\Big| \\le C(1 + \\log|s|)^{j+1}$$\nfor all $\\operatorname{Re} s > 1$, $|\\operatorname{Im} s| \\ge 1$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaLogSeries.lean#L172-L386",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_LSeries_vmLog_one_le",
+   "theorem_title": "Σ Λ(n)(log n)^k n^(−s) away from the real axis",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_ZetaDBound\n\nopen Finset\nopen scoped ArithmeticFunction.vonMangoldt\nopen ThreePrimes\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ThreePrimes.exists_norm_LSeries_vmLog_one_le (k : ℕ) :\n    ∃ M > (0 : ℝ), ∀ s : ℂ, 1 < s.re → s.re ≤ 2 → 1 ≤ |s.im| →\n      ‖LSeries (fun n : ℕ ↦ (Λ n : ℂ) * ((Real.log n : ℝ) : ℂ) ^ k) s‖\n        ≤ M * ((1 + Real.log ‖s‖) ^ 3 * (s.re - 1) ^ (-(3 / 4 : ℝ))) ^ (k + 1) := by sorry",
+   "natural_language_statement": "For $k \\in \\mathbb N$ there is $M > 0$ with\n$$\\Big|\\sum_n \\frac{\\Lambda(n)(\\log n)^k}{n^s}\\Big| \\le M\\Big((1 + \\log|s|)^3(\\operatorname{Re} s - 1)^{-3/4}\\Big)^{k+1}$$\nfor all $1 < \\operatorname{Re} s \\le 2$, $|\\operatorname{Im} s| \\ge 1$.\n\n_Role:_ from the classical $\\zeta^3(\\sigma)|\\zeta(\\sigma + it)|^4|\\zeta(\\sigma + 2it)| \\ge 1$ argument.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaDBound.lean#L53-L117",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_LSeries_vmSubLog_le",
+   "theorem_title": "Σ (Λ(n) − 1)(log n)^k n^(−s) on 1 < Re s ≤ 2",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_ZetaDBound\n\nopen Finset\nopen scoped ArithmeticFunction.vonMangoldt\nopen ThreePrimes\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ThreePrimes.exists_norm_LSeries_vmSubLog_le (k : ℕ) :\n    ∃ M > (0 : ℝ), ∀ s : ℂ, 1 < s.re → s.re ≤ 2 →\n      ‖LSeries (vmSubLog k) s‖\n        ≤ M * ((1 + Real.log ((k + 1 : ℕ) + ‖s‖)) ^ 3 * (s.re - 1) ^ (-(3 / 4 : ℝ))) ^ (k + 1) := by sorry",
+   "natural_language_statement": "Let $v_k(n) = (\\Lambda(n) - 1)(\\log n)^k$ (`vmSubLog`). For $k \\in \\mathbb N$ there is $M > 0$ with\n$$\\Big|\\sum_n \\frac{v_k(n)}{n^s}\\Big| \\le M\\Big((1 + \\log(k + 1 + |s|))^3(\\operatorname{Re} s - 1)^{-3/4}\\Big)^{k+1}$$\nfor all $1 < \\operatorname{Re} s \\le 2$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaDBound.lean#L119-L167",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_sum_vmSubLog_smooth_le",
+   "theorem_title": "A smoothed sum of (Λ(n) − 1)(log n)^k",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_UnsmoothedSums\nimport Definitions.Def_TP_ThreePrimes_ZetaDBound\n\nopen Finset MeasureTheory\nopen scoped ArithmeticFunction.vonMangoldt\nopen ThreePrimes\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ThreePrimes.exists_norm_sum_vmSubLog_smooth_le (k : ℕ) :\n    ∃ C > (0 : ℝ), ∃ y₀ : ℝ, ∀ y : ℝ, y₀ ≤ y →\n      ‖∑ n ∈ Ioc 0 ⌊y⌋₊, vmSubLog k n * ((1 - n / y : ℝ) : ℂ)‖\n        ≤ C * y * (Real.log y ^ (7 / 8 : ℝ)) ^ (k + 1) := by sorry",
+   "natural_language_statement": "Let $v_k(n) = (\\Lambda(n) - 1)(\\log n)^k$ (`vmSubLog`). For $k \\in \\mathbb N$ there are $C > 0$ and $y_0$ with\n$$\\Big|\\sum_{1 \\le n \\le y} v_k(n)\\Big(1 - \\frac ny\\Big)\\Big| \\le C\\,y\\,(\\log y)^{7(k+1)/8}$$\nfor all $y \\ge y_0$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PNTSums.lean#L31-L143",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_vmSubLog_le",
+   "theorem_title": "A pointwise bound for (Λ(n) − 1)(log n)^k",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_UnsmoothedSums\nimport Definitions.Def_TP_ThreePrimes_ZetaDBound\n\nopen Finset MeasureTheory\nopen scoped ArithmeticFunction.vonMangoldt\nopen ThreePrimes\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ThreePrimes.norm_vmSubLog_le (k : ℕ) {n : ℕ} (hn : 1 ≤ n) :\n    ‖vmSubLog k n‖ ≤ (1 + Real.log n) ^ (k + 1) := by sorry",
+   "natural_language_statement": "Let $v_k(n) = (\\Lambda(n) - 1)(\\log n)^k$ (`vmSubLog`). For $n \\ge 1$, $|v_k(n)| \\le (1 + \\log n)^{k+1}$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PNTSums.lean#L145-L157",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_sum_vmSubLog_le",
+   "theorem_title": "Unsmoothing the sum of (Λ(n) − 1)(log n)^k",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_UnsmoothedSums\nimport Definitions.Def_TP_ThreePrimes_ZetaDBound\n\nopen Finset MeasureTheory\nopen scoped ArithmeticFunction.vonMangoldt\nopen ThreePrimes\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ThreePrimes.exists_norm_sum_vmSubLog_le (k : ℕ) :\n    ∃ C > (0 : ℝ), ∃ y₁ : ℝ, ∀ y : ℝ, y₁ ≤ y →\n      ‖∑ n ∈ Ioc 0 ⌊y⌋₊, vmSubLog k n‖ ≤ C * y * (Real.log y ^ (15 / 16 : ℝ)) ^ (k + 1) := by sorry",
+   "natural_language_statement": "Let $v_k(n) = (\\Lambda(n) - 1)(\\log n)^k$ (`vmSubLog`). For $k \\in \\mathbb N$ there are $C > 0$ and $y_1$ with\n$$\\Big|\\sum_{1 \\le n \\le y} v_k(n)\\Big| \\le C\\,y\\,(\\log y)^{15(k+1)/16}$$\nfor all $y \\ge y_1$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PNTSums.lean#L160-L268",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_sum_vmSubLog_le_of_le",
+   "theorem_title": "Partial sums of (Λ(n) − 1)(log n)^k up to m ≤ y",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_PNT\n\nopen Finset\nopen scoped ArithmeticFunction.vonMangoldt\nopen ThreePrimes\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ThreePrimes.exists_norm_sum_vmSubLog_le_of_le (k : ℕ) :\n    ∃ C > (0 : ℝ), ∀ y : ℝ, Real.exp 1 ≤ y → ∀ m : ℕ, (m : ℝ) ≤ y →\n      ‖∑ n ∈ Ioc 0 m, vmSubLog k n‖ ≤ C * y * (Real.log y ^ (15 / 16 : ℝ)) ^ (k + 1) := by sorry",
+   "natural_language_statement": "Let $v_k(n) = (\\Lambda(n) - 1)(\\log n)^k$ (`vmSubLog`). For $k \\in \\mathbb N$ there is $C > 0$ such that for all $y \\ge e$ and natural $m \\le y$,\n$$\\Big|\\sum_{1 \\le n \\le m} v_k(n)\\Big| \\le C\\,y\\,(\\log y)^{15(k+1)/16}.$$",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PNT.lean#L26-L65",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_sum_vmSub_le",
+   "theorem_title": "ψ(x) − ⌊x⌋ = O(x/(log x)^A)",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_PNT\n\nopen Finset\nopen scoped ArithmeticFunction.vonMangoldt\nopen ThreePrimes\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ThreePrimes.exists_norm_sum_vmSub_le {A : ℝ} (hA : 0 < A) :\n    ∃ C > (0 : ℝ), ∀ x : ℝ, Real.exp 1 ≤ x →\n      ‖∑ n ∈ Ioc 0 ⌊x⌋₊, ((Λ n : ℂ) - 1)‖ ≤ C * x / Real.log x ^ A := by sorry",
+   "natural_language_statement": "For every $A > 0$ there is $C > 0$ with\n$$\\Big|\\sum_{1 \\le n \\le x} (\\Lambda(n) - 1)\\Big| \\le \\frac{Cx}{(\\log x)^A}$$\nfor all $x \\ge e$.\n\n_Role:_ from the bound on $\\sum v_k(n)$ with $k$ large, by partial summation against $(\\log n)^{-k}$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PNT.lean#L82-L213",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ThreePrimes.pnt",
+   "theorem_title": "The prime number theorem with error term",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_PNT\n\nopen Finset\nopen scoped ArithmeticFunction.vonMangoldt\nopen ThreePrimes\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ThreePrimes.pnt : PNTStatement := by sorry",
+   "natural_language_statement": "For every $A > 0$ there is $C > 0$ such that for all real $x > 2$,\n$$|\\psi(x) - x| \\le \\frac{Cx}{(\\log x)^A},$$\nwhere $\\psi(x) = \\sum_{n \\le x}\\Lambda(n)$ is Chebyshev's function.\n\n_Note:_ proved here from bounds on $\\sum (\\Lambda(n) - 1)(\\log n)^k n^{-s}$ near $\\operatorname{Re} s = 1$ and smoothed partial sums; the platform already has statements of this strength (e.g. `ArtinPrimitiveRoots.psi_prime_number_theorem`, and the stronger `MediumPNT`).",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PNT.lean#L215-L267",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ThreePrimes.threePrimes",
+   "theorem_title": "Vinogradov's three-primes theorem",
+   "preamble": "import Mathlib\nimport Definitions.Def_TP_ThreePrimes_Assembly\nimport Definitions.Def_TP_ThreePrimes_Reduction\nimport Definitions.Def_TP_ThreePrimes_PNT\n\nopen ThreePrimes\n",
+   "formal_statement": "theorem ThreePrimes.threePrimes : ThreePrimesStatement := by sorry",
+   "natural_language_statement": "There is $N_0$ such that every odd integer $N \\ge N_0$ is a sum of three primes:\n$$N = p + q + r, \\qquad p, q, r \\text{ prime}.$$\n\n_Reference:_ Vinogradov (1937). The proof is the Hardy–Littlewood circle method: on the major arcs it uses the prime number theorem with error term and the Siegel–Walfisz theorem, on the minor arcs Vinogradov's estimate via Vaughan's identity, and the singular series is bounded below for odd $N$. Unconditional, with no explicit $N_0$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Main.lean#L19-L22",
+   "tags": [
+    "vinogradov-three-primes"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "ElliottHalberstam.exists_pow_log_le_sqrt",
+   "file": "Solutions/Sol_ElliottHalberstam_exists_pow_log_le_sqrt.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/DirichletSeriesBounds.lean#L225-L235). The proof uses the platform theorems `ElliottHalberstam.exists_polylog_le_rpow`.",
+   "imports_theorems": [
+    "ElliottHalberstam.exists_polylog_le_rpow"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.LSeriesSummable_vmLog",
+   "file": "Solutions/Sol_ElliottHalberstam_LSeriesSummable_vmLog.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ElliottHalberstam/ElliottHalberstam/SmoothedSums.lean#L33-L43). Helper lemmas inlined: `logMul_iterate_apply`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_e_int_mul_div",
+   "file": "Solutions/Sol_ThreePrimes_sum_e_int_mul_div.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleMethod.lean#L61-L78).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.dvd_iff_eq_zero_of_abs_lt",
+   "file": "Solutions/Sol_ThreePrimes_dvd_iff_eq_zero_of_abs_lt.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleMethod.lean#L80-L92).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.S_cube_mul_e",
+   "file": "Solutions/Sol_ThreePrimes_S_cube_mul_e.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleMethod.lean#L94-L106). Helper lemmas inlined: `e_add`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.circle_identity",
+   "file": "Solutions/Sol_ThreePrimes_circle_identity.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleMethod.lean#L108-L142). The proof uses the platform theorems `ThreePrimes.S_cube_mul_e`, `ThreePrimes.dvd_iff_eq_zero_of_abs_lt`, `ThreePrimes.sum_e_int_mul_div`.",
+   "imports_theorems": [
+    "ThreePrimes.S_cube_mul_e",
+    "ThreePrimes.dvd_iff_eq_zero_of_abs_lt",
+    "ThreePrimes.sum_e_int_mul_div"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.parseval",
+   "file": "Solutions/Sol_ThreePrimes_parseval.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleMethod.lean#L144-L190). The proof uses the platform theorems `ThreePrimes.dvd_iff_eq_zero_of_abs_lt`, `ThreePrimes.sum_e_int_mul_div`. Helper lemmas inlined: `e_add`, `e_neg`.",
+   "imports_theorems": [
+    "ThreePrimes.dvd_iff_eq_zero_of_abs_lt",
+    "ThreePrimes.sum_e_int_mul_div"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.ram_eq_sum_divisors",
+   "file": "Solutions/Sol_ThreePrimes_ram_eq_sum_divisors.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Ramanujan.lean#L42-L112). The proof uses the platform theorems `ThreePrimes.sum_e_int_mul_div`. Helper lemmas inlined: `sum_divisors_moebius`.",
+   "imports_theorems": [
+    "ThreePrimes.sum_e_int_mul_div"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.ram_of_isCoprime",
+   "file": "Solutions/Sol_ThreePrimes_ram_of_isCoprime.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Ramanujan.lean#L114-L130). The proof uses the platform theorems `ThreePrimes.ram_eq_sum_divisors`.",
+   "imports_theorems": [
+    "ThreePrimes.ram_eq_sum_divisors"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_inv_le_one_add_log",
+   "file": "Solutions/Sol_ThreePrimes_sum_inv_le_one_add_log.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Spacing.lean#L30-L44). The proof uses the platform theorems `ElliottHalberstam.sum_inv_le_one_add_log`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_inv_le_one_add_log"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_min_spaced_le",
+   "file": "Solutions/Sol_ThreePrimes_sum_min_spaced_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Spacing.lean#L46-L157). The proof uses the platform theorems `ThreePrimes.sum_inv_le_one_add_log`. Helper lemmas inlined: `distInt_le_abs_sub_intCast`, `distInt_le_half`, `distInt_nonneg`.",
+   "imports_theorems": [
+    "ThreePrimes.sum_inv_le_one_add_log"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.le_distInt_mul",
+   "file": "Solutions/Sol_ThreePrimes_le_distInt_mul.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Spacing.lean#L159-L194).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_min_block_le",
+   "file": "Solutions/Sol_ThreePrimes_sum_min_block_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Spacing.lean#L196-L225). The proof uses the platform theorems `ThreePrimes.sum_min_spaced_le`, `ThreePrimes.le_distInt_mul`.",
+   "imports_theorems": [
+    "ThreePrimes.sum_min_spaced_le",
+    "ThreePrimes.le_distInt_mul"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_min_blocks_le",
+   "file": "Solutions/Sol_ThreePrimes_sum_min_blocks_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Spacing.lean#L227-L256). The proof uses the platform theorems `ThreePrimes.sum_min_block_le`.",
+   "imports_theorems": [
+    "ThreePrimes.sum_min_block_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_min_Ioc_le",
+   "file": "Solutions/Sol_ThreePrimes_sum_min_Ioc_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Spacing.lean#L258-L301). The proof uses the platform theorems `ThreePrimes.sum_min_blocks_le`.",
+   "imports_theorems": [
+    "ThreePrimes.sum_min_blocks_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_Ioc_e_eq",
+   "file": "Solutions/Sol_ThreePrimes_sum_Ioc_e_eq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ExpSums.lean#L31-L41). Helper lemmas inlined: `e_add`, `e_eq_eC`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_log_e_le_aux",
+   "file": "Solutions/Sol_ThreePrimes_norm_sum_log_e_le_aux.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ExpSums.lean#L52-L86). The proof uses the platform theorems `ElliottHalberstam.norm_sum_mul_le_abel_aux`. Helper lemmas inlined: `e_eq_eC`.",
+   "imports_theorems": [
+    "ElliottHalberstam.norm_sum_mul_le_abel_aux"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_log_e_mul_distInt_le",
+   "file": "Solutions/Sol_ThreePrimes_norm_sum_log_e_mul_distInt_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ExpSums.lean#L95-L107). The proof uses the platform theorems `ElliottHalberstam.norm_dirichlet_mul_le`, `ThreePrimes.norm_sum_log_e_le_aux`. Helper lemmas inlined: `distInt_nonneg`.",
+   "imports_theorems": [
+    "ElliottHalberstam.norm_dirichlet_mul_le",
+    "ThreePrimes.norm_sum_log_e_le_aux"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_conv_mul_weight",
+   "file": "Solutions/Sol_ThreePrimes_sum_conv_mul_weight.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ExpSums.lean#L109-L147).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_typeI_le",
+   "file": "Solutions/Sol_ThreePrimes_sum_typeI_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ExpSums.lean#L149-L298). The proof uses the platform theorems `ThreePrimes.sum_min_spaced_le`, `ThreePrimes.le_distInt_mul`, `ThreePrimes.sum_inv_le_one_add_log`.",
+   "imports_theorems": [
+    "ThreePrimes.sum_min_spaced_le",
+    "ThreePrimes.le_distInt_mul",
+    "ThreePrimes.sum_inv_le_one_add_log"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_vonMangoldt_dvd_le",
+   "file": "Solutions/Sol_ThreePrimes_sum_vonMangoldt_dvd_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/MajorArcs.lean#L41-L74). The proof uses the platform theorems `ElliottHalberstam.sum_vonMangoldt_dvd_le`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_vonMangoldt_dvd_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_vonMangoldt_not_coprime_le",
+   "file": "Solutions/Sol_ThreePrimes_sum_vonMangoldt_not_coprime_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/MajorArcs.lean#L76-L111). The proof uses the platform theorems `ElliottHalberstam.sum_vonMangoldt_not_coprime_le`, `ThreePrimes.sum_vonMangoldt_dvd_le`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_vonMangoldt_not_coprime_le",
+    "ThreePrimes.sum_vonMangoldt_dvd_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_res_sub_le",
+   "file": "Solutions/Sol_ThreePrimes_norm_sum_res_sub_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/MajorArcs.lean#L113-L157). The proof uses the platform theorems `ElliottHalberstam.norm_sum_mul_le_abel_aux`. Helper lemmas inlined: `e_add`, `norm_e`, `norm_e_sub_one_le`.",
+   "imports_theorems": [
+    "ElliottHalberstam.norm_sum_mul_le_abel_aux"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_S_sub_major_le",
+   "file": "Solutions/Sol_ThreePrimes_norm_S_sub_major_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/MajorArcs.lean#L159-L262). The proof uses the platform theorems `ThreePrimes.sum_vonMangoldt_not_coprime_le`, `ThreePrimes.norm_sum_res_sub_le`, `ThreePrimes.ram_of_isCoprime`. Helper lemmas inlined: `eC_intCast`, `e_add`, `e_eq_eC`, `norm_e`.",
+   "imports_theorems": [
+    "ThreePrimes.sum_vonMangoldt_not_coprime_le",
+    "ThreePrimes.norm_sum_res_sub_le",
+    "ThreePrimes.ram_of_isCoprime"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.T_cube_identity",
+   "file": "Solutions/Sol_ThreePrimes_T_cube_identity.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleShift.lean#L59-L94). The proof uses the platform theorems `ThreePrimes.dvd_iff_eq_zero_of_abs_lt`, `ThreePrimes.sum_e_int_mul_div`. Helper lemmas inlined: `T_cube_mul_e`, `e_add`, `e_zero`.",
+   "imports_theorems": [
+    "ThreePrimes.dvd_iff_eq_zero_of_abs_lt",
+    "ThreePrimes.sum_e_int_mul_div"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.T_parseval",
+   "file": "Solutions/Sol_ThreePrimes_T_parseval.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleShift.lean#L96-L138). The proof uses the platform theorems `ThreePrimes.dvd_iff_eq_zero_of_abs_lt`, `ThreePrimes.sum_e_int_mul_div`. Helper lemmas inlined: `e_add`, `e_neg`, `e_zero`.",
+   "imports_theorems": [
+    "ThreePrimes.dvd_iff_eq_zero_of_abs_lt",
+    "ThreePrimes.sum_e_int_mul_div"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.K3_ge",
+   "file": "Solutions/Sol_ThreePrimes_K3_ge.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/CircleShift.lean#L140-L167).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_normSq_inner_eq",
+   "file": "Solutions/Sol_ThreePrimes_sum_normSq_inner_eq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/TypeII.lean#L45-L93). Helper lemmas inlined: `e_add`, `e_neg`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_norm_innerII_le",
+   "file": "Solutions/Sol_ThreePrimes_sum_norm_innerII_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/TypeII.lean#L95-L144). The proof uses the platform theorems `ThreePrimes.sum_Ioc_e_eq`, `ElliottHalberstam.norm_dirichlet_mul_le`, `ThreePrimes.sum_min_Ioc_le`. Helper lemmas inlined: `distInt_nonneg`, `filter_eq_Ioc`, `norm_e`, `norm_innerII_le`, `norm_sum_Ioc_e_le`, `norm_sum_Ioc_e_mul_distInt_le`.",
+   "imports_theorems": [
+    "ThreePrimes.sum_Ioc_e_eq",
+    "ElliottHalberstam.norm_dirichlet_mul_le",
+    "ThreePrimes.sum_min_Ioc_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.typeII_sq_le",
+   "file": "Solutions/Sol_ThreePrimes_typeII_sq_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/TypeII.lean#L146-L197). The proof uses the platform theorems `ThreePrimes.sum_norm_innerII_le`, `ThreePrimes.sum_normSq_inner_eq`.",
+   "imports_theorems": [
+    "ThreePrimes.sum_norm_innerII_le",
+    "ThreePrimes.sum_normSq_inner_eq"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.S_vaughan",
+   "file": "Solutions/Sol_ThreePrimes_S_vaughan.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean#L47-L65). The proof uses the platform theorems `ElliottHalberstam.vaughan_identity`. Helper lemmas inlined: `S_eq_sum_Ioc`.",
+   "imports_theorems": [
+    "ElliottHalberstam.vaughan_identity"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_low_le",
+   "file": "Solutions/Sol_ThreePrimes_norm_sum_low_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean#L74-L98). Helper lemmas inlined: `norm_e`, `vonMangoldt_le_log_of_le'`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_typeI_log_le",
+   "file": "Solutions/Sol_ThreePrimes_norm_sum_typeI_log_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean#L109-L165). The proof uses the platform theorems `ThreePrimes.sum_typeI_le`, `ThreePrimes.sum_conv_mul_weight`, `ThreePrimes.norm_sum_log_e_mul_distInt_le`, `ThreePrimes.norm_sum_log_e_le_aux`. Helper lemmas inlined: `distInt_nonneg`, `norm_eC`, `e_mul_comm`, `norm_moebius_le_one`, `norm_sum_log_e_le`.",
+   "imports_theorems": [
+    "ThreePrimes.sum_typeI_le",
+    "ThreePrimes.sum_conv_mul_weight",
+    "ThreePrimes.norm_sum_log_e_mul_distInt_le",
+    "ThreePrimes.norm_sum_log_e_le_aux"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_lowconv_le",
+   "file": "Solutions/Sol_ThreePrimes_norm_lowconv_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean#L167-L182).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_typeI_conv_le",
+   "file": "Solutions/Sol_ThreePrimes_norm_sum_typeI_conv_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean#L198-L263). The proof uses the platform theorems `ThreePrimes.sum_Ioc_e_eq`, `ThreePrimes.sum_typeI_le`, `ThreePrimes.sum_conv_mul_weight`, `ElliottHalberstam.norm_dirichlet_mul_le`, `ThreePrimes.norm_lowconv_le`. Helper lemmas inlined: `distInt_nonneg`, `e_mul_comm`, `lowconv_eq_zero`, `norm_e`, `norm_sum_Ioc_e_le`, `norm_sum_Ioc_e_mul_distInt_le`.",
+   "imports_theorems": [
+    "ThreePrimes.sum_Ioc_e_eq",
+    "ThreePrimes.sum_typeI_le",
+    "ThreePrimes.sum_conv_mul_weight",
+    "ElliottHalberstam.norm_dirichlet_mul_le",
+    "ThreePrimes.norm_lowconv_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.typeII_block_real",
+   "file": "Solutions/Sol_ThreePrimes_typeII_block_real.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean#L265-L308).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_sum_typeII_le",
+   "file": "Solutions/Sol_ThreePrimes_norm_sum_typeII_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean#L310-L427). The proof uses the platform theorems `ThreePrimes.typeII_sq_le`, `ThreePrimes.sum_conv_mul_weight`, `ThreePrimes.typeII_block_real`. Helper lemmas inlined: `high_vonMangoldt_mul_zeta_eq_zero`, `high_vonMangoldt_mul_zeta_le`, `high_vonMangoldt_mul_zeta_nonneg`, `sum_dyadic`, `norm_moebius_le_one`.",
+   "imports_theorems": [
+    "ThreePrimes.typeII_sq_le",
+    "ThreePrimes.sum_conv_mul_weight",
+    "ThreePrimes.typeII_block_real"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_S_le",
+   "file": "Solutions/Sol_ThreePrimes_norm_S_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Vinogradov.lean#L429-L454). The proof uses the platform theorems `ThreePrimes.S_vaughan`, `ThreePrimes.norm_sum_typeI_log_le`, `ThreePrimes.norm_sum_typeII_le`, `ThreePrimes.norm_sum_typeI_conv_le`, `ThreePrimes.norm_sum_low_le`.",
+   "imports_theorems": [
+    "ThreePrimes.S_vaughan",
+    "ThreePrimes.norm_sum_typeI_log_le",
+    "ThreePrimes.norm_sum_typeII_le",
+    "ThreePrimes.norm_sum_typeI_conv_le",
+    "ThreePrimes.norm_sum_low_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.one_div_le_distInt",
+   "file": "Solutions/Sol_ThreePrimes_one_div_le_distInt.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Arcs.lean#L67-L79).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.distInt_frac_sub_ge",
+   "file": "Solutions/Sol_ThreePrimes_distInt_frac_sub_ge.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Arcs.lean#L81-L132). The proof uses the platform theorems `ThreePrimes.one_div_le_distInt`. Helper lemmas inlined: `mem_arcIdx`.",
+   "imports_theorems": [
+    "ThreePrimes.one_div_le_distInt"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.arcs_disjoint",
+   "file": "Solutions/Sol_ThreePrimes_arcs_disjoint.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Arcs.lean#L134-L155). The proof uses the platform theorems `ThreePrimes.distInt_frac_sub_ge`. Helper lemmas inlined: `distInt_le_abs_sub_intCast`, `distInt_sub_le`.",
+   "imports_theorems": [
+    "ThreePrimes.distInt_frac_sub_ge"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_range_eq_minor_add_arcs",
+   "file": "Solutions/Sol_ThreePrimes_sum_range_eq_minor_add_arcs.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Arcs.lean#L157-L172). The proof uses the platform theorems `ThreePrimes.arcs_disjoint`.",
+   "imports_theorems": [
+    "ThreePrimes.arcs_disjoint"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.minor_approx",
+   "file": "Solutions/Sol_ThreePrimes_minor_approx.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Arcs.lean#L174-L239). Helper lemmas inlined: `distInt_le_abs_sub_intCast`, `mem_arcIdx`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.gDiv_mul_moebius_eq_ram",
+   "file": "Solutions/Sol_ThreePrimes_gDiv_mul_moebius_eq_ram.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L78-L89). The proof uses the platform theorems `ThreePrimes.ram_eq_sum_divisors`. Helper lemmas inlined: `gDiv_apply`.",
+   "imports_theorems": [
+    "ThreePrimes.ram_eq_sum_divisors"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.abs_sF_le",
+   "file": "Solutions/Sol_ThreePrimes_abs_sF_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L114-L124). The proof uses the platform theorems `ThreePrimes.gDiv_mul_moebius_eq_ram`. Helper lemmas inlined: `abs_gDiv_mul_moebius_le`, `invTot3_apply`, `norm_e`, `norm_ram_le`, `sF_apply`.",
+   "imports_theorems": [
+    "ThreePrimes.gDiv_mul_moebius_eq_ram"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sF_prime",
+   "file": "Solutions/Sol_ThreePrimes_sF_prime.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L126-L143). Helper lemmas inlined: `gDiv_apply`, `invTot3_apply`, `sF_apply`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.prod_one_sub_inv_sq",
+   "file": "Solutions/Sol_ThreePrimes_prod_one_sub_inv_sq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L145-L158).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sq_sF_prod_mul_le",
+   "file": "Solutions/Sol_ThreePrimes_sq_sF_prod_mul_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L192-L210). The proof uses the platform theorems `ThreePrimes.abs_sF_le`. Helper lemmas inlined: `cube_le_bnd`, `gDiv_apply`, `invTot3_apply`, `isMultiplicative_gDiv`, `isMultiplicative_invTot3`, `isMultiplicative_sF`, `prod_bnd_le`.",
+   "imports_theorems": [
+    "ThreePrimes.abs_sF_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_inv_mul_sqrt_le",
+   "file": "Solutions/Sol_ThreePrimes_sum_inv_mul_sqrt_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L212-L243).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_Icc_sF_eq",
+   "file": "Solutions/Sol_ThreePrimes_sum_Icc_sF_eq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L248-L279). Helper lemmas inlined: `invTot3_apply`, `sF_apply`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.abs_tail_le",
+   "file": "Solutions/Sol_ThreePrimes_abs_tail_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L289-L340). The proof uses the platform theorems `ThreePrimes.sq_sF_prod_mul_le`, `ThreePrimes.sum_inv_mul_sqrt_le`.",
+   "imports_theorems": [
+    "ThreePrimes.sq_sF_prod_mul_le",
+    "ThreePrimes.sum_inv_mul_sqrt_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.one_le_prod_one_add_sF",
+   "file": "Solutions/Sol_ThreePrimes_one_le_prod_one_add_sF.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L342-L406). The proof uses the platform theorems `ThreePrimes.prod_one_sub_inv_sq`, `ThreePrimes.sF_prime`.",
+   "imports_theorems": [
+    "ThreePrimes.prod_one_sub_inv_sq",
+    "ThreePrimes.sF_prime"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.half_le_sum_sF",
+   "file": "Solutions/Sol_ThreePrimes_half_le_sum_sF.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/SingularSeries.lean#L408-L422). The proof uses the platform theorems `ThreePrimes.sum_Icc_sF_eq`, `ThreePrimes.abs_tail_le`, `ThreePrimes.one_le_prod_one_add_sF`. Helper lemmas inlined: `gDiv_apply`, `invTot3_apply`, `isMultiplicative_gDiv`, `isMultiplicative_invTot3`, `isMultiplicative_sF`, `prod_one_add_sF_eq`.",
+   "imports_theorems": [
+    "ThreePrimes.sum_Icc_sF_eq",
+    "ThreePrimes.abs_tail_le",
+    "ThreePrimes.one_le_prod_one_add_sF"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_arcIdx_main",
+   "file": "Solutions/Sol_ThreePrimes_sum_arcIdx_main.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Assembly.lean#L52-L62).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.M_R_ge",
+   "file": "Solutions/Sol_ThreePrimes_M_R_ge.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Assembly.lean#L64-L211). The proof uses the platform theorems `ThreePrimes.sum_Ioc_e_eq`, `ThreePrimes.sum_range_eq_minor_add_arcs`, `ThreePrimes.circle_identity`, `ThreePrimes.sum_arcIdx_main`, `ElliottHalberstam.norm_dirichlet_mul_le`, `ThreePrimes.T_parseval`, `ThreePrimes.parseval`, `ThreePrimes.T_cube_identity`. Helper lemmas inlined: `card_arcIdx_le`, `e_add`, `norm_T_le`, `norm_cq_le`, `norm_cube_sub_le`, `norm_e`, `norm_sum_Ioc_e_mul_distInt_le`.",
+   "imports_theorems": [
+    "ThreePrimes.sum_Ioc_e_eq",
+    "ThreePrimes.sum_range_eq_minor_add_arcs",
+    "ThreePrimes.circle_identity",
+    "ThreePrimes.sum_arcIdx_main",
+    "ElliottHalberstam.norm_dirichlet_mul_le",
+    "ThreePrimes.T_parseval",
+    "ThreePrimes.parseval",
+    "ThreePrimes.T_cube_identity"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.abs_psiMod_sub_le",
+   "file": "Solutions/Sol_ThreePrimes_abs_psiMod_sub_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PsiBounds.lean#L42-L66). The proof uses the platform theorems `ElliottHalberstam.siegelWalfisz`.",
+   "imports_theorems": [
+    "ElliottHalberstam.siegelWalfisz"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_psiMod_uniform",
+   "file": "Solutions/Sol_ThreePrimes_exists_psiMod_uniform.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PsiBounds.lean#L68-L137). The proof uses the platform theorems `ThreePrimes.abs_psiMod_sub_le`. Helper lemmas inlined: `psiMod_le_psi`, `psiMod_nonneg`.",
+   "imports_theorems": [
+    "ThreePrimes.abs_psiMod_sub_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_S_sub_major_le",
+   "file": "Solutions/Sol_ThreePrimes_exists_norm_S_sub_major_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PsiBounds.lean#L139-L149). The proof uses the platform theorems `ThreePrimes.norm_S_sub_major_le`, `ThreePrimes.exists_psiMod_uniform`.",
+   "imports_theorems": [
+    "ThreePrimes.norm_S_sub_major_le",
+    "ThreePrimes.exists_psiMod_uniform"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.card_properPrimePow_le",
+   "file": "Solutions/Sol_ThreePrimes_card_properPrimePow_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Reduction.lean#L30-L61).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.sum_triple_first_le",
+   "file": "Solutions/Sol_ThreePrimes_sum_triple_first_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Reduction.lean#L63-L85).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.R_le_of_no_prime_triple",
+   "file": "Solutions/Sol_ThreePrimes_R_le_of_no_prime_triple.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Reduction.lean#L94-L193). The proof uses the platform theorems `ThreePrimes.card_properPrimePow_le`, `ThreePrimes.sum_triple_first_le`. Helper lemmas inlined: `vonMangoldt_le_log_of_le`.",
+   "imports_theorems": [
+    "ThreePrimes.card_properPrimePow_le",
+    "ThreePrimes.sum_triple_first_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.natLog_two_le",
+   "file": "Solutions/Sol_ThreePrimes_natLog_two_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Reduction.lean#L200-L212).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.eventually_log_pow_le_sqrt",
+   "file": "Solutions/Sol_ThreePrimes_eventually_log_pow_le_sqrt.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Reduction.lean#L214-L226).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.threePrimes_of_R_lower",
+   "file": "Solutions/Sol_ThreePrimes_threePrimes_of_R_lower.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Reduction.lean#L228-L264). The proof uses the platform theorems `ThreePrimes.natLog_two_le`, `ThreePrimes.R_le_of_no_prime_triple`, `ThreePrimes.eventually_log_pow_le_sqrt`. Helper lemmas inlined: `natSqrt_le_sqrt`.",
+   "imports_theorems": [
+    "ThreePrimes.natLog_two_le",
+    "ThreePrimes.R_le_of_no_prime_triple",
+    "ThreePrimes.eventually_log_pow_le_sqrt"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.TI_le",
+   "file": "Solutions/Sol_ThreePrimes_TI_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Conditional.lean#L29-L58).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.WII_le",
+   "file": "Solutions/Sol_ThreePrimes_WII_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Conditional.lean#L73-L100).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_S_minor_le",
+   "file": "Solutions/Sol_ThreePrimes_norm_S_minor_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Conditional.lean#L102-L232). The proof uses the platform theorems `ThreePrimes.minor_approx`, `ThreePrimes.TI_le`, `ThreePrimes.natLog_two_le`, `ThreePrimes.norm_S_le`, `ThreePrimes.WII_le`. Helper lemmas inlined: `TI_nonneg`.",
+   "imports_theorems": [
+    "ThreePrimes.minor_approx",
+    "ThreePrimes.TI_le",
+    "ThreePrimes.natLog_two_le",
+    "ThreePrimes.norm_S_le",
+    "ThreePrimes.WII_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_major_le",
+   "file": "Solutions/Sol_ThreePrimes_norm_major_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Conditional.lean#L247-L288). Helper lemmas inlined: `eC_intCast`, `S_add_int`, `T_add_int`, `e_add`, `e_eq_eC`, `e_intCast_mul`, `mem_arcIdx`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.K3_ge_sq",
+   "file": "Solutions/Sol_ThreePrimes_K3_ge_sq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Conditional.lean#L294-L304). The proof uses the platform theorems `ThreePrimes.K3_ge`.",
+   "imports_theorems": [
+    "ThreePrimes.K3_ge"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.err_minor_le",
+   "file": "Solutions/Sol_ThreePrimes_err_minor_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Conditional.lean#L306-L338).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.err_major_le",
+   "file": "Solutions/Sol_ThreePrimes_err_major_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Conditional.lean#L340-L400).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.R_lower_of_PNT",
+   "file": "Solutions/Sol_ThreePrimes_R_lower_of_PNT.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Conditional.lean#L412-L547). The proof uses the platform theorems `ThreePrimes.K3_ge_sq`, `ThreePrimes.err_minor_le`, `ThreePrimes.M_R_ge`, `ThreePrimes.norm_S_minor_le`, `ThreePrimes.half_le_sum_sF`, `ThreePrimes.exists_norm_S_sub_major_le`, `ThreePrimes.norm_major_le`, `ThreePrimes.err_major_le`, `ThreePrimes.gDiv_mul_moebius_eq_ram`. Helper lemmas inlined: `err_tail_le`, `invTot3_apply`, `moebius_cube`, `re_singular_ge`, `sF_apply`, `term_eq_sF`, `vonMangoldt_le_log_of_le`, `Λ2_le`.",
+   "imports_theorems": [
+    "ThreePrimes.K3_ge_sq",
+    "ThreePrimes.err_minor_le",
+    "ThreePrimes.M_R_ge",
+    "ThreePrimes.norm_S_minor_le",
+    "ThreePrimes.half_le_sum_sF",
+    "ThreePrimes.exists_norm_S_sub_major_le",
+    "ThreePrimes.norm_major_le",
+    "ThreePrimes.err_major_le",
+    "ThreePrimes.gDiv_mul_moebius_eq_ram"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.poleB_eq_LSeries",
+   "file": "Solutions/Sol_ThreePrimes_poleB_eq_LSeries.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaPole.lean#L91-L117). Helper lemmas inlined: `zetaG_of_ne`, `zetaG_one`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_LSeries_vmSub_le_of_im_le",
+   "file": "Solutions/Sol_ThreePrimes_exists_norm_LSeries_vmSub_le_of_im_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaPole.lean#L132-L152). The proof uses the platform theorems `ThreePrimes.poleB_eq_LSeries`. Helper lemmas inlined: `mono`, `mono`, `mono`, `EPsi_nonneg`, `ETheta_nonneg`, `E_nonneg`, `logMul_iterate_apply`, `sum_EPsi_mono`, `sum_E_mono`, `LSeriesSummable_vmSub`, `abscissaOfAbsConv_vmSub_le`, `differentiableOn_poleB`, `differentiable_zetaG`, `isOpen_zetaGU`, `iteratedDeriv_poleB`, `logMul_iterate_vmSub`, `zetaG_ne_zero`, `zetaG_of_ne`, `zetaG_one`.",
+   "imports_theorems": [
+    "ThreePrimes.poleB_eq_LSeries"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_logPrim_le",
+   "file": "Solutions/Sol_ThreePrimes_norm_logPrim_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaLogSeries.lean#L80-L126). Helper lemmas inlined: `norm_cpow_one_sub_le`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_logPrim_succ_sub_le",
+   "file": "Solutions/Sol_ThreePrimes_norm_logPrim_succ_sub_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaLogSeries.lean#L128-L155). The proof uses the platform theorems `ElliottHalberstam.norm_logPowCpow_sub_le`. Helper lemmas inlined: `cpow_one_sub_eq`, `hasDerivAt_cpow_one_sub`, `hasDerivAt_logPrim`.",
+   "imports_theorems": [
+    "ElliottHalberstam.norm_logPowCpow_sub_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_LSeries_logPow_le",
+   "file": "Solutions/Sol_ThreePrimes_exists_norm_LSeries_logPow_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaLogSeries.lean#L172-L386). The proof uses the platform theorems `ElliottHalberstam.exists_polylog_le_rpow`, `ThreePrimes.norm_logPrim_le`, `ElliottHalberstam.exists_pow_log_le_sqrt`, `ThreePrimes.norm_logPrim_succ_sub_le`. Helper lemmas inlined: `logMul_iterate_apply`, `norm_logPowCpow`, `sqrt_div_sq_le`, `sum_sqrt_div_sq_le`, `LSeriesSummable_logPow`, `term_logPow_eq`.",
+   "imports_theorems": [
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ThreePrimes.norm_logPrim_le",
+    "ElliottHalberstam.exists_pow_log_le_sqrt",
+    "ThreePrimes.norm_logPrim_succ_sub_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_LSeries_vmLog_one_le",
+   "file": "Solutions/Sol_ThreePrimes_exists_norm_LSeries_vmLog_one_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaDBound.lean#L53-L117). The proof uses the platform theorems `ElliottHalberstam.exists_norm_LSeries_vonMangoldt_logPow_le`, `ThreePrimes.exists_norm_LSeries_logPow_le`, `ElliottHalberstam.exists_le_norm_LSeries_of_sq_eq_one`. Helper lemmas inlined: `one_char_apply`.",
+   "imports_theorems": [
+    "ElliottHalberstam.exists_norm_LSeries_vonMangoldt_logPow_le",
+    "ThreePrimes.exists_norm_LSeries_logPow_le",
+    "ElliottHalberstam.exists_le_norm_LSeries_of_sq_eq_one"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_LSeries_vmSubLog_le",
+   "file": "Solutions/Sol_ThreePrimes_exists_norm_LSeries_vmSubLog_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/ZetaDBound.lean#L119-L167). The proof uses the platform theorems `ThreePrimes.exists_norm_LSeries_vmSub_le_of_im_le`, `ElliottHalberstam.LSeriesSummable_vmLog`, `ThreePrimes.exists_norm_LSeries_vmLog_one_le`, `ThreePrimes.exists_norm_LSeries_logPow_le`. Helper lemmas inlined: `logMul_iterate_apply`, `LSeriesSummable_logPow`, `LSeriesSummable_vmLog_one`, `LSeries_vmSubLog_eq`, `one_char_apply`.",
+   "imports_theorems": [
+    "ThreePrimes.exists_norm_LSeries_vmSub_le_of_im_le",
+    "ElliottHalberstam.LSeriesSummable_vmLog",
+    "ThreePrimes.exists_norm_LSeries_vmLog_one_le",
+    "ThreePrimes.exists_norm_LSeries_logPow_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_sum_vmSubLog_smooth_le",
+   "file": "Solutions/Sol_ThreePrimes_exists_norm_sum_vmSubLog_smooth_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PNTSums.lean#L31-L143). The proof uses the platform theorems `ElliottHalberstam.LSeriesSummable_vmLog`, `ThreePrimes.exists_norm_LSeries_vmSubLog_le`, `ElliottHalberstam.exists_polylog_le_rpow`, `ElliottHalberstam.norm_perronKernel_le`, `ElliottHalberstam.norm_sum_smooth_le_of_LSeries_bound`. Helper lemmas inlined: `logMul_iterate_apply`, `norm_add_mul_I_le`, `LSeriesSummable_logPow`, `LSeriesSummable_vmLog_one`, `LSeriesSummable_vmSubLog`, `one_char_apply`.",
+   "imports_theorems": [
+    "ElliottHalberstam.LSeriesSummable_vmLog",
+    "ThreePrimes.exists_norm_LSeries_vmSubLog_le",
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ElliottHalberstam.norm_perronKernel_le",
+    "ElliottHalberstam.norm_sum_smooth_le_of_LSeries_bound"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.norm_vmSubLog_le",
+   "file": "Solutions/Sol_ThreePrimes_norm_vmSubLog_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PNTSums.lean#L145-L157).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_sum_vmSubLog_le",
+   "file": "Solutions/Sol_ThreePrimes_exists_norm_sum_vmSubLog_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PNTSums.lean#L160-L268). The proof uses the platform theorems `ThreePrimes.exists_norm_sum_vmSubLog_smooth_le`, `ElliottHalberstam.exists_polylog_le_rpow`, `ElliottHalberstam.norm_sum_le_of_smooth`, `ThreePrimes.norm_vmSubLog_le`.",
+   "imports_theorems": [
+    "ThreePrimes.exists_norm_sum_vmSubLog_smooth_le",
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ElliottHalberstam.norm_sum_le_of_smooth",
+    "ThreePrimes.norm_vmSubLog_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_sum_vmSubLog_le_of_le",
+   "file": "Solutions/Sol_ThreePrimes_exists_norm_sum_vmSubLog_le_of_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PNT.lean#L26-L65). The proof uses the platform theorems `ThreePrimes.exists_norm_sum_vmSubLog_le`.",
+   "imports_theorems": [
+    "ThreePrimes.exists_norm_sum_vmSubLog_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.exists_norm_sum_vmSub_le",
+   "file": "Solutions/Sol_ThreePrimes_exists_norm_sum_vmSub_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PNT.lean#L82-L213). The proof uses the platform theorems `ElliottHalberstam.norm_sum_mul_le_abel_aux`, `ElliottHalberstam.exists_polylog_le_rpow`, `ThreePrimes.exists_norm_sum_vmSubLog_le_of_le`, `ThreePrimes.norm_vmSubLog_le`. Helper lemmas inlined: `logInvPow_antitone`, `logInvPow_nonneg`.",
+   "imports_theorems": [
+    "ElliottHalberstam.norm_sum_mul_le_abel_aux",
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ThreePrimes.exists_norm_sum_vmSubLog_le_of_le",
+    "ThreePrimes.norm_vmSubLog_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.pnt",
+   "file": "Solutions/Sol_ThreePrimes_pnt.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/PNT.lean#L215-L267). The proof uses the platform theorems `ElliottHalberstam.exists_polylog_le_rpow`, `ThreePrimes.exists_norm_sum_vmSub_le`.",
+   "imports_theorems": [
+    "ElliottHalberstam.exists_polylog_le_rpow",
+    "ThreePrimes.exists_norm_sum_vmSub_le"
+   ]
+  },
+  {
+   "theorem_name": "ThreePrimes.threePrimes",
+   "file": "Solutions/Sol_ThreePrimes_threePrimes.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/ThreePrimes/ThreePrimes/Main.lean#L19-L22). The proof uses the platform theorems `ThreePrimes.pnt`, `ThreePrimes.R_lower_of_PNT`, `ThreePrimes.threePrimes_of_R_lower`. Helper lemmas inlined: `threePrimes_of_PNT`.",
+   "imports_theorems": [
+    "ThreePrimes.pnt",
+    "ThreePrimes.R_lower_of_PNT",
+    "ThreePrimes.threePrimes_of_R_lower"
+   ]
+  }
+ ]
+}

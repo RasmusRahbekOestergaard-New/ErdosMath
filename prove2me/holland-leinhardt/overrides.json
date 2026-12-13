@@ -1,0 +1,94 @@
+{
+ "theorems": {
+  "HollandLeinhardt.card_filter_inter_eq": {
+   "title": "k-subsets meeting a fixed k-set in j nodes",
+   "statement": "Let $V$ be a finite set with $g$ elements and $K \\subseteq V$ a set with $k$ elements. For every $j$, the number of $k$-subsets $L \\subseteq V$ with $|K \\cap L| = j$ is\n$$\\#\\{L \\subseteq V : |L| = k,\\ |K \\cap L| = j\\} = \\binom kj \\binom{g - k}{k - j}.$$\n\n_Role:_ the counting step behind formula (14.16)."
+  },
+  "HollandLeinhardt.card_pairsWith": {
+   "title": "The number of pairs of k-subgraphs sharing j nodes",
+   "statement": "Let $V$ be a finite set with $g$ elements. For all $k, j$, the number of ordered pairs $(K, L)$ of $k$-subsets of $V$ with exactly $j$ common nodes (`pairsWith`) is\n$$\\binom gk \\binom{g-k}{k-j} \\binom kj.$$\n\n_Role:_ the normalising count in $\\bar p_j(u, v)$, Holland and Leinhardt (1975); Wasserman and Faust, *Social Network Analysis* (1994), §14.3, p. 578."
+  },
+  "HollandLeinhardt.pairsWith_self": {
+   "title": "Pairs of k-subsets sharing all k nodes are diagonal",
+   "statement": "For a finite set $V$ and $k \\in \\mathbb{N}$, the ordered pairs $(K, L)$ of $k$-subsets with $|K \\cap L| = k$ are exactly the pairs $(K, K)$:\n$$\\{(K, L) : |K| = |L| = k,\\ |K \\cap L| = k\\} = \\{(K, K) : |K| = k\\}.$$\n\n_Role:_ isolates the $j = k$ term in the variance formula."
+  },
+  "HollandLeinhardt.integral_H_eq": {
+   "title": "The mean of a subgraph count (14.15)",
+   "statement": "Let $V$ be a finite set of $g$ nodes, $k \\in \\mathbb{N}$, and let $\\mathrm{cls}(\\omega, K)$ be the isomorphism class (in any type $\\iota$) of the $k$-subgraph on the $k$-subset $K \\subseteq V$ of a random digraph at outcome $\\omega$, under a probability measure $\\mu$, with every event $\\{\\mathrm{cls}(\\cdot, K) = u\\}$ measurable. Write $H_u$ for the number of $k$-subgraphs in class $u$ (`H`), $\\bar p(u)$ for the average over all $k$-subsets $K$ of $P(\\mathrm{cls}(K) = u)$ (`pbar`), and $\\bar p_j(u, v)$ (formula 14.16) for the average, over the $\\binom gk\\binom{g-k}{k-j}\\binom kj$ ordered pairs $(K, L)$ of $k$-subsets sharing $j$ nodes, of $P(\\mathrm{cls}(K) = u,\\ \\mathrm{cls}(L) = v)$ (`pbarj`). No independence between arcs is assumed. Then\n$$\\mathbb E(H_u) = \\binom gk \\bar p(u).$$\n\n_Role:_ formula (14.15) of Holland and Leinhardt (1975); Wasserman and Faust, *Social Network Analysis* (1994), §14.3."
+  },
+  "HollandLeinhardt.sum_pairs_eq_sum_overlap": {
+   "title": "Grouping pairs of subgraphs by their overlap",
+   "statement": "Let $V$ be a finite set of $g$ nodes, $k \\in \\mathbb{N}$, and let $\\mathrm{cls}(\\omega, K)$ be the isomorphism class (in any type $\\iota$) of the $k$-subgraph on the $k$-subset $K \\subseteq V$ of a random digraph at outcome $\\omega$, under a probability measure $\\mu$, with every event $\\{\\mathrm{cls}(\\cdot, K) = u\\}$ measurable. Write $H_u$ for the number of $k$-subgraphs in class $u$ (`H`), $\\bar p(u)$ for the average over all $k$-subsets $K$ of $P(\\mathrm{cls}(K) = u)$ (`pbar`), and $\\bar p_j(u, v)$ (formula 14.16) for the average, over the $\\binom gk\\binom{g-k}{k-j}\\binom kj$ ordered pairs $(K, L)$ of $k$-subsets sharing $j$ nodes, of $P(\\mathrm{cls}(K) = u,\\ \\mathrm{cls}(L) = v)$ (`pbarj`). No independence between arcs is assumed. Then\n$$\\sum_{K, L} P\\big(\\mathrm{cls}(K) = u,\\ \\mathrm{cls}(L) = v\\big) = \\sum_{j=0}^{k}\\binom gk\\binom{g-k}{k-j}\\binom kj\\,\\bar p_j(u, v),$$\nthe sum on the left running over all ordered pairs of $k$-subsets.\n\n_Role:_ the regrouping that produces formulas (14.17) and (14.18)."
+  },
+  "HollandLeinhardt.covariance_H_grouped": {
+   "title": "The covariance of two subgraph counts, grouped by overlap",
+   "statement": "Let $V$ be a finite set of $g$ nodes, $k \\in \\mathbb{N}$, and let $\\mathrm{cls}(\\omega, K)$ be the isomorphism class (in any type $\\iota$) of the $k$-subgraph on the $k$-subset $K \\subseteq V$ of a random digraph at outcome $\\omega$, under a probability measure $\\mu$, with every event $\\{\\mathrm{cls}(\\cdot, K) = u\\}$ measurable. Write $H_u$ for the number of $k$-subgraphs in class $u$ (`H`), $\\bar p(u)$ for the average over all $k$-subsets $K$ of $P(\\mathrm{cls}(K) = u)$ (`pbar`), and $\\bar p_j(u, v)$ (formula 14.16) for the average, over the $\\binom gk\\binom{g-k}{k-j}\\binom kj$ ordered pairs $(K, L)$ of $k$-subsets sharing $j$ nodes, of $P(\\mathrm{cls}(K) = u,\\ \\mathrm{cls}(L) = v)$ (`pbarj`). No independence between arcs is assumed. Then for all classes $u, v$,\n$$\\operatorname{Cov}(H_u, H_v) = \\sum_{j=0}^{k}\\binom gk\\binom{g-k}{k-j}\\binom kj\\,\\bar p_j(u, v) - \\binom gk \\bar p(u)\\cdot\\binom gk \\bar p(v).$$\n\n_Role:_ the common form from which the variance and covariance formulas follow."
+  },
+  "HollandLeinhardt.card_mul_pbarj_self_ne": {
+   "title": "Two different classes cannot occur on the same subgraph",
+   "statement": "Let $V$ be a finite set of $g$ nodes, $k \\in \\mathbb{N}$, and let $\\mathrm{cls}(\\omega, K)$ be the isomorphism class (in any type $\\iota$) of the $k$-subgraph on the $k$-subset $K \\subseteq V$ of a random digraph at outcome $\\omega$, under a probability measure $\\mu$, with every event $\\{\\mathrm{cls}(\\cdot, K) = u\\}$ measurable. Write $H_u$ for the number of $k$-subgraphs in class $u$ (`H`), $\\bar p(u)$ for the average over all $k$-subsets $K$ of $P(\\mathrm{cls}(K) = u)$ (`pbar`), and $\\bar p_j(u, v)$ (formula 14.16) for the average, over the $\\binom gk\\binom{g-k}{k-j}\\binom kj$ ordered pairs $(K, L)$ of $k$-subsets sharing $j$ nodes, of $P(\\mathrm{cls}(K) = u,\\ \\mathrm{cls}(L) = v)$ (`pbarj`). No independence between arcs is assumed. If $u \\ne v$, then the $j = k$ term vanishes:\n$$\\binom gk\\binom{g-k}{0}\\binom kk\\,\\bar p_k(u, v) = 0.$$\n\n_Role:_ explains the $-\\bar p(u)\\bar p(v)$ term in formula (14.18)."
+  },
+  "HollandLeinhardt.choose_sq_eq": {
+   "title": "Vandermonde's identity in the form used for the variance",
+   "statement": "Let $V$ be a finite set with $g$ elements and $k \\in \\mathbb{N}$. For every real $x$,\n$$\\binom gk x \\binom gk = \\sum_{j=0}^{k}\\binom gk\\binom{g-k}{k-j}\\binom kj\\,x.$$\n\n_Role:_ splits $\\bar p(u)^2\\binom gk^2$ over the overlaps $j$."
+  },
+  "HollandLeinhardt.variance_H": {
+   "title": "The variance of a subgraph count (14.17)",
+   "statement": "Let $V$ be a finite set of $g$ nodes, $k \\in \\mathbb{N}$, and let $\\mathrm{cls}(\\omega, K)$ be the isomorphism class (in any type $\\iota$) of the $k$-subgraph on the $k$-subset $K \\subseteq V$ of a random digraph at outcome $\\omega$, under a probability measure $\\mu$, with every event $\\{\\mathrm{cls}(\\cdot, K) = u\\}$ measurable. Write $H_u$ for the number of $k$-subgraphs in class $u$ (`H`), $\\bar p(u)$ for the average over all $k$-subsets $K$ of $P(\\mathrm{cls}(K) = u)$ (`pbar`), and $\\bar p_j(u, v)$ (formula 14.16) for the average, over the $\\binom gk\\binom{g-k}{k-j}\\binom kj$ ordered pairs $(K, L)$ of $k$-subsets sharing $j$ nodes, of $P(\\mathrm{cls}(K) = u,\\ \\mathrm{cls}(L) = v)$ (`pbarj`). No independence between arcs is assumed. Then\n$$\\operatorname{Var}(H_u) = \\binom gk\\Big\\{\\bar p(u)\\big(1 - \\bar p(u)\\big) + \\sum_{j=0}^{k-1}\\binom{g-k}{k-j}\\binom kj\\big[\\bar p_j(u, u) - \\bar p(u)^2\\big]\\Big\\}.$$\n\n_Role:_ formula (14.17), the main result of Holland and Leinhardt, as in Holland and Leinhardt (1975); Wasserman and Faust, *Social Network Analysis* (1994), §14.3."
+  },
+  "HollandLeinhardt.covariance_H": {
+   "title": "The covariance of two subgraph counts (14.18)",
+   "statement": "Let $V$ be a finite set of $g$ nodes, $k \\in \\mathbb{N}$, and let $\\mathrm{cls}(\\omega, K)$ be the isomorphism class (in any type $\\iota$) of the $k$-subgraph on the $k$-subset $K \\subseteq V$ of a random digraph at outcome $\\omega$, under a probability measure $\\mu$, with every event $\\{\\mathrm{cls}(\\cdot, K) = u\\}$ measurable. Write $H_u$ for the number of $k$-subgraphs in class $u$ (`H`), $\\bar p(u)$ for the average over all $k$-subsets $K$ of $P(\\mathrm{cls}(K) = u)$ (`pbar`), and $\\bar p_j(u, v)$ (formula 14.16) for the average, over the $\\binom gk\\binom{g-k}{k-j}\\binom kj$ ordered pairs $(K, L)$ of $k$-subsets sharing $j$ nodes, of $P(\\mathrm{cls}(K) = u,\\ \\mathrm{cls}(L) = v)$ (`pbarj`). No independence between arcs is assumed. If $u \\ne v$, then\n$$\\operatorname{Cov}(H_u, H_v) = \\binom gk\\Big\\{-\\bar p(u)\\bar p(v) + \\sum_{j=0}^{k-1}\\binom{g-k}{k-j}\\binom kj\\big[\\bar p_j(u, v) - \\bar p(u)\\bar p(v)\\big]\\Big\\}.$$\n\n_Role:_ formula (14.18) of Holland and Leinhardt (1975); Wasserman and Faust, *Social Network Analysis* (1994), §14.3."
+  },
+  "HollandLeinhardt.card_isoClass_two": {
+   "title": "There are 3 dyad types",
+   "statement": "The number of isomorphism classes of digraphs on 2 nodes (`IsoClass 2`) is\n$$3,$$\nnamely mutual, asymmetric and null dyads.\n\n_Role:_ the dyad census of Holland and Leinhardt (1975); Wasserman and Faust, *Social Network Analysis* (1994), §14.3, §14.3.2."
+  },
+  "HollandLeinhardt.card_isoClass_three": {
+   "title": "There are 16 triad types",
+   "statement": "The number of isomorphism classes of digraphs on 3 nodes (`IsoClass 3`) is\n$$16,$$\nthe triad types 003, 012, 102, …, 300 of the MAN classification.\n\n_Role:_ the triad census of Holland and Leinhardt (1975); Wasserman and Faust, *Social Network Analysis* (1994), §14.3, §14.3.2."
+  },
+  "HollandLeinhardt.measurableSet_subgraphClass": {
+   "title": "The class of an induced subgraph is measurable",
+   "statement": "Let $X$ be a random digraph on $g$ nodes whose arc indicators $\\omega \\mapsto X(\\omega)_{ij}$ are measurable. For every set $K$ of nodes and every isomorphism class $u$ of digraphs on $k$ nodes, the event that the subgraph induced on $K$ is in class $u$ is measurable:\n$$\\{\\omega : \\mathrm{class}(X(\\omega)|_K) = u\\} \\text{ is measurable}.$$\n\n_Role:_ lets the general theorem be applied to dyads and triads."
+  },
+  "HollandLeinhardt.dyad_mean": {
+   "title": "The mean of a dyad count",
+   "statement": "Let $X$ be a random digraph on $g$ nodes (arc indicators $X(\\omega)_{ij}$, each measurable) under a probability measure $\\mu$, and classify each induced subgraph on a set $K$ of nodes by its isomorphism class (`subgraphClass`). Write $H_u$ for the number of subgraphs of the given size in class $u$, $\\bar p(u)$ for the average probability of class $u$, and $\\bar p_j(u,v)$ for the average joint probability over pairs of node sets sharing $j$ nodes, as in Wasserman–Faust (14.16). For every dyad type $u$ (an isomorphism class on 2 nodes),\n$$\\mathbb E(H_u) = \\binom g2 \\bar p(u).$$\n\n_Role:_ the dyad census, Holland and Leinhardt (1975); Wasserman and Faust, *Social Network Analysis* (1994), §14.3, §14.3.2."
+  },
+  "HollandLeinhardt.dyad_variance": {
+   "title": "The variance of a dyad count",
+   "statement": "Let $X$ be a random digraph on $g$ nodes (arc indicators $X(\\omega)_{ij}$, each measurable) under a probability measure $\\mu$, and classify each induced subgraph on a set $K$ of nodes by its isomorphism class (`subgraphClass`). Write $H_u$ for the number of subgraphs of the given size in class $u$, $\\bar p(u)$ for the average probability of class $u$, and $\\bar p_j(u,v)$ for the average joint probability over pairs of node sets sharing $j$ nodes, as in Wasserman–Faust (14.16). For every dyad type $u$,\n$$\\operatorname{Var}(H_u) = \\binom g2\\Big\\{\\bar p(u)\\big(1 - \\bar p(u)\\big) + \\binom{g-2}{2}\\big[\\bar p_0(u,u) - \\bar p(u)^2\\big] + 2(g-2)\\big[\\bar p_1(u,u) - \\bar p(u)^2\\big]\\Big\\}.$$\n\n_Role:_ formula (14.17) for $k = 2$."
+  },
+  "HollandLeinhardt.dyad_covariance": {
+   "title": "The covariance of two dyad counts",
+   "statement": "Let $X$ be a random digraph on $g$ nodes (arc indicators $X(\\omega)_{ij}$, each measurable) under a probability measure $\\mu$, and classify each induced subgraph on a set $K$ of nodes by its isomorphism class (`subgraphClass`). Write $H_u$ for the number of subgraphs of the given size in class $u$, $\\bar p(u)$ for the average probability of class $u$, and $\\bar p_j(u,v)$ for the average joint probability over pairs of node sets sharing $j$ nodes, as in Wasserman–Faust (14.16). For dyad types $u \\ne v$,\n$$\\operatorname{Cov}(H_u, H_v) = \\binom g2\\Big\\{-\\bar p(u)\\bar p(v) + \\binom{g-2}{2}\\big[\\bar p_0(u,v) - \\bar p(u)\\bar p(v)\\big] + 2(g-2)\\big[\\bar p_1(u,v) - \\bar p(u)\\bar p(v)\\big]\\Big\\}.$$\n\n_Role:_ formula (14.18) for $k = 2$."
+  },
+  "HollandLeinhardt.triad_mean": {
+   "title": "The mean of a triad count",
+   "statement": "Let $X$ be a random digraph on $g$ nodes (arc indicators $X(\\omega)_{ij}$, each measurable) under a probability measure $\\mu$, and classify each induced subgraph on a set $K$ of nodes by its isomorphism class (`subgraphClass`). Write $H_u$ for the number of subgraphs of the given size in class $u$, $\\bar p(u)$ for the average probability of class $u$, and $\\bar p_j(u,v)$ for the average joint probability over pairs of node sets sharing $j$ nodes, as in Wasserman–Faust (14.16). For every triad type $u$ (an isomorphism class on 3 nodes),\n$$\\mathbb E(H_u) = \\binom g3 \\bar p(u).$$\n\n_Role:_ the triad census, Holland and Leinhardt (1975); Wasserman and Faust, *Social Network Analysis* (1994), §14.3, §14.3.2."
+  },
+  "HollandLeinhardt.triad_variance": {
+   "title": "The variance of a triad count",
+   "statement": "Let $X$ be a random digraph on $g$ nodes (arc indicators $X(\\omega)_{ij}$, each measurable) under a probability measure $\\mu$, and classify each induced subgraph on a set $K$ of nodes by its isomorphism class (`subgraphClass`). Write $H_u$ for the number of subgraphs of the given size in class $u$, $\\bar p(u)$ for the average probability of class $u$, and $\\bar p_j(u,v)$ for the average joint probability over pairs of node sets sharing $j$ nodes, as in Wasserman–Faust (14.16). For every triad type $u$,\n$$\\operatorname{Var}(H_u) = \\binom g3\\Big\\{\\bar p(u)\\big(1 - \\bar p(u)\\big) + \\binom{g-3}{3}\\big[\\bar p_0(u,u) - \\bar p(u)^2\\big] + 3\\binom{g-3}{2}\\big[\\bar p_1(u,u) - \\bar p(u)^2\\big] + 3(g-3)\\big[\\bar p_2(u,u) - \\bar p(u)^2\\big]\\Big\\}.$$\n\n_Role:_ formula (14.17) for $k = 3$."
+  },
+  "HollandLeinhardt.triad_covariance": {
+   "title": "The covariance of two triad counts",
+   "statement": "Let $X$ be a random digraph on $g$ nodes (arc indicators $X(\\omega)_{ij}$, each measurable) under a probability measure $\\mu$, and classify each induced subgraph on a set $K$ of nodes by its isomorphism class (`subgraphClass`). Write $H_u$ for the number of subgraphs of the given size in class $u$, $\\bar p(u)$ for the average probability of class $u$, and $\\bar p_j(u,v)$ for the average joint probability over pairs of node sets sharing $j$ nodes, as in Wasserman–Faust (14.16). For triad types $u \\ne v$,\n$$\\operatorname{Cov}(H_u, H_v) = \\binom g3\\Big\\{-\\bar p(u)\\bar p(v) + \\binom{g-3}{3}\\big[\\bar p_0(u,v) - \\bar p(u)\\bar p(v)\\big] + 3\\binom{g-3}{2}\\big[\\bar p_1(u,v) - \\bar p(u)\\bar p(v)\\big] + 3(g-3)\\big[\\bar p_2(u,v) - \\bar p(u)\\bar p(v)\\big]\\Big\\}.$$\n\n_Role:_ formula (14.18) for $k = 3$."
+  }
+ },
+ "definitions": {
+  "HL_Counting": {
+   "title": "k-subsets and pairs of k-subsets with j common nodes",
+   "statement": "For a finite set $V$ defines the $k$-subsets of $V$ (`subsets`), the node sets of the $k$-subgraphs, and the ordered pairs $(K, L)$ of $k$-subsets with exactly $j$ nodes in common (`pairsWith`)."
+  },
+  "HL_Theorem": {
+   "title": "Subgraph counts and their average class probabilities",
+   "statement": "For a probability space $(\\Omega, \\mu)$ and a classification $\\mathrm{cls}(\\omega, K)$ of the $k$-subsets $K$ of a finite node set $V$ defines the count $H_u(\\omega)$ of $k$-subsets in class $u$ (`H`), the probabilities $P_K(u)$ and $P_{K,L}(u, v)$ (`P`, `P2`), the average $\\bar p(u) = \\binom gk^{-1}\\sum_K P_K(u)$ (`pbar`), and the average $\\bar p_j(u, v)$ of $P_{K,L}(u,v)$ over the $\\binom gk\\binom{g-k}{k-j}\\binom kj$ pairs with $j$ common nodes (`pbarj`, Wasserman–Faust (14.16))."
+  },
+  "HL_Census": {
+   "title": "Digraphs, isomorphism classes and induced subgraphs",
+   "statement": "Defines labelled digraphs on $\\{0, \\dots, k-1\\}$ by their arc indicators (`Digraph`), isomorphism of digraphs by a permutation of the nodes (`Isomorphic`, `isoSetoid`), the isomorphism classes (`IsoClass`; 3 dyad types for $k = 2$ and the 16 triad types for $k = 3$), the subgraph induced on a set $K$ of nodes relabelled in increasing order (`induced`), and the class of the induced subgraph of a random digraph (`subgraphClass`)."
+  }
+ }
+}

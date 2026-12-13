@@ -1,0 +1,508 @@
+{
+ "tag": "holland-leinhardt-subgraph-counts",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "HL_Counting",
+   "definition_title": "k-subsets and pairs of k-subsets with j common nodes",
+   "definition": "import Mathlib\n\nopen Finset\n\nnamespace HollandLeinhardt\n\nvariable {V : Type*} [Fintype V] [DecidableEq V]\n\n/-- The `k`-subsets of the node set: the node sets of the `k`-subgraphs. -/\nabbrev subsets (V : Type*) [Fintype V] [DecidableEq V] (k : ℕ) : Finset (Finset V) :=\n  powersetCard k univ\n\n/-- The ordered pairs `(K, L)` of `k`-subsets with exactly `j` nodes in common. -/\nabbrev pairsWith (V : Type*) [Fintype V] [DecidableEq V] (k j : ℕ) :\n    Finset (Finset V × Finset V) :=\n  {p ∈ subsets V k ×ˢ subsets V k | #(p.1 ∩ p.2) = j}\n\nend HollandLeinhardt\n",
+   "natural_language_statement": "For a finite set $V$ defines the $k$-subsets of $V$ (`subsets`), the node sets of the $k$-subgraphs, and the ordered pairs $(K, L)$ of $k$-subsets with exactly $j$ nodes in common (`pairsWith`).",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Counting.lean",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  },
+  {
+   "definition_name": "HL_Theorem",
+   "definition_title": "Subgraph counts and their average class probabilities",
+   "definition": "import Mathlib\nimport Definitions.Def_HL_Counting\n\nopen Finset MeasureTheory ProbabilityTheory\n\nnamespace HollandLeinhardt\n\nvariable {V : Type*} [Fintype V] [DecidableEq V]\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\nvariable {ι : Type*} (k : ℕ) (cls : Ω → Finset V → ι)\n\nopen Classical in\n/-- `H_u`: the number of `k`-subgraphs whose isomorphism class is `u`. -/\nnoncomputable def H (u : ι) (ω : Ω) : ℝ := #{K ∈ subsets V k | cls ω K = u}\n\n/-- `P_K(u)`: the probability that the subgraph on `K` is in class `u`. -/\nnoncomputable def P (K : Finset V) (u : ι) : ℝ := μ.real {ω | cls ω K = u}\n\n/-- `P_{K,L}(u,v)`: the probability that `K` is in class `u` and `L` in class `v`. -/\nnoncomputable def P2 (K L : Finset V) (u v : ι) : ℝ := μ.real {ω | cls ω K = u ∧ cls ω L = v}\n\n/-- `p̄(u)`: the average over all `k`-subgraphs of the probability of class `u`. -/\nnoncomputable def pbar (u : ι) : ℝ :=\n  (∑ K ∈ subsets V k, P μ cls K u) / (Fintype.card V).choose k\n\n/-- `p̄_j(u,v)` (14.16): the average over all pairs of `k`-subgraphs with `j` common nodes of the\nprobability that the first is in class `u` and the second in class `v`. -/\nnoncomputable def pbarj (j : ℕ) (u v : ι) : ℝ :=\n  (∑ p ∈ pairsWith V k j, P2 μ cls p.1 p.2 u v) /\n    ((Fintype.card V).choose k * (Fintype.card V - k).choose (k - j) * k.choose j)\n\nsection Indicators\n\nvariable {μ k cls}\nvariable (hcls : ∀ K u, MeasurableSet {ω | cls ω K = u})\ninclude hcls\n\nend Indicators\n\nend HollandLeinhardt\n",
+   "natural_language_statement": "For a probability space $(\\Omega, \\mu)$ and a classification $\\mathrm{cls}(\\omega, K)$ of the $k$-subsets $K$ of a finite node set $V$ defines the count $H_u(\\omega)$ of $k$-subsets in class $u$ (`H`), the probabilities $P_K(u)$ and $P_{K,L}(u, v)$ (`P`, `P2`), the average $\\bar p(u) = \\binom gk^{-1}\\sum_K P_K(u)$ (`pbar`), and the average $\\bar p_j(u, v)$ of $P_{K,L}(u,v)$ over the $\\binom gk\\binom{g-k}{k-j}\\binom kj$ pairs with $j$ common nodes (`pbarj`, Wasserman–Faust (14.16)).",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Theorem.lean",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "HL_Counting"
+   ]
+  },
+  {
+   "definition_name": "HL_Census",
+   "definition_title": "Digraphs, isomorphism classes and induced subgraphs",
+   "definition": "import Mathlib\nimport Definitions.Def_HL_Theorem\n\nopen Finset MeasureTheory ProbabilityTheory\n\nnamespace HollandLeinhardt\n\n/-- A labelled digraph on `Fin k`, given by its arc indicators (the diagonal is ignored). -/\nabbrev Digraph (k : ℕ) := Fin k → Fin k → Bool\n\n/-- Two digraphs on `Fin k` are isomorphic when some permutation of the nodes maps the arcs of\nthe first onto the arcs of the second. -/\ndef Isomorphic {k : ℕ} (A B : Digraph k) : Prop :=\n  ∃ σ : Equiv.Perm (Fin k), ∀ a b, a ≠ b → A (σ a) (σ b) = B a b\n\ninstance isoSetoid (k : ℕ) : Setoid (Digraph k) where\n  r := Isomorphic\n  iseqv := by\n    refine ⟨fun A => ⟨1, fun _ _ _ => rfl⟩, ?_, ?_⟩\n    · rintro A B ⟨σ, h⟩\n      refine ⟨σ⁻¹, fun a b hab => ?_⟩\n      rw [← h _ _ ((σ⁻¹).injective.ne hab)]\n      simp\n    · rintro A B C ⟨σ, h₁⟩ ⟨τ, h₂⟩\n      refine ⟨τ.trans σ, fun a b hab => ?_⟩\n      rw [← h₂ a b hab, ← h₁ _ _ (τ.injective.ne hab)]\n      rfl\n\ninstance (k : ℕ) : DecidableRel (α := Digraph k) (· ≈ ·) := fun A B =>\n  inferInstanceAs (Decidable (∃ σ : Equiv.Perm (Fin k), ∀ a b, a ≠ b → A (σ a) (σ b) = B a b))\n\n/-- The isomorphism classes of digraphs on `k` nodes. For `k = 3` these are the 16 triad types\n(003, 012, 102, …, 300) of the MAN classification. -/\nabbrev IsoClass (k : ℕ) := Quotient (isoSetoid k)\n\nvariable {g : ℕ}\n\n/-- The subgraph induced on `K`, relabelled by `Fin k` in increasing order of the nodes\n(and the empty digraph when `K` does not have `k` nodes). -/\nnoncomputable def induced (k : ℕ) (A : Fin g → Fin g → Bool) (K : Finset (Fin g)) :\n    Digraph k :=\n  if h : #K = k then fun a b => A (K.orderEmbOfFin h a) (K.orderEmbOfFin h b)\n  else fun _ _ => false\n\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n\n/-- The isomorphism class of the `k`-subgraph on `K` of the random digraph `X` at outcome `ω`. -/\nnoncomputable def subgraphClass (k : ℕ) (X : Ω → Fin g → Fin g → Bool) (ω : Ω)\n    (K : Finset (Fin g)) : IsoClass k :=\n  ⟦induced k (X ω) K⟧\n\nvariable [IsProbabilityMeasure μ] {X : Ω → Fin g → Fin g → Bool}\n  (hX : ∀ i j, Measurable fun ω => X ω i j)\ninclude hX\n\nend HollandLeinhardt\n",
+   "natural_language_statement": "Defines labelled digraphs on $\\{0, \\dots, k-1\\}$ by their arc indicators (`Digraph`), isomorphism of digraphs by a permutation of the nodes (`Isomorphic`, `isoSetoid`), the isomorphism classes (`IsoClass`; 3 dyad types for $k = 2$ and the 16 triad types for $k = 3$), the subgraph induced on a set $K$ of nodes relabelled in increasing order (`induced`), and the class of the induced subgraph of a random digraph (`subgraphClass`).",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "HL_Theorem"
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "HollandLeinhardt.card_filter_inter_eq",
+   "theorem_title": "k-subsets meeting a fixed k-set in j nodes",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Counting\n\nopen Finset\nopen HollandLeinhardt\nvariable {V : Type*} [Fintype V] [DecidableEq V]\n",
+   "formal_statement": "theorem HollandLeinhardt.card_filter_inter_eq {k : ℕ} (K : Finset V) (hK : #K = k) (j : ℕ) :\n    #{L ∈ subsets V k | #(K ∩ L) = j} = k.choose j * (Fintype.card V - k).choose (k - j) := by sorry",
+   "natural_language_statement": "Let $V$ be a finite set with $g$ elements and $K \\subseteq V$ a set with $k$ elements. For every $j$, the number of $k$-subsets $L \\subseteq V$ with $|K \\cap L| = j$ is\n$$\\#\\{L \\subseteq V : |L| = k,\\ |K \\cap L| = j\\} = \\binom kj \\binom{g - k}{k - j}.$$\n\n_Role:_ the counting step behind formula (14.16).",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Counting.lean#L26-L75",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "HollandLeinhardt.card_pairsWith",
+   "theorem_title": "The number of pairs of k-subgraphs sharing j nodes",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Counting\n\nopen Finset\nopen HollandLeinhardt\nvariable {V : Type*} [Fintype V] [DecidableEq V]\n",
+   "formal_statement": "theorem HollandLeinhardt.card_pairsWith (k j : ℕ) :\n    #(pairsWith V k j) = (Fintype.card V).choose k * (Fintype.card V - k).choose (k - j) *\n      k.choose j := by sorry",
+   "natural_language_statement": "Let $V$ be a finite set with $g$ elements. For all $k, j$, the number of ordered pairs $(K, L)$ of $k$-subsets of $V$ with exactly $j$ common nodes (`pairsWith`) is\n$$\\binom gk \\binom{g-k}{k-j} \\binom kj.$$\n\n_Role:_ the normalising count in $\\bar p_j(u, v)$, Holland and Leinhardt (1975); Wasserman and Faust, *Social Network Analysis* (1994), §14.3, p. 578.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Counting.lean#L77-L87",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "HollandLeinhardt.pairsWith_self",
+   "theorem_title": "Pairs of k-subsets sharing all k nodes are diagonal",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Counting\n\nopen Finset\nopen HollandLeinhardt\nvariable {V : Type*} [Fintype V] [DecidableEq V]\n",
+   "formal_statement": "theorem HollandLeinhardt.pairsWith_self (k : ℕ) :\n    pairsWith V k k = (subsets V k).map ⟨fun K => (K, K), fun _ _ h => (Prod.mk.inj h).1⟩ := by sorry",
+   "natural_language_statement": "For a finite set $V$ and $k \\in \\mathbb{N}$, the ordered pairs $(K, L)$ of $k$-subsets with $|K \\cap L| = k$ are exactly the pairs $(K, K)$:\n$$\\{(K, L) : |K| = |L| = k,\\ |K \\cap L| = k\\} = \\{(K, K) : |K| = k\\}.$$\n\n_Role:_ isolates the $j = k$ term in the variance formula.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Counting.lean#L98-L110",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "HollandLeinhardt.integral_H_eq",
+   "theorem_title": "The mean of a subgraph count (14.15)",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Theorem\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\nvariable {V : Type*} [Fintype V] [DecidableEq V]\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\nvariable {ι : Type*} (k : ℕ) (cls : Ω → Finset V → ι)\n",
+   "formal_statement": "theorem HollandLeinhardt.integral_H_eq [IsProbabilityMeasure μ] (hcls : ∀ K u, MeasurableSet {ω | cls ω K = u})\n    (u : ι) : μ[H k cls u] = (Fintype.card V).choose k * pbar μ k cls u := by sorry",
+   "natural_language_statement": "Let $V$ be a finite set of $g$ nodes, $k \\in \\mathbb{N}$, and let $\\mathrm{cls}(\\omega, K)$ be the isomorphism class (in any type $\\iota$) of the $k$-subgraph on the $k$-subset $K \\subseteq V$ of a random digraph at outcome $\\omega$, under a probability measure $\\mu$, with every event $\\{\\mathrm{cls}(\\cdot, K) = u\\}$ measurable. Write $H_u$ for the number of $k$-subgraphs in class $u$ (`H`), $\\bar p(u)$ for the average over all $k$-subsets $K$ of $P(\\mathrm{cls}(K) = u)$ (`pbar`), and $\\bar p_j(u, v)$ (formula 14.16) for the average, over the $\\binom gk\\binom{g-k}{k-j}\\binom kj$ ordered pairs $(K, L)$ of $k$-subsets sharing $j$ nodes, of $P(\\mathrm{cls}(K) = u,\\ \\mathrm{cls}(L) = v)$ (`pbarj`). No independence between arcs is assumed. Then\n$$\\mathbb E(H_u) = \\binom gk \\bar p(u).$$\n\n_Role:_ formula (14.15) of Holland and Leinhardt (1975); Wasserman and Faust, *Social Network Analysis* (1994), §14.3.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Theorem.lean#L131-L134",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "HollandLeinhardt.sum_pairs_eq_sum_overlap",
+   "theorem_title": "Grouping pairs of subgraphs by their overlap",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Theorem\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\nvariable {V : Type*} [Fintype V] [DecidableEq V]\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\nvariable {ι : Type*} (k : ℕ) (cls : Ω → Finset V → ι)\n",
+   "formal_statement": "theorem HollandLeinhardt.sum_pairs_eq_sum_overlap (u v : ι) :\n    ∑ p ∈ subsets V k ×ˢ subsets V k, P2 μ cls p.1 p.2 u v =\n      ∑ j ∈ range (k + 1), ((Fintype.card V).choose k * (Fintype.card V - k).choose (k - j) *\n        k.choose j : ℝ) * pbarj μ k cls j u v := by sorry",
+   "natural_language_statement": "Let $V$ be a finite set of $g$ nodes, $k \\in \\mathbb{N}$, and let $\\mathrm{cls}(\\omega, K)$ be the isomorphism class (in any type $\\iota$) of the $k$-subgraph on the $k$-subset $K \\subseteq V$ of a random digraph at outcome $\\omega$, under a probability measure $\\mu$, with every event $\\{\\mathrm{cls}(\\cdot, K) = u\\}$ measurable. Write $H_u$ for the number of $k$-subgraphs in class $u$ (`H`), $\\bar p(u)$ for the average over all $k$-subsets $K$ of $P(\\mathrm{cls}(K) = u)$ (`pbar`), and $\\bar p_j(u, v)$ (formula 14.16) for the average, over the $\\binom gk\\binom{g-k}{k-j}\\binom kj$ ordered pairs $(K, L)$ of $k$-subsets sharing $j$ nodes, of $P(\\mathrm{cls}(K) = u,\\ \\mathrm{cls}(L) = v)$ (`pbarj`). No independence between arcs is assumed. Then\n$$\\sum_{K, L} P\\big(\\mathrm{cls}(K) = u,\\ \\mathrm{cls}(L) = v\\big) = \\sum_{j=0}^{k}\\binom gk\\binom{g-k}{k-j}\\binom kj\\,\\bar p_j(u, v),$$\nthe sum on the left running over all ordered pairs of $k$-subsets.\n\n_Role:_ the regrouping that produces formulas (14.17) and (14.18).",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Theorem.lean#L136-L155",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "HollandLeinhardt.covariance_H_grouped",
+   "theorem_title": "The covariance of two subgraph counts, grouped by overlap",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Theorem\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\nvariable {V : Type*} [Fintype V] [DecidableEq V]\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\nvariable {ι : Type*} (k : ℕ) (cls : Ω → Finset V → ι)\n",
+   "formal_statement": "theorem HollandLeinhardt.covariance_H_grouped [IsProbabilityMeasure μ]\n    (hcls : ∀ K u, MeasurableSet {ω | cls ω K = u}) (u v : ι) :\n    cov[H k cls u, H k cls v; μ] =\n      ∑ j ∈ range (k + 1), ((Fintype.card V).choose k * (Fintype.card V - k).choose (k - j) *\n        k.choose j : ℝ) * pbarj μ k cls j u v -\n      ((Fintype.card V).choose k * pbar μ k cls u) *\n        ((Fintype.card V).choose k * pbar μ k cls v) := by sorry",
+   "natural_language_statement": "Let $V$ be a finite set of $g$ nodes, $k \\in \\mathbb{N}$, and let $\\mathrm{cls}(\\omega, K)$ be the isomorphism class (in any type $\\iota$) of the $k$-subgraph on the $k$-subset $K \\subseteq V$ of a random digraph at outcome $\\omega$, under a probability measure $\\mu$, with every event $\\{\\mathrm{cls}(\\cdot, K) = u\\}$ measurable. Write $H_u$ for the number of $k$-subgraphs in class $u$ (`H`), $\\bar p(u)$ for the average over all $k$-subsets $K$ of $P(\\mathrm{cls}(K) = u)$ (`pbar`), and $\\bar p_j(u, v)$ (formula 14.16) for the average, over the $\\binom gk\\binom{g-k}{k-j}\\binom kj$ ordered pairs $(K, L)$ of $k$-subsets sharing $j$ nodes, of $P(\\mathrm{cls}(K) = u,\\ \\mathrm{cls}(L) = v)$ (`pbarj`). No independence between arcs is assumed. Then for all classes $u, v$,\n$$\\operatorname{Cov}(H_u, H_v) = \\sum_{j=0}^{k}\\binom gk\\binom{g-k}{k-j}\\binom kj\\,\\bar p_j(u, v) - \\binom gk \\bar p(u)\\cdot\\binom gk \\bar p(v).$$\n\n_Role:_ the common form from which the variance and covariance formulas follow.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Theorem.lean#L157-L168",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "HollandLeinhardt.card_mul_pbarj_self_ne",
+   "theorem_title": "Two different classes cannot occur on the same subgraph",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Theorem\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\nvariable {V : Type*} [Fintype V] [DecidableEq V]\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\nvariable {ι : Type*} (k : ℕ) (cls : Ω → Finset V → ι)\n",
+   "formal_statement": "theorem HollandLeinhardt.card_mul_pbarj_self_ne {u v : ι} (huv : u ≠ v) :\n    ((Fintype.card V).choose k * (Fintype.card V - k).choose (k - k) * k.choose k : ℝ) *\n      pbarj μ k cls k u v = 0 := by sorry",
+   "natural_language_statement": "Let $V$ be a finite set of $g$ nodes, $k \\in \\mathbb{N}$, and let $\\mathrm{cls}(\\omega, K)$ be the isomorphism class (in any type $\\iota$) of the $k$-subgraph on the $k$-subset $K \\subseteq V$ of a random digraph at outcome $\\omega$, under a probability measure $\\mu$, with every event $\\{\\mathrm{cls}(\\cdot, K) = u\\}$ measurable. Write $H_u$ for the number of $k$-subgraphs in class $u$ (`H`), $\\bar p(u)$ for the average over all $k$-subsets $K$ of $P(\\mathrm{cls}(K) = u)$ (`pbar`), and $\\bar p_j(u, v)$ (formula 14.16) for the average, over the $\\binom gk\\binom{g-k}{k-j}\\binom kj$ ordered pairs $(K, L)$ of $k$-subsets sharing $j$ nodes, of $P(\\mathrm{cls}(K) = u,\\ \\mathrm{cls}(L) = v)$ (`pbarj`). No independence between arcs is assumed. If $u \\ne v$, then the $j = k$ term vanishes:\n$$\\binom gk\\binom{g-k}{0}\\binom kk\\,\\bar p_k(u, v) = 0.$$\n\n_Role:_ explains the $-\\bar p(u)\\bar p(v)$ term in formula (14.18).",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Theorem.lean#L179-L189",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "HollandLeinhardt.choose_sq_eq",
+   "theorem_title": "Vandermonde's identity in the form used for the variance",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Theorem\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\nvariable {V : Type*} [Fintype V] [DecidableEq V]\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\nvariable {ι : Type*} (k : ℕ) (cls : Ω → Finset V → ι)\nomit [DecidableEq V] in\n",
+   "formal_statement": "theorem HollandLeinhardt.choose_sq_eq (x : ℝ) :\n    ((Fintype.card V).choose k : ℝ) * x * ((Fintype.card V).choose k) =\n      ∑ j ∈ range (k + 1), ((Fintype.card V).choose k *\n        (Fintype.card V - k).choose (k - j) * k.choose j : ℝ) * x := by sorry",
+   "natural_language_statement": "Let $V$ be a finite set with $g$ elements and $k \\in \\mathbb{N}$. For every real $x$,\n$$\\binom gk x \\binom gk = \\sum_{j=0}^{k}\\binom gk\\binom{g-k}{k-j}\\binom kj\\,x.$$\n\n_Role:_ splits $\\bar p(u)^2\\binom gk^2$ over the overlaps $j$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Theorem.lean#L192-L205",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "HollandLeinhardt.variance_H",
+   "theorem_title": "The variance of a subgraph count (14.17)",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Theorem\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\nvariable {V : Type*} [Fintype V] [DecidableEq V]\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\nvariable {ι : Type*} (k : ℕ) (cls : Ω → Finset V → ι)\n",
+   "formal_statement": "theorem HollandLeinhardt.variance_H [IsProbabilityMeasure μ] (hcls : ∀ K u, MeasurableSet {ω | cls ω K = u})\n    (u : ι) :\n    Var[H k cls u; μ] = (Fintype.card V).choose k *\n      (pbar μ k cls u * (1 - pbar μ k cls u) +\n        ∑ j ∈ range k, ((Fintype.card V - k).choose (k - j) * k.choose j : ℝ) *\n          (pbarj μ k cls j u u - pbar μ k cls u ^ 2)) := by sorry",
+   "natural_language_statement": "Let $V$ be a finite set of $g$ nodes, $k \\in \\mathbb{N}$, and let $\\mathrm{cls}(\\omega, K)$ be the isomorphism class (in any type $\\iota$) of the $k$-subgraph on the $k$-subset $K \\subseteq V$ of a random digraph at outcome $\\omega$, under a probability measure $\\mu$, with every event $\\{\\mathrm{cls}(\\cdot, K) = u\\}$ measurable. Write $H_u$ for the number of $k$-subgraphs in class $u$ (`H`), $\\bar p(u)$ for the average over all $k$-subsets $K$ of $P(\\mathrm{cls}(K) = u)$ (`pbar`), and $\\bar p_j(u, v)$ (formula 14.16) for the average, over the $\\binom gk\\binom{g-k}{k-j}\\binom kj$ ordered pairs $(K, L)$ of $k$-subsets sharing $j$ nodes, of $P(\\mathrm{cls}(K) = u,\\ \\mathrm{cls}(L) = v)$ (`pbarj`). No independence between arcs is assumed. Then\n$$\\operatorname{Var}(H_u) = \\binom gk\\Big\\{\\bar p(u)\\big(1 - \\bar p(u)\\big) + \\sum_{j=0}^{k-1}\\binom{g-k}{k-j}\\binom kj\\big[\\bar p_j(u, u) - \\bar p(u)^2\\big]\\Big\\}.$$\n\n_Role:_ formula (14.17), the main result of Holland and Leinhardt, as in Holland and Leinhardt (1975); Wasserman and Faust, *Social Network Analysis* (1994), §14.3.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Theorem.lean#L207-L227",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "HollandLeinhardt.covariance_H",
+   "theorem_title": "The covariance of two subgraph counts (14.18)",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Theorem\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\nvariable {V : Type*} [Fintype V] [DecidableEq V]\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\nvariable {ι : Type*} (k : ℕ) (cls : Ω → Finset V → ι)\n",
+   "formal_statement": "theorem HollandLeinhardt.covariance_H [IsProbabilityMeasure μ] (hcls : ∀ K u, MeasurableSet {ω | cls ω K = u})\n    {u v : ι} (huv : u ≠ v) :\n    cov[H k cls u, H k cls v; μ] = (Fintype.card V).choose k *\n      (-(pbar μ k cls u * pbar μ k cls v) +\n        ∑ j ∈ range k, ((Fintype.card V - k).choose (k - j) * k.choose j : ℝ) *\n          (pbarj μ k cls j u v - pbar μ k cls u * pbar μ k cls v)) := by sorry",
+   "natural_language_statement": "Let $V$ be a finite set of $g$ nodes, $k \\in \\mathbb{N}$, and let $\\mathrm{cls}(\\omega, K)$ be the isomorphism class (in any type $\\iota$) of the $k$-subgraph on the $k$-subset $K \\subseteq V$ of a random digraph at outcome $\\omega$, under a probability measure $\\mu$, with every event $\\{\\mathrm{cls}(\\cdot, K) = u\\}$ measurable. Write $H_u$ for the number of $k$-subgraphs in class $u$ (`H`), $\\bar p(u)$ for the average over all $k$-subsets $K$ of $P(\\mathrm{cls}(K) = u)$ (`pbar`), and $\\bar p_j(u, v)$ (formula 14.16) for the average, over the $\\binom gk\\binom{g-k}{k-j}\\binom kj$ ordered pairs $(K, L)$ of $k$-subsets sharing $j$ nodes, of $P(\\mathrm{cls}(K) = u,\\ \\mathrm{cls}(L) = v)$ (`pbarj`). No independence between arcs is assumed. If $u \\ne v$, then\n$$\\operatorname{Cov}(H_u, H_v) = \\binom gk\\Big\\{-\\bar p(u)\\bar p(v) + \\sum_{j=0}^{k-1}\\binom{g-k}{k-j}\\binom kj\\big[\\bar p_j(u, v) - \\bar p(u)\\bar p(v)\\big]\\Big\\}.$$\n\n_Role:_ formula (14.18) of Holland and Leinhardt (1975); Wasserman and Faust, *Social Network Analysis* (1994), §14.3.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Theorem.lean#L229-L249",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "HollandLeinhardt.card_isoClass_two",
+   "theorem_title": "There are 3 dyad types",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Census\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\n",
+   "formal_statement": "theorem HollandLeinhardt.card_isoClass_two : Fintype.card (IsoClass 2) = 3 := by sorry",
+   "natural_language_statement": "The number of isomorphism classes of digraphs on 2 nodes (`IsoClass 2`) is\n$$3,$$\nnamely mutual, asymmetric and null dyads.\n\n_Role:_ the dyad census of Holland and Leinhardt (1975); Wasserman and Faust, *Social Network Analysis* (1994), §14.3, §14.3.2.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L48-L49",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "HollandLeinhardt.card_isoClass_three",
+   "theorem_title": "There are 16 triad types",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Census\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\n",
+   "formal_statement": "theorem HollandLeinhardt.card_isoClass_three : Fintype.card (IsoClass 3) = 16 := by sorry",
+   "natural_language_statement": "The number of isomorphism classes of digraphs on 3 nodes (`IsoClass 3`) is\n$$16,$$\nthe triad types 003, 012, 102, …, 300 of the MAN classification.\n\n_Role:_ the triad census of Holland and Leinhardt (1975); Wasserman and Faust, *Social Network Analysis* (1994), §14.3, §14.3.2.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L51-L53",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "HollandLeinhardt.measurableSet_subgraphClass",
+   "theorem_title": "The class of an induced subgraph is measurable",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Census\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n",
+   "formal_statement": "theorem HollandLeinhardt.measurableSet_subgraphClass {k : ℕ} {X : Ω → Fin g → Fin g → Bool}\n    (hX : ∀ i j, Measurable fun ω => X ω i j) (K : Finset (Fin g)) (u : IsoClass k) :\n    MeasurableSet {ω | subgraphClass k X ω K = u} := by sorry",
+   "natural_language_statement": "Let $X$ be a random digraph on $g$ nodes whose arc indicators $\\omega \\mapsto X(\\omega)_{ij}$ are measurable. For every set $K$ of nodes and every isomorphism class $u$ of digraphs on $k$ nodes, the event that the subgraph induced on $K$ is in class $u$ is measurable:\n$$\\{\\omega : \\mathrm{class}(X(\\omega)|_K) = u\\} \\text{ is measurable}.$$\n\n_Role:_ lets the general theorem be applied to dyads and triads.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L71-L81",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "HollandLeinhardt.dyad_mean",
+   "theorem_title": "The mean of a dyad count",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Census\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\nvariable [IsProbabilityMeasure μ] {X : Ω → Fin g → Fin g → Bool}\n  (hX : ∀ i j, Measurable fun ω => X ω i j)\ninclude hX\n",
+   "formal_statement": "theorem HollandLeinhardt.dyad_mean (u : IsoClass 2) :\n    μ[H 2 (subgraphClass 2 X) u] = g.choose 2 * pbar μ 2 (subgraphClass 2 X) u := by sorry",
+   "natural_language_statement": "Let $X$ be a random digraph on $g$ nodes (arc indicators $X(\\omega)_{ij}$, each measurable) under a probability measure $\\mu$, and classify each induced subgraph on a set $K$ of nodes by its isomorphism class (`subgraphClass`). Write $H_u$ for the number of subgraphs of the given size in class $u$, $\\bar p(u)$ for the average probability of class $u$, and $\\bar p_j(u,v)$ for the average joint probability over pairs of node sets sharing $j$ nodes, as in Wasserman–Faust (14.16). For every dyad type $u$ (an isomorphism class on 2 nodes),\n$$\\mathbb E(H_u) = \\binom g2 \\bar p(u).$$\n\n_Role:_ the dyad census, Holland and Leinhardt (1975); Wasserman and Faust, *Social Network Analysis* (1994), §14.3, §14.3.2.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L100-L103",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "HollandLeinhardt.dyad_variance",
+   "theorem_title": "The variance of a dyad count",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Census\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\nvariable [IsProbabilityMeasure μ] {X : Ω → Fin g → Fin g → Bool}\n  (hX : ∀ i j, Measurable fun ω => X ω i j)\ninclude hX\n",
+   "formal_statement": "theorem HollandLeinhardt.dyad_variance (u : IsoClass 2) :\n    Var[H 2 (subgraphClass 2 X) u; μ] = g.choose 2 *\n      (pbar μ 2 (subgraphClass 2 X) u * (1 - pbar μ 2 (subgraphClass 2 X) u) +\n        (g - 2).choose 2 * (pbarj μ 2 (subgraphClass 2 X) 0 u u -\n          pbar μ 2 (subgraphClass 2 X) u ^ 2) +\n        2 * (g - 2 : ℕ) * (pbarj μ 2 (subgraphClass 2 X) 1 u u -\n          pbar μ 2 (subgraphClass 2 X) u ^ 2)) := by sorry",
+   "natural_language_statement": "Let $X$ be a random digraph on $g$ nodes (arc indicators $X(\\omega)_{ij}$, each measurable) under a probability measure $\\mu$, and classify each induced subgraph on a set $K$ of nodes by its isomorphism class (`subgraphClass`). Write $H_u$ for the number of subgraphs of the given size in class $u$, $\\bar p(u)$ for the average probability of class $u$, and $\\bar p_j(u,v)$ for the average joint probability over pairs of node sets sharing $j$ nodes, as in Wasserman–Faust (14.16). For every dyad type $u$,\n$$\\operatorname{Var}(H_u) = \\binom g2\\Big\\{\\bar p(u)\\big(1 - \\bar p(u)\\big) + \\binom{g-2}{2}\\big[\\bar p_0(u,u) - \\bar p(u)^2\\big] + 2(g-2)\\big[\\bar p_1(u,u) - \\bar p(u)^2\\big]\\Big\\}.$$\n\n_Role:_ formula (14.17) for $k = 2$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L105-L118",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "HollandLeinhardt.dyad_covariance",
+   "theorem_title": "The covariance of two dyad counts",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Census\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\nvariable [IsProbabilityMeasure μ] {X : Ω → Fin g → Fin g → Bool}\n  (hX : ∀ i j, Measurable fun ω => X ω i j)\ninclude hX\n",
+   "formal_statement": "theorem HollandLeinhardt.dyad_covariance {u v : IsoClass 2} (huv : u ≠ v) :\n    cov[H 2 (subgraphClass 2 X) u, H 2 (subgraphClass 2 X) v; μ] = g.choose 2 *\n      (-(pbar μ 2 (subgraphClass 2 X) u * pbar μ 2 (subgraphClass 2 X) v) +\n        (g - 2).choose 2 * (pbarj μ 2 (subgraphClass 2 X) 0 u v -\n          pbar μ 2 (subgraphClass 2 X) u * pbar μ 2 (subgraphClass 2 X) v) +\n        2 * (g - 2 : ℕ) * (pbarj μ 2 (subgraphClass 2 X) 1 u v -\n          pbar μ 2 (subgraphClass 2 X) u * pbar μ 2 (subgraphClass 2 X) v)) := by sorry",
+   "natural_language_statement": "Let $X$ be a random digraph on $g$ nodes (arc indicators $X(\\omega)_{ij}$, each measurable) under a probability measure $\\mu$, and classify each induced subgraph on a set $K$ of nodes by its isomorphism class (`subgraphClass`). Write $H_u$ for the number of subgraphs of the given size in class $u$, $\\bar p(u)$ for the average probability of class $u$, and $\\bar p_j(u,v)$ for the average joint probability over pairs of node sets sharing $j$ nodes, as in Wasserman–Faust (14.16). For dyad types $u \\ne v$,\n$$\\operatorname{Cov}(H_u, H_v) = \\binom g2\\Big\\{-\\bar p(u)\\bar p(v) + \\binom{g-2}{2}\\big[\\bar p_0(u,v) - \\bar p(u)\\bar p(v)\\big] + 2(g-2)\\big[\\bar p_1(u,v) - \\bar p(u)\\bar p(v)\\big]\\Big\\}.$$\n\n_Role:_ formula (14.18) for $k = 2$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L120-L134",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "HollandLeinhardt.triad_mean",
+   "theorem_title": "The mean of a triad count",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Census\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\nvariable [IsProbabilityMeasure μ] {X : Ω → Fin g → Fin g → Bool}\n  (hX : ∀ i j, Measurable fun ω => X ω i j)\ninclude hX\n",
+   "formal_statement": "theorem HollandLeinhardt.triad_mean (u : IsoClass 3) :\n    μ[H 3 (subgraphClass 3 X) u] = g.choose 3 * pbar μ 3 (subgraphClass 3 X) u := by sorry",
+   "natural_language_statement": "Let $X$ be a random digraph on $g$ nodes (arc indicators $X(\\omega)_{ij}$, each measurable) under a probability measure $\\mu$, and classify each induced subgraph on a set $K$ of nodes by its isomorphism class (`subgraphClass`). Write $H_u$ for the number of subgraphs of the given size in class $u$, $\\bar p(u)$ for the average probability of class $u$, and $\\bar p_j(u,v)$ for the average joint probability over pairs of node sets sharing $j$ nodes, as in Wasserman–Faust (14.16). For every triad type $u$ (an isomorphism class on 3 nodes),\n$$\\mathbb E(H_u) = \\binom g3 \\bar p(u).$$\n\n_Role:_ the triad census, Holland and Leinhardt (1975); Wasserman and Faust, *Social Network Analysis* (1994), §14.3, §14.3.2.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L138-L141",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "HollandLeinhardt.triad_variance",
+   "theorem_title": "The variance of a triad count",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Census\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\nvariable [IsProbabilityMeasure μ] {X : Ω → Fin g → Fin g → Bool}\n  (hX : ∀ i j, Measurable fun ω => X ω i j)\ninclude hX\n",
+   "formal_statement": "theorem HollandLeinhardt.triad_variance (u : IsoClass 3) :\n    Var[H 3 (subgraphClass 3 X) u; μ] = g.choose 3 *\n      (pbar μ 3 (subgraphClass 3 X) u * (1 - pbar μ 3 (subgraphClass 3 X) u) +\n        (g - 3).choose 3 * (pbarj μ 3 (subgraphClass 3 X) 0 u u -\n          pbar μ 3 (subgraphClass 3 X) u ^ 2) +\n        3 * (g - 3).choose 2 * (pbarj μ 3 (subgraphClass 3 X) 1 u u -\n          pbar μ 3 (subgraphClass 3 X) u ^ 2) +\n        3 * (g - 3 : ℕ) * (pbarj μ 3 (subgraphClass 3 X) 2 u u -\n          pbar μ 3 (subgraphClass 3 X) u ^ 2)) := by sorry",
+   "natural_language_statement": "Let $X$ be a random digraph on $g$ nodes (arc indicators $X(\\omega)_{ij}$, each measurable) under a probability measure $\\mu$, and classify each induced subgraph on a set $K$ of nodes by its isomorphism class (`subgraphClass`). Write $H_u$ for the number of subgraphs of the given size in class $u$, $\\bar p(u)$ for the average probability of class $u$, and $\\bar p_j(u,v)$ for the average joint probability over pairs of node sets sharing $j$ nodes, as in Wasserman–Faust (14.16). For every triad type $u$,\n$$\\operatorname{Var}(H_u) = \\binom g3\\Big\\{\\bar p(u)\\big(1 - \\bar p(u)\\big) + \\binom{g-3}{3}\\big[\\bar p_0(u,u) - \\bar p(u)^2\\big] + 3\\binom{g-3}{2}\\big[\\bar p_1(u,u) - \\bar p(u)^2\\big] + 3(g-3)\\big[\\bar p_2(u,u) - \\bar p(u)^2\\big]\\Big\\}.$$\n\n_Role:_ formula (14.17) for $k = 3$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L143-L160",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "HollandLeinhardt.triad_covariance",
+   "theorem_title": "The covariance of two triad counts",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Census\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\nvariable [IsProbabilityMeasure μ] {X : Ω → Fin g → Fin g → Bool}\n  (hX : ∀ i j, Measurable fun ω => X ω i j)\ninclude hX\n",
+   "formal_statement": "theorem HollandLeinhardt.triad_covariance {u v : IsoClass 3} (huv : u ≠ v) :\n    cov[H 3 (subgraphClass 3 X) u, H 3 (subgraphClass 3 X) v; μ] = g.choose 3 *\n      (-(pbar μ 3 (subgraphClass 3 X) u * pbar μ 3 (subgraphClass 3 X) v) +\n        (g - 3).choose 3 * (pbarj μ 3 (subgraphClass 3 X) 0 u v -\n          pbar μ 3 (subgraphClass 3 X) u * pbar μ 3 (subgraphClass 3 X) v) +\n        3 * (g - 3).choose 2 * (pbarj μ 3 (subgraphClass 3 X) 1 u v -\n          pbar μ 3 (subgraphClass 3 X) u * pbar μ 3 (subgraphClass 3 X) v) +\n        3 * (g - 3 : ℕ) * (pbarj μ 3 (subgraphClass 3 X) 2 u v -\n          pbar μ 3 (subgraphClass 3 X) u * pbar μ 3 (subgraphClass 3 X) v)) := by sorry",
+   "natural_language_statement": "Let $X$ be a random digraph on $g$ nodes (arc indicators $X(\\omega)_{ij}$, each measurable) under a probability measure $\\mu$, and classify each induced subgraph on a set $K$ of nodes by its isomorphism class (`subgraphClass`). Write $H_u$ for the number of subgraphs of the given size in class $u$, $\\bar p(u)$ for the average probability of class $u$, and $\\bar p_j(u,v)$ for the average joint probability over pairs of node sets sharing $j$ nodes, as in Wasserman–Faust (14.16). For triad types $u \\ne v$,\n$$\\operatorname{Cov}(H_u, H_v) = \\binom g3\\Big\\{-\\bar p(u)\\bar p(v) + \\binom{g-3}{3}\\big[\\bar p_0(u,v) - \\bar p(u)\\bar p(v)\\big] + 3\\binom{g-3}{2}\\big[\\bar p_1(u,v) - \\bar p(u)\\bar p(v)\\big] + 3(g-3)\\big[\\bar p_2(u,v) - \\bar p(u)\\bar p(v)\\big]\\Big\\}.$$\n\n_Role:_ formula (14.18) for $k = 3$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L162-L178",
+   "tags": [
+    "holland-leinhardt-subgraph-counts"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "HollandLeinhardt.card_filter_inter_eq",
+   "file": "Solutions/Sol_HollandLeinhardt_card_filter_inter_eq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Counting.lean#L26-L75).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.card_pairsWith",
+   "file": "Solutions/Sol_HollandLeinhardt_card_pairsWith.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Counting.lean#L77-L87). The proof uses the platform theorems `HollandLeinhardt.card_filter_inter_eq`.",
+   "imports_theorems": [
+    "HollandLeinhardt.card_filter_inter_eq"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.pairsWith_self",
+   "file": "Solutions/Sol_HollandLeinhardt_pairsWith_self.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Counting.lean#L98-L110).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.integral_H_eq",
+   "file": "Solutions/Sol_HollandLeinhardt_integral_H_eq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Theorem.lean#L131-L134). Helper lemmas inlined: `H_eq_sum`, `choose_mul_pbar`, `integral_H`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.sum_pairs_eq_sum_overlap",
+   "file": "Solutions/Sol_HollandLeinhardt_sum_pairs_eq_sum_overlap.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Theorem.lean#L136-L155). The proof uses the platform theorems `HollandLeinhardt.card_pairsWith`. Helper lemmas inlined: `card_mul_pbarj`.",
+   "imports_theorems": [
+    "HollandLeinhardt.card_pairsWith"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.covariance_H_grouped",
+   "file": "Solutions/Sol_HollandLeinhardt_covariance_H_grouped.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Theorem.lean#L157-L168). The proof uses the platform theorems `HollandLeinhardt.sum_pairs_eq_sum_overlap`, `HollandLeinhardt.integral_H_eq`. Helper lemmas inlined: `H_eq_sum`, `integral_H_mul_H`, `memLp_H`.",
+   "imports_theorems": [
+    "HollandLeinhardt.sum_pairs_eq_sum_overlap",
+    "HollandLeinhardt.integral_H_eq"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.card_mul_pbarj_self_ne",
+   "file": "Solutions/Sol_HollandLeinhardt_card_mul_pbarj_self_ne.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Theorem.lean#L179-L189). The proof uses the platform theorems `HollandLeinhardt.pairsWith_self`, `HollandLeinhardt.card_pairsWith`. Helper lemmas inlined: `card_mul_pbarj`.",
+   "imports_theorems": [
+    "HollandLeinhardt.pairsWith_self",
+    "HollandLeinhardt.card_pairsWith"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.choose_sq_eq",
+   "file": "Solutions/Sol_HollandLeinhardt_choose_sq_eq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Theorem.lean#L192-L205). Helper lemmas inlined: `sum_choose_overlap`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.variance_H",
+   "file": "Solutions/Sol_HollandLeinhardt_variance_H.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Theorem.lean#L207-L227). The proof uses the platform theorems `HollandLeinhardt.pairsWith_self`, `HollandLeinhardt.covariance_H_grouped`, `HollandLeinhardt.choose_sq_eq`, `HollandLeinhardt.card_pairsWith`. Helper lemmas inlined: `H_eq_sum`, `card_mul_pbarj`, `card_mul_pbarj_self_same`, `choose_mul_pbar`, `memLp_H`.",
+   "imports_theorems": [
+    "HollandLeinhardt.pairsWith_self",
+    "HollandLeinhardt.covariance_H_grouped",
+    "HollandLeinhardt.choose_sq_eq",
+    "HollandLeinhardt.card_pairsWith"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.covariance_H",
+   "file": "Solutions/Sol_HollandLeinhardt_covariance_H.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Theorem.lean#L229-L249). The proof uses the platform theorems `HollandLeinhardt.card_mul_pbarj_self_ne`, `HollandLeinhardt.covariance_H_grouped`, `HollandLeinhardt.choose_sq_eq`.",
+   "imports_theorems": [
+    "HollandLeinhardt.card_mul_pbarj_self_ne",
+    "HollandLeinhardt.covariance_H_grouped",
+    "HollandLeinhardt.choose_sq_eq"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.card_isoClass_two",
+   "file": "Solutions/Sol_HollandLeinhardt_card_isoClass_two.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L48-L49).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.card_isoClass_three",
+   "file": "Solutions/Sol_HollandLeinhardt_card_isoClass_three.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L51-L53).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.measurableSet_subgraphClass",
+   "file": "Solutions/Sol_HollandLeinhardt_measurableSet_subgraphClass.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L71-L81).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.dyad_mean",
+   "file": "Solutions/Sol_HollandLeinhardt_dyad_mean.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L100-L103). The proof uses the platform theorems `HollandLeinhardt.integral_H_eq`, `HollandLeinhardt.measurableSet_subgraphClass`.",
+   "imports_theorems": [
+    "HollandLeinhardt.integral_H_eq",
+    "HollandLeinhardt.measurableSet_subgraphClass"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.dyad_variance",
+   "file": "Solutions/Sol_HollandLeinhardt_dyad_variance.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L105-L118). The proof uses the platform theorems `HollandLeinhardt.variance_H`, `HollandLeinhardt.measurableSet_subgraphClass`.",
+   "imports_theorems": [
+    "HollandLeinhardt.variance_H",
+    "HollandLeinhardt.measurableSet_subgraphClass"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.dyad_covariance",
+   "file": "Solutions/Sol_HollandLeinhardt_dyad_covariance.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L120-L134). The proof uses the platform theorems `HollandLeinhardt.covariance_H`, `HollandLeinhardt.measurableSet_subgraphClass`.",
+   "imports_theorems": [
+    "HollandLeinhardt.covariance_H",
+    "HollandLeinhardt.measurableSet_subgraphClass"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.triad_mean",
+   "file": "Solutions/Sol_HollandLeinhardt_triad_mean.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L138-L141). The proof uses the platform theorems `HollandLeinhardt.integral_H_eq`, `HollandLeinhardt.measurableSet_subgraphClass`.",
+   "imports_theorems": [
+    "HollandLeinhardt.integral_H_eq",
+    "HollandLeinhardt.measurableSet_subgraphClass"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.triad_variance",
+   "file": "Solutions/Sol_HollandLeinhardt_triad_variance.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L143-L160). The proof uses the platform theorems `HollandLeinhardt.variance_H`, `HollandLeinhardt.measurableSet_subgraphClass`.",
+   "imports_theorems": [
+    "HollandLeinhardt.variance_H",
+    "HollandLeinhardt.measurableSet_subgraphClass"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.triad_covariance",
+   "file": "Solutions/Sol_HollandLeinhardt_triad_covariance.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/a48c8f23aeab9596649b05fdbb6f8873ef018bde/HollandLeinhardt/HollandLeinhardt/Census.lean#L162-L178). The proof uses the platform theorems `HollandLeinhardt.covariance_H`, `HollandLeinhardt.measurableSet_subgraphClass`.",
+   "imports_theorems": [
+    "HollandLeinhardt.covariance_H",
+    "HollandLeinhardt.measurableSet_subgraphClass"
+   ]
+  }
+ ]
+}

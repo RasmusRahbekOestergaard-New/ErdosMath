@@ -1,7 +1,8 @@
 /-
 Dump the declaration graph of a Lean project as JSON lines.
-Usage (from the project directory): ROOT=<RootModule> OUT=<file> lake env lean ExtractGraph.lean
-The root module is imported by the generated wrapper below (edit the import line).
+Usage (from the project directory): copy this file, replace ROOTIMPORT by the root module, OUTFILE
+by the output path and PREFIX by the project prefix (for several projects: `A, `B without the
+first backtick, e.g. ThreePrimes, `ElliottHalberstam), then `lake env lean` it.
 -/
 import ROOTIMPORT
 open Lean Meta
@@ -13,15 +14,15 @@ def kindOf : ConstantInfo → String
 
 run_meta do
   let env ← getEnv
-  let pfx := `PREFIX
+  let pfxs : List Name := [`PREFIX]
   let out := "OUTFILE"
   let mut lines : Array String := #[]
   for modName in env.header.moduleNames, mdata in env.header.moduleData do
-   unless pfx.isPrefixOf modName do continue
+   unless pfxs.any (·.isPrefixOf modName) do continue
    for n in mdata.constNames do
     let some ci := env.find? n | continue
     let inProj (c : Name) : Bool := match env.getModuleIdxFor? c with
-      | some i => pfx.isPrefixOf env.header.moduleNames[i.toNat]!
+      | some i => pfxs.any (·.isPrefixOf env.header.moduleNames[i.toNat]!)
       | none => false
     let tdeps := ci.type.getUsedConstants.filter inProj
     let vdeps := ((ci.value? (allowOpaque := true)).map (·.getUsedConstants.filter inProj)).getD #[]

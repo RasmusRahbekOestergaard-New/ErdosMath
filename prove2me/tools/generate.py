@@ -25,6 +25,27 @@ INLINE_FORCE = set(cfg.get('force_inline', []))
 
 D = load(cfg['graph'])
 
+# Several projects (e.g. ThreePrimes on top of ElliottHalberstam): prefix -> project directory.
+PROJS = {PFX: SRC}
+for _p, _d in cfg.get('prefixes', {}).items():
+    PROJS[_p] = _d if os.path.isabs(_d) else os.path.normpath(os.path.join(_base, _d))
+def is_proj(i): return any(i == p or i.startswith(p + '.') for p in PROJS)
+
+# Items already on Prove2Me from earlier packages ("published"): they are imported, not regenerated.
+PUB_BUNDLE_DECLS, PUB_BUNDLE_MOD, PUB_BUNDLE_DEPS, PUB_NODES, PUB_DIRS = {}, {}, {}, set(), []
+for _pk in cfg.get('published', []):
+    _pk = _pk if os.path.isabs(_pk) else os.path.normpath(os.path.join(_base, _pk))
+    _pc = json.load(open(os.path.join(_pk, 'config.json')))
+    _out = _pc['out_dir'] if os.path.isabs(_pc['out_dir']) else os.path.normpath(os.path.join(_pk, _pc['out_dir']))
+    _plan = json.load(open(os.path.join(_out, 'plan.json')))
+    PUB_DIRS.append(_out)
+    for b in _plan['definitions']:
+        PUB_BUNDLE_DECLS[b['definition_name']] = set(b['declarations'])
+        PUB_BUNDLE_MOD[b['definition_name']] = b['module']
+        PUB_BUNDLE_DEPS[b['definition_name']] = b['imports_definitions']
+    PUB_NODES |= {t['theorem_name'] for t in _plan['theorems']}
+PUB_DECL_BUNDLE = {d: b for b, ds in PUB_BUNDLE_DECLS.items() for d in ds}
+
 # Prove2Me accepts only plain ASCII names: rename every name component that is not.
 GREEK = {'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'ε': 'eps', 'ζ': 'zeta', 'η': 'eta',
          'θ': 'theta', 'ι': 'iota', 'κ': 'kappa', 'λ': 'lam', 'μ': 'mu', 'ν': 'nu', 'ξ': 'xi', 'π': 'pi',
@@ -79,7 +100,7 @@ def strip_comments_mask(s):
 
 # ---------------------------------------------------------------- sources
 def mod_path(m):
-    return os.path.join(SRC, *m.split('.')) + '.lean'
+    return os.path.join(PROJS[m.split('.')[0]], *m.split('.')) + '.lean'
 
 SRC_LINES = {}
 def lines_of(m):
@@ -100,14 +121,14 @@ def proj_closure(m):
         x = st.pop()
         if x in seen: continue
         seen.add(x)
-        st += [i for i in imports_of(x) if i.startswith(PFX + '.') or i == PFX]
+        st += [i for i in imports_of(x) if is_proj(i)]
     return seen
 
 def mathlib_imports(mods):
     s = set()
     for m in mods:
         for x in proj_closure(m):
-            s |= {i for i in imports_of(x) if not (i.startswith(PFX + '.') or i == PFX)}
+            s |= {i for i in imports_of(x) if not is_proj(i)}
     if 'Mathlib' in s: return ['Mathlib']
     return sorted(s)
 
@@ -154,19 +175,30 @@ def _add_text_deps():
         text = strip_comments_mask('\n'.join(ls[r['startLine'] - 1:r['endLine']]))
         found = set()
         for t in set(tok.findall(text)):
-            for c in by_short.get(t, ()):
-                if c != n and D[c]['module'] in MODIDX and (MODIDX[D[c]['module']], D[c]['startLine']) < (MODIDX[r['module']], r['startLine']):
-                    found.add(c)
+            cands = [c for c in by_short.get(t, ()) if c != n and D[c]['module'] in MODIDX and
+                     (MODIDX[D[c]['module']], D[c]['startLine']) < (MODIDX[r['module']], r['startLine'])]
+            if len(cands) > 1:
+                # a short name that exists in several namespaces: keep the one(s) nearest to n's own
+                def shared(c):
+                    a, b = c.split('.')[:-1], n.split('.')[:-1]; k = 0
+                    while k < min(len(a), len(b)) and a[k] == b[k]: k += 1
+                    return k
+                best = max(shared(c) for c in cands)
+                cands = [c for c in cands if shared(c) == best]
+            found |= set(cands)
         r['V'] = r['V'] | found
 
 # ---------------------------------------------------------------- reachability
 _add_text_deps()
+def is_pub(n): return pname(n) in PUB_DECL_BUNDLE or pname(n) in PUB_NODES
 reach, st = set(), list(ROOTS)
 while st:
     n = st.pop()
     if n in reach: continue
     if n not in D: sys.exit(f'unknown declaration {n}')
-    reach.add(n); st += D[n]['T'] | D[n]['V']
+    reach.add(n)
+    if pname(n) in PUB_DECL_BUNDLE: continue           # provided by a published bundle
+    st += D[n]['T'] if pname(n) in PUB_NODES else D[n]['T'] | D[n]['V']
 
 def L(n): return D[n]['endLine'] - D[n]['startLine'] + 1
 def decl_text(n):
@@ -185,7 +217,8 @@ st = [n for n in D if D[n]['module'] in _mods and n not in reach and has_simp_at
 while st:
     n = st.pop()
     if n in reach: continue
-    reach.add(n); st += D[n]['T'] | D[n]['V']
+    reach.add(n)
+    if not is_pub(n): st += D[n]['T'] | D[n]['V']
 
 # ---------------------------------------------------------------- classification
 # Definitions that some reachable statement needs (directly or through other definitions) are
@@ -196,30 +229,35 @@ while _st:
     n = _st.pop()
     if n in _need: continue
     _need.add(n)
-    _st += list(D[n]['T'] | D[n]['V'])
+    if pname(n) not in PUB_DECL_BUNDLE: _st += list(D[n]['T'] | D[n]['V'])
 defmat = {n for n in reach if D[n]['kind'] != 'theorem' and n in _need}
 proof_defs = {n for n in reach if D[n]['kind'] != 'theorem' and n not in _need}
 # theorems carrying @[simp] travel with the definitions (their attribute must stay global)
 # theorems that occur inside statements (as proof arguments) are needed by those statements too
-embedded = {n for n in reach if D[n]['kind'] == 'theorem' and (has_simp_attr(n) or n in _need)}
+embedded = {n for n in reach if D[n]['kind'] == 'theorem' and pname(n) not in PUB_NODES and (has_simp_attr(n) or n in _need or pname(n) in PUB_DECL_BUNDLE)}
 grow = True
 while grow:  # a def-embedded theorem's proof may use other theorems: embed those too
     grow = False
     for n in list(embedded | defmat):
+        if pname(n) in PUB_DECL_BUNDLE: continue
         for d in D[n]['T'] | D[n]['V']:
             if D[d]['kind'] == 'theorem' and d not in embedded:
                 embedded.add(d); grow = True
             elif D[d]['kind'] != 'theorem' and d not in defmat:
                 defmat.add(d); proof_defs.discard(d); grow = True
+defmat |= {n for n in reach if D[n]['kind'] != 'theorem' and pname(n) in PUB_DECL_BUNDLE}
+proof_defs -= defmat
 bundled = defmat | embedded
+pub_bundled = {n for n in bundled if pname(n) in PUB_DECL_BUNDLE}
 thms = {n for n in reach if n not in bundled and n not in proof_defs}
+pub_nodes = {n for n in thms if pname(n) in PUB_NODES}
 
 users = collections.defaultdict(set)
 for n in reach:
     for d in D[n]['V'] | D[n]['T']:
         users[d].add(n)
 
-nodes = set(ROOTS) | {n for n in thms if L(n) > 40} | (EXTRA_NODES & thms)
+nodes = set(ROOTS) | {n for n in thms if L(n) > 40} | (EXTRA_NODES & thms) | pub_nodes
 def signal(n):
     if D[n]['hasDoc']: return True
     if any(D[u]['module'] != D[n]['module'] for u in users[n]): return True
@@ -347,7 +385,7 @@ def split_decl(text):
             return (text[:kw_start], m.group(2), m.group(3), text[name_end:i].rstrip(), ':=', text[i + 2:])
         elif depth == 0 and re.match(r'(?<![\w.])where\b', masked[i:]) and (i == 0 or not re.match(r"[\w'.]", masked[i - 1])):
             return (text[:kw_start], m.group(2), m.group(3), text[name_end:i].rstrip(), '', ' ' + text[i:])
-        elif depth == 0 and c == '\n' and re.match(r'\n\s*\|', masked[i:]):
+        elif depth == 0 and c == '\n' and re.match(r'\n\s*\|\s', masked[i:]):
             return (text[:kw_start], m.group(2), m.group(3), text[name_end:i].rstrip(), '', text[i:])
         i += 1
     raise ValueError('no := in\n' + text)
@@ -398,10 +436,14 @@ def skeleton(m, keep, body_sorry=()):
     return text
 
 # ---------------------------------------------------------------- definitions bundles
-def_mods = sorted({D[n]['module'] for n in bundled}, key=MODIDX.get)
-def bundle_name(m): return DEFPFX + '_' + '_'.join(m.split('.')[1:])
+def_mods = sorted({D[n]['module'] for n in bundled - pub_bundled}, key=MODIDX.get)
+def bundle_name(m):
+    return DEFPFX + '_' + '_'.join(m.split('.') if cfg.get('bundle_full_module') else m.split('.')[1:])
 BUNDLE_MOD = {bundle_name(m): m for m in ALLMODS}
-def bundle_of(n): return bundle_name(D[n]['module'])
+BUNDLE_MOD.update(PUB_BUNDLE_MOD)
+PUB_BY_MOD = collections.defaultdict(list)
+for _b, _m in PUB_BUNDLE_MOD.items(): PUB_BY_MOD[_m].append(_b)
+def bundle_of(n): return PUB_DECL_BUNDLE.get(pname(n)) or bundle_name(D[n]['module'])
 
 def def_deps_of(names):
     s = set()
@@ -416,18 +458,18 @@ def ctx_bundles(mods, extra=()):
     reduced to the ones not already imported by another."""
     ms = set()
     for m in mods: ms |= proj_closure(m)
-    cand = {bundle_name(x) for x in ms if x in def_mods_set} | set(extra)
+    cand = {bundle_name(x) for x in ms if x in def_mods_set} | {b for x in ms for b in PUB_BY_MOD.get(x, [])} | set(extra)
     def cl(b): return proj_closure(BUNDLE_MOD[b]) - {BUNDLE_MOD[b]}
     covered = set()
-    for b in cand: covered |= {bundle_name(x) for x in cl(b) if x in def_mods_set}
+    for b in cand: covered |= {bundle_name(x) for x in cl(b) if x in def_mods_set} | {pb for x in cl(b) for pb in PUB_BY_MOD.get(x, [])}
     return sorted(cand - covered, key=lambda b: MODIDX[BUNDLE_MOD[b]])
 def_mods_set = set(def_mods)
 
 files = {}
 meta = {'definitions': [], 'theorems': [], 'solutions': []}
 for m in def_mods:
-    keep = {n for n in bundled if D[n]['module'] == m}
-    deps = [b for b in ctx_bundles([x for x in imports_of(m) if x in MODIDX]) if b != bundle_name(m)]
+    keep = {n for n in bundled - pub_bundled if D[n]['module'] == m}
+    deps = [b for b in ctx_bundles([x for x in imports_of(m) if x in MODIDX], PUB_BY_MOD.get(m, [])) if b != bundle_name(m)]
     imps = mathlib_imports([m]) + ['Definitions.Def_' + b for b in deps]
     body = skeleton(m, keep)
     text = '\n'.join('import ' + i for i in imps) + '\n\n' + body
@@ -436,7 +478,8 @@ for m in def_mods:
         'declarations': sorted(pname(n) for n in keep), 'imports_definitions': deps,
         'lines': [D[n]['startLine'] for n in sorted(keep)]})
 
-BUNDLE_DEPS = {d['definition_name']: d['imports_definitions'] for d in meta['definitions']}
+BUNDLE_DEPS = dict(PUB_BUNDLE_DEPS)
+BUNDLE_DEPS.update({d['definition_name']: d['imports_definitions'] for d in meta['definitions']})
 def bundle_decls(bs):
     seen, st = set(), list(bs)
     while st:
@@ -466,7 +509,7 @@ def statement_parts(n):
     mods, kw, name, header, sep, body = split_decl(decl_text(n))
     return mods, header, sep, body
 
-for n in sorted(nodes, key=lambda n: (MODIDX[D[n]['module']], D[n]['startLine'])):
+for n in sorted(nodes - pub_nodes, key=lambda n: (MODIDX[D[n]['module']], D[n]['startLine'])):
     m = D[n]['module']
     pre = prefix_lines(n)
     pre_set = [p for p in pre if p.startswith('set_option')]
@@ -513,9 +556,19 @@ for n in sorted(nodes, key=lambda n: (MODIDX[D[n]['module']], D[n]['startLine'])
         'inlined_helpers': sorted(pname(h) for h in H)})
 
 # ---------------------------------------------------------------- write
+# copies of the published files that the new ones import, so that the staged project compiles
+import glob as _glob
+for _out in PUB_DIRS:
+    for _f in _glob.glob(os.path.join(_out, 'Definitions', '*.lean')) + _glob.glob(os.path.join(_out, 'Theorems', '*.lean')):
+        _rel = os.path.relpath(_f, _out)
+        if _rel not in files: files[_rel] = open(_f, encoding='utf-8').read()
+meta['published_bundles_used'] = sorted({bundle_of(n) for n in pub_bundled})
+meta['published_theorems_used'] = sorted(pname(n) for n in pub_nodes)
+meta['published_decls_used'] = sorted(pname(n) for n in pub_bundled)
 for p, t in files.items():
     fp = os.path.join(OUT, p); os.makedirs(os.path.dirname(fp), exist_ok=True)
     open(fp, 'w', encoding='utf-8').write(t)
 json.dump(meta, open(os.path.join(OUT, 'plan.json'), 'w'), indent=1, ensure_ascii=False)
+print(f'published items reused: {len(pub_bundled)} declarations from {len(meta["published_bundles_used"])} bundles, {len(pub_nodes)} theorems')
 print(f'reachable {len(reach)}: {len(defmat)} defs, {len(embedded)} def-embedded theorems, '
       f'{len(nodes)} nodes, {len(inline)} inlined helpers ({len(proof_defs)} proof-only defs); {len(def_mods)} definition bundles')

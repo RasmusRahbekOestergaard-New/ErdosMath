@@ -1,0 +1,492 @@
+{
+ "definitions": [
+  {
+   "definition_name": "HL_Counting",
+   "module": "HollandLeinhardt.Counting",
+   "declarations": [
+    "HollandLeinhardt.pairsWith",
+    "HollandLeinhardt.subsets"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    21,
+    17
+   ]
+  },
+  {
+   "definition_name": "HL_Theorem",
+   "module": "HollandLeinhardt.Theorem",
+   "declarations": [
+    "HollandLeinhardt.H",
+    "HollandLeinhardt.P",
+    "HollandLeinhardt.P2",
+    "HollandLeinhardt.pbar",
+    "HollandLeinhardt.pbarj"
+   ],
+   "imports_definitions": [
+    "HL_Counting"
+   ],
+   "lines": [
+    38,
+    41,
+    44,
+    47,
+    51
+   ]
+  },
+  {
+   "definition_name": "HL_Census",
+   "module": "HollandLeinhardt.Census",
+   "declarations": [
+    "HollandLeinhardt.Digraph",
+    "HollandLeinhardt.IsoClass",
+    "HollandLeinhardt.Isomorphic",
+    "HollandLeinhardt.induced",
+    "HollandLeinhardt.instDecidableRelDigraphEquiv",
+    "HollandLeinhardt.isoSetoid",
+    "HollandLeinhardt.subgraphClass"
+   ],
+   "imports_definitions": [
+    "HL_Theorem"
+   ],
+   "lines": [
+    20,
+    44,
+    23,
+    57,
+    41,
+    28,
+    66
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "HollandLeinhardt.card_filter_inter_eq",
+   "slug": "HollandLeinhardt_card_filter_inter_eq",
+   "module": "HollandLeinhardt.Counting",
+   "source_lines": [
+    26,
+    75
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For a fixed `k`-set `K` there are `C(k,j) · C(g-k,k-j)` `k`-sets meeting it in `j` nodes. "
+   ],
+   "statement_definitions": [
+    "HL_Counting"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.card_pairsWith",
+   "slug": "HollandLeinhardt_card_pairsWith",
+   "module": "HollandLeinhardt.Counting",
+   "source_lines": [
+    77,
+    87
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Pair count** (Wasserman–Faust, p. 578): there are `C(g,k) · C(g-k,k-j) · C(k,j)` ordered\npairs of `k`-subgraphs of a digraph on `g` nodes with exactly `j` nodes in common. "
+   ],
+   "statement_definitions": [
+    "HL_Counting"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.card_filter_inter_eq"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.pairsWith_self",
+   "slug": "HollandLeinhardt_pairsWith_self",
+   "module": "HollandLeinhardt.Counting",
+   "source_lines": [
+    98,
+    110
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The only pairs of `k`-subsets sharing all `k` nodes are the diagonal pairs `(K, K)`. "
+   ],
+   "statement_definitions": [
+    "HL_Counting"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.integral_H_eq",
+   "slug": "HollandLeinhardt_integral_H_eq",
+   "module": "HollandLeinhardt.Theorem",
+   "source_lines": [
+    131,
+    134
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **(14.15)** `E(H_u) = C(g,k) p̄(u)`. "
+   ],
+   "statement_definitions": [
+    "HL_Theorem"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "HollandLeinhardt.H_eq_sum",
+    "HollandLeinhardt.choose_mul_pbar",
+    "HollandLeinhardt.integral_H"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.sum_pairs_eq_sum_overlap",
+   "slug": "HollandLeinhardt_sum_pairs_eq_sum_overlap",
+   "module": "HollandLeinhardt.Theorem",
+   "source_lines": [
+    136,
+    155
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The sum over all ordered pairs, regrouped by the number `j ≤ k` of common nodes. "
+   ],
+   "statement_definitions": [
+    "HL_Counting",
+    "HL_Theorem"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.card_pairsWith"
+   ],
+   "inlined_helpers": [
+    "HollandLeinhardt.card_mul_pbarj"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.covariance_H_grouped",
+   "slug": "HollandLeinhardt_covariance_H_grouped",
+   "module": "HollandLeinhardt.Theorem",
+   "source_lines": [
+    157,
+    168
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Covariance, grouped form**:\n`Cov(H_u,H_v) = ∑_{j=0}^{k} C(g,k) C(g-k,k-j) C(k,j) p̄_j(u,v) - (C(g,k) p̄(u)) (C(g,k) p̄(v))`.\nThis holds for all `u, v`, including `u = v`. "
+   ],
+   "statement_definitions": [
+    "HL_Theorem"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.sum_pairs_eq_sum_overlap",
+    "HollandLeinhardt.integral_H_eq"
+   ],
+   "inlined_helpers": [
+    "HollandLeinhardt.H_eq_sum",
+    "HollandLeinhardt.integral_H_mul_H",
+    "HollandLeinhardt.memLp_H"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.card_mul_pbarj_self_ne",
+   "slug": "HollandLeinhardt_card_mul_pbarj_self_ne",
+   "module": "HollandLeinhardt.Theorem",
+   "source_lines": [
+    179,
+    189
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " On the diagonal pairs (`j = k`), `p̄_k(u,v) = 0` for different classes. "
+   ],
+   "statement_definitions": [
+    "HL_Theorem"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.pairsWith_self",
+    "HollandLeinhardt.card_pairsWith"
+   ],
+   "inlined_helpers": [
+    "HollandLeinhardt.card_mul_pbarj"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.choose_sq_eq",
+   "slug": "HollandLeinhardt_choose_sq_eq",
+   "module": "HollandLeinhardt.Theorem",
+   "source_lines": [
+    192,
+    205
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Splitting `C(g,k)²` with Vandermonde's identity. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "HollandLeinhardt.sum_choose_overlap"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.variance_H",
+   "slug": "HollandLeinhardt_variance_H",
+   "module": "HollandLeinhardt.Theorem",
+   "source_lines": [
+    207,
+    227
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **(14.17)** The variance of the number of `k`-subgraphs in class `u`:\n`Var(H_u) = C(g,k){p̄(u)(1-p̄(u)) + ∑_{j=0}^{k-1} C(g-k,k-j)C(k,j)[p̄_j(u,u) - p̄(u)²]}`. "
+   ],
+   "statement_definitions": [
+    "HL_Theorem"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.pairsWith_self",
+    "HollandLeinhardt.covariance_H_grouped",
+    "HollandLeinhardt.choose_sq_eq",
+    "HollandLeinhardt.card_pairsWith"
+   ],
+   "inlined_helpers": [
+    "HollandLeinhardt.H_eq_sum",
+    "HollandLeinhardt.card_mul_pbarj",
+    "HollandLeinhardt.card_mul_pbarj_self_same",
+    "HollandLeinhardt.choose_mul_pbar",
+    "HollandLeinhardt.memLp_H"
+   ]
+  },
+  {
+   "theorem_name": "HollandLeinhardt.covariance_H",
+   "slug": "HollandLeinhardt_covariance_H",
+   "module": "HollandLeinhardt.Theorem",
+   "source_lines": [
+    229,
+    249
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **(14.18)** The covariance of the numbers of `k`-subgraphs in two different classes:\n`Cov(H_u,H_v) = C(g,k){-p̄(u)p̄(v) + ∑_{j=0}^{k-1} C(g-k,k-j)C(k,j)[p̄_j(u,v) - p̄(u)p̄(v)]}`. "
+   ],
+   "statement_definitions": [
+    "HL_Theorem"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.card_mul_pbarj_self_ne",
+    "HollandLeinhardt.covariance_H_grouped",
+    "HollandLeinhardt.choose_sq_eq"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.card_isoClass_two",
+   "slug": "HollandLeinhardt_card_isoClass_two",
+   "module": "HollandLeinhardt.Census",
+   "source_lines": [
+    48,
+    49
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " There are exactly three dyad types: mutual, asymmetric and null. "
+   ],
+   "statement_definitions": [
+    "HL_Census"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.card_isoClass_three",
+   "slug": "HollandLeinhardt_card_isoClass_three",
+   "module": "HollandLeinhardt.Census",
+   "source_lines": [
+    51,
+    53
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " There are exactly sixteen triad types (the MAN classification 003, 012, …, 300).\nChecked by the kernel, which takes about 20 seconds. "
+   ],
+   "statement_definitions": [
+    "HL_Census"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.measurableSet_subgraphClass",
+   "slug": "HollandLeinhardt_measurableSet_subgraphClass",
+   "module": "HollandLeinhardt.Census",
+   "source_lines": [
+    71,
+    81
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If every arc indicator is measurable, every event \"the subgraph on `K` is of type `u`\" is\nmeasurable. "
+   ],
+   "statement_definitions": [
+    "HL_Census"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.dyad_mean",
+   "slug": "HollandLeinhardt_dyad_mean",
+   "module": "HollandLeinhardt.Census",
+   "source_lines": [
+    100,
+    103
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Mean of a dyad count: `E(H_u) = C(g,2) p̄(u)`; for example `E(M) = C(g,2) p̄(M)`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "HL_Theorem"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.integral_H_eq",
+    "HollandLeinhardt.measurableSet_subgraphClass"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.dyad_variance",
+   "slug": "HollandLeinhardt_dyad_variance",
+   "module": "HollandLeinhardt.Census",
+   "source_lines": [
+    105,
+    118
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Variance of a dyad count, e.g. of the number `M` of dyadMutual dyads:\n`Var(H_u) = C(g,2){p̄(u)(1-p̄(u)) + C(g-2,2)[p̄₀(u,u) - p̄(u)²] + 2(g-2)[p̄₁(u,u) - p̄(u)²]}`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "HL_Theorem"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.variance_H",
+    "HollandLeinhardt.measurableSet_subgraphClass"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.dyad_covariance",
+   "slug": "HollandLeinhardt_dyad_covariance",
+   "module": "HollandLeinhardt.Census",
+   "source_lines": [
+    120,
+    134
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Covariance of two different dyad counts, e.g. of the numbers of dyadMutual and dyadAsym\ndyads: `Cov(H_u,H_v) = C(g,2){-p̄(u)p̄(v) + C(g-2,2)[p̄₀(u,v) - p̄(u)p̄(v)]\n+ 2(g-2)[p̄₁(u,v) - p̄(u)p̄(v)]}`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "HL_Theorem"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.covariance_H",
+    "HollandLeinhardt.measurableSet_subgraphClass"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.triad_mean",
+   "slug": "HollandLeinhardt_triad_mean",
+   "module": "HollandLeinhardt.Census",
+   "source_lines": [
+    138,
+    141
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Mean of a triad count: `E(T_u) = C(g,3) p̄(u)`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "HL_Theorem"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.integral_H_eq",
+    "HollandLeinhardt.measurableSet_subgraphClass"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.triad_variance",
+   "slug": "HollandLeinhardt_triad_variance",
+   "module": "HollandLeinhardt.Census",
+   "source_lines": [
+    143,
+    160
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Variance of a triad count:\n`Var(T_u) = C(g,3){p̄(u)(1-p̄(u)) + ∑_{j=0}^{2} C(g-3,3-j)C(3,j)[p̄_j(u,u) - p̄(u)²]}`,\nwritten out as `C(g-3,3)`, `3 C(g-3,2)` and `3(g-3)` for `j = 0, 1, 2`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "HL_Theorem"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.variance_H",
+    "HollandLeinhardt.measurableSet_subgraphClass"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "HollandLeinhardt.triad_covariance",
+   "slug": "HollandLeinhardt_triad_covariance",
+   "module": "HollandLeinhardt.Census",
+   "source_lines": [
+    162,
+    178
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Covariance of the counts of two different triad types:\n`Cov(T_u,T_v) = C(g,3){-p̄(u)p̄(v) + ∑_{j=0}^{2} C(g-3,3-j)C(3,j)[p̄_j(u,v) - p̄(u)p̄(v)]}`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "HL_Theorem"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.covariance_H",
+    "HollandLeinhardt.measurableSet_subgraphClass"
+   ],
+   "inlined_helpers": []
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [],
+ "published_theorems_used": [],
+ "published_decls_used": []
+}

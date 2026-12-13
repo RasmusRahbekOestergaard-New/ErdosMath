@@ -1,7 +1,8 @@
 # Packages for Prove2Me
 
 This folder holds results from this repository, cut into the form that
-[Prove2Me](https://prove2.me) accepts. Nothing here has been uploaded yet.
+[Prove2Me](https://prove2.me) accepts. All five packages below have been uploaded, and every
+theorem in them shows as Proved on the site.
 
 Prove2Me stores a project as three kinds of item:
 
@@ -23,6 +24,15 @@ never by retyping them.
 |---|---|---|---|
 | [`siegel-walfisz/`](siegel-walfisz) | Siegel, Siegel–Walfisz and Bombieri–Vinogradov, from [`ElliottHalberstam/`](../ElliottHalberstam) | `siegel`, `siegelWalfisz`, `bombieriVinogradov`, `bombieriVinogradovPsi` | 23 definition bundles, 160 theorems |
 | [`rudin/`](rudin) | Rudin's theorem under CH (Erdős Problem 910), from [`Problem910/`](../Problem910) | `Erdos910.Rudin.rudin_CH` (the formal-conjectures statement `erdos_910.variants.rudin_CH`) | 22 definition bundles, 128 theorems |
+| [`holland-leinhardt/`](holland-leinhardt) | Holland–Leinhardt means, variances and covariances of subgraph counts, from [`HollandLeinhardt/`](../HollandLeinhardt) | `integral_H_eq`, `variance_H`, `covariance_H`, dyad and triad versions | 3 definition bundles, 19 theorems |
+| [`bdh/`](bdh) | Barban–Davenport–Halberstam, from [`ElliottHalberstam/`](../ElliottHalberstam) | `barbanDavenportHalberstam`, `barbanDavenportHalberstam_range` | 1 new definition bundle, 18 new theorems (reuses 11 theorems and 5 bundles of `siegel-walfisz`) |
+| [`three-primes/`](three-primes) | Vinogradov's three-primes theorem and the prime number theorem with error term, from [`ThreePrimes/`](../ThreePrimes) | `ThreePrimes.threePrimes`, `ThreePrimes.pnt` | 15 new definition bundles, 86 new theorems (reuses 14 theorems and 9 bundles of `siegel-walfisz` and `bdh`) |
+
+A package can reuse items that an earlier package already uploaded: `"published"` in
+`config.json` lists those packages. Their definition bundles and theorem statements are imported
+as they are instead of being generated again, and `validate.py` checks that every reused item
+still matches the source. `"prefixes"` lets a package draw on several source projects
+(`three-primes` uses both `ThreePrimes` and `ElliottHalberstam`).
 
 Each package has
 
@@ -50,6 +60,11 @@ Each package has
 |---|---|---|---|
 | `siegel-walfisz` | 48/48 | 160/160 | 160/160 |
 | `rudin` | 219/219 | 128/128 | 128/128 |
+| `holland-leinhardt` | 14/14 | 19/19 | 19/19 |
+| `bdh` | 4/4 | 18/18 | 18/18 |
+| `three-primes` | 30/30 | 86/86 | 86/86 |
+
+Reused items that still match the source: 17/17 in `bdh`, 35/35 in `three-primes`.
 
 (Definition counts include theorems that live inside definition bundles: `@[simp]` lemmas,
 theorems used inside statements, and theorems used by definitions.) Here the slowest solution
@@ -60,20 +75,20 @@ with `import Mathlib` included.
 
 ```sh
 cd ElliottHalberstam && lake build                      # the source project
-# 1. declaration graph (edit the three placeholders in a copy of tools/ExtractGraph.lean)
-lake env lean ExtractGraph_copy.lean
+# 1. declaration graph
+prove2me/tools/extract.sh ElliottHalberstam ElliottHalberstam '`ElliottHalberstam' prove2me/siegel-walfisz/graph.jsonl
 # 2. generate, build, check, write the manifest
 cd prove2me/siegel-walfisz
 python3 ../tools/generate.py config.json
-(cd staged && lake build)
+../tools/setup_staged.sh staged && (cd staged && lake build)
 python3 ../tools/validate.py config.json
 python3 ../tools/metadata.py config.json
 # 3. dry run of the upload (sends nothing)
 python3 ../tools/upload.py .
 ```
 
-The live upload is `upload.py . --live` with `PROVE2ME_API_KEY` set. It needs a Prove2Me account
-and has not been run.
+The live upload is `upload.py . --live` with `PROVE2ME_API_KEY` set (kept in the environment,
+never in the repository). It sends independent items in parallel, eight at a time.
 
 ## Before uploading
 
