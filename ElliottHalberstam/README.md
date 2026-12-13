@@ -1,5 +1,7 @@
 # The Elliott–Halberstam conjecture in Lean
 
+[Stage 9 tests at 0.5005 and 0.5001](Stage9.md) · [Lean audit](Stage9Audit.lean)
+
 [Stage 8 results and remaining estimate](Stage8.md) · [Lean audit](Stage8Audit.lean)
 
 Not an Erdős problem, but close to several of them: the Elliott–Halberstam conjecture says that the

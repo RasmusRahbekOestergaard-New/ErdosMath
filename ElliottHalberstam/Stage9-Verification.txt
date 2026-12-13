@@ -1,0 +1,34 @@
+Elliott–Halberstam · Stage 9
+Lean 4.33.1 · Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Stage 8 source plus ExceptionalModuli, PrimeFourthMoment and Level05005.
+
+lake build
+Build completed successfully (8759 jobs).
+
+lake env lean Stage9Audit.lean
+Exit code 0. All five examples checked. The following is the theorem output.
+
+'ElliottHalberstam.primeWindow_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.ehLevel_iff_primeWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.primeCut_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.primeWindow_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.totient_mul_E_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.ordinaryModuli_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.primeWindow_of_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.ehLevel_iff_exceptionalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.fourth_sum_le_card_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.exceptional_sum_fourth_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.ehLevel_of_criticalFourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.criticalFourth_of_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.ehLevel_of_fourthPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.primeWindow_E_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.exceptionalFourth_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.baseline_meets_test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.referenceLevel_EH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.level05005_iff_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.level05001_iff_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.level05005_of_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.level05001_of_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.level05001_of_level05005' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.exceptionalWeight_mul_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElliottHalberstam.many_exceptional_of_not_ehLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
