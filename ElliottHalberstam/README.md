@@ -371,6 +371,34 @@ that the bound fails already for q ≤ x/(log x)^B, for every B, which needs the
 irregularities of primes in progressions (Maier's method). That is recorded as
 `FriedlanderGranvilleStrongStatement`, unproved.
 
+## A primitive-character criterion for the full conjecture
+
+[`PrimitiveCancellation.lean`](ElliottHalberstam/PrimitiveCancellation.lean) keeps the character
+phases in the expansion of the error. For each reduced residue a modulo q, form
+
+$$W(x,q,a)=\sum_{\substack{\chi\bmod q \\ \chi\ne\chi_0}}
+\overline{\chi(a)}\,\psi(x,\chi^*),\qquad
+E_*(x,q)=\max_{(a,q)=1}\frac{|W(x,q,a)|}{\varphi(q)},$$
+
+where χ* is the primitive character inducing χ. The sum still runs over characters modulo q.
+Keeping the absolute value outside it allows cancellation between characters.
+
+* `primitiveWave_error` bounds the change in each normalised discrepancy by
+  ω(q) log ⌊x⌋, where ω counts distinct prime factors. Each prime dividing q contributes
+  at most log ⌊x⌋ from its powers. The principal character accounts for one of the φ(q) errors.
+* `sum_abs_EPsi_sub_EPrimitive_le` gives
+  $\sum_{1\le q\le Q}|E_\psi(x,q)-E_*(x,q)|\le 3Q(\log x)^2$ for $x>2$ and $Q\le x$.
+  For $Q\le x^\theta$ with fixed $\theta<1$, this is smaller than $x/(\log x)^A$
+  for all sufficiently large x, for every fixed A.
+* `ehLevelPsi_iff_primitiveCancellation` preserves each fixed level below 1.
+  `elliottHalberstamConjecture_iff_primitiveCancellation` transfers this to the full π conjecture.
+
+The remaining problem is to bound the sum of $E_*(x,q)$ over q. Taking absolute values
+term by term inside W loses the cancellation this criterion retains. This reduction alone
+does not extend the known range of levels.
+
+To check the reduction separately, run `lake build ElliottHalberstam.PrimitiveCancellation`.
+
 ## How far a proof of the conjecture itself can get
 
 We have no proof of the conjecture and no idea that goes beyond the literature. Where the known
