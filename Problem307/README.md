@@ -27,7 +27,8 @@ re-derivation and cross-check, documented as such.
 | The weakened version without 1 also needs ≥ 60 elements | `scripts/weak59.py` + `notes.md` §3 | computer check (Python) |
 | Parity: if \|P\| and \|Q\| are both odd then 2 ∉ P ∪ Q and \|P ∪ Q\| ≥ 1412; otherwise 2 is in one set and the other set has even size | `notes.md` §4 (from `earlier_runs/Erdos307_125_Per_Side`) | proof on paper |
 | Level-60 lemmas: Jacobi kill, tail bound r ≤ num P | `Erdos307/Sixty.lean` | proved |
-| No solution with exactly 60 primes (independent replication of Bonfioli) | `search/`, `scripts/*case2*`, `notes.md` §7 | in progress (1,051 bases being run) |
+| No solution with exactly 60 primes (independent replication of Bonfioli) | `search/`, `scripts/*case2*`, `notes.md` §7 | **done: no solution with exactly 60 primes, so \|P ∪ Q\| ≥ 61** (computer-assisted, not formalised) |
+| No solution with exactly 62 primes all ≤ 500, 63 primes all ≤ 420, or 64 primes all ≤ 400 | `search/bounded.c`, `notes.md` §8 | computer search (Legendre filter, 0 survivors) |
 
 `card_ge_60` uses the axioms `propext`, `Classical.choice`, `Quot.sound` and the `native_decide`
 evaluation of `check_59`, which is a depth-first search of about 3·10⁷ nodes, proved sound in Lean
@@ -66,6 +67,7 @@ Run them from inside `scripts/` (`modkill.py` and `structure59.py` load `check59
 - `sixty.c`: Case 1 (mode 1), plus sieves of every prime r up to a bound (modes 2 and 4); `test_filter.py` checks it against Python.
 - `qsieve.c`: Legendre wheel sieve of r ≤ B for the open Case 2 bases.
 - `mitm.c`, `mitm2.c`: Stage A, the meet in the middle for r > B (`mitm2.c` is the fast chunked version).
+- `bounded.c`: every set of k primes all ≤ X with Σ 1/p > 2, with the Legendre filter (`notes.md` §8); survivors go to `../scripts/check_bounded.py`. Results in `../data/bounded/`.
 - `../data/`: the bases left open after each step, and the logs of the runs.
 
 ## Earlier runs
@@ -76,5 +78,3 @@ Run them from inside `scripts/` (`modkill.py` and `structure59.py` load `check59
 - The unique completion of fixed cores.
 - Completions with a huge missing prime, sampled.
 - An incomplete nonexistence attempt.
-`earlier_runs/` has three earlier packages: exact bounded searches (every prime ≤ 359 for all sizes, and
-60 primes all ≤ 1000) and an incomplete nonexistence attempt. See `earlier_runs/README.md`.

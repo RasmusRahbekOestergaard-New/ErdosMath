@@ -197,9 +197,66 @@ Results for the 1,051 open bases:
 
 * **r ≤ 2.2·10¹²:** done. 369,383,422,881 wheel candidates, **0 survivors**
   (`data/qsieve_2.2e12_part*.txt`).
-* **r > 2.2·10¹² (Stage A):** running; results will be added here (`data/stageA_2.2e12_part*.txt`).
-Status: the sieve to 2.2·10¹² and Stage A for the 1,051 open bases are running; results will be added here.
+* **r > 2.2·10¹² (Stage A):** done. 27,322,719,897 subsets in the windows were tested on both sides:
+  **0 hits** (`data/stageA_2.2e12_part*.txt`). Part i covers lines 263i + 1 … of
+  `data/stageA_windows_2.2e12.txt` (part 3: lines 790–1051). Each base takes about 1 min on one core,
+  4.5 h on 4 cores in total.
+
+**Conclusion.** Every set of 60 primes fails, for every size of the largest prime. So **no solution has
+exactly 60 primes, and every solution has |P ∪ Q| ≥ 61.** This independently reproduces Bonfioli's
+result with separate code and partly different methods. That includes the Stage-A step, which
+Bonfioli's Lean development assumes as the hypothesis `StageAList`. Trust in our version rests on:
+
+* the C and Python programs and the cross-checks described above;
+* double-precision sums, protected by a 10⁻¹³ margin on every window;
+* a probabilistic identity test modulo two primes near 2⁶¹. A false "no" is impossible: a true
+  solution satisfies the identity modulo every prime.
+
+It is not formally verified.
 
 Compared with Bonfioli: the same reduction, but independent code, an ECM step (1,051 open bases instead of
 3,698), a Legendre wheel sieve instead of a q-sieve, and a 4-way meet in the middle at ρ ≤ Σ'/2.2·10¹²
 instead of ρ ≤ 2⁻⁴⁰. Our pipeline is not formalised in Lean, apart from the three lemmas above.
+
+## 8. Bounded searches at levels 61–64 (every prime ≤ X)
+
+`search/bounded.c` lists every set S of exactly k primes, all ≤ X, with Σ_S 1/p > 2. Each set gets the
+necessary **Legendre condition (L)**: for every odd p ∈ S, ∏_{t∈S, t≠p} t is a quadratic residue mod p.
+The reason is that N ± 2M ≡ ∏_{t≠p} t ≢ 0 (mod p), and both must be squares.
+
+* (L) is about 60 independent bit conditions, so it leaves essentially nothing. The bits are stored
+  as vectors over GF(2), so testing a set is a few word operations.
+* The last two primes are matched by a hash join on the masked vectors.
+* Mass pruning uses doubles with a margin of 10⁻¹². The list is therefore a superset of the sets
+  with Σ > 2. At k = 60, X = 1000 it holds one extra set, with sum 2 − 1.25·10⁻¹³.
+* Survivors would go to the exact square test, `scripts/check_bounded.py`.
+
+Checks:
+
+* k = 59, X = 797 gives exactly the 49,961 sets of §2.
+* k = 60, X = 1000 gives 347,478,580 sets, which is `earlier_runs/Erdos307_Range_Extension` plus the
+  one set above.
+* The filter agrees with a Python implementation on 20,000 random sets. 804 of them pass, so the
+  accepting side is exercised.
+* With a lowered threshold (env `THRESH`), the list of sets and the list of (L)-survivors are
+  identical to a Python brute force in 6 cases. These go through both the plain path and the
+  hash-join path.
+* The 4 shards add up to the unsharded total.
+
+| k | X | sets with Σ 1/p > 2 | pass (L) | time (4 cores) |
+|---:|---:|---:|---:|---:|
+| 61 | 450 | 18,487,014,488 | 0 | 22 s |
+| 62 | 450 | 689,256,277,624 | 0 | 17.5 min |
+| 62 | 500 | 3,359,771,989,520 | 0 | 65 min |
+| 63 | 420 | 707,396,174,812 | 0 | 32 min |
+| 64 | 400 | 236,259,606,954 | 0 | 18 min |
+
+So no solution has exactly 62 primes all ≤ 500, exactly 63 primes all ≤ 420, or exactly 64 primes all
+≤ 400. Earlier runs covered every size only with every prime ≤ 359. Level 61 is covered far more
+strongly by Bonfioli: every 61-prime solution has its largest prime above 10⁸. Our k = 61 row is only
+a cross-check.
+
+The X = 500 run at level 62 checked about 3.4·10¹² sets (106·10⁹ DFS nodes) in 65 min on 4 cores.
+That is 4.9× the sets of X = 450 and 3.7× the time, faster than the earlier extrapolation of 4–5 h.
+Going much further needs the core/tail structure: at most 3 primes of a 62-set can exceed H ≈ 3200 (T₅₈ + 4/3200 < 2). That turns the large
+primes into a 3-XOR problem per core, as in Bonfioli's level-61 height bound.

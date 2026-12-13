@@ -1,6 +1,8 @@
 Here we work on some of the Erdős problems. Each problem has its own folder, called ProblemXXX,
 and the table below says where each one stands.
 
+[`Progress report.docx`](Progress%20report.docx) is a plain-language summary of where each problem stands (13 December 2026).
+
 | Problem | Category | Verification | Summary |
 |---|---|---|---|
 | [111](Problem111) | Exposition | Lean (complete) | Human-readable proof of Plasma AI's Lean solution (answer: yes), with a Lean bridge between the two statements |
@@ -10,10 +12,14 @@ and the table below says where each one stands.
 | [524](Problem524) | Exposition | Lean (complete) | Solved by Salem–Zygmund and Letwin–Sawhney; copy of Sigurd Høystad's Lean proof (Apache 2.0) of both envelopes, with a deterministic liminf constant |
 | [528](Problem528) | Partial | Lean (complete) | Lean statement; existence of the connective constant, k ≤ C_k ≤ 2k − 1 and the bridge lower bound; computer-checked 2.4522 ≤ C₂ ≤ 2.7819 |
 | [881](Problem881) | Exposition | Lean (complete) | Solved by others (yes for k ≤ 2, no for k ≥ 3); review of a flawed attempt, and Lean proofs of the k = 1 case and the private-target reduction |
-| [910](Problem910) | Exposition | Lean (some `sorry`) | Formalising Rudin's CH counterexample; some results of §1–2 are still `sorry` |
+| [910](Problem910) | Exposition | Lean (complete) | Complete Lean proof of Rudin's CH theorem (a connected M ⊆ ℝ² with M \ N countable for every nondegenerate connected N ⊆ M), checked against the exact formal-conjectures statement `erdos_910.variants.rudin_CH` |
 | [995](Problem995) | Exposition | Lean (complete) | Solved by Ho (answer: no); copy of Sigurd Høystad's Lean proof (Apache 2.0) of the disproof and the sharp N√(log N) growth scale |
 | [1056](Problem1056) | Computation | Computer check | A060427 a(15) = 34614961 |
-| [Elliott–Halberstam](ElliottHalberstam) | Statement | Lean (complete) | Not an Erdős problem: Lean statement of the open Elliott–Halberstam conjecture (π and ψ forms, level θ, Bombieri–Vinogradov), with the elementary structural lemmas proved |
+| [1182](Problem1182) | Partial | Lean (complete) | Lean: R(K₃,G) ≥ 2n − 1, Chvátal's theorem (trees are good), F(n) ≥ n − 1, the host criterion, Kₙ not good; computer-checked new upper bounds F(17) ≤ 42, F(18) ≤ 40, F(19) ≤ 48, F(20) ≤ 50 |
+| [1188](Problem1188) | Exposition | Lean (complete) | Solved by Snyder (F(x) = exp(x^{1+o(1)})), though the site still lists it as open; copy of Will Blair's Lean proof (MIT), checked against the exact formal-conjectures statement, and our exact counts F(x) = 0 for x ≤ 11 and 24 for 12 ≤ x ≤ 21 |
+| [Bounded gaps](BoundedGaps) | Exposition | Lean (complete) | Not an Erdős problem: p_{n+1} − p_n ≤ 246 infinitely often (Polymath 8b) and ≤ 600 (Maynard), unconditionally in Lean, by feeding our Bombieri–Vinogradov proof into AxiomMath's PrimeGapsLib (Apache 2.0), which formalises the sieve with BV as a hypothesis |
+| [Bounded gaps research](BoundedGapsResearch) | Survey | Computer check | Not an Erdős problem: survey of the 2026 bounded prime gap claims (246 down to a claimed 176), Maynard's M_k and narrow admissible tuples recomputed, and ranked ideas for lowering the bound |
+| [Elliott–Halberstam](ElliottHalberstam) | Statement | Lean (complete) | Not an Erdős problem: Lean statement of the open Elliott–Halberstam conjecture (π and ψ forms, level θ, Bombieri–Vinogradov), with the elementary structural lemmas proved, a proof that the bound fails when summed over all q ≤ x, the equivalence of the π, ϑ and ψ forms of the conjecture, the large sieve inequality in both its additive form and its form for primitive Dirichlet characters, and unconditional proofs of Siegel's theorem L(1, χ) ≥ c(ε) q^{−ε} for real characters, the Siegel–Walfisz theorem and the Bombieri–Vinogradov theorem (EH(θ) for every θ < 1/2) |
 
 ## Categories
 
@@ -25,6 +31,7 @@ and the table below says where each one stands.
 | Computation | A computed value or record |
 | Exposition | Explaining or formalising someone else's solution |
 | Statement | A precise Lean statement of an open problem, with only elementary lemmas proved |
+| Survey | A research note on an open problem: literature, computations and ideas, no new theorem |
 
 ## Verification
 
