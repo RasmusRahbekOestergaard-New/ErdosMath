@@ -93,8 +93,8 @@ theorem _root_.Erdos910.Rudin.Chains.IsPiece.hor_image_Ioo {s d a b : ℕ} {pc :
         exact (lt_div_iff₀ hP).1 (by linarith)
 
 /-- A block of a piece section with its ends near two given positions and its heights near a
-given height. -/
-theorem exists_block (U : Section Q) {y₀ : ℝ} (hy₀ : y₀ ∈ heights U) {x₁ x₂ : ℝ}
+given height. It is a block of a strip of `U`. -/
+theorem exists_block_strip (U : Section Q) {y₀ : ℝ} (hy₀ : y₀ ∈ heights U) {x₁ x₂ : ℝ}
     (h1 : (U.i : ℝ) < x₁) (h12 : x₁ < x₂) (h2 : x₂ < U.j + 1) {ε : ℝ} (hε : 0 < ε) :
     ∃ (W : Section Q) (u v : ℝ) (g : ℝ → ℝ),
       ((|u - x₁| < ε ∧ |v - x₂| < ε) ∨ (|u - x₂| < ε ∧ |v - x₁| < ε)) ∧
@@ -102,7 +102,8 @@ theorem exists_block (U : Section Q) {y₀ : ℝ} (hy₀ : y₀ ∈ heights U) {
       (∀ K ⊆ heights W, (stage W.k).φ '' (Ioo (W.i : ℝ) (W.j + 1) ×ˢ K) =
         (stage U.k).φ '' (Ioo (min u v) (max u v) ×ˢ (g '' K))) ∧
       (∀ t ∈ heights W, (stage W.k).φ ((W.i : ℝ), t) = (stage U.k).φ (u, g t) ∧
-        (stage W.k).φ ((W.j : ℝ) + 1, t) = (stage U.k).φ (v, g t)) := by
+        (stage W.k).φ ((W.j : ℝ) + 1, t) = (stage U.k).φ (v, g t)) ∧
+      ∃ Z : Section Q, Z.IsStrip U ∧ W.IsBlock Z := by
   set ε' := min ε ((x₂ - x₁) / 4)
   have hε' : 0 < ε' := lt_min hε (by linarith)
   obtain ⟨d, hd⟩ := pow_unbounded_of_one_lt (1 / ε') (by norm_num : (1 : ℝ) < 6)
@@ -158,12 +159,13 @@ theorem exists_block (U : Section Q) {y₀ : ℝ} (hy₀ : y₀ ∈ heights U) {
         (stage U.k).φ '' (Ioo (min (pc.hor m) (pc.hor m')) (max (pc.hor m) (pc.hor m')) ×ˢ
           (g '' K))) ∧
       (∀ t ∈ heights W, (stage W.k).φ ((W.i : ℝ), t) = (stage U.k).φ (pc.hor m, g t) ∧
-        (stage W.k).φ ((W.j : ℝ) + 1, t) = (stage U.k).φ (pc.hor m', g t)) := by
+        (stage W.k).φ ((W.j : ℝ) + 1, t) = (stage U.k).φ (pc.hor m', g t)) ∧
+      W.IsBlock (pieceSection U h) := by
     intro m m' hm hmm' hm'
     have hj : (((m' - 1 : ℕ) : ℝ)) + 1 = m' := by
       rw [Nat.cast_sub (by omega)]; simp
     refine ⟨blockSection U h m (m' - 1) hm (by omega) (by omega), pc.hgt, rfl, hj,
-      by unfold Piece.hgt; fun_prop, ?_, ?_, ?_, ?_⟩
+      by unfold Piece.hgt; fun_prop, ?_, ?_, ?_, ?_, ?_⟩
     · exact ⟨t₀, (block_heights U h _ _ _).2 ht₀, hgt₀⟩
     · rintro _ ⟨t, ht, rfl⟩
       have ht' := (block_heights U h _ _ _).1 ht
@@ -196,17 +198,32 @@ theorem exists_block (U : Section Q) {y₀ : ℝ} (hy₀ : y₀ ∈ heights U) {
       show (stage (U.k + d)).φ ((((m' - 1 : ℕ) : ℝ) + 1), t) = _
       rw [hj]
       rfl
+    · exact ⟨rfl, hm, show m' - 1 ≤ pc.e - 1 by omega⟩
   have hll : l ≠ l' := by
     rintro rfl
     rw [abs_lt] at hl hl'
     linarith [hl.1, hl'.2]
   rcases lt_or_gt_of_ne hll with hlt | hlt
-  · obtain ⟨W, g, -, -, hg, hy, hsub, himg, hend⟩ := build l l' hl1 hlt (by omega)
+  · obtain ⟨W, g, -, -, hg, hy, hsub, himg, hend, hb⟩ := build l l' hl1 hlt (by omega)
     exact ⟨W, pc.hor l, pc.hor l', g, Or.inl ⟨lt_of_lt_of_le hl hε'1, lt_of_lt_of_le hl' hε'1⟩,
-      hg, hy, hsub, himg, hend⟩
-  · obtain ⟨W, g, -, -, hg, hy, hsub, himg, hend⟩ := build l' l hl1' hlt (by omega)
+      hg, hy, hsub, himg, hend, pieceSection U h, pieceSection_isStrip U h, hb⟩
+  · obtain ⟨W, g, -, -, hg, hy, hsub, himg, hend, hb⟩ := build l' l hl1' hlt (by omega)
     exact ⟨W, pc.hor l', pc.hor l, g, Or.inr ⟨lt_of_lt_of_le hl' hε'1, lt_of_lt_of_le hl hε'1⟩,
-      hg, hy, hsub, himg, hend⟩
+      hg, hy, hsub, himg, hend, pieceSection U h, pieceSection_isStrip U h, hb⟩
+
+/-- A block of a piece section with its ends near two given positions and its heights near a
+given height. -/
+theorem exists_block (U : Section Q) {y₀ : ℝ} (hy₀ : y₀ ∈ heights U) {x₁ x₂ : ℝ}
+    (h1 : (U.i : ℝ) < x₁) (h12 : x₁ < x₂) (h2 : x₂ < U.j + 1) {ε : ℝ} (hε : 0 < ε) :
+    ∃ (W : Section Q) (u v : ℝ) (g : ℝ → ℝ),
+      ((|u - x₁| < ε ∧ |v - x₂| < ε) ∨ (|u - x₂| < ε ∧ |v - x₁| < ε)) ∧
+      Continuous g ∧ y₀ ∈ g '' heights W ∧ g '' heights W ⊆ heights U ∩ Ioo (y₀ - ε) (y₀ + ε) ∧
+      (∀ K ⊆ heights W, (stage W.k).φ '' (Ioo (W.i : ℝ) (W.j + 1) ×ˢ K) =
+        (stage U.k).φ '' (Ioo (min u v) (max u v) ×ˢ (g '' K))) ∧
+      (∀ t ∈ heights W, (stage W.k).φ ((W.i : ℝ), t) = (stage U.k).φ (u, g t) ∧
+        (stage W.k).φ ((W.j : ℝ) + 1, t) = (stage U.k).φ (v, g t)) := by
+  obtain ⟨W, u, v, g, h1, h2, h3, h4, h5, h6, -⟩ := exists_block_strip U hy₀ h1 h12 h2 hε
+  exact ⟨W, u, v, g, h1, h2, h3, h4, h5, h6⟩
 
 end Plane
 

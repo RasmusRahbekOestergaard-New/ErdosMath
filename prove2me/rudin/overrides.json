@@ -1,0 +1,607 @@
+{
+ "theorems": {
+  "Erdos910.Rudin.rudin_CH": {
+   "title": "Rudin's theorem: under CH there is a connected plane set M such that M \\ N is countable for every nondegenerate connected N ⊆ M",
+   "statement": "Assume the continuum hypothesis $\\aleph_1 = \\mathfrak{c}$. Then there is a set $M \\subseteq \\mathbb{R}^2$ such that\n\n* $M$ is connected and has at least two points, and\n* for every connected subset $N \\subseteq M$ with at least two points, the set $M \\setminus N$ is countable.\n\nThe statement is universe-polymorphic in the cardinals used for CH, exactly as `erdos_910.variants.rudin_CH` in google-deepmind/formal-conjectures (`FormalConjectures/ErdosProblems/910.lean`). CH is a hypothesis, not an axiom.\n\n_Role:_ M. E. Rudin, *A connected subset of the plane*, Fund. Math. 46 (1958), 15–24. Erdős reported that this answers both questions of Erdős Problem 910 in the negative under CH.",
+   "explanation": "Rudin's construction. §1–2: an explicit sequence of chains of 2-cells in $\\mathbb{R}^2$ whose intersection $I$ is an indecomposable continuum, with the structure of its sections and the families $G(S)$ (Lemmas 1–4, Case 2(ii)); these give a `RudinContinuum`. §3–4: a transfinite induction over $\\omega_1$ using CH builds $M$ inside $I$, meeting every separating set appropriately, and one shows $M$ has the required property (`rudin_CH_of_rudinContinuum`)."
+  },
+  "Erdos910.Rudin.inter_separator_nonempty_of_isPreconnected": {
+   "title": "A dense connected set meets every separator",
+   "statement": "Let $N \\subseteq K$ be preconnected and dense in $K$ (that is, $K \\subseteq \\overline N$), and let $F$ be a separator of $K$. Then\n$$N \\cap F \\ne \\emptyset.$$\nA *separator* (Rudin's separating set) of $K$ is a closed $F \\subseteq K$ such that $K \\setminus F$ is not connected (`IsSeparator`).\n\n_Role:_ one direction of the characterisation of connected subsets of $I$ by separators."
+  },
+  "Erdos910.Rudin.isPreconnected_of_forall_separator": {
+   "title": "Meeting every separator forces connectedness",
+   "statement": "In a completely normal space, let $K$ be closed and $N \\subseteq K$. If $N$ meets every separator of $K$, then $N$ is preconnected. No density is needed.\n\nA *separator* (Rudin's separating set) of $K$ is a closed $F \\subseteq K$ such that $K \\setminus F$ is not connected (`IsSeparator`).\n\n_Role:_ the criterion used to show that Rudin's set $M$ is connected."
+  },
+  "Erdos910.Rudin.isSeparator_iff": {
+   "title": "Separators are Rudin's separating sets",
+   "statement": "In a completely normal space, for sets $K, F$,\n$$F \\text{ is a separator of } K \\iff F \\text{ is closed},\\ F \\subseteq K \\text{ and } K \\setminus F \\text{ is not preconnected}.$$\nHere a separator (`IsSeparator`) is a closed $F \\subseteq K$ such that $K \\setminus F$ is covered by two disjoint open sets, each meeting $K \\setminus F$.\n\n_Role:_ matches the formal definition with the notion used in Rudin's paper."
+  },
+  "Erdos910.Rudin.IsIndecomposable.union_ne": {
+   "title": "Two meeting proper subcontinua stay proper",
+   "statement": "Let $K$ be an indecomposable continuum (not the union of two proper subcontinua) and $A, B \\ne K$ subcontinua with $A \\cap B \\ne \\emptyset$. Then $A \\cup B$ is a continuum and\n$$A \\cup B \\ne K.$$\n\n_Role:_ a basic fact about indecomposable continua used for composants."
+  },
+  "Erdos910.Rudin.closure_eq_of_countable_inter_composant": {
+   "title": "Sets meeting composants countably have dense connected subsets",
+   "statement": "Let $K$ be a continuum and $M \\subseteq K$ such that $M$ meets each composant of $K$ in a countable set. Then every preconnected $N \\subseteq M$ with at least two points is dense in $K$:\n$$\\overline N = K.$$\nThe composant of $p$ in $K$ is the union of all proper subcontinua of $K$ containing $p$ (`composant`).\n\n_Role:_ density, so that separators can be used to test connectedness inside $M$."
+  },
+  "Erdos910.Rudin.composant_subset_iUnion_piece": {
+   "title": "Composants are countable unions of closed pieces",
+   "statement": "Let $q : \\mathbb{N} \\to E$ have dense range in $K$ and $p \\in E$. Then\n$$\\operatorname{comp}_K(p) \\subseteq \\bigcup_{m, n \\in \\mathbb{N}} \\operatorname{piece}\\big(K, q_m, \\tfrac{1}{n+1}, p\\big),$$\nwhere $\\operatorname{piece}(K, q, \\varepsilon, p)$ (`piece`) is the closure of the connected component of $p$ in $K \\setminus B(q, \\varepsilon)$.\n\n_Role:_ writes a composant as a countable union of closed sets."
+  },
+  "Erdos910.Rudin.RudinContinuum.inv_init": {
+   "title": "The induction starts",
+   "statement": "$R$ is a `RudinContinuum`: the abstract interface that §3–4 of Rudin's paper use about the continuum of §1–2 (an indecomposable continuum $I$ with its sections, strips, families $G(S)$, special points, and Lemmas 1–4). The initial data $(A, Z, \\mathcal K) = (\\emptyset, \\bigcup_{p \\in \\{a,b,c\\}} \\operatorname{comp}(p), \\{\\operatorname{comp}(p) : p \\in \\{a,b,c\\}\\})$ (`init`) satisfy Rudin's induction hypotheses H1–H5 (`Inv`).\n\n_Role:_ the base case of the transfinite induction of §3."
+  },
+  "Erdos910.Rudin.RudinContinuum.exists_good": {
+   "title": "One step of Rudin's induction",
+   "statement": "$R$ is a `RudinContinuum`: the abstract interface that §3–4 of Rudin's paper use about the continuum of §1–2 (an indecomposable continuum $I$ with its sections, strips, families $G(S)$, special points, and Lemmas 1–4). Let $s = (A, Z, \\mathcal K)$ satisfy Rudin's induction hypotheses H1–H5 (`Inv`) and let $t$ be a target (a separator $S \\in \\mathcal S$ or a set $B \\in \\mathfrak B$, `Tgt`). Then there are data $s'$ satisfying H1–H5 with $s \\le s'$ (each of $A, Z, \\mathcal K$ grows, `Mono`) such that $s'$ handles $t$ (`Handled`): if $t = S$ then $S \\cap A' \\ne \\emptyset$, and if $t = B$ and $B \\not\\subseteq Z$ then either some separator $T$ has $T \\setminus B \\subseteq Z'$, or some section $W$ meets $B \\setminus Z$ and $(W \\cap \\overline{B \\setminus Z}) \\setminus A \\subseteq Z'$.\n\n_Role:_ Cases 1, 2(i) and 2(ii) of §3 of Rudin's paper."
+  },
+  "Erdos910.Rudin.exists_countable_condensation": {
+   "title": "All but countably many points are condensation points",
+   "statement": "In a second countable space, every set $Y$ has a countable subset $C \\subseteq Y$ such that every $y \\in Y \\setminus C$ is a condensation point of $Y$: every open neighbourhood $U$ of $y$ meets $Y$ in an uncountable set.\n\n_Role:_ a standard topological lemma used in Rudin's induction."
+  },
+  "Erdos910.Rudin.RudinContinuum.exists_enum": {
+   "title": "Under CH the targets can be listed in order type ω₁",
+   "statement": "$R$ is a `RudinContinuum`: the abstract interface that §3–4 of Rudin's paper use about the continuum of §1–2 (an indecomposable continuum $I$ with its sections, strips, families $G(S)$, special points, and Lemmas 1–4). Suppose the space is separable with $|E| \\le \\mathfrak c$, and assume CH, $\\aleph_1 = \\mathfrak c$. Then there is $g : \\mathrm{Ordinal} \\to \\mathrm{Tgt}$ such that every target $t$ occurs as $g(\\alpha)$ for some $\\alpha < \\omega_1$.\n\n_Role:_ the only place where the continuum hypothesis is used."
+  },
+  "Erdos910.Rudin.RudinContinuum.stage_inv": {
+   "title": "The induction hypotheses hold at every countable stage",
+   "statement": "$R$ is a `RudinContinuum`: the abstract interface that §3–4 of Rudin's paper use about the continuum of §1–2 (an indecomposable continuum $I$ with its sections, strips, families $G(S)$, special points, and Lemmas 1–4). For the transfinite construction $\\beta \\mapsto (A_\\beta, Z_\\beta, \\mathcal K_\\beta)$ along an enumeration $g$ of the targets (`stage`), for every $\\beta < \\omega_1$ the data satisfy H1–H5 (`Inv`), and for all $\\alpha \\le \\beta$ the data at $\\alpha$ are contained in those at $\\beta$ (`Mono`).\n\n_Role:_ the transfinite induction of §3, including limit stages."
+  },
+  "Erdos910.Rudin.RudinContinuum.countable_M_diff": {
+   "title": "Rudin's set has only countable complements of connected subsets",
+   "statement": "$R$ is a `RudinContinuum`: the abstract interface that §3–4 of Rudin's paper use about the continuum of §1–2 (an indecomposable continuum $I$ with its sections, strips, families $G(S)$, special points, and Lemmas 1–4). Let the space be separable, let $g$ enumerate every target before $\\omega_1$, and let $M = \\bigcup_{\\alpha < \\omega_1} A_\\alpha$ (`M`). If $N \\subseteq M$ is connected with at least two points, then\n$$M \\setminus N \\text{ is countable.}$$\n\n_Role:_ §4 of Rudin's paper, the main property of $M$."
+  },
+  "Erdos910.Rudin.isPreconnected_iInter_of_antitone": {
+   "title": "Nested compact connected sets",
+   "statement": "If $K_0 \\supseteq K_1 \\supseteq \\cdots$ are compact preconnected sets, then\n$$\\bigcap_n K_n \\text{ is preconnected.}$$\n\n_Role:_ used to show that $I = \\bigcap_n \\Gamma_n^*$ is a continuum."
+  },
+  "Erdos910.Rudin.Chain.inter_link_nonempty": {
+   "title": "Connected sets cannot skip links of a chain",
+   "statement": "Let $\\Gamma$ be a chain of 2-cells and $C \\subseteq \\Gamma^*$ preconnected. If $C$ meets the links $L_i$ and $L_j$ with $i \\le k \\le j$, then $C$ meets $L_k$.\n\nA chain $\\Gamma$ of 2-cells (`Chain`, Rudin 1.1) is a finite sequence of links $L_0, \\dots, L_{n-1}$ in which consecutive links meet in an arc and non-consecutive links are disjoint; $\\Gamma^*$ is the union of the links.\n\n_Role:_ the basic chain argument behind indecomposability."
+  },
+  "Erdos910.Rudin.Chain.IsType.inter_link_nonempty": {
+   "title": "A connected set joining the ends of a chain meets every link",
+   "statement": "Let $\\Gamma$ be a chain of type $(x, y, z)$ (`IsType`: the two end links contain $x$ and $z$ in their interiors and $y$ lies in the interior of a middle link). If $C \\subseteq \\Gamma^*$ is preconnected and contains $x$ and $z$, then $C$ meets every link of $\\Gamma$.\n\nA chain $\\Gamma$ of 2-cells (`Chain`, Rudin 1.1) is a finite sequence of links $L_0, \\dots, L_{n-1}$ in which consecutive links meet in an arc and non-consecutive links are disjoint; $\\Gamma^*$ is the union of the links.\n\n_Role:_ used to show that subcontinua containing two special points are all of $I$."
+  },
+  "Erdos910.Rudin.RudinSeq.abc_mem_I": {
+   "title": "The special points lie in the continuum",
+   "statement": "$Q$ is a sequence of chains $\\Gamma_0, \\Gamma_1, \\dots$ with Rudin's properties 1.2 (1)–(5) (`RudinSeq`): each $\\Gamma_{n+1}^*$ lies in the interior of $\\Gamma_n^*$, its links refine those of $\\Gamma_n$, and the chains have the cyclic types $(a,b,c), (b,c,a), (c,a,b), \\dots$. Its continuum is $I = \\bigcap_n \\Gamma_n^*$. Then\n$$a \\in I,\\quad b \\in I,\\quad c \\in I.$$\n\n_Role:_ basic fact about Rudin's sequence of chains."
+  },
+  "Erdos910.Rudin.RudinSeq.I_subset_of_forall_link": {
+   "title": "A closed set meeting all links contains I",
+   "statement": "$Q$ is a sequence of chains $\\Gamma_0, \\Gamma_1, \\dots$ with Rudin's properties 1.2 (1)–(5) (`RudinSeq`): each $\\Gamma_{n+1}^*$ lies in the interior of $\\Gamma_n^*$, its links refine those of $\\Gamma_n$, and the chains have the cyclic types $(a,b,c), (b,c,a), (c,a,b), \\dots$. Its continuum is $I = \\bigcap_n \\Gamma_n^*$. Let $C$ be closed and suppose that for every $N$ there is $n \\ge N$ such that $C$ meets every link of $\\Gamma_n$. Then\n$$I \\subseteq C.$$\n\n_Role:_ the density argument behind indecomposability of $I$."
+  },
+  "Erdos910.Rudin.RudinSeq.eq_I_of_two": {
+   "title": "A subcontinuum through two special points is everything",
+   "statement": "$Q$ is a sequence of chains $\\Gamma_0, \\Gamma_1, \\dots$ with Rudin's properties 1.2 (1)–(5) (`RudinSeq`): each $\\Gamma_{n+1}^*$ lies in the interior of $\\Gamma_n^*$, its links refine those of $\\Gamma_n$, and the chains have the cyclic types $(a,b,c), (b,c,a), (c,a,b), \\dots$. Its continuum is $I = \\bigcap_n \\Gamma_n^*$. If $C \\subseteq I$ is closed and preconnected and contains two of $a, b, c$, then\n$$C = I.$$\n\n_Role:_ the key step in proving that $I$ is indecomposable."
+  },
+  "Erdos910.Rudin.Chains.Stage.not_isPreconnected_diff_cut": {
+   "title": "A vertical cut disconnects a stage",
+   "statement": "Let $S$ be a stage (a chain given as $\\varphi([0, L] \\times [0, 1])$, `Stage`), $K \\subseteq \\varphi([0, L] \\times [0,1])$, and $1 < x_0 < L - 1$. If $K$ has a point in the first link and a point in the last link, then removing the cut $\\varphi(\\{x_0\\} \\times [0,1])$ (`cut`) disconnects $K$:\n$$K \\setminus \\big(K \\cap \\varphi(\\{x_0\\} \\times [0,1])\\big) \\text{ is not preconnected.}$$\n\n_Role:_ produces separators of $I$."
+  },
+  "Erdos910.Rudin.Plane.isSeparator_cut": {
+   "title": "Vertical cuts separate I",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. Let $L$ be the length of the first stage and $1 < x_0 < L - 1$. Then\n$$I \\cap \\varphi_0(\\{x_0\\} \\times [0, 1]) \\text{ is a separator of } I.$$\n\nA *separator* (Rudin's separating set) of $K$ is a closed $F \\subseteq K$ such that $K \\setminus F$ is not connected (`IsSeparator`).\n\n_Role:_ shows that separators of $I$ exist (two disjoint ones are needed in Lemma 4)."
+  },
+  "Erdos910.Rudin.Chains.StepNum.decode": {
+   "title": "Decoding the step map over a run",
+   "statement": "Stage $n+1$ sits inside stage $n$ through the step map (`stepMap`, `stepOf`): the new strip is folded once and runs as an outgoing lane over the right run and a returning lane back over both runs, with $N \\ge 6$ new links in each old link. Let $x$ lie in a run of the old strip and let $p$ be a point of the new strip with $\\mathrm{step}(p) = (x, y)$. Then either $p$ is on the outgoing lane, $x \\ge m + 1$, $p = (xN - u,\\ Ny - 1)$ and $y \\le 2/N$; or $p$ is on the returning lane, $p = (u + 2k + 1 - xN,\\ 5 - Ny)$ and $y \\ge 4/N$.\n\n_Role:_ inverts the step map, so points of later stages can be located."
+  },
+  "Erdos910.Rudin.Chains.StepNum.run1": {
+   "title": "The outgoing lane comes from the left run",
+   "statement": "Stage $n+1$ sits inside stage $n$ through the step map (`stepMap`, `stepOf`): the new strip is folded once and runs as an outgoing lane over the right run and a returning lane back over both runs, with $N \\ge 6$ new links in each old link. If $m + 1 \\le x \\le L - 1$, then\n$$xN - u \\in [1, m'],$$\nwhere $m'$ is the middle link of the new strip.\n\n_Role:_ bookkeeping for the step map."
+  },
+  "Erdos910.Rudin.Chains.StepNum.run2": {
+   "title": "The returning lane comes from the right run",
+   "statement": "Stage $n+1$ sits inside stage $n$ through the step map (`stepMap`, `stepOf`): the new strip is folded once and runs as an outgoing lane over the right run and a returning lane back over both runs, with $N \\ge 6$ new links in each old link. If $x$ lies in a run of the old strip, then\n$$u + 2k + 1 - xN \\in [m' + 1, L' - 1],$$\nwhere $L'$ and $m'$ are the length and middle link of the new strip.\n\n_Role:_ bookkeeping for the step map."
+  },
+  "Erdos910.Rudin.Chains.StepNum.indep": {
+   "title": "Run-invariance passes through the step map",
+   "statement": "Stage $n+1$ sits inside stage $n$ through the step map (`stepMap`, `stepOf`): the new strip is folded once and runs as an outgoing lane over the right run and a returning lane back over both runs, with $N \\ge 6$ new links in each old link. Let $A$ be a subset of the new strip which looks the same over all vertical lines within a run (if $x, x'$ are in the same run and $(x, y) \\in A$ then $(x', y) \\in A$). Then its image under the step map has the same property over the runs of the old strip.\n\n_Role:_ shows that $I$ looks like a product over each run."
+  },
+  "Erdos910.Rudin.Chains.StepNum.noInterval": {
+   "title": "Vertical intervals shrink by the factor N",
+   "statement": "Stage $n+1$ sits inside stage $n$ through the step map (`stepMap`, `stepOf`): the new strip is folded once and runs as an outgoing lane over the right run and a returning lane back over both runs, with $N \\ge 6$ new links in each old link. Let $A$ be a subset of the new strip such that every vertical interval $\\{x\\} \\times [y_1, y_2] \\subseteq A$ over a run has $y_2 - y_1 \\le \\delta$. Then every vertical interval over a run in the image of $A$ under the step map has length at most $\\delta / N$.\n\n_Role:_ shows that $I$ contains no vertical intervals."
+  },
+  "Erdos910.Rudin.Chains.approx_indep": {
+   "title": "Approximations look the same along a run",
+   "statement": "For every $d$ and $s$, the $d$-th approximation (stage $s + d$ in the coordinates of stage $s$, `approx`) looks the same over all vertical lines within a run: if $x, x'$ are in the same run and $(x, y)$ is in it, so is $(x', y)$.\n\nThe middle link $m$ of a stage of length $L$ splits its strip into two *runs*, $[1, m]$ and $[m+1, L-1]$ (`Good`, `InRun`).\n\n_Role:_ the product structure of $I$ over a run."
+  },
+  "Erdos910.Rudin.Chains.approx_noInterval": {
+   "title": "Approximations contain only short vertical intervals",
+   "statement": "For every $d$ and $s$, if $x$ lies in a run of stage $s$ and $\\{x\\} \\times [y_1, y_2]$ is contained in the $d$-th approximation (stage $s + d$ in the coordinates of stage $s$, `approx`), then\n$$y_2 - y_1 \\le 6^{-d}.$$\n\n_Role:_ shows that $I$ is nowhere locally connected in the vertical direction."
+  },
+  "Erdos910.Rudin.Chains.Emb.not_mem_interior_image": {
+   "title": "Points approachable from outside are not interior",
+   "statement": "Let $\\varphi$ embed the strip $[0, L] \\times [0, 1]$ and be open on its interior (`Emb`), let $A \\subseteq [0, L] \\times [0,1]$ and let $p$ be a point of the strip that is a limit of points of the strip outside $A$. Then\n$$\\varphi(p) \\notin \\operatorname{int} \\varphi(A).$$\n\n_Role:_ a point-set lemma about the embedded strips."
+  },
+  "Erdos910.Rudin.RudinSeq.I_inter_link_nonempty": {
+   "title": "I meets every link",
+   "statement": "$Q$ is a sequence of chains $\\Gamma_0, \\Gamma_1, \\dots$ with Rudin's properties 1.2 (1)–(5) (`RudinSeq`): each $\\Gamma_{n+1}^*$ lies in the interior of $\\Gamma_n^*$, its links refine those of $\\Gamma_n$, and the chains have the cyclic types $(a,b,c), (b,c,a), (c,a,b), \\dots$. Its continuum is $I = \\bigcap_n \\Gamma_n^*$. For every $n$ and every link $L$ of $\\Gamma_n$,\n$$I \\cap L \\ne \\emptyset.$$\n\n_Role:_ basic fact about Rudin's continuum."
+  },
+  "Erdos910.Rudin.Plane.I_eq": {
+   "title": "I in the coordinates of a stage",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. For every $k$,\n$$I = \\varphi_k(I_{k+1}),$$\nwhere $\\varphi_k$ is the embedding of the stage of $\\Gamma_k$ and $I_{k+1}$ is $I$ written in its coordinates (`Islice`).\n\n_Role:_ lets statements about $I$ be checked in the coordinates of any stage."
+  },
+  "Erdos910.Rudin.Plane.Section.inRun": {
+   "title": "A section lies over one run",
+   "statement": "A *section* $U$ (`Section`) is $I \\cap \\operatorname{int}(L_i \\cup \\dots \\cup L_j)$ for links $L_i, \\dots, L_j$ of a chain $\\Gamma_k$, none of which is an end link or contains $a$, $b$ or $c$; its two *ends* are the parts of $\\overline U \\setminus U$ towards $L_{i-1}$ and towards $L_{j+1}$. If $x, x' \\in [i, j+1]$, then $x$ and $x'$ lie in the same run of the stage of $\\Gamma_{k+1}$ in which the section's links are taken.\n\nThe middle link $m$ of a stage of length $L$ splits its strip into two *runs*, $[1, m]$ and $[m+1, L-1]$ (`Good`, `InRun`).\n\n_Role:_ makes the product structure of $I$ available on sections."
+  },
+  "Erdos910.Rudin.Plane.carrier_eq": {
+   "title": "A section in coordinates",
+   "statement": "A *section* $U$ (`Section`) is $I \\cap \\operatorname{int}(L_i \\cup \\dots \\cup L_j)$ for links $L_i, \\dots, L_j$ of a chain $\\Gamma_k$, none of which is an end link or contains $a$, $b$ or $c$; its two *ends* are the parts of $\\overline U \\setminus U$ towards $L_{i-1}$ and towards $L_{j+1}$. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). Then\n$$U = \\varphi_k\\big((i, j+1) \\times H_U\\big).$$\n\n_Role:_ the basic description of a section used throughout §1."
+  },
+  "Erdos910.Rudin.Plane.frontier_carrier": {
+   "title": "The frontier of a section",
+   "statement": "A *section* $U$ (`Section`) is $I \\cap \\operatorname{int}(L_i \\cup \\dots \\cup L_j)$ for links $L_i, \\dots, L_j$ of a chain $\\Gamma_k$, none of which is an end link or contains $a$, $b$ or $c$; its two *ends* are the parts of $\\overline U \\setminus U$ towards $L_{i-1}$ and towards $L_{j+1}$. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). Then $p \\in \\overline U \\setminus U$ exactly when\n$$p = \\varphi_k(x, y) \\text{ with } x \\in \\{i, j+1\\} \\text{ and } y \\in H_U.$$\n\n_Role:_ identifies the two ends of a section."
+  },
+  "Erdos910.Rudin.Plane.end0_eq": {
+   "title": "The left end of a section",
+   "statement": "A *section* $U$ (`Section`) is $I \\cap \\operatorname{int}(L_i \\cup \\dots \\cup L_j)$ for links $L_i, \\dots, L_j$ of a chain $\\Gamma_k$, none of which is an end link or contains $a$, $b$ or $c$; its two *ends* are the parts of $\\overline U \\setminus U$ towards $L_{i-1}$ and towards $L_{j+1}$. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). Then the end of $U$ towards $L_{i-1}$ is\n$$\\varphi_k\\big(\\{i\\} \\times H_U\\big).$$\n\n_Role:_ coordinate description of the ends."
+  },
+  "Erdos910.Rudin.Plane.end1_eq": {
+   "title": "The right end of a section",
+   "statement": "A *section* $U$ (`Section`) is $I \\cap \\operatorname{int}(L_i \\cup \\dots \\cup L_j)$ for links $L_i, \\dots, L_j$ of a chain $\\Gamma_k$, none of which is an end link or contains $a$, $b$ or $c$; its two *ends* are the parts of $\\overline U \\setminus U$ towards $L_{i-1}$ and towards $L_{j+1}$. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). Then the end of $U$ towards $L_{j+1}$ is\n$$\\varphi_k\\big(\\{j+1\\} \\times H_U\\big).$$\n\n_Role:_ coordinate description of the ends."
+  },
+  "Erdos910.Rudin.Chains.comp_Islice": {
+   "title": "The composite step maps carry I onto I",
+   "statement": "For all $s, d$, the composite of the step maps from stage $s + d$ down to stage $s$ (`comp`) maps $I$ in the coordinates of stage $s + d$ onto $I$ in the coordinates of stage $s$ (`Islice`):\n$$\\mathrm{comp}_{s,d}\\big(I_{s+d}\\big) = I_s.$$\n\n_Role:_ compatibility of the coordinate descriptions of $I$."
+  },
+  "Erdos910.Rudin.Chains.exists_piece": {
+   "title": "The chart covers everything over a block",
+   "statement": "The *chart* of a block of links $[a, b]$ of stage $s$ describes how stage $s + d$ passes over $[a, b]$: as finitely many *pieces* (`pieces`), each a block of links $[c, e]$ of stage $s + d$ with an affine map $(x, y) \\mapsto (\\alpha + \\sigma x / P,\\ \\beta + \\sigma y / P)$, $\\sigma = \\pm 1$, into the coordinates of stage $s$ (`Piece`, `hor`, `hgt`). The set of heights a piece covers is $J$. Let $[a, b]$ be a block of links inside a run of stage $s$ (`RunI`). Then for every $d$, every point $p$ of the strip of stage $s + d$ whose image in stage $s$ lies over $[a, b]$ lies over one of the pieces: $p_1 \\in [c, e]$ for some piece.\n\n_Role:_ the covering half of the chart lemma."
+  },
+  "Erdos910.Rudin.Chains.IsPiece.exists_hor_eq": {
+   "title": "Pieces cover the whole block horizontally",
+   "statement": "The *chart* of a block of links $[a, b]$ of stage $s$ describes how stage $s + d$ passes over $[a, b]$: as finitely many *pieces* (`pieces`), each a block of links $[c, e]$ of stage $s + d$ with an affine map $(x, y) \\mapsto (\\alpha + \\sigma x / P,\\ \\beta + \\sigma y / P)$, $\\sigma = \\pm 1$, into the coordinates of stage $s$ (`Piece`, `hor`, `hgt`). The set of heights a piece covers is $J$. If $pc$ is a piece of the chart of $[a, b]$ and $a < x_0 < b$, then there is $x \\in (c, e)$ with $\\mathrm{hor}(x) = x_0$.\n\n_Role:_ each piece runs all the way across the block."
+  },
+  "Erdos910.Rudin.Chains.J_child_subset": {
+   "title": "Children of a piece cover fewer heights",
+   "statement": "The *chart* of a block of links $[a, b]$ of stage $s$ describes how stage $s + d$ passes over $[a, b]$: as finitely many *pieces* (`pieces`), each a block of links $[c, e]$ of stage $s + d$ with an affine map $(x, y) \\mapsto (\\alpha + \\sigma x / P,\\ \\beta + \\sigma y / P)$, $\\sigma = \\pm 1$, into the coordinates of stage $s$ (`Piece`, `hor`, `hgt`). The set of heights a piece covers is $J$. If $ch$ is a child of the piece $pc$ at the next stage (`children`), then\n$$J(ch) \\subseteq J(pc).$$\n\n_Role:_ the heights of pieces form a nested tree."
+  },
+  "Erdos910.Rudin.Chains.IsPiece.lane2_c": {
+   "title": "The returning lane of a piece lies over the right run",
+   "statement": "The *chart* of a block of links $[a, b]$ of stage $s$ describes how stage $s + d$ passes over $[a, b]$: as finitely many *pieces* (`pieces`), each a block of links $[c, e]$ of stage $s + d$ with an affine map $(x, y) \\mapsto (\\alpha + \\sigma x / P,\\ \\beta + \\sigma y / P)$, $\\sigma = \\pm 1$, into the coordinates of stage $s$ (`Piece`, `hor`, `hgt`). The set of heights a piece covers is $J$. For a piece $pc$ at depth $d$, the returning lane of the next step over it (`lane2`) starts at a link $c \\ge m + 1$, where $m$ is the middle link of stage $s + d + 1$.\n\n_Role:_ bookkeeping for the chart."
+  },
+  "Erdos910.Rudin.Chains.exists_avoid": {
+   "title": "Pieces can avoid finitely many heights",
+   "statement": "The *chart* of a block of links $[a, b]$ of stage $s$ describes how stage $s + d$ passes over $[a, b]$: as finitely many *pieces* (`pieces`), each a block of links $[c, e]$ of stage $s + d$ with an affine map $(x, y) \\mapsto (\\alpha + \\sigma x / P,\\ \\beta + \\sigma y / P)$, $\\sigma = \\pm 1$, into the coordinates of stage $s$ (`Piece`, `hor`, `hgt`). The set of heights a piece covers is $J$. Let $[a, b]$ be a block of links inside a run of stage $s$ and $F$ a finite set of reals. Then below every piece $pc$ there is a piece $pc'$ at some depth with\n$$J(pc') \\subseteq J(pc) \\quad\\text{and}\\quad J(pc') \\cap F = \\emptyset.$$\n\n_Role:_ used to choose sections avoiding finitely many horizontal arcs."
+  },
+  "Erdos910.Rudin.Plane.closure_diff_carrier": {
+   "title": "The closure of a section adds its ends",
+   "statement": "A *section* $U$ (`Section`) is $I \\cap \\operatorname{int}(L_i \\cup \\dots \\cup L_j)$ for links $L_i, \\dots, L_j$ of a chain $\\Gamma_k$, none of which is an end link or contains $a$, $b$ or $c$; its two *ends* are the parts of $\\overline U \\setminus U$ towards $L_{i-1}$ and towards $L_{j+1}$. Then\n$$\\overline U \\setminus U = \\operatorname{end}_0(U) \\cup \\operatorname{end}_1(U).$$\n\n_Role:_ coordinate-free description of the ends."
+  },
+  "Erdos910.Rudin.Plane.inter_closure_eq": {
+   "title": "S meets the closure of a section in G(S) only inside it",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $G(S)$ is the set of sections $U$ such that $S$ misses the ends of $U$ and $U \\setminus S$ is the union of two disjoint sets, open in $I$, whose closures contain the two ends of $U$ (`G`, Rudin 1.4 (e)). If $U \\in G(S)$, then\n$$S \\cap \\overline U = S \\cap U.$$\n\n_Role:_ a consequence of $S$ missing the ends."
+  },
+  "Erdos910.Rudin.Plane.G_inter_nonempty": {
+   "title": "Members of G(S) meet S",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $G(S)$ is the set of sections $U$ such that $S$ misses the ends of $U$ and $U \\setminus S$ is the union of two disjoint sets, open in $I$, whose closures contain the two ends of $U$ (`G`, Rudin 1.4 (e)). If $U \\in G(S)$, then\n$$S \\cap U \\ne \\emptyset.$$\n\n_Role:_ the two sides of $U \\setminus S$ cannot meet, since $U$ is connected along its arcs."
+  },
+  "Erdos910.Rudin.Plane.subset_of_isStrip": {
+   "title": "Connected sets cannot leave a strip (S1)",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *section* $U$ (`Section`) is $I \\cap \\operatorname{int}(L_i \\cup \\dots \\cup L_j)$ for links $L_i, \\dots, L_j$ of a chain $\\Gamma_k$, none of which is an end link or contains $a$, $b$ or $c$; its two *ends* are the parts of $\\overline U \\setminus U$ towards $L_{i-1}$ and towards $L_{j+1}$. A *strip* of a section $U$ is a subsection whose ends lie in the ends of $U$ (`IsStrip`, Rudin 1.4 (d)). If $X'$ is a strip of $X$ and $C \\subseteq X$ is preconnected and meets $X'$, then\n$$C \\subseteq X'.$$\n\n_Role:_ property S1 of Rudin's paper."
+  },
+  "Erdos910.Rudin.Plane.subset_arc": {
+   "title": "A connected subset of a section lies on one horizontal arc",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). Let $W$ be a section, $C \\subseteq W$ preconnected, $y \\in H_W$ and $x \\in [i, j+1]$ with $\\varphi_k(x, y) \\in C$. Then $C$ lies in the horizontal arc of $W$ at height $y$:\n$$C \\subseteq \\varphi_k\\big((i, j+1) \\times \\{y\\}\\big)$$\n(`arc W y`).\n\n_Role:_ sections are locally like a Cantor set times an interval."
+  },
+  "Erdos910.Rudin.Plane.pieceSection_point": {
+   "title": "Points of a piece section in the coordinates of U",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The *chart* of a block of links $[a, b]$ of stage $s$ describes how stage $s + d$ passes over $[a, b]$: as finitely many *pieces* (`pieces`), each a block of links $[c, e]$ of stage $s + d$ with an affine map $(x, y) \\mapsto (\\alpha + \\sigma x / P,\\ \\beta + \\sigma y / P)$, $\\sigma = \\pm 1$, into the coordinates of stage $s$ (`Piece`, `hor`, `hgt`). The set of heights a piece covers is $J$. For a piece of the chart of the section $U$, the piece section $V$ (`pieceSection`) satisfies, for $x \\in [c, e]$ and $y \\in H_V$,\n$$\\varphi_{V}(x, y) = \\varphi_U\\big(\\mathrm{hor}(x), \\mathrm{hgt}(y)\\big) \\quad\\text{and}\\quad \\mathrm{hgt}(y) \\in H_U.$$\n\n_Role:_ relates the coordinates of a piece section to those of $U$."
+  },
+  "Erdos910.Rudin.Plane.pieceSection_isStrip": {
+   "title": "Piece sections are strips",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *strip* of a section $U$ is a subsection whose ends lie in the ends of $U$ (`IsStrip`, Rudin 1.4 (d)). For every piece of the chart of a section $U$, the corresponding section (`pieceSection`) is a strip of $U$.\n\n_Role:_ a source of strips."
+  },
+  "Erdos910.Rudin.Plane.exists_strip_forall_meets": {
+   "title": "A strip all of whose strips meet a given section",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *strip* of a section $U$ is a subsection whose ends lie in the ends of $U$ (`IsStrip`, Rudin 1.4 (d)). If two sections $V$ and $W$ meet, then $V$ has a strip $X$ such that every strip of $X$ meets $W$.\n\n_Role:_ used in Rudin 1.5 (d)."
+  },
+  "Erdos910.Rudin.Plane.exists_finite_heights": {
+   "title": "An arc meets a section in finitely many arcs",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). Let $U, W$ be sections and $y \\in H_W$. Then there is a finite set $F$ of heights with\n$$\\operatorname{arc}(W, y) \\cap U \\subseteq \\varphi_U\\big((i, j+1) \\times (H_U \\cap F)\\big).$$\n\n_Role:_ horizontal arcs of different sections cross only finitely often."
+  },
+  "Erdos910.Rudin.Plane.exists_strip_disjoint_component": {
+   "title": "A strip missing a component of another section",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *strip* of a section $U$ is a subsection whose ends lie in the ends of $U$ (`IsStrip`, Rudin 1.4 (d)). For sections $U, W$ and $x \\in W$, there is a strip $V$ of $U$ disjoint from the connected component of $W$ containing $x$.\n\n_Role:_ used for Lemma 2 and 1.5 (b)."
+  },
+  "Erdos910.Rudin.Plane.disjoint_end0_end1": {
+   "title": "The two ends of a section are disjoint",
+   "statement": "A *section* $U$ (`Section`) is $I \\cap \\operatorname{int}(L_i \\cup \\dots \\cup L_j)$ for links $L_i, \\dots, L_j$ of a chain $\\Gamma_k$, none of which is an end link or contains $a$, $b$ or $c$; its two *ends* are the parts of $\\overline U \\setminus U$ towards $L_{i-1}$ and towards $L_{j+1}$. Then\n$$\\operatorname{end}_0(W) \\cap \\operatorname{end}_1(W) = \\emptyset.$$\n\n_Role:_ basic fact about sections."
+  },
+  "Erdos910.Rudin.Plane.mem_closure_arc": {
+   "title": "Points of the closed strip lie in the closure of their arc",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). For a section $W$, $x \\in [i, j+1]$ and $y \\in [0,1]$,\n$$\\varphi_k(x, y) \\in \\overline{\\operatorname{arc}(W, y)}.$$\n\n_Role:_ elementary closure fact."
+  },
+  "Erdos910.Rudin.Plane.strip_arc": {
+   "title": "The arcs of a strip",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *strip* of a section $U$ is a subsection whose ends lie in the ends of $U$ (`IsStrip`, Rudin 1.4 (d)). Let $V$ be a strip of $U$ and $t \\in H_U$. If some point of $\\overline V$ (in $V$'s own coordinates) lies on the closure of the arc of $U$ at height $t$, then that arc lies in $V$ and its two end points lie in the two different ends of $V$.\n\n_Role:_ strips are unions of whole horizontal arcs."
+  },
+  "Erdos910.Rudin.Plane.strip_arc_of_end": {
+   "title": "An arc through an end of a strip lies in the strip",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *strip* of a section $U$ is a subsection whose ends lie in the ends of $U$ (`IsStrip`, Rudin 1.4 (d)). Let $V$ be a strip of $U$, $t \\in H_U$ and $x \\in [i, j+1]$ with $\\varphi_U(x, t)$ in an end of $V$. Then the arc of $U$ at height $t$ lies in $V$ and its two end points lie in the two different ends of $V$.\n\n_Role:_ a variant of the arc lemma for strips."
+  },
+  "Erdos910.Rudin.Plane.strip_mem_G": {
+   "title": "Strips of members of G(S) are in G(S)",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $G(S)$ is the set of sections $U$ such that $S$ misses the ends of $U$ and $U \\setminus S$ is the union of two disjoint sets, open in $I$, whose closures contain the two ends of $U$ (`G`, Rudin 1.4 (e)). A *strip* of a section $U$ is a subsection whose ends lie in the ends of $U$ (`IsStrip`, Rudin 1.4 (d)). If $U \\in G(S)$ and $V$ is a strip of $U$, then\n$$V \\in G(S).$$\n\n_Role:_ Rudin 1.5 (c), first part."
+  },
+  "Erdos910.Rudin.Chains.J_eq_of_inter": {
+   "title": "Distinct pieces cover disjoint heights",
+   "statement": "The *chart* of a block of links $[a, b]$ of stage $s$ describes how stage $s + d$ passes over $[a, b]$: as finitely many *pieces* (`pieces`), each a block of links $[c, e]$ of stage $s + d$ with an affine map $(x, y) \\mapsto (\\alpha + \\sigma x / P,\\ \\beta + \\sigma y / P)$, $\\sigma = \\pm 1$, into the coordinates of stage $s$ (`Piece`, `hor`, `hgt`). The set of heights a piece covers is $J$. Let $[a, b]$ be a block of links inside a run of stage $s$. If two pieces $pc, pc'$ at the same depth have $J(pc) \\cap J(pc') \\ne \\emptyset$, then $pc = pc'$.\n\n_Role:_ the disjointness half of the chart lemma."
+  },
+  "Erdos910.Rudin.Plane.strip_heights": {
+   "title": "A strip is a closed set of arcs",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). A *strip* of a section $U$ is a subsection whose ends lie in the ends of $U$ (`IsStrip`, Rudin 1.4 (d)). If $V$ is a strip of $U$, there is a closed $K \\subseteq H_U$ with\n$$V = \\varphi_U\\big((i, j+1) \\times K\\big).$$\n\n_Role:_ coordinate description of strips."
+  },
+  "Erdos910.Rudin.Plane.exists_strip_local": {
+   "title": "Local connectedness inside strips",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *strip* of a section $U$ is a subsection whose ends lie in the ends of $U$ (`IsStrip`, Rudin 1.4 (d)). Let $V$ be a section, $p \\in V$ and $O$ an open neighbourhood of $p$. Then $V$ has a strip $X$ such that every $q \\in X$ lies on a preconnected $C \\subseteq X$ meeting $O$.\n\n_Role:_ used in Lemma 2."
+  },
+  "Erdos910.Rudin.Plane.exists_strip_near": {
+   "title": "Strips of nearby heights",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). A *strip* of a section $U$ is a subsection whose ends lie in the ends of $U$ (`IsStrip`, Rudin 1.4 (d)). Let $Z$ be a strip of $U$, $x \\in (i, j+1)$, $t \\in H_U$ with $\\varphi_U(x, t) \\in Z$, and $\\varepsilon > 0$. Then $Z$ has a strip $Z_0$ all of whose points are $\\varphi_U(x'', t'')$ with $x'' \\in (i, j+1)$, $t'' \\in H_U$ and $|t'' - t| < \\varepsilon$.\n\n_Role:_ localises strips in the height direction."
+  },
+  "Erdos910.Rudin.Plane.coords_of_le": {
+   "title": "Coordinates of a fine section inside a coarse one",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The *chart* of a block of links $[a, b]$ of stage $s$ describes how stage $s + d$ passes over $[a, b]$: as finitely many *pieces* (`pieces`), each a block of links $[c, e]$ of stage $s + d$ with an affine map $(x, y) \\mapsto (\\alpha + \\sigma x / P,\\ \\beta + \\sigma y / P)$, $\\sigma = \\pm 1$, into the coordinates of stage $s$ (`Piece`, `hor`, `hgt`). The set of heights a piece covers is $J$. Let $W, V$ be sections with $V$ taken $d$ stages later than $W$, $x \\in (i_V, j_V + 1)$, $y \\in H_V$ and $\\varphi_V(x, y) \\in W$. Then some piece $pc$ of the chart of $W$ at depth $d$ has $x \\in [c, e]$, $\\mathrm{hor}(x) \\in (i_W, j_W + 1)$, $\\mathrm{hgt}(y) \\in H_W$ and\n$$\\varphi_V(x, y) = \\varphi_W\\big(\\mathrm{hor}(x), \\mathrm{hgt}(y)\\big).$$\n\n_Role:_ changes coordinates between sections of different stages."
+  },
+  "Erdos910.Rudin.Plane.inter_subset_of_le": {
+   "title": "Rudin 1.5 (d) when U is the coarser section",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *strip* of a section $U$ is a subsection whose ends lie in the ends of $U$ (`IsStrip`, Rudin 1.4 (d)). Let $U, V$ be sections with $U$ taken at an earlier (or the same) stage than $V$, $Y$ a strip of $V$ and $Z$ a strip of $U$ such that every strip of $Z$ meets $Y$. Then\n$$Z \\cap V \\subseteq Y.$$\n\n_Role:_ one of the two cases of Rudin 1.5 (d)."
+  },
+  "Erdos910.Rudin.Plane.inter_subset_of_ge": {
+   "title": "Rudin 1.5 (d) when V is the coarser section",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *strip* of a section $U$ is a subsection whose ends lie in the ends of $U$ (`IsStrip`, Rudin 1.4 (d)). Let $U, V$ be sections with $U$ taken $d$ stages after $V$, let $V'$ be the section of a piece of the chart of $V$ at depth $d$ (`pieceSection`), $Y$ a strip of $V'$ and $Z$ a strip of $U$ such that every strip of $Z$ meets $Y$. Then\n$$Z \\cap V' \\subseteq Y.$$\n\n_Role:_ the other case of Rudin 1.5 (d)."
+  },
+  "Erdos910.Rudin.Plane.exists_piece_mem": {
+   "title": "Every point of a section lies in a piece section",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The *chart* of a block of links $[a, b]$ of stage $s$ describes how stage $s + d$ passes over $[a, b]$: as finitely many *pieces* (`pieces`), each a block of links $[c, e]$ of stage $s + d$ with an affine map $(x, y) \\mapsto (\\alpha + \\sigma x / P,\\ \\beta + \\sigma y / P)$, $\\sigma = \\pm 1$, into the coordinates of stage $s$ (`Piece`, `hor`, `hgt`). The set of heights a piece covers is $J$. For a section $V$, a depth $d$ and $q \\in V$, some piece of the chart of $V$ at depth $d$ has $q$ in its section (`pieceSection`).\n\n_Role:_ piece sections cover a section."
+  },
+  "Erdos910.Rudin.Plane.exists_disjoint_strips": {
+   "title": "Disjoint strips covering U ∩ V (Rudin 1.5 (d))",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *strip* of a section $U$ is a subsection whose ends lie in the ends of $U$ (`IsStrip`, Rudin 1.4 (d)). For sections $U$ and $V$ there are pairwise disjoint strips $V_1, \\dots, V_n$ of $V$ with\n$$U \\cap V \\subseteq V_1 \\cup \\dots \\cup V_n,$$\nsuch that whenever $Y$ is a strip of $V_m$, $Z$ is a strip of $U$, and every strip of $Z$ meets $Y$, then $Z \\cap V_m = Z \\cap Y$.\n\n_Role:_ Rudin 1.5 (d), used in Lemma 2."
+  },
+  "Erdos910.Rudin.Plane.eq_of_mem_interior_link": {
+   "title": "Interior points of a link lie in no other link",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. If $z$ is in the interior of the link $L_l$ of $\\Gamma_k$ and also in the link $L_{l'}$, then\n$$l' = l.$$\n\n_Role:_ links of the chains overlap only on their boundaries."
+  },
+  "Erdos910.Rudin.Plane.bad_interior": {
+   "title": "Where the special points lie",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. For every $k$ and $r \\in \\mathbb{Z}/3$, the special point $\\mathrm{pt}\\,r$ lies in the interior of the first link, the middle link $L_m$ or the last link of $\\Gamma_k$.\n\n_Role:_ locates $a, b, c$ in every chain."
+  },
+  "Erdos910.Rudin.Plane.mem_G_of_ends": {
+   "title": "A criterion for membership in G(S) by the ends",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $G(S)$ is the set of sections $U$ such that $S$ misses the ends of $U$ and $U \\setminus S$ is the union of two disjoint sets, open in $I$, whose closures contain the two ends of $U$ (`G`, Rudin 1.4 (e)). Let $S$ be closed, $O_1, O_2$ disjoint open sets with $I \\setminus S \\subseteq O_1 \\cup O_2$, and $W$ a section with $\\operatorname{end}_0(W) \\subseteq O_1 \\setminus S$ and $\\operatorname{end}_1(W) \\subseteq O_2 \\setminus S$. Then\n$$W \\in G(S).$$\n\n_Role:_ the usual way to show a section is in $G(S)$."
+  },
+  "Erdos910.Rudin.Plane.exists_lane_link": {
+   "title": "The returning lane has a link inside every old link",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. Stage $n+1$ sits inside stage $n$ through the step map (`stepMap`, `stepOf`): the new strip is folded once and runs as an outgoing lane over the right run and a returning lane back over both runs, with $N \\ge 6$ new links in each old link. For every link $\\ell$ of stage $n$, the chain $\\Gamma_{n+1}$ has a link $L_A$ in its right run, $m' + 1 \\le A < L'$, with\n$$L_A \\subseteq L_\\ell \\quad\\text{and}\\quad u + 2k \\le A + \\ell N + 1,\\ \\ A + \\ell N \\le u + 2k,$$\nthat is, $A$ is $u + 2k - \\ell N - 1$ or $u + 2k - \\ell N$.\n\n_Role:_ locates the returning lane inside a given link."
+  },
+  "Erdos910.Rudin.Plane.G_nonempty": {
+   "title": "G(S) is not empty (Rudin 1.5 (a))",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $G(S)$ is the set of sections $U$ such that $S$ misses the ends of $U$ and $U \\setminus S$ is the union of two disjoint sets, open in $I$, whose closures contain the two ends of $U$ (`G`, Rudin 1.4 (e)). If $S$ is a separator of $I$, then\n$$G(S) \\ne \\emptyset.$$\n\nA *separator* (Rudin's separating set) of $K$ is a closed $F \\subseteq K$ such that $K \\setminus F$ is not connected (`IsSeparator`).\n\n_Role:_ Rudin 1.5 (a)."
+  },
+  "Erdos910.Rudin.Plane.side_subset": {
+   "title": "Near an end in the closure of A, a section lies in A",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). Let $A = I \\cap O_A$ and $B = I \\cap O_B$ be disjoint and relatively open with $U \\setminus S = A \\cup B$, let $e \\in \\{i, j+1\\}$ and $0 < \\varepsilon \\le 1/2$, and suppose no point $\\varphi_k(x, y)$ with $x \\in (i, j+1) \\cap (e - \\varepsilon, e + \\varepsilon)$, $y \\in H_U$ lies in $S$. If $\\varphi_k(e, y) \\in \\overline A$ for all $y \\in H_U$, then all these points $\\varphi_k(x, y)$ lie in $A$.\n\n_Role:_ controls the two sides of $U \\setminus S$ near an end."
+  },
+  "Erdos910.Rudin.Plane.mem_G_of_isBlock": {
+   "title": "Rudin 1.5 (c), second part",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $G(S)$ is the set of sections $U$ such that $S$ misses the ends of $U$ and $U \\setminus S$ is the union of two disjoint sets, open in $I$, whose closures contain the two ends of $U$ (`G`, Rudin 1.4 (e)). A *block* of a section $U$ is a section built from a sub-block $L_{i'}, \\dots, L_{j'}$ of the links $L_i, \\dots, L_j$ of $U$ in the same chain (`IsBlock`, Rudin 1.4 (c)). Let $S$ be a separator of $I$, $U \\in G(S)$, and let $U$ be a block of $V$. Then\n$$V \\in G(S \\cap U).$$\n\n_Role:_ Rudin 1.5 (c)."
+  },
+  "Erdos910.Rudin.split_preimage": {
+   "title": "Closed connected sets in an injective image cannot be split",
+   "statement": "Let $K \\subseteq \\mathbb{R}^2$ be compact, $\\varphi$ continuous and injective on $K$ with values in a Hausdorff space, and $X \\subseteq \\varphi(K)$ closed and preconnected. If closed sets $A, B$ cover the preimage $\\{p \\in K : \\varphi(p) \\in X\\}$ and are disjoint on it, then this preimage lies entirely in $A$ or entirely in $B$.\n\n_Role:_ transfers connectedness arguments to the coordinates of a stage."
+  },
+  "Erdos910.Rudin.Plane.eventually_disjoint": {
+   "title": "Small links eventually miss a closed set",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. Let $F$ be closed and $z \\notin F$. Then there is $n_0$ such that for all $t \\ge n_0$ every link of stage $t$ containing $z$ is disjoint from $F$.\n\n_Role:_ the links shrink to points (diameter less than $1/(t+1)$)."
+  },
+  "Erdos910.Rudin.Plane.not_two_bad": {
+   "title": "A proper subcontinuum avoids two special points",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. Let $X \\subseteq I$ be closed, preconnected and $X \\ne I$. Then $X$ cannot contain both $\\mathrm{pt}\\,r$ and $\\mathrm{pt}(r + 2)$, for any $r \\in \\mathbb{Z}/3$.\n\n_Role:_ the special points lie in three different composants."
+  },
+  "Erdos910.Rudin.Plane.eq_height": {
+   "title": "Over one run, a subcontinuum has constant height",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $X_t = \\varphi_t^{-1}(X)$ denotes $X$ in the coordinates of stage $t$ (`pre X t`), and $\\mathrm{pt}\\,r$, $r \\in \\mathbb{Z}/3$, are the special points $a, b, c$. Let $X \\subseteq I$ be closed and preconnected, and suppose all points of $X_t$ lie over an interval $[c, e]$ contained in one run of stage $t$. Then all points of $X_t$ have the same height.\n\n_Role:_ proper subcontinua are locally horizontal arcs."
+  },
+  "Erdos910.Rudin.Plane.line_of_run": {
+   "title": "Over one run, a subcontinuum lies on a horizontal segment",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $X_t = \\varphi_t^{-1}(X)$ denotes $X$ in the coordinates of stage $t$ (`pre X t`), and $\\mathrm{pt}\\,r$, $r \\in \\mathbb{Z}/3$, are the special points $a, b, c$. Let $X \\subseteq I$ be closed and preconnected, and suppose $X_t$ lies over an interval inside one run of stage $t$. Then there are $c, e, y$ with $[c, e] \\times \\{y\\} \\subseteq I_{t+1}$ such that every point of $X_t$ lies in $[c, e] \\times \\{y\\}$.\n\n_Role:_ used in Rudin 1.5 (b)."
+  },
+  "Erdos910.Rudin.Plane.dlink_disjoint": {
+   "title": "Designated links eventually miss a closed set",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. Let $F$ be closed and $\\mathrm{pt}\\,r \\notin F$. Then there is $n_0$ such that for all $t \\ge n_0$ the designated link of stage $t$ belonging to $\\mathrm{pt}\\,r$ (`dlink`: first, middle or last link) is disjoint from $F$.\n\n_Role:_ locates the special points among the designated links."
+  },
+  "Erdos910.Rudin.Plane.line_of_no_bad": {
+   "title": "A subcontinuum without special points is eventually a segment",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $X_t = \\varphi_t^{-1}(X)$ denotes $X$ in the coordinates of stage $t$ (`pre X t`), and $\\mathrm{pt}\\,r$, $r \\in \\mathbb{Z}/3$, are the special points $a, b, c$. Let $X \\subseteq I$ be closed, preconnected and contain none of $a, b, c$, and let $W$ be a section. Then for some stage $t$ the points of $X_t$ over $W$ all lie on one horizontal segment $[c, e] \\times \\{y\\} \\subseteq I_{t+1}$.\n\n_Role:_ the case of no special point in Rudin 1.5 (b)."
+  },
+  "Erdos910.Rudin.Plane.pullback": {
+   "title": "Points of X_t lift to the next stage",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $X_t = \\varphi_t^{-1}(X)$ denotes $X$ in the coordinates of stage $t$ (`pre X t`), and $\\mathrm{pt}\\,r$, $r \\in \\mathbb{Z}/3$, are the special points $a, b, c$. If $X \\subseteq I$ and $p \\in X_t$, then there is $p' \\in X_{t+1}$ whose image under the step map from stage $t+1$ to stage $t$ is $p$.\n\n_Role:_ lets arguments move to finer stages."
+  },
+  "Erdos910.Rudin.Plane.pullback_decode": {
+   "title": "Which lane a lift comes from",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $X_t = \\varphi_t^{-1}(X)$ denotes $X$ in the coordinates of stage $t$ (`pre X t`), and $\\mathrm{pt}\\,r$, $r \\in \\mathbb{Z}/3$, are the special points $a, b, c$. Stage $n+1$ sits inside stage $n$ through the step map (`stepMap`, `stepOf`): the new strip is folded once and runs as an outgoing lane over the right run and a returning lane back over both runs, with $N \\ge 6$ new links in each old link. If $X \\subseteq I$ and $p \\in X_t$ lies over a run, then there is a lift $p' \\in X_{t+1}$ which is either on the outgoing lane ($p_1 \\ge m + 1$, $p'_1 \\in [1, m']$ and $p'_2 = N p_2 - 1$) or on the returning lane ($p'_1 \\in [m' + 1, L' - 1]$ and $p'_2 = 5 - N p_2$).\n\n_Role:_ locates lifts precisely."
+  },
+  "Erdos910.Rudin.Plane.pt_notMem_closure": {
+   "title": "Special points are not in the closure of a section",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *section* $U$ (`Section`) is $I \\cap \\operatorname{int}(L_i \\cup \\dots \\cup L_j)$ for links $L_i, \\dots, L_j$ of a chain $\\Gamma_k$, none of which is an end link or contains $a$, $b$ or $c$; its two *ends* are the parts of $\\overline U \\setminus U$ towards $L_{i-1}$ and towards $L_{j+1}$. For every section $W$ and $r \\in \\mathbb{Z}/3$,\n$$\\mathrm{pt}\\,r \\notin \\overline W.$$\n\n_Role:_ sections stay away from $a, b, c$."
+  },
+  "Erdos910.Rudin.Plane.line_of_one_bad": {
+   "title": "A subcontinuum with one special point is eventually a segment",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $X_t = \\varphi_t^{-1}(X)$ denotes $X$ in the coordinates of stage $t$ (`pre X t`), and $\\mathrm{pt}\\,r$, $r \\in \\mathbb{Z}/3$, are the special points $a, b, c$. Let $X \\subseteq I$ be closed and preconnected with $\\mathrm{pt}\\,r \\in X$ and $\\mathrm{pt}(r+1) \\notin X$, and let $W$ be a section. Then for some stage $t$ the points of $X_t$ over $W$ all lie on one horizontal segment $[c, e] \\times \\{y\\} \\subseteq I_{t+1}$.\n\n_Role:_ the case of one special point in Rudin 1.5 (b)."
+  },
+  "Erdos910.Rudin.Plane.seg_side": {
+   "title": "A segment missing S lies on one side",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *box* $(a, b) \\times C$ in the coordinates of a section $U$ (`Box`) is the region $\\varphi_k((a,b) \\times C)$, where $i < a < b < j+1$ and $C$ is relatively open in $H_U$ (`Ok`). Its ends are $\\varphi_k(\\{a\\} \\times C)$ and $\\varphi_k(\\{b\\} \\times C)$, and it is in $G(S)$ (`GB`) when $S$ misses its ends and the box minus $S$ splits into two disjoint sets, open in $I$, whose closures contain the left and the right end. Let $\\beta$ be a box with a splitting $A', B'$ of $\\beta \\setminus S$ (`Split`), $y \\in C$ and $a \\le s_1 < s_2 \\le b$. If no point $\\varphi(x, y)$ with $s_1 < x < s_2$ is in $S$, then all these points lie in $A'$ or all lie in $B'$.\n\n_Role:_ horizontal segments are connected."
+  },
+  "Erdos910.Rudin.Plane.near_e1": {
+   "title": "Near the right end, a box lies on the second side",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *box* $(a, b) \\times C$ in the coordinates of a section $U$ (`Box`) is the region $\\varphi_k((a,b) \\times C)$, where $i < a < b < j+1$ and $C$ is relatively open in $H_U$ (`Ok`). Its ends are $\\varphi_k(\\{a\\} \\times C)$ and $\\varphi_k(\\{b\\} \\times C)$, and it is in $G(S)$ (`GB`) when $S$ misses its ends and the box minus $S$ splits into two disjoint sets, open in $I$, whose closures contain the left and the right end. Let $S$ be closed and miss the ends of the box $\\beta$, let $A', B'$ split $\\beta \\setminus S$ with the left end in $\\overline{A'}$ and the right end in $\\overline{B'}$, and let $y \\in C$. Then there is $\\eta > 0$ with $\\varphi(x, y') \\in B'$ for all $x \\in (b - \\eta, b)$ and $y' \\in C$ with $|y' - y| < \\eta$.\n\n_Role:_ local control near the ends of a box."
+  },
+  "Erdos910.Rudin.Plane.near_e0": {
+   "title": "Near the left end, a box lies on the first side",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *box* $(a, b) \\times C$ in the coordinates of a section $U$ (`Box`) is the region $\\varphi_k((a,b) \\times C)$, where $i < a < b < j+1$ and $C$ is relatively open in $H_U$ (`Ok`). Its ends are $\\varphi_k(\\{a\\} \\times C)$ and $\\varphi_k(\\{b\\} \\times C)$, and it is in $G(S)$ (`GB`) when $S$ misses its ends and the box minus $S$ splits into two disjoint sets, open in $I$, whose closures contain the left and the right end. Let $S$ be closed and miss the ends of the box $\\beta$, let $A', B'$ split $\\beta \\setminus S$ with the left end in $\\overline{A'}$ and the right end in $\\overline{B'}$, and let $y \\in C$. Then there is $\\eta > 0$ with $\\varphi(x, y') \\in A'$ for all $x \\in (a, a + \\eta)$ and $y' \\in C$ with $|y' - y| < \\eta$.\n\n_Role:_ local control near the ends of a box."
+  },
+  "Erdos910.Rudin.Plane.mem_closure_of_seg_prime": {
+   "title": "The right end point of a segment is in its closure",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). Let $s < x_0$ with $[s, x_0] \\subseteq [i, j+1]$ and $y \\in [0, 1]$. If $\\varphi_k(x, y) \\in X$ for all $x \\in (s, x_0)$, then\n$$\\varphi_k(x_0, y) \\in \\overline X.$$\n\n_Role:_ elementary closure fact."
+  },
+  "Erdos910.Rudin.Plane.mem_closure_of_seg": {
+   "title": "The left end point of a segment is in its closure",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). Let $x_0 < s$ with $[x_0, s] \\subseteq [i, j+1]$ and $y \\in [0, 1]$. If $\\varphi_k(x, y) \\in X$ for all $x \\in (x_0, s)$, then\n$$\\varphi_k(x_0, y) \\in \\overline X.$$\n\n_Role:_ elementary closure fact."
+  },
+  "Erdos910.Rudin.Plane.Box.Ok.reg_eq": {
+   "title": "A box is open in I",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *box* $(a, b) \\times C$ in the coordinates of a section $U$ (`Box`) is the region $\\varphi_k((a,b) \\times C)$, where $i < a < b < j+1$ and $C$ is relatively open in $H_U$ (`Ok`). Its ends are $\\varphi_k(\\{a\\} \\times C)$ and $\\varphi_k(\\{b\\} \\times C)$, and it is in $G(S)$ (`GB`) when $S$ misses its ends and the box minus $S$ splits into two disjoint sets, open in $I$, whose closures contain the left and the right end. For a box $\\beta$ inside $U$ there is an open set $O$ with\n$$\\varphi_k\\big((a, b) \\times C\\big) = I \\cap O.$$\n\n_Role:_ boxes are relatively open in $I$."
+  },
+  "Erdos910.Rudin.Plane.GB.mono": {
+   "title": "Shrinking the heights keeps a box in G(S)",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *box* $(a, b) \\times C$ in the coordinates of a section $U$ (`Box`) is the region $\\varphi_k((a,b) \\times C)$, where $i < a < b < j+1$ and $C$ is relatively open in $H_U$ (`Ok`). Its ends are $\\varphi_k(\\{a\\} \\times C)$ and $\\varphi_k(\\{b\\} \\times C)$, and it is in $G(S)$ (`GB`) when $S$ misses its ends and the box minus $S$ splits into two disjoint sets, open in $I$, whose closures contain the left and the right end. Let $S$ be closed and the box $(a, b) \\times C$ be in $G(S)$. If $C' \\subseteq C$ is relatively open in $H_U$, then the box $(a, b) \\times C'$ is in $G(S)$.\n\n_Role:_ monotonicity of $G(S)$ for boxes."
+  },
+  "Erdos910.Rudin.exists_countable_cover": {
+   "title": "A segment meets an open set in countably many components",
+   "statement": "Let $g$ be continuous on $[\\alpha, \\beta]$ with $g([\\alpha, \\beta]) \\subseteq Y$ and let $O$ be open. Then there is a countable $T \\subseteq Y \\cap O$ such that every $g(x) \\in O$ lies in the connected component of $Y \\cap O$ of some $t \\in T$.\n\n_Role:_ the countability argument of Rudin 1.5 (b)."
+  },
+  "Erdos910.Rudin.Plane.cover_of_line": {
+   "title": "A horizontal segment meets a section in countably many components",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $X_t = \\varphi_t^{-1}(X)$ denotes $X$ in the coordinates of stage $t$ (`pre X t`), and $\\mathrm{pt}\\,r$, $r \\in \\mathbb{Z}/3$, are the special points $a, b, c$. Let $X \\subseteq I$, $W$ a section, and suppose the points of $X_t$ over $W$ lie on a horizontal segment $[c, e] \\times \\{y\\} \\subseteq I_{t+1}$. Then there is a countable $T \\subseteq W$ with\n$$X \\cap W \\subseteq \\bigcup_{z \\in T} \\operatorname{comp}_W(z),$$\nwhere $\\operatorname{comp}_W(z)$ is the connected component of $W$ containing $z$.\n\n_Role:_ used in Rudin 1.5 (b)."
+  },
+  "Erdos910.Rudin.Plane.countable_components": {
+   "title": "A proper subcontinuum meets a section in countably many components",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. Let $X \\subseteq I$ be closed, preconnected and $X \\ne I$, and let $W$ be a section. Then there is a countable $T \\subseteq W$ with\n$$X \\cap W \\subseteq \\bigcup_{z \\in T} \\operatorname{comp}_W(z),$$\nwhere $\\operatorname{comp}_W(z)$ is the connected component of $W$ containing $z$.\n\n_Role:_ from the proof of Rudin 1.5 (b)."
+  },
+  "Erdos910.Rudin.Plane.composant_inter_section": {
+   "title": "Composants meet sections in countably many components (Rudin 1.5 (b))",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *section* $U$ (`Section`) is $I \\cap \\operatorname{int}(L_i \\cup \\dots \\cup L_j)$ for links $L_i, \\dots, L_j$ of a chain $\\Gamma_k$, none of which is an end link or contains $a$, $b$ or $c$; its two *ends* are the parts of $\\overline U \\setminus U$ towards $L_{i-1}$ and towards $L_{j+1}$. For every point $p$ and section $U$ there is a countable family $\\mathcal C$ of connected components of $U$ with\n$$\\operatorname{comp}_I(p) \\cap U \\subseteq \\bigcup \\mathcal C,$$\nwhere $\\operatorname{comp}_I(p)$ is the composant of $p$ in $I$.\n\n_Role:_ Rudin 1.5 (b), used in Lemma 1."
+  },
+  "Erdos910.Rudin.Plane.lemma1": {
+   "title": "Rudin's Lemma 1",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $K$ *shrinks away from* $S$ (`ShrinksAway S K`) if every $U \\in G(S)$ contains some $V \\in G(S)$ with $S \\cap V \\cap K = \\emptyset$. Let $S$ be a separator of $I$ and $\\mathcal K$ a countable family of sets, each of which is a composant of $I$ or shrinks away from $S$. Then some point of $S$ lies in no member of $\\mathcal K$:\n$$\\exists x \\in S\\ \\ \\forall K \\in \\mathcal K:\\ x \\notin K.$$\n\n_Role:_ Lemma 1 of Rudin's paper; it lets the induction add a point of every separator to $M$."
+  },
+  "Erdos910.Rudin.Plane.lemma2": {
+   "title": "Rudin's Lemma 2",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *strip* of a section $U$ is a subsection whose ends lie in the ends of $U$ (`IsStrip`, Rudin 1.4 (d)). $K$ *shrinks away from* $S$ (`ShrinksAway S K`) if every $U \\in G(S)$ contains some $V \\in G(S)$ with $S \\cap V \\cap K = \\emptyset$. Let $S$ be a set and $K$ a subset of a section $V$ such that every strip of $V$ has a strip $Y$ with $Y \\cap K \\cap S = \\emptyset$. Then $K$ shrinks away from $S$. (That $S$ separates $I$ is not needed.)\n\n_Role:_ Lemma 2 of Rudin's paper."
+  },
+  "Erdos910.Rudin.Plane.resolve": {
+   "title": "Shrinking a box away from a point (Rudin's Y(U))",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *box* $(a, b) \\times C$ in the coordinates of a section $U$ (`Box`) is the region $\\varphi_k((a,b) \\times C)$, where $i < a < b < j+1$ and $C$ is relatively open in $H_U$ (`Ok`). Its ends are $\\varphi_k(\\{a\\} \\times C)$ and $\\varphi_k(\\{b\\} \\times C)$, and it is in $G(S)$ (`GB`) when $S$ misses its ends and the box minus $S$ splits into two disjoint sets, open in $I$, whose closures contain the left and the right end. Let $S$ be closed, the box $\\beta = (a, b) \\times C$ be in $G(S)$, and $q = \\varphi(x, y) \\notin S$ with $x \\in [a, b]$ and $y \\in C$. Let $F$ be finite with $y \\notin F$. Then there is a box $\\beta' = (a', b') \\times C'$ in $G(S)$ with $C'$ closed, $y \\in C' \\subseteq C$, $C' \\cap F = \\emptyset$, $a \\le a' < b' \\le b$ and $x \\notin [a', b']$.\n\n_Role:_ the box form of Rudin's construction of $Y(U)$ in Lemma 3."
+  },
+  "Erdos910.Rudin.Plane.exists_block_strip": {
+   "title": "A block of a strip with prescribed ends and heights",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). A *block* of a section $U$ is a section built from a sub-block $L_{i'}, \\dots, L_{j'}$ of the links $L_i, \\dots, L_j$ of $U$ in the same chain (`IsBlock`, Rudin 1.4 (c)). Let $U$ be a section, $y_0 \\in H_U$, $i < x_1 < x_2 < j + 1$ and $\\varepsilon > 0$. Then there is a section $W$, numbers $u, v$ within $\\varepsilon$ of $x_1, x_2$ (in some order) and a continuous $g$ with $y_0 \\in g(H_W) \\subseteq H_U \\cap (y_0 - \\varepsilon, y_0 + \\varepsilon)$, such that for every $K \\subseteq H_W$\n$$\\varphi_W\\big((i_W, j_W + 1) \\times K\\big) = \\varphi_U\\big((\\min(u,v), \\max(u,v)) \\times g(K)\\big),$$\nthe ends of $W$ are $\\varphi_U(\\{u\\} \\times g(\\cdot))$ and $\\varphi_U(\\{v\\} \\times g(\\cdot))$, and $W$ is a block of a strip of $U$.\n\n_Role:_ produces small sections around a point of $U$."
+  },
+  "Erdos910.Rudin.Plane.exists_block": {
+   "title": "A block of a piece section with prescribed ends and heights",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). Let $U$ be a section, $y_0 \\in H_U$, $i < x_1 < x_2 < j + 1$ and $\\varepsilon > 0$. Then there is a section $W$, numbers $u, v$ within $\\varepsilon$ of $x_1, x_2$ (in some order) and a continuous $g$ with $y_0 \\in g(H_W) \\subseteq H_U \\cap (y_0 - \\varepsilon, y_0 + \\varepsilon)$, such that for every $K \\subseteq H_W$\n$$\\varphi_W\\big((i_W, j_W + 1) \\times K\\big) = \\varphi_U\\big((\\min(u,v), \\max(u,v)) \\times g(K)\\big),$$\nand the ends of $W$ are $\\varphi_U(\\{u\\} \\times g(\\cdot))$ and $\\varphi_U(\\{v\\} \\times g(\\cdot))$.\n\n_Role:_ produces small sections around a point of $U$."
+  },
+  "Erdos910.Rudin.Plane.relOpen_of_region": {
+   "title": "Heights of a relatively open region are relatively open",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). Let $C \\subseteq H_U$, $i \\le x_1 < x_2 \\le j + 1$ and $O$ open with $I \\cap O = \\varphi_U((x_1, x_2) \\times C)$. Then $C$ is relatively open in $H_U$ (`RelOpen`).\n\n_Role:_ converts openness in $I$ into openness of heights."
+  },
+  "Erdos910.Rudin.Plane.mem_G_of_parts": {
+   "title": "A criterion for membership in G(S) by two parts",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $G(S)$ is the set of sections $U$ such that $S$ misses the ends of $U$ and $U \\setminus S$ is the union of two disjoint sets, open in $I$, whose closures contain the two ends of $U$ (`G`, Rudin 1.4 (e)). Let $P_0, P_1$ be disjoint, open in $I$ and disjoint from $S$, with $W \\setminus S \\subseteq P_0 \\cup P_1$, $S$ disjoint from the ends of $W$, $\\operatorname{end}_0(W) \\subseteq \\overline{W \\cap P_0}$ and $\\operatorname{end}_1(W) \\subseteq \\overline{W \\cap P_1}$. Then\n$$W \\in G(S).$$\n\n_Role:_ a flexible criterion for $G(S)$."
+  },
+  "Erdos910.Rudin.Plane.exists_B_point": {
+   "title": "Density of B inside boxes",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *box* $(a, b) \\times C$ in the coordinates of a section $U$ (`Box`) is the region $\\varphi_k((a,b) \\times C)$, where $i < a < b < j+1$ and $C$ is relatively open in $H_U$ (`Ok`). Its ends are $\\varphi_k(\\{a\\} \\times C)$ and $\\varphi_k(\\{b\\} \\times C)$, and it is in $G(S)$ (`GB`) when $S$ misses its ends and the box minus $S$ splits into two disjoint sets, open in $I$, whose closures contain the left and the right end. Let $S$ be closed, the box $(a, b) \\times C$ be in $G(S)$, and suppose every section in $G(S)$ meets $B$. Then for every nonempty relatively open $O' \\subseteq C$ there are $x \\in (a, b)$ and $y \\in O'$ with $\\varphi_U(x, y) \\in B$.\n\n_Role:_ used to choose points of $B$ in Lemma 3."
+  },
+  "Erdos910.Rudin.Plane.GB_of_part": {
+   "title": "A box cut out of a section in G(S) is in G(S)",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $G(S)$ is the set of sections $U$ such that $S$ misses the ends of $U$ and $U \\setminus S$ is the union of two disjoint sets, open in $I$, whose closures contain the two ends of $U$ (`G`, Rudin 1.4 (e)). A *box* $(a, b) \\times C$ in the coordinates of a section $U$ (`Box`) is the region $\\varphi_k((a,b) \\times C)$, where $i < a < b < j+1$ and $C$ is relatively open in $H_U$ (`Ok`). Its ends are $\\varphi_k(\\{a\\} \\times C)$ and $\\varphi_k(\\{b\\} \\times C)$, and it is in $G(S)$ (`GB`) when $S$ misses its ends and the box minus $S$ splits into two disjoint sets, open in $I$, whose closures contain the left and the right end. Let $X \\in G(S)$ and $Z$ a box whose region is $X \\cap O$ for an open $O$ containing the ends of $Z$, with the two ends of $Z$ lying in the two ends of $X$ (in either order). Then $Z$ is in $G(S)$ (`GB`).\n\n_Role:_ passes from sections to boxes."
+  },
+  "Erdos910.Rudin.Plane.exists_pbox": {
+   "title": "Small boxes with property λ near a point of B (Rudin's P(U))",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *box* $(a, b) \\times C$ in the coordinates of a section $U$ (`Box`) is the region $\\varphi_k((a,b) \\times C)$, where $i < a < b < j+1$ and $C$ is relatively open in $H_U$ (`Ok`). Its ends are $\\varphi_k(\\{a\\} \\times C)$ and $\\varphi_k(\\{b\\} \\times C)$, and it is in $G(S)$ (`GB`) when $S$ misses its ends and the box minus $S$ splits into two disjoint sets, open in $I$, whose closures contain the left and the right end. A box has *property λ* (`Lam A B U β`) if it is in $G(S)$ for some separator $S$ of $I$ missing $A$ such that every section in $G(S)$ meets $B$. Assume hypothesis (2) of Lemma 3: every section $W$ meeting $B$ has a strip $X \\in G(S)$ for some separator $S$ missing $A$ with every member of $G(S)$ meeting $B$. If $x_0 \\in (i, j+1)$, $y_0 \\in H_U$ and $\\varphi_U(x_0, y_0) \\in B$, then for every $\\delta > 0$ there is a box $Z = (a', b') \\times C'$ with property λ, $C'$ closed and nonempty, $C' \\subseteq (y_0 - \\delta, y_0 + \\delta)$, $a' \\in (x_0 - \\delta, x_0)$ and $b' \\in (x_0, x_0 + \\delta)$.\n\n_Role:_ Rudin's $P(U)$ in the proof of Lemma 3."
+  },
+  "Erdos910.Rudin.Plane.exists_root_box": {
+   "title": "A section in G(S) contains a box in G(S)",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $G(S)$ is the set of sections $U$ such that $S$ misses the ends of $U$ and $U \\setminus S$ is the union of two disjoint sets, open in $I$, whose closures contain the two ends of $U$ (`G`, Rudin 1.4 (e)). A *box* $(a, b) \\times C$ in the coordinates of a section $U$ (`Box`) is the region $\\varphi_k((a,b) \\times C)$, where $i < a < b < j+1$ and $C$ is relatively open in $H_U$ (`Ok`). Its ends are $\\varphi_k(\\{a\\} \\times C)$ and $\\varphi_k(\\{b\\} \\times C)$, and it is in $G(S)$ (`GB`) when $S$ misses its ends and the box minus $S$ splits into two disjoint sets, open in $I$, whose closures contain the left and the right end. If $S$ is closed and $U \\in G(S)$, there is $r > 0$ with $i + r < j + 1 - r$ such that the box $(i + r, j + 1 - r) \\times H_U$ is in $G(S)$.\n\n_Role:_ the starting box of Lemma 3."
+  },
+  "Erdos910.Rudin.Plane.end_links_bad": {
+   "title": "End links contain special points",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. For every $k$, the first link and the last link of $\\Gamma_k$ each contain one of $a, b, c$.\n\n_Role:_ explains why sections exclude end links."
+  },
+  "Erdos910.Rudin.Plane.exists_section_mem": {
+   "title": "Every ordinary point of I lies in a section",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *section* $U$ (`Section`) is $I \\cap \\operatorname{int}(L_i \\cup \\dots \\cup L_j)$ for links $L_i, \\dots, L_j$ of a chain $\\Gamma_k$, none of which is an end link or contains $a$, $b$ or $c$; its two *ends* are the parts of $\\overline U \\setminus U$ towards $L_{i-1}$ and towards $L_{j+1}$. If $p \\in I$ and $p \\notin \\{a, b, c\\}$, then $p \\in W$ for some section $W$.\n\n_Role:_ sections cover $I$ minus the special points."
+  },
+  "Erdos910.Rudin.Plane.mem_composant_of_height": {
+   "title": "Points at the same height lie in the same composant",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). For a section $U$, $x, x' \\in [i, j+1]$ and $y \\in H_U$,\n$$\\varphi_k(x', y) \\in \\operatorname{comp}_I\\big(\\varphi_k(x, y)\\big).$$\n\n_Role:_ horizontal arcs lie in single composants."
+  },
+  "Erdos910.Rudin.Plane.Inv.replace": {
+   "title": "Splitting a leaf keeps the invariant of Lemma 3",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *box* $(a, b) \\times C$ in the coordinates of a section $U$ (`Box`) is the region $\\varphi_k((a,b) \\times C)$, where $i < a < b < j+1$ and $C$ is relatively open in $H_U$ (`Ok`). Its ends are $\\varphi_k(\\{a\\} \\times C)$ and $\\varphi_k(\\{b\\} \\times C)$, and it is in $G(S)$ (`GB`) when $S$ misses its ends and the box minus $S$ splits into two disjoint sets, open in $I$, whose closures contain the left and the right end. A box has *property λ* (`Lam A B U β`) if it is in $G(S)$ for some separator $S$ of $I$ missing $A$ such that every section in $G(S)$ meets $B$. In the construction of Lemma 3, a state consists of a set of leaves (boxes) and chosen points, with an invariant (`Inv`: leaves have property λ, have disjoint height sets covering $H_U$, and so on). If a leaf $\\beta$ is replaced by two boxes $\\beta_1, \\beta_2$ with property λ inside it, whose height sets partition that of $\\beta$ and which keep each chosen point of their heights strictly inside, then the new state satisfies the invariant and refines the old one (`Rel`).\n\n_Role:_ a bookkeeping step of Lemma 3."
+  },
+  "Erdos910.Rudin.Plane.Inv.addPoint": {
+   "title": "Adding a point keeps the invariant of Lemma 3",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. In the construction of Lemma 3 (states of leaves and chosen points with invariant `Inv`), let slot $m$ be empty, and let $\\varphi_U(x, y) \\in B$ with $y \\in H_U$ in the $m$-th rational interval $\\Omega_m$, $x$ strictly inside every leaf over $y$, and no other chosen point at height $y$. Then choosing $(x, y)$ for slot $m$ keeps the invariant and refines the state.\n\n_Role:_ a bookkeeping step of Lemma 3."
+  },
+  "Erdos910.Rudin.Plane.stepA": {
+   "title": "The A-step of Lemma 3",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. Suppose no composant of $I$ meets both $A$ and $B$. In the construction of Lemma 3, every state satisfying the invariant can be refined to one that handles $p$ (`ATask`): if $p = \\varphi_U(x, y) \\in A$ with $x \\in (i, j+1)$ and $y \\in H_U$, then no leaf over height $y$ contains $x$ in its interval.\n\n_Role:_ keeps the separator $T$ of Lemma 3 away from $A$."
+  },
+  "Erdos910.Rudin.Plane.stepB": {
+   "title": "The B-step of Lemma 3",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. Assume hypothesis (2) of Lemma 3. In the construction of Lemma 3, every state satisfying the invariant can be refined to one that handles $(m, k)$ (`BTask`): either $H_U$ misses the $m$-th rational interval $\\Omega_m$, or slot $m$ holds a chosen point and some leaf with nonempty heights inside $\\Omega_m$ lies within distance $1/(k+1)$ of it.\n\n_Role:_ makes $T$ come close to $B$ everywhere."
+  },
+  "Erdos910.Rudin.Plane.leaf_order": {
+   "title": "Leaves over a common height are ordered",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. In the construction of Lemma 3, if $\\beta$ is a leaf at step $n$ and $Z$ a leaf at step $m$ and both contain height $y$, then\n$$a_\\beta \\le b_Z.$$\n\n_Role:_ needed to describe the separator $T$ of Lemma 3."
+  },
+  "Erdos910.Rudin.Plane.mem_TT": {
+   "title": "The coordinates of Rudin's separator T",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. Let $T$ be the set built in the proof of Lemma 3 (`TT`: the frontier of the region to the left of all leaves). Every $z \\in T$ is $\\varphi_U(x, y)$ with $i + r \\le x \\le j + 1 - r$, $y \\in H_U$, and $a \\le x \\le b$ for every leaf $(a, b) \\times C$ at any step with $y \\in C$.\n\n_Role:_ locates $T$ inside the leaves."
+  },
+  "Erdos910.Rudin.Plane.TT_star": {
+   "title": "T shrinks away from separators missing B",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. A *strip* of a section $U$ is a subsection whose ends lie in the ends of $U$ (`IsStrip`, Rudin 1.4 (d)). In the proof of Lemma 3, suppose the intervals $\\Omega_m$ run through all rational intervals and every B-step has been carried out. If $S$ is a separator of $I$ disjoint from $B$ and $X$ a strip of $U$, then $X$ has a strip $Y$ with\n$$Y \\cap T \\cap S = \\emptyset.$$\n\n_Role:_ the hypothesis of Lemma 2 for $T$."
+  },
+  "Erdos910.Rudin.Plane.lemma3_proof": {
+   "title": "Rudin's Lemma 3",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $G(S)$ is the set of sections $U$ such that $S$ misses the ends of $U$ and $U \\setminus S$ is the union of two disjoint sets, open in $I$, whose closures contain the two ends of $U$ (`G`, Rudin 1.4 (e)). Let $B \\subseteq I$, let $A \\cup B$ be countable, let no composant meet both $A$ and $B$, let $B \\not\\subseteq \\{a, b, c\\}$, and assume (2): every section $W$ meeting $B$ has a strip $X \\in G(S)$ for some separator $S$ missing $A$ such that every member of $G(S)$ meets $B$. Then there is a separator $T$ of $I$ missing $A$ such that for every separator $S$ missing $B$, every $U \\in G(S)$ contains some $V \\in G(S)$ with\n$$V \\subseteq U \\quad\\text{and}\\quad V \\cap S \\cap T = \\emptyset.$$\n\n_Role:_ Lemma 3 of Rudin's paper, used in Case 2(i) of the induction."
+  },
+  "Erdos910.Rudin.exit_core": {
+   "title": "Exit point, one-sided form",
+   "statement": "Let $g$ be continuous on $[a, b]$, $U$ a set that agrees with an open set $O$ along $g$, and $S_c$ closed with $\\overline U \\cap S_c \\subseteq U$ along $g$. If $g(a) \\in U \\cap S_c$ and $g(b) \\notin U \\cap S_c$, then there is $p \\in [a, b]$ with $g(p) \\in U \\setminus S_c$ and $g([a, p]) \\subseteq U$.\n\n_Role:_ the core of the exit point lemma."
+  },
+  "Erdos910.Rudin.exit_point": {
+   "title": "Exit point",
+   "statement": "Let $g$ be continuous on the interval between $a$ and $b$, $U$ a set that agrees with an open set along $g$, and $S_c$ closed with $\\overline U \\cap S_c \\subseteq U$ along $g$. If $g(a) \\in U \\cap S_c$ and $g(b) \\notin U \\cap S_c$, then the path leaves $S_c$ while still inside $U$: there is $p$ between $a$ and $b$ with $g(p) \\in U \\setminus S_c$ and $g(x) \\in U$ for all $x$ between $a$ and $p$.\n\n_Role:_ used in Case 2(ii)."
+  },
+  "Erdos910.Rudin.not_isPreconnected_of_sep": {
+   "title": "A union of two separated sets is disconnected",
+   "statement": "If $Y = P_1 \\cup P_2$ with $P_1, P_2$ nonempty, $\\overline{P_1} \\cap P_2 = \\emptyset$ and $P_1 \\cap \\overline{P_2} = \\emptyset$, then $Y$ is not preconnected.\n\n_Role:_ elementary topology."
+  },
+  "Erdos910.Rudin.Plane.tube": {
+   "title": "Tube lemma for horizontal segments",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). Let $Y$ be a section, $i \\le a$, $b \\le j + 1$, $t \\in [0, 1]$ and $O$ open with $\\varphi_k(x, t) \\in O$ for all $x \\in [a, b]$. Then there is $\\delta > 0$ with $\\varphi_k(x, y) \\in O$ for all $x \\in [a, b]$ and $y \\in [0,1]$ with $|y - t| < \\delta$.\n\n_Role:_ compactness of segments."
+  },
+  "Erdos910.Rudin.Plane.near": {
+   "title": "Nearby points stay in a relatively open set",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). Let $P = I \\cap O$ with $O$ open, and $\\varphi_k(x_0, t_0) \\in P$ with $x_0 \\in [i, j+1]$, $t_0 \\in H_Y$. Then there is $\\delta > 0$ such that $\\varphi_k(x, y) \\in P$ whenever $x \\in [i, j+1]$, $y \\in H_Y$, $|x - x_0| < \\delta$ and $|y - t_0| < \\delta$.\n\n_Role:_ continuity in coordinates."
+  },
+  "Erdos910.Rudin.Plane.cross_of_seg": {
+   "title": "A crossing from a segment",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). Let $P = I \\cap O_P$ and $P'$ be disjoint, and suppose every section meeting $S$ meets $P'$. If a horizontal segment of $Y$ at height $t$ inside $U$ joins a point of $S$ to a point of $P$, then some horizontal segment of $Y$ inside $U$ joins a point of $P$ to a point of $P'$ (`Cross`).\n\n_Role:_ used in Case 2(ii)."
+  },
+  "Erdos910.Rudin.Plane.cross_or_arc": {
+   "title": "Crossing or whole arc",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). Let $S$ be closed, $D = I \\cap O_D$ and $F = I \\cap O_F$ disjoint with $I \\setminus S \\subseteq D \\cup F$, every section meeting $S$ meet both $D$ and $F$, and $S \\cap \\overline U \\subseteq U$. If a point of $S \\cap U$ lies on the arc of $Y$ at height $t$, then either some horizontal segment of $Y$ inside $U$ joins $D$ to $F$, or the whole arc of $Y$ at height $t$ lies in $S$.\n\n_Role:_ used in Case 2(ii)."
+  },
+  "Erdos910.Rudin.Plane.block_of_seg": {
+   "title": "A block from a segment joining two open sets",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. The chain $\\Gamma_k$ is the image of the strip $[0, L] \\times [0, 1]$, cut into the unit links $[l, l+1] \\times [0,1]$, under an embedding $\\varphi_k$ (`stage k`). In these coordinates $I$ over the links of a section $U$ is $\\varphi_k([i, j+1] \\times H_U)$ for a set of heights $H_U \\subseteq [0,1]$ (`heights U`). A *block* of a section $U$ is a section built from a sub-block $L_{i'}, \\dots, L_{j'}$ of the links $L_i, \\dots, L_j$ of $U$ in the same chain (`IsBlock`, Rudin 1.4 (c)). Let $P_1 = I \\cap O_1$, $P_2 = I \\cap O_2$, $t \\in H_Y$, $i < x_1 < x_2 < j + 1$ with $\\varphi_Y(x_1, t) \\in P_1$, $\\varphi_Y(x_2, t) \\in P_2$ and $\\varphi_Y([x_1, x_2] \\times \\{t\\}) \\subseteq U$. Then there are sections $V, Z$ with $Z$ a strip of $Y$, $V$ a block of $Z$, $V \\subseteq U$, and the two ends of $V$ lying in $P_1$ and $P_2$ (in either order).\n\n_Role:_ produces sections in $G(S)$ in Case 2(ii)."
+  },
+  "Erdos910.Rudin.Plane.isSeparator_inter": {
+   "title": "S ∩ V separates I",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. Let $S$ be closed, $V$ a section and $D, F$ disjoint from $S$ with $\\overline D \\cap F = D \\cap \\overline F = \\emptyset$, $V \\setminus S \\subseteq D \\cup F$, $\\operatorname{end}_0(V) \\subseteq D$ and $\\operatorname{end}_1(V) \\subseteq F$. Then\n$$S \\cap V \\text{ is a separator of } I.$$\n\nA *separator* (Rudin's separating set) of $K$ is a closed $F \\subseteq K$ such that $K \\setminus F$ is not connected (`IsSeparator`).\n\n_Role:_ produces small separators in Case 2(ii)."
+  },
+  "Erdos910.Rudin.Plane.case2ii_proof": {
+   "title": "Case 2(ii) of Rudin's induction",
+   "statement": "Here $I$ is Rudin's indecomposable continuum in the plane, the intersection of the nested chains of 2-cells $\\Gamma_0, \\Gamma_1, \\dots$ (`Q.I`), and $a, b, c$ are its three special points. $G(S)$ is the set of sections $U$ such that $S$ misses the ends of $U$ and $U \\setminus S$ is the union of two disjoint sets, open in $I$, whose closures contain the two ends of $U$ (`G`, Rudin 1.4 (e)). $K$ *shrinks away from* $S$ (`ShrinksAway S K`) if every $U \\in G(S)$ contains some $V \\in G(S)$ with $S \\cap V \\cap K = \\emptyset$. Let $B \\subseteq I$ and $W$ a section such that for every strip $X$ of $W$ and every separator $S$ missing $A$ with $X \\in G(S)$, some $U \\in G(S)$ is disjoint from $B$. Then for every separator $S$ with property (2) of Lemma 4 (`Lemma4Prop`) that misses $A$,\n$$W \\cap \\overline B \\text{ shrinks away from } S.$$\n\n_Role:_ Case 2(ii) of §3 of Rudin's paper."
+  },
+  "Erdos910.Rudin.exists_sub_separator": {
+   "title": "Rudin's Lemma 4, abstract form",
+   "statement": "Let $I$ be closed and $(c_i)_{i \\in \\iota}$ a countable family of subsets of $I$, each open in $I$. Then every separator $R$ of $I$ contains a separator $S \\subseteq R$ such that\n$$I \\setminus S = D \\cup F, \\qquad \\overline D \\cap F = D \\cap \\overline F = \\emptyset,$$\nand $D$ and $F$ each meet every $c_i$ that meets $S$.\n\nA *separator* (Rudin's separating set) of $K$ is a closed $F \\subseteq K$ such that $K \\setminus F$ is not connected (`IsSeparator`).\n\n_Role:_ Lemma 4 of Rudin's paper, applied to the countably many sections."
+  }
+ },
+ "definitions": {
+  "Rudin_Separators": {
+   "title": "Separators of a set",
+   "statement": "Defines `IsSeparator K F`: $F$ is a closed subset of $K$ and $K \\setminus F$ is covered by two disjoint open sets, each meeting $K \\setminus F$. In a completely normal space this is Rudin's notion of a separating set (a closed $F \\subseteq K$ with $K \\setminus F$ not connected)."
+  },
+  "Rudin_Continua": {
+   "title": "Continua, composants and indecomposability",
+   "statement": "Defines a continuum as a compact connected set (`IsContinuum`); the composant of $p$ in $K$, the union of all proper subcontinua of $K$ containing $p$ (`composant`); and an indecomposable continuum, one that is not the union of two proper subcontinua (`IsIndecomposable`)."
+  },
+  "Rudin_Composants": {
+   "title": "Closed pieces of composants",
+   "statement": "For a set $K$ in a metric space, points $q, p$ and $r > 0$, defines $\\operatorname{piece}(K, q, r, p)$ as the closure of the connected component of $p$ in $K \\setminus B(q, r)$ (`piece`). Composants are countable unions of such pieces."
+  },
+  "Rudin_Interface": {
+   "title": "The interface between §1–2 and §3–4 of Rudin's paper",
+   "statement": "Defines `RudinContinuum`: what §3–4 of Rudin's paper use about the continuum $I$ of §1–2. It packages an indecomposable continuum $I$ with a type of sections, their point sets, the strip relation, the families $G(S)$, the special points, the countable family $\\mathcal S$ of separators and $\\mathfrak B$ of sets to be handled, and Lemmas 1–4 (`frakB`, `Shrinks`). It also defines the data $(A, Z, \\mathcal K)$ of the transfinite induction (`St`), the induction hypotheses H1–H5 (`Inv`), monotonicity (`Mono`), the targets (`Tgt`), what a step must achieve for a target (`Handled`), and the initial data (`init`)."
+  },
+  "Rudin_Construction": {
+   "title": "Rudin's transfinite construction of M",
+   "statement": "Given a `RudinContinuum` and an enumeration of its targets, defines one induction step (`step`, any successor data meeting the specification), the data $(A_\\beta, Z_\\beta, \\mathcal K_\\beta)$ at every ordinal $\\beta$ (`stage`), and Rudin's set\n$$M = \\bigcup_{\\alpha < \\omega_1} A_\\alpha$$\n(`M`)."
+  },
+  "Rudin_Continuum_Defs": {
+   "title": "Chains of 2-cells, Rudin sequences, sections, strips and G(S)",
+   "statement": "Defines arcs and 2-cells; a chain of 2-cells (`Chain`, Rudin 1.1: links $L_0, \\dots, L_{n-1}$, consecutive links meeting in an arc and non-consecutive links disjoint) with its union $\\Gamma^*$ (`star`); chains of type $(x, y, z)$ and the cyclic pattern of types (`IsType`, `CycType`); a Rudin sequence of chains with properties 1.2 (1)–(5) (`RudinSeq`) and its continuum $I = \\bigcap_n \\Gamma_n^*$ with the special points $a, b, c$ (`I`, `bad`); sections $U = I \\cap \\operatorname{int}(L_i \\cup \\dots \\cup L_j)$ with their ends (`Section`, `carrier`, `end0`, `end1`, `ends`); blocks and strips (`IsBlock`, `IsStrip`); the family $G(S)$ (`G`, Rudin 1.4 (e)); shrinking away (`ShrinksAway`); and property (2) of Lemma 4 (`Lemma4Prop`)."
+  },
+  "Rudin_Continuum_Fold": {
+   "title": "The fold map of the plane",
+   "statement": "Defines the fold, a piecewise-affine map of $\\mathbb{R}^2$ that folds a strip back on itself, as an open partial homeomorphism (`fold`, `foldFun`, `foldInv`, `foldSource`, `foldTarget`), with its basic properties. It is the geometric step that turns each chain into the next one."
+  },
+  "Rudin_Continuum_Chains": {
+   "title": "Standard strips, embeddings and the step map",
+   "statement": "Defines the rectangle $[0, L] \\times [0, 1]$ and its interior (`rect`, `orect`), the standard links $[i, i+1] \\times [0, 1]$ and their interiors (`slink`, `olink`), embeddings of the strip that are open on its interior (`Emb`), the chain they define (`toChain`), the affine maps $(x, y) \\mapsto ((u_0 + x)/N, (1 + y)/N)$ (`amap`, `amapHomeo`), the step map that folds at $x = k$ and then rescales (`stepMap`), and the data and explicit form of one step $\\Gamma_n \\mapsto \\Gamma_{n+1}$ (`StepData`, `IsStep`)."
+  },
+  "Rudin_Continuum_Existence": {
+   "title": "The concrete Rudin sequence in the plane",
+   "statement": "Defines stages (a chain given as the image of a standard strip with a middle link, `Stage`), successor stages with small links (`Next`), the sequence of stages starting from a homeomorphism $e : \\mathbb{R}^2 \\cong E$ (`stages`, `base`), the special points as intersections of nested designated links (`dlink`, `nestedLinks`, `pt`), and the resulting Rudin sequence of chains in the plane (`seqOf`, `rudinSeq`, `Q`, `stage`)."
+  },
+  "Rudin_Continuum_Indec": {
+   "title": "The end points of a chain of a given type",
+   "statement": "Contains the lemma `Chain.IsType.ends`: if a chain $\\Gamma$ of 2-cells is of type $(x, y, z)$, then $x$ and $z$ lie in its two end links, $x \\in L_0$ and $z \\in L_{n-1}$ or the other way round. It is kept as a definition file because a definition elsewhere uses it; it is used in the proof that Rudin's continuum $I$ is indecomposable."
+  },
+  "Rudin_Continuum_Separation": {
+   "title": "Vertical cuts of a stage",
+   "statement": "For a stage with embedding $\\varphi$ defines the vertical cut $\\varphi(\\{x_0\\} \\times [0, 1])$ (`cut`). Its intersection with $I$ is a separator of $I$ when $1 < x_0 < L - 1$."
+  },
+  "Rudin_Continuum_Product": {
+   "title": "Runs, the step from stage n+1 to n, and I in coordinates",
+   "statement": "Defines the two runs $[1, m]$ and $[m+1, L-1]$ of a strip with middle link $m$ (`Good`, `InRun`); the numbers of a step ($N \\ge 6$ lane squares per link, start $u = mN + 1$, turn $k = (L - 1 - m)N$, `StepNum`); the step map from stage $n+1$ to stage $n$ (`stepOf`); stage $s + d$ in the coordinates of stage $s$ (`approx`); $I$ in the coordinates of stage $s$ (`Islice`); and the set of heights $H_U$ of a section, with $I$ over the links of $U$ equal to $[i, j+1] \\times H_U$ in coordinates (`heights`)."
+  },
+  "Rudin_Continuum_Chart": {
+   "title": "Charts and pieces",
+   "statement": "Defines blocks of links inside a run (`RunI`); the numbers of step $n$ (`numN`, `numU`, `numK`); the composite of the step maps from stage $s + d$ down to stage $s$ (`comp`); pieces, a block of links $[c, e]$ with an affine map $(x, y) \\mapsto (\\alpha + \\sigma x/P, \\beta + \\sigma y/P)$ (`Piece`, `hor`, `hgt`, `hinv`) and the heights $J$ they cover; the two lanes of a step over a piece (`lane1`, `lane2`); and the pieces of the chart of $[a, b]$ at each depth (`IsPiece`, `children`, `pieces`)."
+  },
+  "Rudin_Continuum_Strips": {
+   "title": "Horizontal arcs and piece sections",
+   "statement": "Defines the horizontal arc of a section $W$ at height $y$, $\\varphi_k((i, j+1) \\times \\{y\\})$ (`arc`), and the section given by a piece of the chart of a section $U$ (`pieceSection`), with supporting lemmas."
+  },
+  "Rudin_Continuum_Boxes": {
+   "title": "Boxes and G(S) for boxes",
+   "statement": "For a section $U$ defines relatively open sets of heights (`RelOpen`); boxes $(a, b) \\times C$ in the coordinates of $U$ with their regions and ends (`Box`, `reg`, `e0`, `e1`), boxes strictly inside $U$ (`Ok`); splittings of a box minus $S$ into two disjoint relatively open sets whose closures contain the two ends (`Split`); and the analogue of $G(S)$ for boxes (`GB`)."
+  },
+  "Rudin_Continuum_BlockSec": {
+   "title": "Block sections",
+   "statement": "Defines the section formed by a block of links $l_1, \\dots, l_2$ of a piece of the chart of a section $U$ (`blockSection`)."
+  },
+  "Rudin_Continuum_L3Tools": {
+   "title": "Property λ for boxes",
+   "statement": "Defines property λ (`Lam A B U β`): the box $\\beta$ is in $G(S)$ for some separator $S$ of $I$ missing $A$ such that every section in $G(S)$ meets $B$. Used in Lemma 3."
+  },
+  "Rudin_Continuum_L3Step": {
+   "title": "The construction in the proof of Lemma 3",
+   "statement": "Defines the states of the construction in Lemma 3, a set of leaves (boxes) and chosen points (`St`, `St.heights`); the rational intervals of heights $\\Omega_m$ (`Om`); the invariant of the construction (`Inv`); refinement of states (`Rel`); and what an A-step and a B-step record (`ATask`, `BTask`)."
+  },
+  "Rudin_Continuum_Lemma3": {
+   "title": "The separator T of Lemma 3",
+   "statement": "Defines the region to the left of the leaves, in the coordinates of $U$ (`PD`), and the separating set $T$ as the frontier of its image (`TT`)."
+  },
+  "Rudin_Continuum_Case2Tools": {
+   "title": "Crossings",
+   "statement": "Defines a crossing (`Cross Y U P P'`): a horizontal segment of the section $Y$, inside the section $U$, from a point of $P$ to a point of $P'$. Used in Case 2(ii)."
+  },
+  "Rudin_Continuum_Lemma4": {
+   "title": "The construction in the proof of Lemma 4",
+   "statement": "Defines relatively open subsets of $I$ (`RelOpen`), the invariant of the construction, two disjoint relatively open sets (`Inv`), and one step that deals with one more member of the countable family (`step`)."
+  },
+  "Rudin_Continuum_Subcontinua": {
+   "title": "Subsets of I in the coordinates of a stage",
+   "statement": "For $X \\subseteq I$ and a stage $t$ defines $X_t$, the set $X$ in the coordinates of the stage of $\\Gamma_t$ (`pre`). Used to show that proper subcontinua meet sections in countably many components."
+  }
+ }
+}

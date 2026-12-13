@@ -324,12 +324,60 @@ separating set S missing A with β ∈ GB(S) and every section of G(S) meeting B
   A, and every strip of U has a strip on which T stays within 1/(k + 1) of a chosen point of B;
   that gives the hypothesis of Lemma 2. Fully proved (no `sorry`).
 
-### Still to do: the rest of §1–2 (build a `RudinContinuum` in the plane)
-1. The Case 2(ii) claim (`case2ii`). Lemmas 1–4 are done (above).
-2. 1.5 (b): composant ∩ section is a countable union of arc segments, and proper
-   subcontinua are arcs. ((a), (c) and (d) are done.) Lemma 1 uses `composant_inter_section`;
-   `isArc_of_proper_subcontinuum` is not used yet.
+### Done: Case 2(ii)
+Rudin's argument (p. 23–24) has two gaps. It says "Q ⊂ U since the ends of Q are in U", which
+does not follow. It also applies 2(ii)(b) to S ∩ Q, which needs S ∩ Q to be a separating set.
+The proof in `Case2ii.lean` goes as follows. Fix U ∈ G(S) and let I \ S = D ∪ F be the
+splitting of Lemma 4.
+* If every strip of W has a strip missing S ∩ U ∩ closure B, then Lemma 2 gives V.
+* Otherwise some strip X of W has all its strips meeting S ∩ U.
+  * `cross_or_arc`: if a point of S ∩ U lies on an arc of a section Y, then either a
+    horizontal segment of Y inside U joins a point of D to a point of F, or the whole arc lies
+    in S. The proof follows the arc until it leaves S inside U (`exit_point`). It then puts a
+    small block around the starting point: the block meets S, so by Lemma 4 it meets both D
+    and F.
+  * Applied in W: otherwise every arc of X is in S (density of good heights, `exists_strip_near`),
+    so X ⊆ S, while X meets D.
+  * `block_cross`: a block P of a piece strip Z of W across the segment lies in U, with one end
+    in D and the other in F. So P ∈ G(S) (`mem_G_of_ends`), and S ∩ P separates I
+    (`isSeparator_inter`, using the part of I left of P and the part right of P).
+    `mem_G_of_isBlock` gives Z ∈ G(S ∩ P), and the hypothesis on W gives J ∈ G(S ∩ P) missing B.
+  * J meets S ∩ P ⊆ U. The arc of J through such a point is not inside S: its end is in S
+    but not in P (S ∩ P misses the ends of J), and `exit_point` would give a point of P \ S on
+    it. So `cross_or_arc` gives a segment of J inside U from D to F. A block V across it is in
+    G(S), lies in U ∩ J, and so misses closure B.
 
-The remaining risk is that an interface field is stated slightly too strongly compared with
-what the paper actually proves. Formalising §1–2 will settle that, and the interface can be
-adjusted if needed.
+The interface field `lemma5` now also assumes B ⊆ I. That holds where it is used, and the
+claim needs it: without it, points of B outside I could accumulate on V.
+
+### Done: 1.5 (b) (`Subcontinua.lean`)
+Proved form (what Lemma 1 uses): for a section U, composant(I, p) ∩ U ⊆ ⋃₀ 𝒞 with 𝒞 a countable
+set of components of U. The arc statement of the paper is not formalised (unused).
+
+* Composants are countable unions of pieces `closure (cc (I \ ball q r) p)`, each closed,
+  preconnected and missing q ∈ I, so a proper subcontinuum (`composant_subset_iUnion_piece`).
+* For a proper X: find stage t, interval [c, e] over one run and height y with
+  [c, e] × {y} ⊆ Islice and every point of X ∩ W on it. Then `exists_countable_cover`: a segment
+  g [c, e] ⊆ I meets W = I ∩ interior(links) in the components of images of rational points.
+* `split_pre`: Xₜ (X in stage t coordinates) cannot be split by two closed sets, since X is
+  connected and φₜ is injective and continuous on the compact rectangle.
+* No special point in X: for large t, X misses links 0, m, L − 1, so Xₜ is over one run; a
+  height between two heights of Xₜ with no point of Islice (`Islice_noInterval`, `Islice_indep`)
+  would split it.
+* pt r ∈ X, pt (r + 1) ∉ X: at t ≡ r (mod 3), pt r is in link 0 and pt (r + 1) in link m, so
+  Xₜ is left of link m (P0). Unfolding three steps with `StepNum.decode` (lanes forced by P0 at
+  t and t + 3), a point over the left run comes from one over the left run of stage t + 3 with
+  height y ↦ N₃(5 − N₂(5 − N₁ y)) − 1, slope ≥ 216. Induction: heights differ by ≤ 216⁻ᵈ.
+  For large t ≡ r, link 0 misses closure W, so X ∩ W is over the left run.
+* pt r and pt (r + 2) in X: at t ≡ r they are in links 0 and L − 1; the link of a point of
+  I \ X splits Xₜ. So X = I.
+
+With this, `rudin_CH` has no `sorry`: `#print axioms` gives [propext, Classical.choice,
+Quot.sound].
+
+### Check against formal-conjectures
+The official `erdos_910.variants.rudin_CH` is universe-polymorphic (`ℵ₁ = 𝔠` in `Cardinal.{u_1}`).
+The first version of `rudin_CH` fixed `Cardinal.{0}`, and `exact` failed on the verbatim
+statement. Fixed by `ch_zero_of_ch` (`Cardinal.lift_injective`, simp with `lift_aleph`,
+`lift_continuum`). `Check/Official.lean` now proves the verbatim statement; the `pp.all` forms of
+the two statements are identical; same Mathlib commit.

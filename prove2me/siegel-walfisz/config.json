@@ -1,0 +1,28 @@
+{
+ "project_dir": "../../ElliottHalberstam",
+ "prefix": "ElliottHalberstam",
+ "graph": "graph.jsonl",
+ "roots": [
+  "ElliottHalberstam.siegel",
+  "ElliottHalberstam.siegelWalfisz",
+  "ElliottHalberstam.bombieriVinogradov",
+  "ElliottHalberstam.bombieriVinogradovPsi"
+ ],
+ "out_dir": "staged",
+ "def_prefix": "EH",
+ "renames": {
+  "norm_sum_typeI'_le": "norm_sum_typeI_le_aux",
+  "exists_norm_LSeries_char_le₀": "exists_norm_LSeries_char_le_zero",
+  "norm_sum_mul_le_abel'": "norm_sum_mul_le_abel_aux"
+ },
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "source_sha": "2653db2e9421baf04ce87840cfd879d31b2b5924",
+ "source_rel": "ElliottHalberstam",
+ "tag": "siegel-walfisz-bombieri-vinogradov",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "project_title": "the Siegel, Siegel–Walfisz and Bombieri–Vinogradov theorems"
+}

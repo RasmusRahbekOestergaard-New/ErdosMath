@@ -1,5 +1,6 @@
 import Rudin.Continuum.Prep
 import Rudin.Continuum.Lemma3
+import Rudin.Continuum.Case2ii
 import Rudin.Continuum.Lemma4
 import Rudin.Continuum.Existence
 import Rudin.Continuum.Indec
@@ -8,11 +9,13 @@ import Rudin.Main
 /-!
 # Assembly: Rudin's continuum is a `RudinContinuum`, hence Rudin's theorem
 
-This file contains no `sorry` of its own. It depends on the statements in
-`Statements.lean`; once those are proved, `rudin_CH` is proved.
+The proof of `rudin_CH` is complete: it uses only the axioms `propext`, `Classical.choice` and
+`Quot.sound`.
 -/
 
 open Set Metric Topology Cardinal
+
+universe u
 
 namespace Erdos910.Rudin
 
@@ -78,16 +81,22 @@ noncomputable def rudinContinuum : RudinContinuum Plane.E where
     obtain ⟨V, hV, hVU, hVST⟩ := hTS S hS hSB U hU
     refine ⟨V, hV, hVU, ?_⟩
     rw [← hVST, inter_comm S]
-  lemma5 := fun _ _ W hWB hW S hS hSA =>
-    case2ii W hWB hW ((Classical.choose_spec Q.lemma4).1 S hS)
+  lemma5 := fun _ _ W hB _ hW S hS hSA =>
+    case2ii_proof hB W hW ((Classical.choose_spec Q.lemma4).1 S hS)
       ((Classical.choose_spec Q.lemma4).2.2 S hS) hSA
 
 end Plane
 
-/-- **Rudin's theorem** (`erdos_910.variants.rudin_CH`), modulo the statements of §1–2 in
-`Statements.lean`. -/
-theorem rudin_CH : ((ℵ₁ : Cardinal.{0}) = 𝔠) → ∃ M : Set (EuclideanSpace ℝ (Fin 2)),
-    IsConnected M ∧ M.Nontrivial ∧ ∀ N ⊆ M, IsConnected N → N.Nontrivial → (M \ N).Countable :=
-  rudin_CH_of_rudinContinuum Plane.rudinContinuum
+/-- CH in any universe gives CH in `Type`: `Cardinal.lift` preserves `ℵ₁` and `𝔠`. -/
+theorem ch_zero_of_ch (h : (ℵ₁ : Cardinal.{u}) = 𝔠) : (ℵ₁ : Cardinal.{0}) = 𝔠 := by
+  apply Cardinal.lift_injective.{u, 0}
+  simpa using h
+
+/-- **Rudin's theorem** (`erdos_910.variants.rudin_CH`), with exactly the statement of
+`FormalConjectures/ErdosProblems/910.lean`, including its universe polymorphism: CH may be
+assumed in any universe of cardinals. -/
+theorem rudin_CH : (ℵ₁ = 𝔠) → ∃ M : Set (EuclideanSpace ℝ (Fin 2)), IsConnected M ∧
+    M.Nontrivial ∧ ∀ N ⊆ M, IsConnected N → N.Nontrivial → (M \ N).Countable := fun h =>
+  rudin_CH_of_rudinContinuum Plane.rudinContinuum (ch_zero_of_ch h)
 
 end Erdos910.Rudin

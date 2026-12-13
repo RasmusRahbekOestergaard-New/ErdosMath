@@ -58,7 +58,7 @@ structure RudinContinuum (E : Type) [MetricSpace E] where
     ∃ T, IsSeparator I T ∧ Disjoint T A ∧
       ∀ S, IsSeparator I S → Disjoint S B → Shrinks carrier G S T
   /-- The claim proved in Case 2(ii) of §3 (from Lemmas 2 and 4 and the geometry of sections). -/
-  lemma5 : ∀ (A B : Set E) (W : Sct), (carrier W ∩ B).Nonempty →
+  lemma5 : ∀ (A B : Set E) (W : Sct), B ⊆ I → (carrier W ∩ B).Nonempty →
     (∀ X S, IsStrip X W → IsSeparator I S → Disjoint S A → X ∈ G S →
       ∃ U ∈ G S, Disjoint (carrier U) B) →
     ∀ S ∈ 𝒮, Disjoint S A → Shrinks carrier G S (carrier W ∩ closure B)
@@ -249,7 +249,7 @@ theorem exists_good {s : St E} (hs : R.Inv s) (t : R.Tgt) :
         · exact hs.h5 S' hS' K hK
         · by_cases hSA : (S' ∩ s.A).Nonempty
           · exact Or.inl hSA
-          · refine Or.inr (Or.inr (R.lemma5 As Bs W hWB hhyp S' hS' ?_))
+          · refine Or.inr (Or.inr (R.lemma5 As Bs W hBsI hWB hhyp S' hS' ?_))
             rw [disjoint_left]
             exact fun x hxS hxA => hSA ⟨x, hxS, hxA.1⟩
   · -- Case 1

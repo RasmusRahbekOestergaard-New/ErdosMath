@@ -16,6 +16,7 @@ import Rudin.Continuum.Separation
 import Rudin.Continuum.Product
 import Rudin.Continuum.Sections
 import Rudin.Continuum.Chart
+import Rudin.Continuum.Subcontinua
 import Rudin.Continuum.Strips
 import Rudin.Continuum.StripG
 import Rudin.Continuum.DisjointStrips
@@ -27,6 +28,8 @@ import Rudin.Continuum.L3Tools
 import Rudin.Continuum.L3Root
 import Rudin.Continuum.L3Step
 import Rudin.Continuum.Lemma3
+import Rudin.Continuum.Case2Tools
+import Rudin.Continuum.Case2ii
 import Rudin.Continuum.Lemma4
 import Rudin.Continuum.Prep
 import Rudin.Continuum.Assembly

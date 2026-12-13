@@ -52,6 +52,6 @@ On macOS, use `shasum -a 256 -c verification/source-snapshot.sha256` for the
 first command.
 
 Key source hashes:
-- `Challenge.lean`: `8e59e31670e1a5bb60bf299d3e6df95c1b79afad6fca9999ec73ad5fcdcbd192`
+- `Challenge.lean`: `1af81de6a6b5197fa118fc0736d8e3d8053baf5e7dcf506ded621db6fa2874a0`
 - `Erdos/Problem524/Final.lean`: `556756764d3c51bfe3e7f079e52f1b4c467839f90ad51ba0fbdaf4fe7ed0a2b4`
 - `Erdos/Problem524/ExactConstant.lean`: `c726c261e8a29a39d86ca3ea41c24e0b32a5e16b3e04421e952a522c8f952e56`
