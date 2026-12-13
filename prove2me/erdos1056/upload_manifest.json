@@ -1,0 +1,1282 @@
+{
+ "tag": "erdos-1056",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "Erdos1056",
+   "definition_title": "Erdős Problem 1056: interval products mod p, and a fast product for the kernel",
+   "definition": "import Mathlib.Algebra.BigOperators.Intervals\nimport Mathlib.Data.Nat.ModEq\n\nnamespace Erdos1056\n\n/-- The products of the consecutive intervals `[boundaries i, boundaries (i + 1))` are all `≡ 1`\nmodulo `p` (the Formal Conjectures statement of Erdős Problem 1056). -/\ndef AllModProdEqualsOne (p : ℕ) {k : ℕ} (boundaries : Fin (k + 1) → ℕ) : Prop :=\n  ∀ i : Fin k,\n    (∏ n ∈ Finset.Ico (boundaries i.castSucc) (boundaries (i.castSucc + 1)), n) ≡ 1 [MOD p]\n\n/-- `slowProd p a n = (a (a + 1) ⋯ (a + n − 1)) mod p`, one factor at a time. -/\ndef slowProd (p a : ℕ) : ℕ → ℕ\n  | 0 => 1 % p\n  | n + 1 => slowProd p a n * (a + n) % p\n\n/-- `prodTree p d a n = (a (a + 1) ⋯ (a + n − 1)) mod p` for `n ≤ 64 · 2^d`: the range is halved\nuntil blocks of 64 factors remain, which are multiplied out at once. Written so that the kernel\ncan evaluate it quickly. -/\ndef prodTree (p : ℕ) : ℕ → ℕ → ℕ → ℕ\n  | 0, a, n => if n = 64 then a * (a + 1) * (a + 2) * (a + 3) * (a + 4) * (a + 5) * (a + 6) * (a + 7) * (a + 8) * (a + 9) * (a + 10) * (a + 11) * (a + 12) * (a + 13) * (a + 14) * (a + 15) * (a + 16) * (a + 17) * (a + 18) * (a + 19) * (a + 20) * (a + 21) * (a + 22) * (a + 23) * (a + 24) * (a + 25) * (a + 26) * (a + 27) * (a + 28) * (a + 29) * (a + 30) * (a + 31) * (a + 32) * (a + 33) * (a + 34) * (a + 35) * (a + 36) * (a + 37) * (a + 38) * (a + 39) * (a + 40) * (a + 41) * (a + 42) * (a + 43) * (a + 44) * (a + 45) * (a + 46) * (a + 47) * (a + 48) * (a + 49) * (a + 50) * (a + 51) * (a + 52) * (a + 53) * (a + 54) * (a + 55) * (a + 56) * (a + 57) * (a + 58) * (a + 59) * (a + 60) * (a + 61) * (a + 62) * (a + 63) % p else slowProd p a n\n  | d + 1, a, n =>\n    if n ≤ 64 * 2 ^ d then prodTree p d a n\n    else prodTree p d a (64 * 2 ^ d) * prodTree p d (a + 64 * 2 ^ d) (n - 64 * 2 ^ d) % p\n\nend Erdos1056\n",
+   "natural_language_statement": "- `AllModProdEqualsOne p b` (as in Formal Conjectures): for the consecutive intervals $[b_i, b_{i+1})$, $0 \\le i < k$, every product $\\prod_{n \\in [b_i, b_{i+1})} n$ is $\\equiv 1 \\pmod p$.\n- `slowProd p a n` is $a(a+1)\\cdots(a+n-1) \\bmod p$, one factor at a time.\n- `prodTree p d a n` is the same product for $n \\le 64 \\cdot 2^d$, computed by halving the range down to blocks of 64 factors; it exists so that the Lean kernel can check large products quickly.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos1056.prodTree_Ico",
+   "theorem_title": "prodTree computes products of intervals mod p",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.prodTree_Ico (p d : ℕ) {a b : ℕ} (hab : a ≤ b) (hd : b - a ≤ 64 * 2 ^ d) :\n    (∏ x ∈ Ico a b, x) % p = Erdos1056.prodTree p d a (b - a) := by sorry",
+   "natural_language_statement": "For all $p, d$ and $a \\le b$ with $b - a \\le 64 \\cdot 2^d$,\n$$\\Big(\\prod_{a \\le x < b} x\\Big) \\bmod p = \\mathrm{prodTree}(p, d, a, b - a).$$\n\n_Role:_ `prodTree` (in the definition bundle) halves the range until blocks of 64 factors remain and multiplies each block out at once, so the kernel can evaluate products of a million numbers in seconds. This lemma lets every chunk below be checked by `decide +kernel`.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_00",
+   "theorem_title": "Product of the integers in [1, 45567) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_00 : (∏ x ∈ Ico 1 45567, x) % 34614961 = 33919633 := by sorry",
+   "natural_language_statement": "$$\\prod_{1 \\le x < 45567} x \\equiv 33919633 \\pmod{34614961}.$$\n\n_Role:_ piece 1 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_01",
+   "theorem_title": "Product of the integers in [45567, 291445) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_01 : (∏ x ∈ Ico 45567 291445, x) % 34614961 = 1 := by sorry",
+   "natural_language_statement": "$$\\prod_{45567 \\le x < 291445} x \\equiv 1 \\pmod{34614961}.$$\n\n_Role:_ piece 2 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_02",
+   "theorem_title": "Product of the integers in [291445, 1119645) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_02 : (∏ x ∈ Ico 291445 1119645, x) % 34614961 = 1 := by sorry",
+   "natural_language_statement": "$$\\prod_{291445 \\le x < 1119645} x \\equiv 1 \\pmod{34614961}.$$\n\n_Role:_ piece 3 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_03",
+   "theorem_title": "Product of the integers in [1119645, 2168221) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_03 : (∏ x ∈ Ico 1119645 2168221, x) % 34614961 = 810147 := by sorry",
+   "natural_language_statement": "$$\\prod_{1119645 \\le x < 2168221} x \\equiv 810147 \\pmod{34614961}.$$\n\n_Role:_ piece 4 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_04",
+   "theorem_title": "Product of the integers in [2168221, 3216797) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_04 : (∏ x ∈ Ico 2168221 3216797, x) % 34614961 = 5309217 := by sorry",
+   "natural_language_statement": "$$\\prod_{2168221 \\le x < 3216797} x \\equiv 5309217 \\pmod{34614961}.$$\n\n_Role:_ piece 5 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_05",
+   "theorem_title": "Product of the integers in [3216797, 3439000) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_05 : (∏ x ∈ Ico 3216797 3439000, x) % 34614961 = 15219198 := by sorry",
+   "natural_language_statement": "$$\\prod_{3216797 \\le x < 3439000} x \\equiv 15219198 \\pmod{34614961}.$$\n\n_Role:_ piece 6 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_06",
+   "theorem_title": "Product of the integers in [3439000, 3614661) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_06 : (∏ x ∈ Ico 3439000 3614661, x) % 34614961 = 1 := by sorry",
+   "natural_language_statement": "$$\\prod_{3439000 \\le x < 3614661} x \\equiv 1 \\pmod{34614961}.$$\n\n_Role:_ piece 7 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_07",
+   "theorem_title": "Product of the integers in [3614661, 4448850) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_07 : (∏ x ∈ Ico 3614661 4448850, x) % 34614961 = 1 := by sorry",
+   "natural_language_statement": "$$\\prod_{3614661 \\le x < 4448850} x \\equiv 1 \\pmod{34614961}.$$\n\n_Role:_ piece 8 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_08",
+   "theorem_title": "Product of the integers in [4448850, 5497426) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_08 : (∏ x ∈ Ico 4448850 5497426, x) % 34614961 = 8195138 := by sorry",
+   "natural_language_statement": "$$\\prod_{4448850 \\le x < 5497426} x \\equiv 8195138 \\pmod{34614961}.$$\n\n_Role:_ piece 9 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_09",
+   "theorem_title": "Product of the integers in [5497426, 5767104) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_09 : (∏ x ∈ Ico 5497426 5767104, x) % 34614961 = 30809504 := by sorry",
+   "natural_language_statement": "$$\\prod_{5497426 \\le x < 5767104} x \\equiv 30809504 \\pmod{34614961}.$$\n\n_Role:_ piece 10 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_10",
+   "theorem_title": "Product of the integers in [5767104, 6815680) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_10 : (∏ x ∈ Ico 5767104 6815680, x) % 34614961 = 3698276 := by sorry",
+   "natural_language_statement": "$$\\prod_{5767104 \\le x < 6815680} x \\equiv 3698276 \\pmod{34614961}.$$\n\n_Role:_ piece 11 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_11",
+   "theorem_title": "Product of the integers in [6815680, 7864256) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_11 : (∏ x ∈ Ico 6815680 7864256, x) % 34614961 = 33551451 := by sorry",
+   "natural_language_statement": "$$\\prod_{6815680 \\le x < 7864256} x \\equiv 33551451 \\pmod{34614961}.$$\n\n_Role:_ piece 12 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_12",
+   "theorem_title": "Product of the integers in [7864256, 8912832) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_12 : (∏ x ∈ Ico 7864256 8912832, x) % 34614961 = 20439486 := by sorry",
+   "natural_language_statement": "$$\\prod_{7864256 \\le x < 8912832} x \\equiv 20439486 \\pmod{34614961}.$$\n\n_Role:_ piece 13 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_13",
+   "theorem_title": "Product of the integers in [8912832, 9961408) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_13 : (∏ x ∈ Ico 8912832 9961408, x) % 34614961 = 28365985 := by sorry",
+   "natural_language_statement": "$$\\prod_{8912832 \\le x < 9961408} x \\equiv 28365985 \\pmod{34614961}.$$\n\n_Role:_ piece 14 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_14",
+   "theorem_title": "Product of the integers in [9961408, 11009984) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_14 : (∏ x ∈ Ico 9961408 11009984, x) % 34614961 = 31050915 := by sorry",
+   "natural_language_statement": "$$\\prod_{9961408 \\le x < 11009984} x \\equiv 31050915 \\pmod{34614961}.$$\n\n_Role:_ piece 15 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_15",
+   "theorem_title": "Product of the integers in [11009984, 11242337) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_15 : (∏ x ∈ Ico 11009984 11242337, x) % 34614961 = 14186767 := by sorry",
+   "natural_language_statement": "$$\\prod_{11009984 \\le x < 11242337} x \\equiv 14186767 \\pmod{34614961}.$$\n\n_Role:_ piece 16 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_16",
+   "theorem_title": "Product of the integers in [11242337, 11684542) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_16 : (∏ x ∈ Ico 11242337 11684542, x) % 34614961 = 1 := by sorry",
+   "natural_language_statement": "$$\\prod_{11242337 \\le x < 11684542} x \\equiv 1 \\pmod{34614961}.$$\n\n_Role:_ piece 17 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_17",
+   "theorem_title": "Product of the integers in [11684542, 12733118) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_17 : (∏ x ∈ Ico 11684542 12733118, x) % 34614961 = 24340749 := by sorry",
+   "natural_language_statement": "$$\\prod_{11684542 \\le x < 12733118} x \\equiv 24340749 \\pmod{34614961}.$$\n\n_Role:_ piece 18 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_18",
+   "theorem_title": "Product of the integers in [12733118, 12800792) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_18 : (∏ x ∈ Ico 12733118 12800792, x) % 34614961 = 28753668 := by sorry",
+   "natural_language_statement": "$$\\prod_{12733118 \\le x < 12800792} x \\equiv 28753668 \\pmod{34614961}.$$\n\n_Role:_ piece 19 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_19",
+   "theorem_title": "Product of the integers in [12800792, 13849368) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_19 : (∏ x ∈ Ico 12800792 13849368, x) % 34614961 = 19840110 := by sorry",
+   "natural_language_statement": "$$\\prod_{12800792 \\le x < 13849368} x \\equiv 19840110 \\pmod{34614961}.$$\n\n_Role:_ piece 20 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_20",
+   "theorem_title": "Product of the integers in [13849368, 14897944) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_20 : (∏ x ∈ Ico 13849368 14897944, x) % 34614961 = 13361545 := by sorry",
+   "natural_language_statement": "$$\\prod_{13849368 \\le x < 14897944} x \\equiv 13361545 \\pmod{34614961}.$$\n\n_Role:_ piece 21 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_21",
+   "theorem_title": "Product of the integers in [14897944, 15946520) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_21 : (∏ x ∈ Ico 14897944 15946520, x) % 34614961 = 15030795 := by sorry",
+   "natural_language_statement": "$$\\prod_{14897944 \\le x < 15946520} x \\equiv 15030795 \\pmod{34614961}.$$\n\n_Role:_ piece 22 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_22",
+   "theorem_title": "Product of the integers in [15946520, 16995096) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_22 : (∏ x ∈ Ico 15946520 16995096, x) % 34614961 = 13127850 := by sorry",
+   "natural_language_statement": "$$\\prod_{15946520 \\le x < 16995096} x \\equiv 13127850 \\pmod{34614961}.$$\n\n_Role:_ piece 23 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_23",
+   "theorem_title": "Product of the integers in [16995096, 18043672) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_23 : (∏ x ∈ Ico 16995096 18043672, x) % 34614961 = 20449558 := by sorry",
+   "natural_language_statement": "$$\\prod_{16995096 \\le x < 18043672} x \\equiv 20449558 \\pmod{34614961}.$$\n\n_Role:_ piece 24 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_24",
+   "theorem_title": "Product of the integers in [18043672, 18784811) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_24 : (∏ x ∈ Ico 18043672 18784811, x) % 34614961 = 16881527 := by sorry",
+   "natural_language_statement": "$$\\prod_{18043672 \\le x < 18784811} x \\equiv 16881527 \\pmod{34614961}.$$\n\n_Role:_ piece 25 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_25",
+   "theorem_title": "Product of the integers in [18784811, 19833387) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_25 : (∏ x ∈ Ico 18784811 19833387, x) % 34614961 = 2296037 := by sorry",
+   "natural_language_statement": "$$\\prod_{18784811 \\le x < 19833387} x \\equiv 2296037 \\pmod{34614961}.$$\n\n_Role:_ piece 26 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_26",
+   "theorem_title": "Product of the integers in [19833387, 19897412) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_26 : (∏ x ∈ Ico 19833387 19897412, x) % 34614961 = 29063857 := by sorry",
+   "natural_language_statement": "$$\\prod_{19833387 \\le x < 19897412} x \\equiv 29063857 \\pmod{34614961}.$$\n\n_Role:_ piece 27 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_27",
+   "theorem_title": "Product of the integers in [19897412, 19969552) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_27 : (∏ x ∈ Ico 19897412 19969552, x) % 34614961 = 1 := by sorry",
+   "natural_language_statement": "$$\\prod_{19897412 \\le x < 19969552} x \\equiv 1 \\pmod{34614961}.$$\n\n_Role:_ piece 28 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_28",
+   "theorem_title": "Product of the integers in [19969552, 21018128) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_28 : (∏ x ∈ Ico 19969552 21018128, x) % 34614961 = 4186371 := by sorry",
+   "natural_language_statement": "$$\\prod_{19969552 \\le x < 21018128} x \\equiv 4186371 \\pmod{34614961}.$$\n\n_Role:_ piece 29 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_29",
+   "theorem_title": "Product of the integers in [21018128, 22066704) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_29 : (∏ x ∈ Ico 21018128 22066704, x) % 34614961 = 22747593 := by sorry",
+   "natural_language_statement": "$$\\prod_{21018128 \\le x < 22066704} x \\equiv 22747593 \\pmod{34614961}.$$\n\n_Role:_ piece 30 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_30",
+   "theorem_title": "Product of the integers in [22066704, 23115280) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_30 : (∏ x ∈ Ico 22066704 23115280, x) % 34614961 = 17579511 := by sorry",
+   "natural_language_statement": "$$\\prod_{22066704 \\le x < 23115280} x \\equiv 17579511 \\pmod{34614961}.$$\n\n_Role:_ piece 31 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_31",
+   "theorem_title": "Product of the integers in [23115280, 23762669) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_31 : (∏ x ∈ Ico 23115280 23762669, x) % 34614961 = 8665458 := by sorry",
+   "natural_language_statement": "$$\\prod_{23115280 \\le x < 23762669} x \\equiv 8665458 \\pmod{34614961}.$$\n\n_Role:_ piece 32 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_32",
+   "theorem_title": "Product of the integers in [23762669, 24811245) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_32 : (∏ x ∈ Ico 23762669 24811245, x) % 34614961 = 31181051 := by sorry",
+   "natural_language_statement": "$$\\prod_{23762669 \\le x < 24811245} x \\equiv 31181051 \\pmod{34614961}.$$\n\n_Role:_ piece 33 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_33",
+   "theorem_title": "Product of the integers in [24811245, 25859821) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_33 : (∏ x ∈ Ico 24811245 25859821, x) % 34614961 = 31884544 := by sorry",
+   "natural_language_statement": "$$\\prod_{24811245 \\le x < 25859821} x \\equiv 31884544 \\pmod{34614961}.$$\n\n_Role:_ piece 34 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_34",
+   "theorem_title": "Product of the integers in [25859821, 26908397) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_34 : (∏ x ∈ Ico 25859821 26908397, x) % 34614961 = 29451410 := by sorry",
+   "natural_language_statement": "$$\\prod_{25859821 \\le x < 26908397} x \\equiv 29451410 \\pmod{34614961}.$$\n\n_Role:_ piece 35 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_35",
+   "theorem_title": "Product of the integers in [26908397, 27956973) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_35 : (∏ x ∈ Ico 26908397 27956973, x) % 34614961 = 18149024 := by sorry",
+   "natural_language_statement": "$$\\prod_{26908397 \\le x < 27956973} x \\equiv 18149024 \\pmod{34614961}.$$\n\n_Role:_ piece 36 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_36",
+   "theorem_title": "Product of the integers in [27956973, 29005549) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_36 : (∏ x ∈ Ico 27956973 29005549, x) % 34614961 = 11607184 := by sorry",
+   "natural_language_statement": "$$\\prod_{27956973 \\le x < 29005549} x \\equiv 11607184 \\pmod{34614961}.$$\n\n_Role:_ piece 37 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_37",
+   "theorem_title": "Product of the integers in [29005549, 30054125) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_37 : (∏ x ∈ Ico 29005549 30054125, x) % 34614961 = 33759286 := by sorry",
+   "natural_language_statement": "$$\\prod_{29005549 \\le x < 30054125} x \\equiv 33759286 \\pmod{34614961}.$$\n\n_Role:_ piece 38 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_38",
+   "theorem_title": "Product of the integers in [30054125, 31102701) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_38 : (∏ x ∈ Ico 30054125 31102701, x) % 34614961 = 15294466 := by sorry",
+   "natural_language_statement": "$$\\prod_{30054125 \\le x < 31102701} x \\equiv 15294466 \\pmod{34614961}.$$\n\n_Role:_ piece 39 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_39",
+   "theorem_title": "Product of the integers in [31102701, 32151277) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_39 : (∏ x ∈ Ico 31102701 32151277, x) % 34614961 = 7439404 := by sorry",
+   "natural_language_statement": "$$\\prod_{31102701 \\le x < 32151277} x \\equiv 7439404 \\pmod{34614961}.$$\n\n_Role:_ piece 40 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_40",
+   "theorem_title": "Product of the integers in [32151277, 33199853) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_40 : (∏ x ∈ Ico 32151277 33199853, x) % 34614961 = 23426270 := by sorry",
+   "natural_language_statement": "$$\\prod_{32151277 \\le x < 33199853} x \\equiv 23426270 \\pmod{34614961}.$$\n\n_Role:_ piece 41 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_41",
+   "theorem_title": "Product of the integers in [33199853, 33505795) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_41 : (∏ x ∈ Ico 33199853 33505795, x) % 34614961 = 13086214 := by sorry",
+   "natural_language_statement": "$$\\prod_{33199853 \\le x < 33505795} x \\equiv 13086214 \\pmod{34614961}.$$\n\n_Role:_ piece 42 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_42",
+   "theorem_title": "Product of the integers in [33505795, 34394462) mod 34614961",
+   "preamble": "import Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.chunk_42 : (∏ x ∈ Ico 33505795 34394462, x) % 34614961 = 1 := by sorry",
+   "natural_language_statement": "$$\\prod_{33505795 \\le x < 34394462} x \\equiv 1 \\pmod{34614961}.$$\n\n_Role:_ piece 43 of 43 of the computation behind the $k = 15$ witness for Erdős Problem 1056; the pieces cover $[1, 34394462)$ and never cross an interval boundary.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.prime_p",
+   "theorem_title": "34614961 is prime",
+   "preamble": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Tactic.NormNum.Prime\nimport Definitions.Def_Erdos1056\n",
+   "formal_statement": "theorem Erdos1056.prime_p : Nat.Prime 34614961 := by sorry",
+   "natural_language_statement": "$p = 34614961$ is prime.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.factorials_congruent",
+   "theorem_title": "Sixteen factorials congruent mod 34614961",
+   "preamble": "import Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic.FinCases\nimport Definitions.Def_Erdos1056\n\nopen Finset Nat\n",
+   "formal_statement": "theorem Erdos1056.factorials_congruent : ∀ m ∈ ([45566, 291444, 1119644, 3438999, 3614660, 4448849, 5767103, 11242336, 11684541, 12800791, 18784810, 19897411, 19969551, 23762668, 33505794, 34394461] : List ℕ), m ! % 34614961 = 33919633 := by sorry",
+   "natural_language_statement": "Let $p = 34614961$ and $m_0 < \\dots < m_{15}$ be\n$$45566, 291444, 1119644, 3438999, 3614660, 4448849, 5767103, 11242336, 11684541, 12800791, 18784810, 19897411, 19969551, 23762668, 33505794, 34394461.$$\nThen $m! \\equiv 33919633 \\pmod p$ for each of these 16 numbers $m$.\n\n_Role:_ the 16 equal factorials found by the search for OEIS A060427 a(15); consecutive ones give the 15 intervals of Erdős Problem 1056.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1056.witness_k15",
+   "theorem_title": "Fifteen consecutive intervals with product 1 mod 34614961",
+   "preamble": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic.FinCases\nimport Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.witness_k15 : Erdos1056.AllModProdEqualsOne 34614961 ![45567, 291445, 1119645, 3439000, 3614661, 4448850, 5767104, 11242337, 11684542, 12800792, 18784811, 19897412, 19969552, 23762669, 33505795, 34394462] := by sorry",
+   "natural_language_statement": "Let $p = 34614961$ and let $b_0 < \\dots < b_{15}$ be\n$$45567, 291445, 1119645, 3439000, 3614661, 4448850, 5767104, 11242337, 11684542, 12800792, 18784811, 19897412, 19969552, 23762669, 33505795, 34394462.$$\nFor each of the 15 consecutive intervals $I_i = [b_i, b_{i+1})$,\n$$\\prod_{n \\in I_i} n \\equiv 1 \\pmod p.$$\nIn the notation of the Formal Conjectures statement: `AllModProdEqualsOne 34614961 ![b_0, …, b_15]`.\n\n_Role:_ an explicit witness for $k = 15$ in Erdős Problem 1056 (Guy A15). Here $b_i = m_i + 1$, where $m_0 < \\dots < m_{15}$ are the 16 values with $m_i! \\equiv 33919633 \\pmod p$, so the product over $I_i$ is $m_{i+1}!/m_i! \\equiv 1$. Previously recorded witnesses went up to $k = 14$ ($p = 10428007$, OEIS A060427).",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos1056.erdos_1056_k15",
+   "theorem_title": "Erdős Problem 1056 for k = 15",
+   "preamble": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic.FinCases\nimport Definitions.Def_Erdos1056\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos1056.erdos_1056_k15 :\n    ∃ (p : ℕ) (_ : p.Prime) (boundaries : Fin (15 + 1) → ℕ) (_ : StrictMono boundaries),\n      Erdos1056.AllModProdEqualsOne p boundaries := by sorry",
+   "natural_language_statement": "There is a prime $p$ and 15 consecutive intervals $I_1, \\dots, I_{15}$ such that\n$$\\prod_{n \\in I_i} n \\equiv 1 \\pmod p \\qquad (1 \\le i \\le 15).$$\nThis is the statement `erdos_1056` of Formal Conjectures with $k = 15$: there are a prime $p$ and a strictly increasing $b : \\mathrm{Fin}\\,16 \\to \\mathbb N$ with `AllModProdEqualsOne p b`.\n\n_Reference:_ Erdős Problem 1056 (Guy, *Unsolved Problems in Number Theory*, A15). Witness: $p = 34614961$, the value a(15) of OEIS A060427.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos1056.noll_simmons_k16",
+   "theorem_title": "Sixteen congruent factorials below a prime (Noll–Simmons, k = 16)",
+   "preamble": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic.FinCases\nimport Definitions.Def_Erdos1056\n\nopen Finset\nopen Nat\n",
+   "formal_statement": "theorem Erdos1056.noll_simmons_k16 :\n    ∃ (p : ℕ) (_ : p.Prime) (Q : Fin 16 → ℕ) (_ : StrictMono Q) (_ : ∀ i, Q i < p),\n      ∀ i j : Fin 16, (Q i)! ≡ (Q j)! [MOD p] := by sorry",
+   "natural_language_statement": "There is a prime $p$ and $q_1 < \\dots < q_{16} < p$ with\n$$q_1! \\equiv q_2! \\equiv \\dots \\equiv q_{16}! \\pmod p.$$\nThis is the statement inside `erdos_1056.variants.noll_simmons` of Formal Conjectures, for $k = 16$.\n\n_Reference:_ Noll and Simmons, as reported in Guy A15. Witness: $p = 34614961$, with the 16 values of `factorials_congruent`.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/tree/main/prove2me/erdos1056",
+   "tags": [
+    "erdos-1056"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "Erdos1056.prodTree_Ico",
+   "file": "Solutions/Sol_Erdos1056_prodTree_Ico.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_00",
+   "file": "Solutions/Sol_Erdos1056_chunk_00.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_01",
+   "file": "Solutions/Sol_Erdos1056_chunk_01.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_02",
+   "file": "Solutions/Sol_Erdos1056_chunk_02.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_03",
+   "file": "Solutions/Sol_Erdos1056_chunk_03.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_04",
+   "file": "Solutions/Sol_Erdos1056_chunk_04.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_05",
+   "file": "Solutions/Sol_Erdos1056_chunk_05.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_06",
+   "file": "Solutions/Sol_Erdos1056_chunk_06.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_07",
+   "file": "Solutions/Sol_Erdos1056_chunk_07.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_08",
+   "file": "Solutions/Sol_Erdos1056_chunk_08.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_09",
+   "file": "Solutions/Sol_Erdos1056_chunk_09.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_10",
+   "file": "Solutions/Sol_Erdos1056_chunk_10.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_11",
+   "file": "Solutions/Sol_Erdos1056_chunk_11.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_12",
+   "file": "Solutions/Sol_Erdos1056_chunk_12.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_13",
+   "file": "Solutions/Sol_Erdos1056_chunk_13.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_14",
+   "file": "Solutions/Sol_Erdos1056_chunk_14.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_15",
+   "file": "Solutions/Sol_Erdos1056_chunk_15.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_16",
+   "file": "Solutions/Sol_Erdos1056_chunk_16.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_17",
+   "file": "Solutions/Sol_Erdos1056_chunk_17.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_18",
+   "file": "Solutions/Sol_Erdos1056_chunk_18.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_19",
+   "file": "Solutions/Sol_Erdos1056_chunk_19.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_20",
+   "file": "Solutions/Sol_Erdos1056_chunk_20.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_21",
+   "file": "Solutions/Sol_Erdos1056_chunk_21.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_22",
+   "file": "Solutions/Sol_Erdos1056_chunk_22.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_23",
+   "file": "Solutions/Sol_Erdos1056_chunk_23.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_24",
+   "file": "Solutions/Sol_Erdos1056_chunk_24.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_25",
+   "file": "Solutions/Sol_Erdos1056_chunk_25.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_26",
+   "file": "Solutions/Sol_Erdos1056_chunk_26.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_27",
+   "file": "Solutions/Sol_Erdos1056_chunk_27.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_28",
+   "file": "Solutions/Sol_Erdos1056_chunk_28.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_29",
+   "file": "Solutions/Sol_Erdos1056_chunk_29.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_30",
+   "file": "Solutions/Sol_Erdos1056_chunk_30.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_31",
+   "file": "Solutions/Sol_Erdos1056_chunk_31.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_32",
+   "file": "Solutions/Sol_Erdos1056_chunk_32.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_33",
+   "file": "Solutions/Sol_Erdos1056_chunk_33.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_34",
+   "file": "Solutions/Sol_Erdos1056_chunk_34.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_35",
+   "file": "Solutions/Sol_Erdos1056_chunk_35.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_36",
+   "file": "Solutions/Sol_Erdos1056_chunk_36.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_37",
+   "file": "Solutions/Sol_Erdos1056_chunk_37.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_38",
+   "file": "Solutions/Sol_Erdos1056_chunk_38.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_39",
+   "file": "Solutions/Sol_Erdos1056_chunk_39.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_40",
+   "file": "Solutions/Sol_Erdos1056_chunk_40.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_41",
+   "file": "Solutions/Sol_Erdos1056_chunk_41.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.chunk_42",
+   "file": "Solutions/Sol_Erdos1056_chunk_42.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prodTree_Ico"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.prime_p",
+   "file": "Solutions/Sol_Erdos1056_prime_p.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos1056.factorials_congruent",
+   "file": "Solutions/Sol_Erdos1056_factorials_congruent.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.chunk_00",
+    "Erdos1056.chunk_01",
+    "Erdos1056.chunk_02",
+    "Erdos1056.chunk_03",
+    "Erdos1056.chunk_04",
+    "Erdos1056.chunk_05",
+    "Erdos1056.chunk_06",
+    "Erdos1056.chunk_07",
+    "Erdos1056.chunk_08",
+    "Erdos1056.chunk_09",
+    "Erdos1056.chunk_10",
+    "Erdos1056.chunk_11",
+    "Erdos1056.chunk_12",
+    "Erdos1056.chunk_13",
+    "Erdos1056.chunk_14",
+    "Erdos1056.chunk_15",
+    "Erdos1056.chunk_16",
+    "Erdos1056.chunk_17",
+    "Erdos1056.chunk_18",
+    "Erdos1056.chunk_19",
+    "Erdos1056.chunk_20",
+    "Erdos1056.chunk_21",
+    "Erdos1056.chunk_22",
+    "Erdos1056.chunk_23",
+    "Erdos1056.chunk_24",
+    "Erdos1056.chunk_25",
+    "Erdos1056.chunk_26",
+    "Erdos1056.chunk_27",
+    "Erdos1056.chunk_28",
+    "Erdos1056.chunk_29",
+    "Erdos1056.chunk_30",
+    "Erdos1056.chunk_31",
+    "Erdos1056.chunk_32",
+    "Erdos1056.chunk_33",
+    "Erdos1056.chunk_34",
+    "Erdos1056.chunk_35",
+    "Erdos1056.chunk_36",
+    "Erdos1056.chunk_37",
+    "Erdos1056.chunk_38",
+    "Erdos1056.chunk_39",
+    "Erdos1056.chunk_40",
+    "Erdos1056.chunk_41",
+    "Erdos1056.chunk_42"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.witness_k15",
+   "file": "Solutions/Sol_Erdos1056_witness_k15.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.chunk_01",
+    "Erdos1056.chunk_02",
+    "Erdos1056.chunk_03",
+    "Erdos1056.chunk_04",
+    "Erdos1056.chunk_05",
+    "Erdos1056.chunk_06",
+    "Erdos1056.chunk_07",
+    "Erdos1056.chunk_08",
+    "Erdos1056.chunk_09",
+    "Erdos1056.chunk_10",
+    "Erdos1056.chunk_11",
+    "Erdos1056.chunk_12",
+    "Erdos1056.chunk_13",
+    "Erdos1056.chunk_14",
+    "Erdos1056.chunk_15",
+    "Erdos1056.chunk_16",
+    "Erdos1056.chunk_17",
+    "Erdos1056.chunk_18",
+    "Erdos1056.chunk_19",
+    "Erdos1056.chunk_20",
+    "Erdos1056.chunk_21",
+    "Erdos1056.chunk_22",
+    "Erdos1056.chunk_23",
+    "Erdos1056.chunk_24",
+    "Erdos1056.chunk_25",
+    "Erdos1056.chunk_26",
+    "Erdos1056.chunk_27",
+    "Erdos1056.chunk_28",
+    "Erdos1056.chunk_29",
+    "Erdos1056.chunk_30",
+    "Erdos1056.chunk_31",
+    "Erdos1056.chunk_32",
+    "Erdos1056.chunk_33",
+    "Erdos1056.chunk_34",
+    "Erdos1056.chunk_35",
+    "Erdos1056.chunk_36",
+    "Erdos1056.chunk_37",
+    "Erdos1056.chunk_38",
+    "Erdos1056.chunk_39",
+    "Erdos1056.chunk_40",
+    "Erdos1056.chunk_41",
+    "Erdos1056.chunk_42"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.erdos_1056_k15",
+   "file": "Solutions/Sol_Erdos1056_erdos_1056_k15.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prime_p",
+    "Erdos1056.witness_k15"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1056.noll_simmons_k16",
+   "file": "Solutions/Sol_Erdos1056_noll_simmons_k16.lean",
+   "proof_type": "prove",
+   "explanation": "Kernel computation: the product is evaluated by `decide +kernel` through `prodTree`, using only the standard axioms.",
+   "imports_theorems": [
+    "Erdos1056.prime_p",
+    "Erdos1056.factorials_congruent"
+   ]
+  }
+ ]
+}
