@@ -27,7 +27,7 @@ re-derivation and cross-check, documented as such.
 | The weakened version without 1 also needs ≥ 60 elements | `scripts/weak59.py` + `notes.md` §3 | computer check (Python) |
 | Parity: if \|P\| and \|Q\| are both odd then 2 ∉ P ∪ Q and \|P ∪ Q\| ≥ 1412; otherwise 2 is in one set and the other set has even size | `notes.md` §4 (from `earlier_runs/Erdos307_125_Per_Side`) | proof on paper |
 | Level-60 lemmas: Jacobi kill, tail bound r ≤ num P | `Erdos307/Sixty.lean` | proved |
-| No solution with exactly 60 primes (independent replication of Bonfioli) | `search/`, `scripts/*case2*`, `notes.md` §7 | in progress (1,051 bases being run) |
+| No solution with exactly 60 primes (independent replication of Bonfioli) | `search/`, `scripts/*case2*`, `notes.md` §7 | **done: no solution with exactly 60 primes, so \|P ∪ Q\| ≥ 61** (computer-assisted, not formalised) |
 
 `card_ge_60` uses the axioms `propext`, `Classical.choice`, `Quot.sound` and the `native_decide`
 evaluation of `check_59`, which is a depth-first search of about 3·10⁷ nodes, proved sound in Lean
@@ -76,5 +76,3 @@ Run them from inside `scripts/` (`modkill.py` and `structure59.py` load `check59
 - The unique completion of fixed cores.
 - Completions with a huge missing prime, sampled.
 - An incomplete nonexistence attempt.
-`earlier_runs/` has three earlier packages: exact bounded searches (every prime ≤ 359 for all sizes, and
-60 primes all ≤ 1000) and an incomplete nonexistence attempt. See `earlier_runs/README.md`.

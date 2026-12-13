@@ -197,8 +197,22 @@ Results for the 1,051 open bases:
 
 * **r ≤ 2.2·10¹²:** done. 369,383,422,881 wheel candidates, **0 survivors**
   (`data/qsieve_2.2e12_part*.txt`).
-* **r > 2.2·10¹² (Stage A):** running; results will be added here (`data/stageA_2.2e12_part*.txt`).
-Status: the sieve to 2.2·10¹² and Stage A for the 1,051 open bases are running; results will be added here.
+* **r > 2.2·10¹² (Stage A):** done. 27,322,719,897 subsets in the windows were tested on both sides:
+  **0 hits** (`data/stageA_2.2e12_part*.txt`). Part i covers lines 263i + 1 … of
+  `data/stageA_windows_2.2e12.txt` (part 3: lines 790–1051). Each base takes about 1 min on one core,
+  4.5 h on 4 cores in total.
+
+**Conclusion.** Every set of 60 primes fails, for every size of the largest prime. So **no solution has
+exactly 60 primes, and every solution has |P ∪ Q| ≥ 61.** This independently reproduces Bonfioli's
+result with separate code and partly different methods. That includes the Stage-A step, which
+Bonfioli's Lean development assumes as the hypothesis `StageAList`. Trust in our version rests on:
+
+* the C and Python programs and the cross-checks described above;
+* double-precision sums, protected by a 10⁻¹³ margin on every window;
+* a probabilistic identity test modulo two primes near 2⁶¹. A false "no" is impossible: a true
+  solution satisfies the identity modulo every prime.
+
+It is not formally verified.
 
 Compared with Bonfioli: the same reduction, but independent code, an ECM step (1,051 open bases instead of
 3,698), a Legendre wheel sieve instead of a q-sieve, and a 4-way meet in the middle at ρ ≤ Σ'/2.2·10¹²
