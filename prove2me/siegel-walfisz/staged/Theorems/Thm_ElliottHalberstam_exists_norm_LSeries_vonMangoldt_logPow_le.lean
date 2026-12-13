@@ -1,7 +1,9 @@
 import Mathlib
+import Definitions.Def_EH_LFunctionLowerBounds
 
 open Finset LSeries Filter Topology
 open scoped ArithmeticFunction.vonMangoldt
+open ElliottHalberstam
 
 theorem ElliottHalberstam.exists_norm_LSeries_vonMangoldt_logPow_le (k : ℕ) :
     ∃ c ≥ (1 : ℝ), ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (s : ℂ), 1 < s.re →

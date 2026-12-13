@@ -1,7 +1,4 @@
 import Mathlib
-import Definitions.Def_EH_Basic
-import Definitions.Def_EH_CharacterExpansion
-import Definitions.Def_EH_SiegelWalfisz
 import Definitions.Def_EH_SiegelWalfiszReduction
 import Theorems.Thm_ElliottHalberstam_totient_mul_EPsi_le
 import Theorems.Thm_ElliottHalberstam_sum_vonMangoldt_not_coprime_le
@@ -12,7 +9,6 @@ import Theorems.Thm_ElliottHalberstam_EPsi_le_trivial
 open Finset ArithmeticFunction
 open ElliottHalberstam
 open scoped Classical
-open ElliottHalberstam in
 theorem solution (h : SiegelWalfiszCharStatement) : SiegelWalfiszStatement := by
   intro A hA
   set A₁ : ℝ := 2 * A + 2 with hA₁

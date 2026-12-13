@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_Decoupling
 
 section
 open Finset
@@ -24,7 +25,6 @@ end
 open Finset
 open ElliottHalberstam
 variable {P : ℕ} [NeZero P]
-open ElliottHalberstam in
 theorem solution {t : ZMod P} (ht : t ≠ 0) (K : ℕ) :
     ∑ j ∈ range (K + 1), ZMod.stdAddChar (-(t * (j : ZMod P))) =
       (1 - ZMod.stdAddChar (-(t * ((K + 1 : ℕ) : ZMod P)))) *

@@ -3,6 +3,7 @@ import Definitions.Def_EH_Vaughan
 
 open ArithmeticFunction
 open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
+open ElliottHalberstam
 
 theorem ElliottHalberstam.vaughan_identity (U V : ℕ) :
     (Λ : ArithmeticFunction ℝ) =

@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_PartialSummation
 
 open Finset Real ArithmeticFunction
+open ElliottHalberstam
 
 theorem ElliottHalberstam.transfer {E₁ E₂ : ℕ → ℕ → ℝ} {α w : ℕ → ℝ} {θ θ' : ℝ} (hθ : 0 < θ) (hθθ' : θ < θ')
     (hθ'1 : θ' ≤ 1) (h1nn : ∀ n q, 0 ≤ E₁ n q)

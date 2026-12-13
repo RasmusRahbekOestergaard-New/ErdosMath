@@ -20,7 +20,6 @@ end
 open Finset
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) (a L : ℕ) :
     ‖∑ n ∈ Ico a (a + L), χ (n : ZMod q)‖ ≤ q := by
   induction L using Nat.strong_induction_on generalizing a with

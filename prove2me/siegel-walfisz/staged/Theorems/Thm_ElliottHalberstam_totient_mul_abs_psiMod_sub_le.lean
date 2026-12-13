@@ -1,8 +1,8 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_CharacterExpansion
 
 open Finset ArithmeticFunction
+open ElliottHalberstam
 
 theorem ElliottHalberstam.totient_mul_abs_psiMod_sub_le {q : ℕ} [NeZero q] (x : ℝ) (a : (ZMod q)ˣ) :
     (q.totient : ℝ) * |psiMod x q a - Chebyshev.psi x / (q.totient : ℝ)| ≤

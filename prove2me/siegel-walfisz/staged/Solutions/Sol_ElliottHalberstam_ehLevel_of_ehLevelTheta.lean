@@ -1,6 +1,5 @@
 import Mathlib
-import Definitions.Def_EH_Basic
-import Definitions.Def_EH_ThetaForm
+import Definitions.Def_EH_PartialSummation
 import Theorems.Thm_ElliottHalberstam_E_le_ETheta
 import Theorems.Thm_ElliottHalberstam_card_class_le
 import Theorems.Thm_ElliottHalberstam_sum_trivial_le
@@ -101,7 +100,6 @@ end
 
 open Finset Real ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {θ θ' : ℝ} (hθ : 0 < θ) (hθθ' : θ < θ') (hθ'1 : θ' ≤ 1)
     (h : EHLevelTheta θ') : EHLevel θ := by
   intro A hA

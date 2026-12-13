@@ -1,6 +1,5 @@
 import Mathlib
-import Definitions.Def_EH_LFunctionLowerBounds
-import Definitions.Def_EH_SiegelWalfisz
+import Definitions.Def_EH_SiegelTheorem
 import Theorems.Thm_ElliottHalberstam_siegelWalfisz_of_char
 import Theorems.Thm_ElliottHalberstam_siegelWalfiszChar_of_siegel
 import Theorems.Thm_ElliottHalberstam_siegel
@@ -24,5 +23,4 @@ open ArithmeticFunction hiding log
 open scoped ComplexOrder LSeries.notation
 open DirichletCharacter
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution : SiegelWalfiszStatement := siegelWalfisz_of_siegel siegel

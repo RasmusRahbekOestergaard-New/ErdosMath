@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_EH_LargeModuli
-import Definitions.Def_EH_TypeIIEstimate
 import Theorems.Thm_ElliottHalberstam_sum_primitive_psi_le
 
 section
@@ -16,7 +15,6 @@ end
 
 open Finset ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {D U V : ℕ} (hD : 1 ≤ D) (hU : 1 ≤ U) (hV : 1 ≤ V) (N : ℕ) :
     ∑ d ∈ Ioc D (2 * D), ((d.totient : ℝ))⁻¹ * primSum N d ≤ moduliBlockBound D D U V N := by
   have hDpos : (0 : ℝ) < D := by exact_mod_cast hD

@@ -47,7 +47,6 @@ end
 
 open Finset
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution (j : ℕ) {s : ℂ} (hs : 1 ≤ s.re) {n : ℕ} (hn : 1 ≤ n) {x y : ℝ}
     (hx : x ∈ Set.Icc (n : ℝ) (n + 1)) (hy : y ∈ Set.Icc (n : ℝ) (n + 1)) :
     ‖logPowCpow j s y - logPowCpow j s x‖

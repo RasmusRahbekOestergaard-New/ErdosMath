@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_LargeSieve
 
 open Finset
+open ElliottHalberstam
 theorem solution (g : ℕ → ℝ) (hg : ∀ n, 0 ≤ g n) (H : ℕ) :
     H * ∑ t ∈ Ico H (2 * H), g t ≤ ∑ k ∈ range (2 * H), ∑ l ∈ range (2 * H), g (k + l) := by
   calc (H : ℝ) * ∑ t ∈ Ico H (2 * H), g t = ∑ _k ∈ range H, ∑ t ∈ Ico H (2 * H), g t := by

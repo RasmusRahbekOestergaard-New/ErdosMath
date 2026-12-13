@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_EH_Vaughan
+import Definitions.Def_EH_TypeI
 import Theorems.Thm_ElliottHalberstam_norm_sum_char_Ico_add_le
 import Theorems.Thm_ElliottHalberstam_norm_sum_twist_mul_le
 
@@ -49,7 +49,6 @@ open Finset ArithmeticFunction
 open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
 open ElliottHalberstam
 variable {q : ℕ}
-open ElliottHalberstam in
 theorem solution [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) (U V N : ℕ) :
     ‖∑ n ∈ Ioc 0 N, ((low (μ : ArithmeticFunction ℝ) U * low Λ V *
         (ζ : ArithmeticFunction ℝ)) n : ℂ) * χ (n : ZMod q)‖ ≤

@@ -1,11 +1,9 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_CharacterExpansion
 
 open Finset ArithmeticFunction
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution (χ : DirichletCharacter ℂ q) (x : ℝ) :
     psiChar x χ = ∑ a : (ZMod q)ˣ, χ a * (psiMod x q a : ℂ) := by
   have h1 : psiChar x χ = ∑ a : ZMod q, χ a * (psiMod x q a : ℂ) := by

@@ -1,8 +1,8 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_CharacterExpansion
 
 open Finset ArithmeticFunction
+open ElliottHalberstam
 
 theorem ElliottHalberstam.totient_mul_EPsi_le {q : ℕ} [NeZero q] (x : ℝ) :
     (q.totient : ℝ) * EPsi x q ≤

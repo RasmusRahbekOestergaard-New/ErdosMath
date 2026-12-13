@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_LargeSieveCharacters
 
 open Finset
+open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
 theorem solution (j' j : ZMod q) :
     ∑ χ : DirichletCharacter ℂ q, (starRingEnd ℂ) (χ j') * χ j =

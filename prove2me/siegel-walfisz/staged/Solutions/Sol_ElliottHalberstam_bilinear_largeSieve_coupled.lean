@@ -24,7 +24,6 @@ end
 open Finset
 open ElliottHalberstam
 open scoped Classical
-open ElliottHalberstam in
 theorem solution {Q : ℕ} (hQ : 1 ≤ Q) (D P : ℕ) [NeZero P] (a b : ℕ → ℂ)
     (K : ℕ → ℕ) (hK : ∀ d, K d < P) :
     ∑ q ∈ Icc 1 Q, (q : ℝ) / q.totient *

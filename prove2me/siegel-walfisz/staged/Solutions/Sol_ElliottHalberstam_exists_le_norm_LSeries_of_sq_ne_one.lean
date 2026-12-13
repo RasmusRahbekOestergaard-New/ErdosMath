@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_LFunctionLowerBounds
 import Theorems.Thm_ElliottHalberstam_exists_norm_LSeries_char_le_zero
 import Theorems.Thm_ElliottHalberstam_exists_norm_LSeries_principal_real_le
 import Theorems.Thm_ElliottHalberstam_le_of_three_four_one
@@ -33,7 +34,6 @@ end
 open Finset Filter Topology
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution :
     ∃ c > (0 : ℝ), ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ^ 2 ≠ 1 →
       ∀ s : ℂ, 1 < s.re → s.re ≤ 2 →

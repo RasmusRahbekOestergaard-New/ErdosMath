@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_LFunctionLowerBounds
 
 section
 open Finset LSeries Filter Topology
@@ -21,7 +22,6 @@ end
 open Finset LSeries Filter Topology
 open scoped ArithmeticFunction.vonMangoldt
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {f g : ℕ → ℂ} (hf : abscissaOfAbsConv f ≤ 1)
     (hg : abscissaOfAbsConv g ≤ 1)
     (h0 : ∀ s : ℂ, 1 < s.re → LSeries (logMul g) s = LSeries f s * LSeries g s) :

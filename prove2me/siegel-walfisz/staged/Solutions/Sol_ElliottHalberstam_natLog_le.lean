@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_ThetaForm
 
 open Finset Real ArithmeticFunction
+open ElliottHalberstam
 theorem solution {X : ℕ} {x : ℝ} (hx1 : 1 ≤ x) (hx : (X : ℝ) ≤ x) :
     (Nat.log 2 X : ℝ) ≤ 2 * Real.log x := by
   have hlogx : 0 ≤ Real.log x := Real.log_nonneg hx1

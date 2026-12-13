@@ -1,8 +1,9 @@
 import Mathlib
-import Definitions.Def_EH_Vaughan
+import Definitions.Def_EH_TypeIIEstimate
 
 open Finset ArithmeticFunction
 open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
+open ElliottHalberstam
 
 theorem ElliottHalberstam.norm_psi_twist_le {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1)
     (U V N : ℕ) :

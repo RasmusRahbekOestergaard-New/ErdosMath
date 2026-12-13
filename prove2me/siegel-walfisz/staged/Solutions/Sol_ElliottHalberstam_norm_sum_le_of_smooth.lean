@@ -22,7 +22,6 @@ end
 open Finset
 open scoped ArithmeticFunction.vonMangoldt
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution (b : ℕ → ℂ) {y h β : ℝ} (hy : 0 < y) (hh : 0 < h) (hβ0 : 0 ≤ β)
     (hβ : ∀ n ∈ Ioc ⌊y⌋₊ ⌊y + h⌋₊, ‖b n‖ ≤ β) :
     ‖∑ n ∈ Ioc 0 ⌊y⌋₊, b n‖

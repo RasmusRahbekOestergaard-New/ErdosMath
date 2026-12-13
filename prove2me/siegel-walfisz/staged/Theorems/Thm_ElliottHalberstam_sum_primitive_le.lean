@@ -1,7 +1,8 @@
 import Mathlib
-import Definitions.Def_EH_LargeSieve
+import Definitions.Def_EH_LargeSieveCharacters
 
 open Finset
+open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
 open scoped Classical
 

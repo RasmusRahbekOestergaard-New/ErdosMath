@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_SiegelTheorem
 import Theorems.Thm_ElliottHalberstam_exists_norm_LFunction_le_of_half_le_re
 import Theorems.Thm_ElliottHalberstam_exists_residue_lower_bound
 import Theorems.Thm_ElliottHalberstam_LFunction_one_pos
@@ -78,7 +79,6 @@ open ArithmeticFunction hiding log
 open scoped ComplexOrder LSeries.notation
 open DirichletCharacter
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution :
     ∃ C > (0 : ℝ), ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 → χ ^ 2 = 1 →
       ∀ β : ℝ, 7 / 8 ≤ β → β < 1 → (riemannZeta β * LFunction χ β).re ≤ 0 →

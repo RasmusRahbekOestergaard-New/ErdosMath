@@ -28,7 +28,6 @@ end
 
 open Finset
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {M : Finset ℕ} {f : ℕ → ℕ} (hf : Set.InjOn f M) (Q : ℕ)
     (a : ∀ q : ℕ, ZMod q) {T : ℝ} (hT : 0 < T) :
     ∑ q ∈ Icc 1 Q, (#{m ∈ M | ((f m : ℕ) : ZMod q) = a q} : ℝ) ≤

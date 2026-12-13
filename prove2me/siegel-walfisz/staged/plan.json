@@ -39,7 +39,9 @@
     "ElliottHalberstam.properPowers",
     "ElliottHalberstam.thetaMod"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_Basic"
+   ],
    "lines": [
     37,
     33,
@@ -68,7 +70,9 @@
     "ElliottHalberstam.fareyIndex",
     "ElliottHalberstam.fareyPoint"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_LargeSieve"
+   ],
    "lines": [
     29,
     33
@@ -80,7 +84,9 @@
    "declarations": [
     "ElliottHalberstam.decoupleConst"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_LargeSieveCharacters"
+   ],
    "lines": [
     104
    ]
@@ -109,7 +115,9 @@
     "ElliottHalberstam.twist",
     "ElliottHalberstam.twist_apply"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_Vaughan"
+   ],
    "lines": [
     27,
     32
@@ -121,7 +129,10 @@
    "declarations": [
     "ElliottHalberstam.typeIIBlockBound"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_Decoupling",
+    "EH_TypeI"
+   ],
    "lines": [
     82
    ]
@@ -133,7 +144,9 @@
     "ElliottHalberstam.moduliBlockBound",
     "ElliottHalberstam.primSum"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_TypeIIEstimate"
+   ],
    "lines": [
     27,
     20
@@ -145,7 +158,10 @@
    "declarations": [
     "ElliottHalberstam.psiChar"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_Basic",
+    "EH_LargeSieveCharacters"
+   ],
    "lines": [
     21
    ]
@@ -157,7 +173,9 @@
     "ElliottHalberstam.CharPair",
     "ElliottHalberstam.primitivePair"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_CharacterExpansion"
+   ],
    "lines": [
     21,
     24
@@ -182,7 +200,9 @@
    "declarations": [
     "ElliottHalberstam.fErr"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_ThetaForm"
+   ],
    "lines": [
     81
    ]
@@ -194,7 +214,9 @@
     "ElliottHalberstam.cpowPrim",
     "ElliottHalberstam.logPowCpow"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_ThetaForm"
+   ],
    "lines": [
     434,
     88
@@ -206,7 +228,9 @@
    "declarations": [
     "ElliottHalberstam.SiegelStatement"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_DirichletSeriesBounds"
+   ],
    "lines": [
     340
    ]
@@ -219,7 +243,9 @@
     "ElliottHalberstam.periodicSum",
     "ElliottHalberstam.stripSeries"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_DirichletSeriesBounds"
+   ],
    "lines": [
     26,
     22,
@@ -245,7 +271,9 @@
    "declarations": [
     "ElliottHalberstam.fourCoeff"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_LFunctionLowerBounds"
+   ],
    "lines": [
     22
    ]
@@ -256,7 +284,10 @@
    "declarations": [
     "ElliottHalberstam.zetaEntire"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_LFunctionStrip",
+    "EH_SiegelCoefficients"
+   ],
    "lines": [
     23
    ]
@@ -267,7 +298,10 @@
    "declarations": [
     "ElliottHalberstam.vmLog"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_LFunctionLowerBounds",
+    "EH_PerronKernel"
+   ],
    "lines": [
     29
    ]
@@ -278,7 +312,9 @@
    "declarations": [
     "ElliottHalberstam.smoothSum"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_SmoothedSums"
+   ],
    "lines": [
     30
    ]
@@ -290,7 +326,10 @@
     "ElliottHalberstam.SiegelWalfiszCharStatement"
    ],
    "imports_definitions": [
-    "EH_CharacterExpansion"
+    "EH_LargeModuli",
+    "EH_Conductor",
+    "EH_SiegelWalfisz",
+    "EH_PartialSummation"
    ],
    "lines": [
     31
@@ -302,7 +341,11 @@
    "declarations": [
     "ElliottHalberstam.charProd"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_SiegelApplication",
+    "EH_UnsmoothedSums",
+    "EH_SiegelWalfiszReduction"
+   ],
    "lines": [
     166
    ]
@@ -568,9 +611,9 @@
    ],
    "proof_imports_theorems": [
     "ElliottHalberstam.sum_divisors_pow_sub_pow_le",
-    "ElliottHalberstam.natLog_le",
+    "ElliottHalberstam.sum_divisors_sq_sub_sq_le",
     "ElliottHalberstam.sum_card_divisors_le",
-    "ElliottHalberstam.sum_divisors_sq_sub_sq_le"
+    "ElliottHalberstam.natLog_le"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.kroot_pow_le"
@@ -594,11 +637,11 @@
     "EH_ThetaForm"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.natLog_le",
     "ElliottHalberstam.psiMod_sub_thetaMod",
-    "ElliottHalberstam.pairSum_le",
+    "ElliottHalberstam.natLog_le",
+    "ElliottHalberstam.card_properPowers_le",
     "ElliottHalberstam.sum_card_classes_le",
-    "ElliottHalberstam.card_properPowers_le"
+    "ElliottHalberstam.pairSum_le"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.psiMod_sub_thetaMod_le"
@@ -647,8 +690,8 @@
    ],
    "proof_imports_theorems": [
     "ElliottHalberstam.exists_abs_EPsi_sub_ETheta_le",
-    "ElliottHalberstam.sum_psiMod_sub_thetaMod_le",
-    "ElliottHalberstam.sum_inv_totient_le"
+    "ElliottHalberstam.sum_inv_totient_le",
+    "ElliottHalberstam.sum_psiMod_sub_thetaMod_le"
    ],
    "inlined_helpers": []
   },
@@ -687,9 +730,9 @@
     "EH_ThetaForm"
    ],
    "proof_imports_theorems": [
+    "ElliottHalberstam.sum_abs_EPsi_sub_ETheta_le",
     "ElliottHalberstam.exists_polylog_le_rpow",
-    "ElliottHalberstam.natLog_le",
-    "ElliottHalberstam.sum_abs_EPsi_sub_ETheta_le"
+    "ElliottHalberstam.natLog_le"
    ],
    "inlined_helpers": []
   },
@@ -922,9 +965,9 @@
     "EH_LargeSieve"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.sum_spaced_le",
+    "ElliottHalberstam.sum_sum_normSq_eq",
     "ElliottHalberstam.norm_dirichlet_mul_le",
-    "ElliottHalberstam.sum_sum_normSq_eq"
+    "ElliottHalberstam.sum_spaced_le"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.dirichlet_neg",
@@ -951,8 +994,8 @@
     "EH_LargeSieve"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.dual_square_le",
-    "ElliottHalberstam.window_le"
+    "ElliottHalberstam.window_le",
+    "ElliottHalberstam.dual_square_le"
    ],
    "inlined_helpers": []
   },
@@ -996,8 +1039,8 @@
    ],
    "proof_imports_theorems": [
     "ElliottHalberstam.duality",
-    "ElliottHalberstam.dual_largeSieve",
-    "ElliottHalberstam.farey_spaced"
+    "ElliottHalberstam.farey_spaced",
+    "ElliottHalberstam.dual_largeSieve"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.largeSieve"
@@ -1115,9 +1158,9 @@
     "EH_LargeSieve"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.sum_characters_normSq",
+    "ElliottHalberstam.gaussSum_mul_sum",
     "ElliottHalberstam.norm_gaussSum_sq",
-    "ElliottHalberstam.gaussSum_mul_sum"
+    "ElliottHalberstam.sum_characters_normSq"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.stdAddChar_eq_eC",
@@ -1254,8 +1297,8 @@
    ],
    "statement_definitions": [],
    "proof_imports_theorems": [
-    "ElliottHalberstam.norm_sum_char_Ico_add_le",
-    "ElliottHalberstam.norm_sum_mul_le_of_tail"
+    "ElliottHalberstam.norm_sum_mul_le_of_tail",
+    "ElliottHalberstam.norm_sum_char_Ico_add_le"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.norm_sum_char_Ico_le"
@@ -1454,8 +1497,8 @@
    ],
    "proof_imports_theorems": [
     "ElliottHalberstam.sum_weighted_comm",
-    "ElliottHalberstam.norm_coupled_le",
-    "ElliottHalberstam.bilinear_largeSieve_dominated"
+    "ElliottHalberstam.bilinear_largeSieve_dominated",
+    "ElliottHalberstam.norm_coupled_le"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.norm_stdAddChar"
@@ -1476,8 +1519,8 @@
    ],
    "statement_definitions": [],
    "proof_imports_theorems": [
-    "ElliottHalberstam.decoupleConst_le",
-    "ElliottHalberstam.bilinear_largeSieve_coupled"
+    "ElliottHalberstam.bilinear_largeSieve_coupled",
+    "ElliottHalberstam.decoupleConst_le"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.sum_range_ite_eq_sum_Ioc",
@@ -1684,9 +1727,9 @@
     "EH_Vaughan"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.norm_sum_typeI_le_aux",
+    "ElliottHalberstam.vaughan_identity",
     "ElliottHalberstam.norm_sum_typeI_le",
-    "ElliottHalberstam.vaughan_identity"
+    "ElliottHalberstam.norm_sum_typeI_le_aux"
    ],
    "inlined_helpers": []
   },
@@ -1707,8 +1750,8 @@
     "EH_TypeIIEstimate"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.norm_psi_twist_le",
-    "ElliottHalberstam.typeII_le"
+    "ElliottHalberstam.typeII_le",
+    "ElliottHalberstam.norm_psi_twist_le"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.card_primitive_le",
@@ -1980,10 +2023,10 @@
     "EH_CharacterExpansion"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.norm_psiChar_sub_primitive_le",
+    "ElliottHalberstam.sum_vonMangoldt_not_coprime_le",
     "ElliottHalberstam.norm_psiChar_one_sub_le",
-    "ElliottHalberstam.totient_mul_EPsi_le",
-    "ElliottHalberstam.sum_vonMangoldt_not_coprime_le"
+    "ElliottHalberstam.norm_psiChar_sub_primitive_le",
+    "ElliottHalberstam.totient_mul_EPsi_le"
    ],
    "inlined_helpers": []
   },
@@ -2005,9 +2048,9 @@
     "EH_CharacterExpansion"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.sum_ne_one_le_sum_divisors",
+    "ElliottHalberstam.sum_divisors_weight_le",
     "ElliottHalberstam.EPsi_le_primitive",
-    "ElliottHalberstam.sum_divisors_weight_le"
+    "ElliottHalberstam.sum_ne_one_le_sum_divisors"
    ],
    "inlined_helpers": []
   },
@@ -2119,9 +2162,9 @@
     "EH_LargeModuli"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.sum_large_moduli_le",
     "ElliottHalberstam.sum_EPsi_le_primitive",
-    "ElliottHalberstam.primSum_small_le"
+    "ElliottHalberstam.primSum_small_le",
+    "ElliottHalberstam.sum_large_moduli_le"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.primSum_nonneg"
@@ -2259,8 +2302,8 @@
    ],
    "statement_definitions": [],
    "proof_imports_theorems": [
-    "ElliottHalberstam.natLog_le",
-    "ElliottHalberstam.sum_inv_totient_le"
+    "ElliottHalberstam.sum_inv_totient_le",
+    "ElliottHalberstam.natLog_le"
    ],
    "inlined_helpers": []
   },
@@ -2296,8 +2339,8 @@
    ],
    "statement_definitions": [],
    "proof_imports_theorems": [
-    "ElliottHalberstam.exists_polylog_le_rpow",
-    "ElliottHalberstam.exists_div_log_rpow_le"
+    "ElliottHalberstam.exists_div_log_rpow_le",
+    "ElliottHalberstam.exists_polylog_le_rpow"
    ],
    "inlined_helpers": []
   },
@@ -2320,9 +2363,9 @@
    ],
    "proof_imports_theorems": [
     "ElliottHalberstam.transfer",
+    "ElliottHalberstam.sum_trivial_le",
     "ElliottHalberstam.E_le_ETheta",
-    "ElliottHalberstam.card_class_le",
-    "ElliottHalberstam.sum_trivial_le"
+    "ElliottHalberstam.card_class_le"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.ETheta_le_trivial",
@@ -2353,11 +2396,11 @@
     "EH_ThetaForm"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.card_class_le",
     "ElliottHalberstam.sum_trivial_le",
-    "ElliottHalberstam.ETheta_le_E",
     "ElliottHalberstam.transfer",
-    "ElliottHalberstam.exists_div_log_rpow_le"
+    "ElliottHalberstam.exists_div_log_rpow_le",
+    "ElliottHalberstam.ETheta_le_E",
+    "ElliottHalberstam.card_class_le"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.ETheta_floor",
@@ -2388,9 +2431,9 @@
     "EH_Basic"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.ehLevelTheta_of_ehLevel",
+    "ElliottHalberstam.ehLevel_of_ehLevelTheta",
     "ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta",
-    "ElliottHalberstam.ehLevel_of_ehLevelTheta"
+    "ElliottHalberstam.ehLevelTheta_of_ehLevel"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.EHLevel.mono",
@@ -2439,10 +2482,10 @@
    ],
    "proof_imports_theorems": [
     "ElliottHalberstam.absorb",
-    "ElliottHalberstam.ehLevelPsi_of_nonpos",
+    "ElliottHalberstam.natLog_add_one_le",
     "ElliottHalberstam.sum_EPsi_le_master",
     "ElliottHalberstam.sum_inv_totient_le_sq",
-    "ElliottHalberstam.natLog_add_one_le",
+    "ElliottHalberstam.ehLevelPsi_of_nonpos",
     "ElliottHalberstam.master_arith"
    ],
    "inlined_helpers": [
@@ -2538,8 +2581,8 @@
    ],
    "statement_definitions": [],
    "proof_imports_theorems": [
-    "ElliottHalberstam.exists_polylog_le_rpow",
-    "ElliottHalberstam.norm_sum_tail_le"
+    "ElliottHalberstam.norm_sum_tail_le",
+    "ElliottHalberstam.exists_polylog_le_rpow"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.exists_pow_log_le_sqrt",
@@ -2722,8 +2765,8 @@
    "statement_definitions": [],
    "proof_imports_theorems": [
     "ElliottHalberstam.exists_norm_LSeries_principal_real_le",
-    "ElliottHalberstam.exists_norm_LSeries_char_le_zero",
     "ElliottHalberstam.one_add_log_le_two_mul",
+    "ElliottHalberstam.exists_norm_LSeries_char_le_zero",
     "ElliottHalberstam.le_of_three_four_one"
    ],
    "inlined_helpers": [
@@ -2747,9 +2790,9 @@
    "statement_definitions": [],
    "proof_imports_theorems": [
     "ElliottHalberstam.exists_norm_LSeries_principal_real_le",
-    "ElliottHalberstam.le_of_three_four_one",
     "ElliottHalberstam.one_add_log_le_two_mul",
-    "ElliottHalberstam.exists_norm_LSeries_principal_le"
+    "ElliottHalberstam.exists_norm_LSeries_principal_le",
+    "ElliottHalberstam.le_of_three_four_one"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.eq_one_add_add",
@@ -2794,8 +2837,8 @@
     "EH_LFunctionLowerBounds"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.exists_norm_LFunction_one_sub_le",
     "ElliottHalberstam.exists_le_norm_LSeries_of_sq_eq_one",
+    "ElliottHalberstam.exists_norm_LFunction_one_sub_le",
     "ElliottHalberstam.exists_polylog_le_rpow",
     "ElliottHalberstam.exists_le_norm_LSeries_of_sq_ne_one"
    ],
@@ -2876,9 +2919,9 @@
     "EH_LFunctionLowerBounds"
    ],
    "proof_imports_theorems": [
+    "ElliottHalberstam.exists_norm_LSeries_vonMangoldt_logPow_le",
     "ElliottHalberstam.exists_norm_LSeries_periodic_le",
-    "ElliottHalberstam.exists_le_norm_LSeries_of_siegel",
-    "ElliottHalberstam.exists_norm_LSeries_vonMangoldt_logPow_le"
+    "ElliottHalberstam.exists_le_norm_LSeries_of_siegel"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.exists_norm_LSeries_char_le"
@@ -3078,8 +3121,8 @@
     "EH_PerronKernel"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.fourier_perronFun",
-    "ElliottHalberstam.norm_perronKernel_le"
+    "ElliottHalberstam.norm_perronKernel_le",
+    "ElliottHalberstam.fourier_perronFun"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.continuous_perronFun",
@@ -3107,8 +3150,8 @@
     "EH_PerronKernel"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.norm_perronKernel_le",
-    "ElliottHalberstam.integral_cpow_mul_perronKernel"
+    "ElliottHalberstam.integral_cpow_mul_perronKernel",
+    "ElliottHalberstam.norm_perronKernel_le"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.integrable_perronKernel",
@@ -3227,9 +3270,9 @@
    ],
    "statement_definitions": [],
    "proof_imports_theorems": [
-    "ElliottHalberstam.exists_nat_pow_le",
     "ElliottHalberstam.le_of_half_le",
-    "ElliottHalberstam.half_le_residue_mul"
+    "ElliottHalberstam.half_le_residue_mul",
+    "ElliottHalberstam.exists_nat_pow_le"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.differentiable_zetaEntire",
@@ -3395,9 +3438,9 @@
     "EH_SmoothedSums"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.exists_polylog_le_rpow",
-    "ElliottHalberstam.norm_perronKernel_le",
     "ElliottHalberstam.exists_norm_LSeries_vonMangoldt_le_of_siegel",
+    "ElliottHalberstam.norm_perronKernel_le",
+    "ElliottHalberstam.exists_polylog_le_rpow",
     "ElliottHalberstam.norm_sum_smooth_le_of_LSeries_bound"
    ],
    "inlined_helpers": [
@@ -3464,10 +3507,10 @@
     "EH_SmoothedSums"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.exists_polylog_le_rpow",
-    "ElliottHalberstam.exists_norm_sum_vmLog_smooth_le",
     "ElliottHalberstam.norm_vmLog_le",
-    "ElliottHalberstam.norm_sum_le_of_smooth"
+    "ElliottHalberstam.norm_sum_le_of_smooth",
+    "ElliottHalberstam.exists_norm_sum_vmLog_smooth_le",
+    "ElliottHalberstam.exists_polylog_le_rpow"
    ],
    "inlined_helpers": []
   },
@@ -3528,8 +3571,8 @@
     "EH_Basic"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.inv_totient_le",
-    "ElliottHalberstam.card_class_le"
+    "ElliottHalberstam.card_class_le",
+    "ElliottHalberstam.inv_totient_le"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.card_class_le_real",
@@ -3554,10 +3597,10 @@
     "EH_SiegelWalfiszReduction"
    ],
    "proof_imports_theorems": [
+    "ElliottHalberstam.EPsi_le_trivial",
+    "ElliottHalberstam.norm_psiChar_one_sub_le",
     "ElliottHalberstam.sum_vonMangoldt_not_coprime_le",
     "ElliottHalberstam.absorb_rpow",
-    "ElliottHalberstam.norm_psiChar_one_sub_le",
-    "ElliottHalberstam.EPsi_le_trivial",
     "ElliottHalberstam.totient_mul_EPsi_le"
    ],
    "inlined_helpers": []
@@ -3639,9 +3682,9 @@
    "statement_definitions": [],
    "proof_imports_theorems": [
     "ElliottHalberstam.LFunction_one_pos",
-    "ElliottHalberstam.exists_residue_lower_bound",
     "ElliottHalberstam.exists_norm_LFunction_le_of_half_le_re",
-    "ElliottHalberstam.sphere_re_norm"
+    "ElliottHalberstam.sphere_re_norm",
+    "ElliottHalberstam.exists_residue_lower_bound"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.LSeriesSummable_toArithmeticFunction",
@@ -3666,12 +3709,12 @@
    ],
    "statement_definitions": [],
    "proof_imports_theorems": [
-    "ElliottHalberstam.fourCoeff_nonneg",
+    "ElliottHalberstam.exists_norm_LFunction_le_of_half_le_re",
+    "ElliottHalberstam.LSeries_fourCoeff",
     "ElliottHalberstam.sphere_re_norm",
     "ElliottHalberstam.exists_residue_lower_bound",
-    "ElliottHalberstam.LSeries_fourCoeff",
     "ElliottHalberstam.LFunction_one_pos",
-    "ElliottHalberstam.exists_norm_LFunction_le_of_half_le_re"
+    "ElliottHalberstam.fourCoeff_nonneg"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.LSeriesSummable_fourCoeff",
@@ -3717,15 +3760,15 @@
     "EH_LFunctionLowerBounds"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.exists_zero_of_re_neg",
-    "ElliottHalberstam.exists_re_riemannZeta_neg",
-    "ElliottHalberstam.LFunction_ofReal_im",
-    "ElliottHalberstam.exists_norm_LFunction_one_le",
-    "ElliottHalberstam.exists_two_bound",
     "ElliottHalberstam.LFunction_eq_zero_of_charProd_eq_one",
+    "ElliottHalberstam.exists_zero_of_re_neg",
+    "ElliottHalberstam.exists_two_bound",
+    "ElliottHalberstam.LFunction_ofReal_im",
     "ElliottHalberstam.exists_polylog_le_rpow",
-    "ElliottHalberstam.LFunction_one_pos",
-    "ElliottHalberstam.exists_four_bound"
+    "ElliottHalberstam.exists_re_riemannZeta_neg",
+    "ElliottHalberstam.exists_four_bound",
+    "ElliottHalberstam.exists_norm_LFunction_one_le",
+    "ElliottHalberstam.LFunction_one_pos"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.charProd_apply",
@@ -3750,8 +3793,8 @@
    ],
    "proof_imports_theorems": [
     "ElliottHalberstam.siegelWalfiszChar_of_siegel",
-    "ElliottHalberstam.siegelWalfisz_of_char",
-    "ElliottHalberstam.siegel"
+    "ElliottHalberstam.siegel",
+    "ElliottHalberstam.siegelWalfisz_of_char"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.siegelWalfisz_of_siegel"
@@ -3775,9 +3818,9 @@
    ],
    "proof_imports_theorems": [
     "ElliottHalberstam.siegelWalfiszChar_of_siegel",
+    "ElliottHalberstam.siegel",
     "ElliottHalberstam.bombieriVinogradov_of_siegelWalfisz",
-    "ElliottHalberstam.siegelWalfisz_of_char",
-    "ElliottHalberstam.siegel"
+    "ElliottHalberstam.siegelWalfisz_of_char"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.bombieriVinogradov_of_char",
@@ -3801,10 +3844,10 @@
     "EH_Basic"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.siegelWalfiszChar_of_siegel",
+    "ElliottHalberstam.bombieriVinogradov_of_siegelWalfisz",
     "ElliottHalberstam.siegel",
     "ElliottHalberstam.bombieriVinogradovStatement_iff_psi",
-    "ElliottHalberstam.bombieriVinogradov_of_siegelWalfisz",
+    "ElliottHalberstam.siegelWalfiszChar_of_siegel",
     "ElliottHalberstam.siegelWalfisz_of_char"
    ],
    "inlined_helpers": [

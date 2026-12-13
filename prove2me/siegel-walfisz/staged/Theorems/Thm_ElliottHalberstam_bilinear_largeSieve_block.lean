@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_Decoupling
 
 open Finset
+open ElliottHalberstam
 open scoped Classical
 
 theorem ElliottHalberstam.bilinear_largeSieve_block {Q : ℕ} (hQ : 1 ≤ Q) {M : ℕ} (hM : 1 ≤ M) (N : ℕ)

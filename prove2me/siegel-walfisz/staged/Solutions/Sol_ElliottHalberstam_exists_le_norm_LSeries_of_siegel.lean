@@ -8,7 +8,6 @@ import Theorems.Thm_ElliottHalberstam_exists_norm_LFunction_one_sub_le
 open Finset Filter Topology
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution (hS : SiegelStatement) {ε : ℝ} (hε : 0 < ε) :
     ∃ c > (0 : ℝ), ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →
       ∀ s : ℂ, 1 < s.re → s.re ≤ 2 → s.re - 1 ≤ c * (q : ℝ) ^ (-ε) →

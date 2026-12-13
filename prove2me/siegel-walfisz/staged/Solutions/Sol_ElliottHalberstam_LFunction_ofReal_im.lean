@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_EH_LFunctionStrip
+import Definitions.Def_EH_SiegelApplication
 import Theorems.Thm_ElliottHalberstam_LFunction_eq_stripSeries
 
 section
@@ -26,7 +26,6 @@ open scoped ComplexOrder LSeries.notation
 open DirichletCharacter
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) (hχ2 : χ ^ 2 = 1)
     {σ : ℝ} (hσ : 0 < σ) : (LFunction χ σ).im = 0 := by
   have h := LFunction_eq_stripSeries (fun i ↦ χ i) (MulChar.sum_eq_zero_of_ne_one hχ)

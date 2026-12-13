@@ -1,9 +1,11 @@
 import Mathlib
+import Definitions.Def_EH_SiegelTheorem
 
 open Finset Filter Topology
 open ArithmeticFunction hiding log
 open scoped ComplexOrder LSeries.notation
 open DirichletCharacter
+open ElliottHalberstam
 
 theorem ElliottHalberstam.exists_four_bound :
     ∃ C > (0 : ℝ), ∀ (q1 : ℕ) [NeZero q1] (χ1 : DirichletCharacter ℂ q1) (q2 : ℕ) [NeZero q2]

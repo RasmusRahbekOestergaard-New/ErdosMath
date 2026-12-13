@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_DirichletSeriesBounds
 
 open Finset
+open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
 
 theorem ElliottHalberstam.exists_norm_LSeries_periodic_le (j : ℕ) :

@@ -23,7 +23,6 @@ end
 
 open MeasureTheory Complex Real Set Filter FourierTransform
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {c : ℝ} (hc : 0 < c) (ξ : ℝ) :
     𝓕 (perronFun c) ξ = perronKernel c ξ := by
   have h1 := add_mul_I_ne_zero hc ξ

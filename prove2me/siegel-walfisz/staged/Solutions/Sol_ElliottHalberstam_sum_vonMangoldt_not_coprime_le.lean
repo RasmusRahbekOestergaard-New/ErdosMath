@@ -3,7 +3,6 @@ import Theorems.Thm_ElliottHalberstam_sum_vonMangoldt_dvd_le
 
 open Finset ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {q : ℕ} (hq : q ≠ 0) (N : ℕ) :
     ∑ n ∈ Ioc 0 N with ¬ Nat.Coprime n q, Λ n ≤ q * Real.log N := by
   calc ∑ n ∈ Ioc 0 N with ¬ Nat.Coprime n q, Λ n

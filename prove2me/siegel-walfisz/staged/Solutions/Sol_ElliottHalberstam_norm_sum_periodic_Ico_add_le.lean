@@ -1,10 +1,10 @@
 import Mathlib
+import Definitions.Def_EH_DirichletSeriesBounds
 import Theorems.Thm_ElliottHalberstam_sum_Ico_period
 
 open Finset
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution (f : ZMod q → ℂ) (h0 : ∑ i, f i = 0)
     (h1 : ∀ i, ‖f i‖ ≤ 1) (a L : ℕ) : ‖∑ n ∈ Ico a (a + L), f (n : ZMod q)‖ ≤ q := by
   induction L using Nat.strong_induction_on generalizing a with

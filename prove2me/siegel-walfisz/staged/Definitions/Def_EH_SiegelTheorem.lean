@@ -1,4 +1,7 @@
 import Mathlib
+import Definitions.Def_EH_SiegelApplication
+import Definitions.Def_EH_UnsmoothedSums
+import Definitions.Def_EH_SiegelWalfiszReduction
 
 open Finset Filter Topology
 open ArithmeticFunction hiding log

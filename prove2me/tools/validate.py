@@ -15,7 +15,13 @@ OUT = cfg['out_dir']; SRC = cfg['project_dir']; PFX = cfg['prefix']
 plan = json.load(open(os.path.join(OUT, 'plan.json')))
 TMP = '/tmp/p2m/validate'; os.makedirs(TMP, exist_ok=True)
 lake = os.path.expanduser('~/.elan/bin/lake')
-renames = cfg.get('renames', {})
+renames = dict(cfg.get('renames', {}))
+_rf = os.path.join(OUT, 'renames.json')
+if os.path.exists(_rf): renames.update(json.load(open(_rf)))
+def apply_renames(text):
+    for old in sorted(renames, key=len, reverse=True):
+        text = re.sub(r"(?<![\w'₀-₉!?])" + re.escape(old) + r"(?![\w'₀-₉!?])", renames[old], text)
+    return text
 def orig_name(p):
     inv = {v: k for k, v in renames.items()}
     return '.'.join(inv.get(x, x) for x in p.split('.'))
@@ -26,7 +32,7 @@ run_meta do
   let names : List (String × String) := NAMES
   let mut out : Array Json := #[]
   for (key, n) in names do
-    let ci ← getConstInfo n.toName
+    let ci ← getConstInfo ((n.splitOn ".").foldl (fun acc s => Name.mkStr acc s) Name.anonymous)
     let s ← withOptions (fun o => o.setBool `pp.all true |>.setBool `pp.universes true |>.setBool `pp.deepTerms false |>.setBool `pp.proofs true) do
       let v := (ci.value? (allowOpaque := true)).getD (mkConst `none)
       let t ← ppExpr ci.type
@@ -36,7 +42,7 @@ run_meta do
   IO.FS.writeFile "OUTF" (Json.arr out).pretty
 '''
 def dump(cwd, imports, pairs, outf):
-    lst = '[' + ', '.join(f'({json.dumps(a)}, {json.dumps(b)})' for a, b in pairs) + ']'
+    lst = '[' + ', '.join(f'({json.dumps(a, ensure_ascii=False)}, {json.dumps(b, ensure_ascii=False)})' for a, b in pairs) + ']'
     src = '\n'.join('import ' + i for i in imports) + '\n' + DUMP.replace('NAMES', lst).replace('OUTF', outf)
     f = os.path.join(TMP, os.path.basename(outf) + '.lean'); open(f, 'w').write(src)
     r = subprocess.run([lake, 'env', 'lean', f], cwd=cwd, capture_output=True, text=True)
@@ -47,7 +53,8 @@ thms = plan['theorems']
 defs = [d for b in plan['definitions'] for d in b['declarations']]
 od = dump(SRC, [PFX], [('DEF:' + d, orig_name(d)) for d in defs], TMP + '/odefs.json')
 sd = dump(OUT, ['Definitions.Def_' + b['definition_name'] for b in plan['definitions']], [('DEF:' + d, d) for d in defs], TMP + '/sdefs.json')
-dbad = [k for k in od if od[k] != sd[k]]
+od = {apply_renames(k): apply_renames(v) for k, v in od.items()}
+dbad = [k for k in od if od[k] != sd.get(k)]
 for k in dbad: print('DEFINITION MISMATCH', k)
 print(f'definitions: {len(defs) - len(dbad)}/{len(defs)} identical (type and body)')
 orig = dump(SRC, [PFX], [(t['theorem_name'], orig_name(t['theorem_name'])) for t in thms], TMP + '/orig.json')
@@ -55,7 +62,7 @@ stub = dump(OUT, ['Theorems.Thm_' + t['slug'] for t in thms], [(t['theorem_name'
 bad = 0
 for t in thms:
     k = t['theorem_name']
-    if orig[k] != stub[k]:
+    if apply_renames(orig[k]) != stub[k]:
         bad += 1; print('STATEMENT MISMATCH', k); print('  orig:', orig[k][:400]); print('  stub:', stub[k][:400])
 print(f'statements: {len(thms) - bad}/{len(thms)} identical')
 

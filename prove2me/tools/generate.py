@@ -24,7 +24,28 @@ EXTRA_NODES = set(cfg.get('extra_nodes', []))
 INLINE_FORCE = set(cfg.get('force_inline', []))
 
 D = load(cfg['graph'])
-PREFIX_RE = r'^(open|set_option|omit|include)\b.*\bin\s*$'
+
+# Prove2Me accepts only plain ASCII names: rename every name component that is not.
+GREEK = {'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'ε': 'eps', 'ζ': 'zeta', 'η': 'eta',
+         'θ': 'theta', 'ι': 'iota', 'κ': 'kappa', 'λ': 'lam', 'μ': 'mu', 'ν': 'nu', 'ξ': 'xi', 'π': 'pi',
+         'ρ': 'rho', 'σ': 'sigma', 'τ': 'tau', 'φ': 'phi', 'χ': 'chi', 'ψ': 'psi', 'ω': 'omega',
+         'Γ': 'Gamma', 'Δ': 'Delta', 'Θ': 'Theta', 'Λ': 'Lambda', 'Π': 'Pi', 'Σ': 'Sigma', 'Φ': 'Phi',
+         'Ψ': 'Psi', 'Ω': 'Omega', '𝔅': 'frakB', '𝒮': 'calS', "'": '_prime'}
+SUB = str.maketrans('₀₁₂₃₄₅₆₇₈₉', '0123456789')
+def ascii_component(c):
+    out = c.translate(SUB)
+    for a, b in GREEK.items(): out = out.replace(a, b)
+    return out
+if cfg.get('auto_ascii'):
+    comps = {c for n in D for c in n.split('.')}
+    for c in sorted(comps):
+        if c in RENAMES or re.fullmatch(r'[A-Za-z0-9_]+', c): continue
+        a = ascii_component(c)
+        if not re.fullmatch(r'[A-Za-z0-9_]+', a): sys.exit(f'cannot make {c!r} ASCII')
+        if a in comps: sys.exit(f'renaming {c!r} to {a!r} would clash')
+        RENAMES[c] = a
+    json.dump(RENAMES, open(os.path.join(OUT, 'renames.json'), 'w') if os.makedirs(OUT, exist_ok=True) is None else None, indent=1, ensure_ascii=False)
+PREFIX_RE = r'^(open|set_option|omit|include|variable)\b.*\bin\s*$'
 
 def strip_comments_mask(s):
     """Return a copy of s where comments and string literals are replaced by spaces."""
@@ -157,10 +178,30 @@ def has_simp_attr(n):
     head = t.split('theorem', 1)[0] if 'theorem' in t else ''
     return bool(re.search(r'@\[[^\]]*\bsimp\b', head))
 
+# `simp` lemmas proved by `rfl` leave no trace in the proofs that use them: keep every @[simp]
+# declaration of a module that is used at all (it goes into that module's definition bundle).
+_mods = {D[n]['module'] for n in reach}
+st = [n for n in D if D[n]['module'] in _mods and n not in reach and has_simp_attr(n)]
+while st:
+    n = st.pop()
+    if n in reach: continue
+    reach.add(n); st += D[n]['T'] | D[n]['V']
+
 # ---------------------------------------------------------------- classification
-defmat = {n for n in reach if D[n]['kind'] != 'theorem'}
+# Definitions that some reachable statement needs (directly or through other definitions) are
+# uploaded as Definitions. Definitions used only inside proofs are copied into the solutions that
+# use them, like inlined helper lemmas, so that their proofs need not live in a definition bundle.
+_need, _st = set(), [d for n in reach if D[n]['kind'] == 'theorem' for d in D[n]['T']]
+while _st:
+    n = _st.pop()
+    if n in _need: continue
+    _need.add(n)
+    _st += list(D[n]['T'] | D[n]['V'])
+defmat = {n for n in reach if D[n]['kind'] != 'theorem' and n in _need}
+proof_defs = {n for n in reach if D[n]['kind'] != 'theorem' and n not in _need}
 # theorems carrying @[simp] travel with the definitions (their attribute must stay global)
-embedded = {n for n in reach if D[n]['kind'] == 'theorem' and has_simp_attr(n)}
+# theorems that occur inside statements (as proof arguments) are needed by those statements too
+embedded = {n for n in reach if D[n]['kind'] == 'theorem' and (has_simp_attr(n) or n in _need)}
 grow = True
 while grow:  # a def-embedded theorem's proof may use other theorems: embed those too
     grow = False
@@ -168,8 +209,10 @@ while grow:  # a def-embedded theorem's proof may use other theorems: embed thos
         for d in D[n]['T'] | D[n]['V']:
             if D[d]['kind'] == 'theorem' and d not in embedded:
                 embedded.add(d); grow = True
+            elif D[d]['kind'] != 'theorem' and d not in defmat:
+                defmat.add(d); proof_defs.discard(d); grow = True
 bundled = defmat | embedded
-thms = {n for n in reach if n not in bundled}
+thms = {n for n in reach if n not in bundled and n not in proof_defs}
 
 users = collections.defaultdict(set)
 for n in reach:
@@ -188,12 +231,12 @@ while changed:
     for n in thms - nodes:
         if 10 < L(n) <= 40 and n not in INLINE_FORCE and signal(n):
             nodes.add(n); changed = True
-inline = thms - nodes
+inline = (thms - nodes) | proof_defs
 
 def slug(n): return pname(n).replace('.', '_')
 
 # ---------------------------------------------------------------- context scanning
-OPEN_RE = re.compile(r'^(open\b.*|variable\b.*|set_option\b.*|local notation\b.*|local infix.*|attribute \[local.*)$')
+OPEN_RE = re.compile(r'^(open\b.*|variable\b.*|include\b.*|omit\b.*|set_option\b.*|local notation\b.*|local infix.*|attribute \[local.*)$')
 
 def context_at(m, line_no):
     """Top-level scope commands in force just before line `line_no` (1-based) of module m.
@@ -239,20 +282,49 @@ def prefix_lines(n):
         out.insert(0, ls[i]); i -= 1
     return out
 
-def flat_context(n):
-    """Commands to recreate n's scope outside of any namespace (namespaces become `open`)."""
+def prefixes(names):
+    out = set()
+    for n in names:
+        parts = n.split('.')
+        for k in range(1, len(parts)): out.add('.'.join(parts[:k]))
+    return out
+ALL_NS = prefixes(D)
+
+def resolve_open(cmd, acc, avail):
+    """Rewrite an `open` line written inside namespace `acc` so that it works at top level:
+    project namespaces are spelled in full, and those not present in `avail` are dropped."""
+    m = re.match(r'^open\s+(scoped\s+)?(.*)$', cmd)
+    if not m: return cmd
+    rest = m.group(2)
+    mm = re.search(r'\s(hiding|renaming)\s|\(', rest)
+    head, tail = (rest[:mm.start()], rest[mm.start():]) if mm else (rest, '')
+    toks = []
+    for t in head.split():
+        full = None
+        for k in range(len(acc), -1, -1):
+            cand = '.'.join(acc[:k] + [t])
+            if cand in ALL_NS: full = cand; break
+        if full is None: toks.append(t)
+        elif full in avail: toks.append(full)
+    if not toks: return None
+    if tail and len(toks) != len(head.split()): return None
+    return 'open ' + (m.group(1) or '') + ' '.join(toks) + tail
+
+def flat_context(n, avail):
+    """Commands to recreate n's scope outside of any namespace (namespaces become `open`).
+    `avail`: project namespaces that exist in the file being written."""
     nss, stack = context_at(D[n]['module'], D[n]['startLine'])
     out = []
     acc = []
     for k, nm, cs in stack:
         if k == 'ns':
-            acc += nm.split('.')
-            out.append('open ' + '.'.join(acc))
+            for part in nm.split('.'):
+                acc.append(part)
+                if '.'.join(acc) in avail: out.append('open ' + '.'.join(acc))
         for c in cs:
-            if c.startswith('open') and acc:
-                # inside a namespace, `open X` may refer to `NS.X`; keep text, Lean resolves
-                # relative to the opened namespace too since NS is opened just above
-                out.append(c)
+            if c.startswith('open'):
+                r = resolve_open(c, acc, avail)
+                if r: out.append(r)
             else:
                 out.append(c)
     return nss, out
@@ -272,7 +344,11 @@ def split_decl(text):
         if c in OPENB: depth += 1
         elif c in CLOSEB: depth -= 1
         elif depth == 0 and masked.startswith(':=', i):
-            return (text[:kw_start], m.group(2), m.group(3), text[name_end:i].rstrip(), text[i + 2:])
+            return (text[:kw_start], m.group(2), m.group(3), text[name_end:i].rstrip(), ':=', text[i + 2:])
+        elif depth == 0 and re.match(r'(?<![\w.])where\b', masked[i:]) and (i == 0 or not re.match(r"[\w'.]", masked[i - 1])):
+            return (text[:kw_start], m.group(2), m.group(3), text[name_end:i].rstrip(), '', ' ' + text[i:])
+        elif depth == 0 and c == '\n' and re.match(r'\n\s*\|', masked[i:]):
+            return (text[:kw_start], m.group(2), m.group(3), text[name_end:i].rstrip(), '', text[i:])
         i += 1
     raise ValueError('no := in\n' + text)
 
@@ -323,7 +399,8 @@ def skeleton(m, keep, body_sorry=()):
 
 # ---------------------------------------------------------------- definitions bundles
 def_mods = sorted({D[n]['module'] for n in bundled}, key=MODIDX.get)
-def bundle_name(m): return DEFPFX + '_' + m.split('.')[-1]
+def bundle_name(m): return DEFPFX + '_' + '_'.join(m.split('.')[1:])
+BUNDLE_MOD = {bundle_name(m): m for m in ALLMODS}
 def bundle_of(n): return bundle_name(D[n]['module'])
 
 def def_deps_of(names):
@@ -333,11 +410,24 @@ def def_deps_of(names):
             if d in bundled: s.add(bundle_of(d))
     return s
 
+def ctx_bundles(mods, extra=()):
+    """Definition bundles of every project module the given modules import (so that `variable`
+    lines and other section context copied from those modules elaborate), plus `extra`,
+    reduced to the ones not already imported by another."""
+    ms = set()
+    for m in mods: ms |= proj_closure(m)
+    cand = {bundle_name(x) for x in ms if x in def_mods_set} | set(extra)
+    def cl(b): return proj_closure(BUNDLE_MOD[b]) - {BUNDLE_MOD[b]}
+    covered = set()
+    for b in cand: covered |= {bundle_name(x) for x in cl(b) if x in def_mods_set}
+    return sorted(cand - covered, key=lambda b: MODIDX[BUNDLE_MOD[b]])
+def_mods_set = set(def_mods)
+
 files = {}
 meta = {'definitions': [], 'theorems': [], 'solutions': []}
 for m in def_mods:
     keep = {n for n in bundled if D[n]['module'] == m}
-    deps = sorted(def_deps_of(keep) - {bundle_name(m)}, key=lambda b: MODIDX[PFX + '.' + b[len(DEFPFX) + 1:]])
+    deps = [b for b in ctx_bundles([x for x in imports_of(m) if x in MODIDX]) if b != bundle_name(m)]
     imps = mathlib_imports([m]) + ['Definitions.Def_' + b for b in deps]
     body = skeleton(m, keep)
     text = '\n'.join('import ' + i for i in imps) + '\n\n' + body
@@ -345,6 +435,15 @@ for m in def_mods:
     meta['definitions'].append({'definition_name': bundle_name(m), 'module': m,
         'declarations': sorted(pname(n) for n in keep), 'imports_definitions': deps,
         'lines': [D[n]['startLine'] for n in sorted(keep)]})
+
+BUNDLE_DEPS = {d['definition_name']: d['imports_definitions'] for d in meta['definitions']}
+def bundle_decls(bs):
+    seen, st = set(), list(bs)
+    while st:
+        b = st.pop()
+        if b in seen: continue
+        seen.add(b); st += BUNDLE_DEPS.get(b, [])
+    return {n for n in bundled if bundle_of(n) in seen}
 
 # ---------------------------------------------------------------- theorems and solutions
 def inline_closure(n):
@@ -364,24 +463,27 @@ def node_and_def_deps(names):
     return ns, bs
 
 def statement_parts(n):
-    mods, kw, name, header, body = split_decl(decl_text(n))
-    return mods, header, body
+    mods, kw, name, header, sep, body = split_decl(decl_text(n))
+    return mods, header, sep, body
 
 for n in sorted(nodes, key=lambda n: (MODIDX[D[n]['module']], D[n]['startLine'])):
     m = D[n]['module']
-    nss, ctx = flat_context(n)
     pre = prefix_lines(n)
-    pre_open = [re.sub(r'\s+in\s*$', '', p) for p in pre if p.startswith('open')]
     pre_set = [p for p in pre if p.startswith('set_option')]
-    pre_vars = [p for p in pre if p.startswith(('omit', 'include'))]
-    mods, header, body = statement_parts(n)
-    _, tb = node_and_def_deps([n])  # statement only needs its type's definitions
+    pre_vars = [p for p in pre if p.startswith(('omit', 'include', 'variable'))]
+    mods, header, sep, body = statement_parts(n)
     tdefs = sorted({bundle_of(d) for d in D[n]['T'] if d in bundled})
-    stmt_imps = mathlib_imports([m]) + ['Definitions.Def_' + b for b in tdefs]
-    ctx_lines = [c for c in ctx if not c.startswith('set_option') or True]
-    ns_opens = {'open ' + '.'.join(nss[:k]) for k in range(1, len(nss) + 1)}
-    stub_ctx = [c for c in ctx_lines if c not in ns_opens]
-    preamble = '\n'.join('import ' + i for i in stmt_imps) + '\n\n' + '\n'.join(stub_ctx + pre_open + pre_vars) + '\n'
+    assert all(d in bundled for d in D[n]['T']), n
+    nss = context_at(m, D[n]['startLine'])[0]
+    def ctx_for(names):
+        avail = prefixes(names)
+        _, ctx = flat_context(n, avail)
+        po = [resolve_open(re.sub(r'\s+in\s*$', '', p), nss, avail) for p in pre if p.startswith('open')]
+        return ctx + [p for p in po if p]
+    sb = ctx_bundles([m], tdefs) if not cfg.get('minimal_stub_imports') else tdefs
+    stmt_imps = mathlib_imports([m]) + ['Definitions.Def_' + b for b in sb]
+    preamble = '\n'.join('import ' + i for i in stmt_imps) + '\n\n' + \
+        '\n'.join(ctx_for(bundle_decls(sb)) + pre_vars) + '\n'
     full = pname(n)
     formal = f'theorem {full}{header} := by sorry'
     preamble = apply_renames(preamble); formal = apply_renames(formal)
@@ -390,17 +492,17 @@ for n in sorted(nodes, key=lambda n: (MODIDX[D[n]['module']], D[n]['startLine'])
     H = inline_closure(n)
     nd, bd = node_and_def_deps(H | {n})
     nd.discard(n)
+    allb = set(ctx_bundles([m] + [D[h]['module'] for h in H], bd | set(tdefs)))
+    for d in nd: allb |= {bundle_of(x) for x in D[d]['T'] if x in bundled}
     sol_imps = mathlib_imports({m} | {D[h]['module'] for h in H}) + \
-        ['Definitions.Def_' + b for b in sorted(bd | set(tdefs))] + \
+        ['Definitions.Def_' + b for b in ctx_bundles([m] + [D[h]['module'] for h in H], bd | set(tdefs))] + \
         ['Theorems.Thm_' + slug(d) for d in sorted(nd, key=lambda d: (MODIDX[D[d]['module']], D[d]['startLine']))]
     parts = ['\n'.join('import ' + i for i in sol_imps), '']
     for hm in sorted({D[h]['module'] for h in H}, key=MODIDX.get):
         keep = {h for h in H if D[h]['module'] == hm}
         parts.append('section\n' + skeleton(hm, keep) + 'end\n')
-    has_proj = bool(H or nd or bd or tdefs)
-    parts.append('\n'.join((ctx_lines if has_proj else stub_ctx) + pre_open))
-    ns = '.'.join(nss) if has_proj else ''
-    sol = '\n'.join(pre_set + pre_vars + ([f'open {ns} in'] if ns else []) + [f'theorem solution{header} :=' + body])
+    parts.append('\n'.join(ctx_for(bundle_decls(allb) | set(nd) | H)))
+    sol = '\n'.join(pre_set + pre_vars + [f'theorem solution{header} {sep}'.rstrip() + body])
     parts.append(sol)
     stext = apply_renames('\n'.join(parts).rstrip() + '\n')
     files[f'Solutions/Sol_{slug(n)}.lean'] = stext
@@ -416,4 +518,4 @@ for p, t in files.items():
     open(fp, 'w', encoding='utf-8').write(t)
 json.dump(meta, open(os.path.join(OUT, 'plan.json'), 'w'), indent=1, ensure_ascii=False)
 print(f'reachable {len(reach)}: {len(defmat)} defs, {len(embedded)} def-embedded theorems, '
-      f'{len(nodes)} nodes, {len(inline)} inlined helpers; {len(def_mods)} definition bundles')
+      f'{len(nodes)} nodes, {len(inline)} inlined helpers ({len(proof_defs)} proof-only defs); {len(def_mods)} definition bundles')

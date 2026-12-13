@@ -1,4 +1,6 @@
 import Mathlib
+import Definitions.Def_EH_LFunctionStrip
+import Definitions.Def_EH_SiegelCoefficients
 
 open Finset Filter Topology
 open ArithmeticFunction hiding log

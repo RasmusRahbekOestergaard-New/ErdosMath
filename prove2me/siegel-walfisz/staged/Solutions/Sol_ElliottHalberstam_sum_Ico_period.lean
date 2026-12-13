@@ -20,7 +20,6 @@ end
 open Finset
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution (f : ZMod q → ℂ) (N : ℕ) :
     ∑ n ∈ Ico N (N + q), f (n : ZMod q) = ∑ j : ZMod q, f j := by
   induction N with

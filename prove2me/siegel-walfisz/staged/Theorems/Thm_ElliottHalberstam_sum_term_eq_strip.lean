@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_EH_LFunctionStrip
 
 open Finset Filter Topology
+open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
 omit [NeZero q] in
 

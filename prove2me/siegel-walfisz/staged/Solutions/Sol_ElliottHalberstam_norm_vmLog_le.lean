@@ -1,10 +1,9 @@
 import Mathlib
-import Definitions.Def_EH_SmoothedSums
+import Definitions.Def_EH_UnsmoothedSums
 
 open Finset
 open scoped ArithmeticFunction.vonMangoldt
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution (k : ℕ) {q : ℕ} (χ : DirichletCharacter ℂ q) {n : ℕ} (hn : 1 ≤ n) :
     ‖vmLog k χ n‖ ≤ Real.log n ^ (k + 1) := by
   have hlog : 0 ≤ Real.log n := Real.log_nonneg (by exact_mod_cast hn)

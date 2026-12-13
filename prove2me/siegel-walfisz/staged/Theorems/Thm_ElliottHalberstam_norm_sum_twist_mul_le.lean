@@ -1,7 +1,9 @@
 import Mathlib
+import Definitions.Def_EH_TypeI
 
 open Finset ArithmeticFunction
 open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
+open ElliottHalberstam
 variable {q : ℕ}
 
 theorem ElliottHalberstam.norm_sum_twist_mul_le (χ : DirichletCharacter ℂ q) (f g : ArithmeticFunction ℝ) (N : ℕ)

@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_SiegelApplication
 import Theorems.Thm_ElliottHalberstam_re_LSeries_logMul_two
 
 open Finset Filter Topology
@@ -7,7 +8,6 @@ open scoped ComplexOrder LSeries.notation
 open DirichletCharacter
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution (a : ArithmeticFunction ℂ) (ha : ∀ n, 0 ≤ a n) (ha1 : a 1 = 1)
     (hsum : ∀ s : ℂ, 1 < s.re → LSeriesSummable ↗a s) : 1 ≤ (LSeries ↗a 2).re := by
   set a' : ℕ → ℝ := fun n ↦ (a n).re with ha'

@@ -30,7 +30,6 @@ end
 
 open Finset
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution (K : ℕ) (β : ℝ) :
     ‖∑ k ∈ range K, eC (k * β)‖ * (2 * distInt β) ≤ 1 := by
   have h1 : (∑ k ∈ range K, eC (k * β)) * (eC β - 1) = eC β ^ K - 1 := by

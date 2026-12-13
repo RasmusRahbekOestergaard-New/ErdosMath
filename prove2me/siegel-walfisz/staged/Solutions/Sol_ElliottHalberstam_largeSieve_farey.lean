@@ -1,5 +1,4 @@
 import Mathlib
-import Definitions.Def_EH_LargeSieve
 import Definitions.Def_EH_LargeSieveCharacters
 import Theorems.Thm_ElliottHalberstam_duality
 import Theorems.Thm_ElliottHalberstam_dual_largeSieve
@@ -29,7 +28,6 @@ end
 
 open Finset
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {Q : ℕ} (hQ : 1 ≤ Q) (M : ℝ) (N : ℕ) (a : ℕ → ℂ) :
     ∑ q ∈ Icc 1 Q, ∑ b ∈ range q with Nat.Coprime b q,
         ‖∑ n ∈ range N, a n * eC ((M + n) * (-(b : ℝ) / q))‖ ^ 2 ≤

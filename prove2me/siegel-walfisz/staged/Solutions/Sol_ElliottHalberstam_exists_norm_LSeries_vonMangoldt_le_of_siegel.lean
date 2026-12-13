@@ -37,7 +37,6 @@ end
 open Finset LSeries Filter Topology
 open scoped ArithmeticFunction.vonMangoldt
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution (hS : SiegelStatement) (k : ℕ) {ε : ℝ}
     (hε : 0 < ε) :
     ∃ M > (0 : ℝ), ∃ c > (0 : ℝ), ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →

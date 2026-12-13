@@ -40,7 +40,6 @@ open DirichletCharacter LSeries
 open scoped LSeries.notation
 open ElliottHalberstam
 variable {q1 q2 q3 : ℕ}
-open ElliottHalberstam in
 theorem solution [NeZero q1] [NeZero q2] [NeZero q3] (χ1 : DirichletCharacter ℂ q1)
     (χ2 : DirichletCharacter ℂ q2) (χ3 : DirichletCharacter ℂ q3) {s : ℂ} (hs : 1 < s.re) :
     LSeries ↗(fourCoeff χ1 χ2 χ3) s

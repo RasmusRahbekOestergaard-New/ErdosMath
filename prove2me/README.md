@@ -22,6 +22,7 @@ never by retyping them.
 | Folder | Result | Targets | Items |
 |---|---|---|---|
 | [`siegel-walfisz/`](siegel-walfisz) | Siegel, Siegel–Walfisz and Bombieri–Vinogradov, from [`ElliottHalberstam/`](../ElliottHalberstam) | `siegel`, `siegelWalfisz`, `bombieriVinogradov`, `bombieriVinogradovPsi` | 23 definition bundles, 160 theorems |
+| [`rudin/`](rudin) | Rudin's theorem under CH (Erdős Problem 910), from [`Problem910/`](../Problem910) | `Erdos910.Rudin.rudin_CH` (the formal-conjectures statement `erdos_910.variants.rudin_CH`) | 22 definition bundles, 128 theorems |
 
 Each package has
 
@@ -31,6 +32,7 @@ Each package has
   that builds them (same Lean and Mathlib as Prove2Me's default environment, v4.33.1 with Mathlib
   `0df444a`);
 * `overrides.json`: hand-written titles and statements for the main theorems;
+* `staged/renames.json` (when present): names changed to plain ASCII;
 * `upload_manifest.json`: every API payload in upload order.
 
 ## Checks
@@ -44,8 +46,15 @@ Each package has
   `Quot.sound` (plus `sorryAx` from the imported statements of other theorems, which the platform
   allows and which disappears once those theorems are proved).
 
-For `siegel-walfisz`: 48/48 definitions identical, 160/160 statements identical, 160/160 solutions
-check. The slowest solution compiles in about 11 s here, `import Mathlib` included.
+| Package | Definitions identical | Statements identical | Solutions check |
+|---|---|---|---|
+| `siegel-walfisz` | 48/48 | 160/160 | 160/160 |
+| `rudin` | 219/219 | 128/128 | 128/128 |
+
+(Definition counts include theorems that live inside definition bundles: `@[simp]` lemmas,
+theorems used inside statements, and theorems used by definitions.) Here the slowest solution
+compiles in about 12 s and the slowest file, a `rudin` definition bundle, in about 30 s, both
+with `import Mathlib` included.
 
 ## Reproducing
 
@@ -68,14 +77,21 @@ and has not been run.
 
 ## Before uploading
 
-* Most theorem descriptions (152 of 160) are drafts converted from the Lean docstrings. The
-  headline theorems have hand-written statements in `overrides.json`. Read and improve the drafts
-  before publishing: uploaded items cannot be edited.
+* Most theorem descriptions (152 of 160 for `siegel-walfisz`, 127 of 128 for `rudin`) are drafts
+  converted from the Lean docstrings. The headline theorems have hand-written statements in
+  `overrides.json`. Read and improve the drafts before
+  publishing: uploaded items cannot be edited.
 * Check `upload.py` against the current `skill.md`. The request shapes come from skill.md
   v0.14.5, and the field names of the auth and job responses were not documented there.
-* Three declarations were renamed because Prove2Me only accepts plain ASCII names:
-  `norm_sum_typeI'_le` → `norm_sum_typeI_le_aux`, `norm_sum_mul_le_abel'` →
-  `norm_sum_mul_le_abel_aux`, `exists_norm_LSeries_char_le₀` →
-  `exists_norm_LSeries_char_le_zero`.
+* Names with primes, subscripts or Greek letters were renamed, because Prove2Me only accepts
+  plain ASCII names. In `siegel-walfisz` there are three, set in `config.json`
+  (`norm_sum_typeI'_le` → `norm_sum_typeI_le_aux`, `norm_sum_mul_le_abel'` →
+  `norm_sum_mul_le_abel_aux`, `exists_norm_LSeries_char_le₀` → `exists_norm_LSeries_char_le_zero`).
+  In `rudin` they are generated (`end₀` → `end0`, `φ_add` → `phi_add`, `foo'` → `foo_prime`, ...)
+  and listed in `staged/renames.json`. The validator applies the same renames to the original
+  before comparing.
+* Definitions used only inside proofs (three in `rudin`, such as `Plane.rudinContinuum`) are not
+  uploaded as definitions. They are copied into the solutions that use them, like the inlined
+  helper lemmas.
 * Most files start with `import Mathlib`, because seven source files do. Prove2Me recommends
   narrower imports to avoid timeouts. Compile times here are small, so this is probably fine.

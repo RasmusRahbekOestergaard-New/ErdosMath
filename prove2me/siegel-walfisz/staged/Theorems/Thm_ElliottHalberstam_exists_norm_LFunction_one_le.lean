@@ -1,9 +1,11 @@
 import Mathlib
+import Definitions.Def_EH_SiegelApplication
 
 open Finset Filter Topology
 open ArithmeticFunction hiding log
 open scoped ComplexOrder LSeries.notation
 open DirichletCharacter
+open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
 
 theorem ElliottHalberstam.exists_norm_LFunction_one_le :

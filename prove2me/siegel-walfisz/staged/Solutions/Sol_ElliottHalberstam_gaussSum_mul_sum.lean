@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_LargeSieveCharacters
 
 section
 open Finset
@@ -25,7 +26,6 @@ end
 open Finset
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution {χ : DirichletCharacter ℂ q} (hχ : χ.IsPrimitive) {κ : Type*}
     (t : Finset κ) (a : κ → ℂ) (c : κ → ZMod q) :
     gaussSum χ ZMod.stdAddChar * ∑ n ∈ t, a n * χ⁻¹ (-(c n)) =

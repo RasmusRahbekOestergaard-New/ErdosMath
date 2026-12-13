@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_Decoupling
 
 section
 open Finset
@@ -23,7 +24,6 @@ end
 open Finset
 open ElliottHalberstam
 variable {P : ℕ} [NeZero P]
-open ElliottHalberstam in
 theorem solution {k K : ℕ} (hk : k < P) (hK : K < P) :
     ∑ t : ZMod P, (∑ j ∈ range (K + 1), ZMod.stdAddChar (-(t * (j : ZMod P)))) *
         ZMod.stdAddChar (t * (k : ZMod P)) = if k ≤ K then (P : ℂ) else 0 := by

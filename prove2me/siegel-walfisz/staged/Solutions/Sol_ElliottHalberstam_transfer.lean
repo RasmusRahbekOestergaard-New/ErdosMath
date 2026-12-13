@@ -1,10 +1,10 @@
 import Mathlib
+import Definitions.Def_EH_PartialSummation
 import Theorems.Thm_ElliottHalberstam_exists_polylog_le_rpow
 import Theorems.Thm_ElliottHalberstam_exists_div_log_rpow_le
 
 open Finset Real ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {E₁ E₂ : ℕ → ℕ → ℝ} {α w : ℕ → ℝ} {θ θ' : ℝ} (hθ : 0 < θ) (hθθ' : θ < θ')
     (hθ'1 : θ' ≤ 1) (h1nn : ∀ n q, 0 ≤ E₁ n q)
     (hα : ∀ N, 2 ≤ N → 0 ≤ α N) (hw : ∀ n, 2 ≤ n → 0 ≤ w n)

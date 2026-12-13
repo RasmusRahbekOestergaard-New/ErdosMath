@@ -5,6 +5,7 @@ open Finset Filter Topology
 open ArithmeticFunction hiding log
 open scoped ComplexOrder LSeries.notation
 open DirichletCharacter
+open ElliottHalberstam
 
 theorem ElliottHalberstam.LFunction_eq_zero_of_charProd_eq_one {q1 q2 : ℕ} [NeZero q1] [NeZero q2]
     {χ1 : DirichletCharacter ℂ q1} {χ2 : DirichletCharacter ℂ q2} (hχ1 : χ1 ≠ 1)

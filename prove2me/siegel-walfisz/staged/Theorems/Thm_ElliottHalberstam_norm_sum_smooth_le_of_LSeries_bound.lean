@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_EH_PerronKernel
 
 open MeasureTheory Complex Real Set Filter FourierTransform
+open ElliottHalberstam
 
 theorem ElliottHalberstam.norm_sum_smooth_le_of_LSeries_bound {b : ℕ → ℂ} {c y : ℝ} (hc : 1 ≤ c) (hy : 0 < y)
     (hb : LSeriesSummable b c) {G : ℝ → ℝ} (hG : Integrable G)

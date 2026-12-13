@@ -1,10 +1,10 @@
 import Mathlib
+import Definitions.Def_EH_PartialSummation
 import Theorems.Thm_ElliottHalberstam_sum_inv_totient_le
 import Theorems.Thm_ElliottHalberstam_natLog_le
 
 open Finset Real ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {n N Q : ℕ} (hN : 1 ≤ N) (hQ : Q ≤ N + 1) {c : ℝ}
     (hc0 : 0 ≤ c) (hc : c ≤ 2 + Real.log N) :
     ∑ q ∈ Icc 1 Q, (c * ((n : ℝ) / q + 1) + 2 * n * ((q.totient : ℝ))⁻¹) ≤

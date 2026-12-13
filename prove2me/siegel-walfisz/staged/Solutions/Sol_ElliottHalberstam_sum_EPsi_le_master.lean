@@ -1,7 +1,6 @@
 import Mathlib
-import Definitions.Def_EH_Basic
-import Definitions.Def_EH_CharacterExpansion
 import Definitions.Def_EH_LargeModuli
+import Definitions.Def_EH_Conductor
 import Theorems.Thm_ElliottHalberstam_sum_large_moduli_le
 import Theorems.Thm_ElliottHalberstam_sum_EPsi_le_primitive
 import Theorems.Thm_ElliottHalberstam_primSum_small_le
@@ -20,7 +19,6 @@ end
 open Finset ArithmeticFunction
 open ElliottHalberstam
 open scoped Classical
-open ElliottHalberstam in
 theorem solution (x : ℝ) (Q : ℕ) {Q₁ U V : ℕ} (hQ₁ : 1 ≤ Q₁) (hU : 1 ≤ U)
     (hV : 1 ≤ V) :
     ∑ q ∈ Icc 1 Q, EPsi x q ≤

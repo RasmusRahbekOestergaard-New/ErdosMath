@@ -1,7 +1,8 @@
 import Mathlib
-import Definitions.Def_EH_LargeSieve
+import Definitions.Def_EH_LargeSieveCharacters
 
 open Finset
+open ElliottHalberstam
 
 theorem ElliottHalberstam.largeSieve_farey {Q : ℕ} (hQ : 1 ≤ Q) (M : ℝ) (N : ℕ) (a : ℕ → ℂ) :
     ∑ q ∈ Icc 1 Q, ∑ b ∈ range q with Nat.Coprime b q,

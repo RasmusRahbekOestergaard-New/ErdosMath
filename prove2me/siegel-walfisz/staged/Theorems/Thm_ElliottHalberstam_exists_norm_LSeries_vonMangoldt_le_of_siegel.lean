@@ -3,6 +3,7 @@ import Definitions.Def_EH_LFunctionLowerBounds
 
 open Finset LSeries Filter Topology
 open scoped ArithmeticFunction.vonMangoldt
+open ElliottHalberstam
 
 theorem ElliottHalberstam.exists_norm_LSeries_vonMangoldt_le_of_siegel (hS : SiegelStatement) (k : ℕ) {ε : ℝ}
     (hε : 0 < ε) :

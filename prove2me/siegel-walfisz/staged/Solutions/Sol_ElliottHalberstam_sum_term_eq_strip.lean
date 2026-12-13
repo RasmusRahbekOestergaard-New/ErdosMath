@@ -35,7 +35,6 @@ open Finset Filter Topology
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
 omit [NeZero q] in
-open ElliottHalberstam in
 theorem solution (Φ : ZMod q → ℂ) (s : ℂ) (N : ℕ) :
     ∑ n ∈ range (N + 1), LSeries.term (fun n ↦ Φ (n : ZMod q)) s n
       = periodicSum Φ N * ((N + 1 : ℕ) : ℂ) ^ (-s)

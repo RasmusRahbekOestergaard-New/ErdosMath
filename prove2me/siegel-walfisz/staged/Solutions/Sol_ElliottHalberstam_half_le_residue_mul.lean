@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_LFunctionLowerBounds
 import Theorems.Thm_ElliottHalberstam_re_LSeries_logMul_two
 
 section
@@ -21,7 +22,6 @@ end
 
 open Finset LSeries Filter Topology Nat
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (ha1 : 1 ≤ a 1)
     (habs : abscissaOfAbsConv (fun n ↦ (a n : ℂ)) ≤ 1)
     {H : ℂ → ℂ} (hH : Differentiable ℂ H) {lam : ℝ} (hlam : 0 ≤ lam)

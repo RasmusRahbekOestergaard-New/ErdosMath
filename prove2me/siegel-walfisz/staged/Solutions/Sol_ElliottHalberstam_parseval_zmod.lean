@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_LargeSieveCharacters
 
 section
 open Finset
@@ -30,7 +31,6 @@ end
 open Finset
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution (Φ : ZMod q → ℂ) :
     ∑ k : ZMod q, ‖∑ j : ZMod q, ZMod.stdAddChar (-(j * k)) * Φ j‖ ^ 2 =
       q * ∑ j : ZMod q, ‖Φ j‖ ^ 2 := by

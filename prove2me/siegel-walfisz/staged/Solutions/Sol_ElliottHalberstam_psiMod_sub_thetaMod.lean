@@ -1,10 +1,8 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_ThetaForm
 
 open Finset Real ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution (x : ℝ) (q : ℕ) (a : ZMod q) :
     psiMod x q a - thetaMod x q a = ∑ n ∈ properPowers ⌊x⌋₊ q a, Λ n := by
   have h1 := sum_filter_add_sum_filter_not

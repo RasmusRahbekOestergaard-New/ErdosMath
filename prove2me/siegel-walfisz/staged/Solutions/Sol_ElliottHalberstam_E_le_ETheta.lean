@@ -1,7 +1,5 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_PartialSummation
-import Definitions.Def_EH_ThetaForm
 import Theorems.Thm_ElliottHalberstam_abel_count
 
 section
@@ -62,7 +60,6 @@ end
 
 open Finset Real ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {N q : ℕ} (hN : 2 ≤ N) (hq : 1 ≤ q) :
     E N q ≤ 1 / Real.log N * ETheta N q +
       ∑ n ∈ Ico 2 N, (1 / Real.log n - 1 / Real.log ((n + 1 : ℕ) : ℝ)) * ETheta n q := by

@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_ThetaForm
 import Theorems.Thm_ElliottHalberstam_sum_inv_totient_le
 import Theorems.Thm_ElliottHalberstam_natLog_add_one_le
 
@@ -15,7 +16,6 @@ end
 
 open Finset ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {x : ℝ} (hx : 2 < x) {Q : ℕ} (hQ : (Q : ℝ) ≤ x) :
     ∑ k ∈ Icc 1 Q, ((k.totient : ℝ))⁻¹ ≤ 8 * Real.log x ^ 2 := by
   have hl2 := two_thirds_le_log_two

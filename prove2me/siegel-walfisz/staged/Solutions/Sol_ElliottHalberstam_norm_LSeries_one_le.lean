@@ -1,10 +1,10 @@
 import Mathlib
+import Definitions.Def_EH_DirichletSeriesBounds
 import Theorems.Thm_ElliottHalberstam_norm_sum_cpow_tail_le
 
 open Finset
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution {s : ℂ} (hs : 1 ≤ s.re) (hs1 : s ≠ 1) :
     ‖LSeries 1 s‖ ≤ 2 / ‖s - 1‖ + 6 * (1 + Real.log ‖s‖) := by
   have hsn : 1 ≤ ‖s‖ := hs.trans ((le_abs_self _).trans (Complex.abs_re_le_norm s))

@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_PartialSummation
 
 open Finset Real ArithmeticFunction
+open ElliottHalberstam
 theorem solution (n : ℕ) {q : ℕ} (a : ZMod q) :
     #{m ∈ Ioc 0 n | ((m : ℕ) : ZMod q) = a} ≤ n / q + 1 := by
   have hinj : Set.InjOn (fun m ↦ m / q) ({m ∈ Ioc 0 n | ((m : ℕ) : ZMod q) = a} : Finset ℕ) := by

@@ -1,7 +1,5 @@
 import Mathlib
-import Definitions.Def_EH_TypeI
 import Definitions.Def_EH_TypeIIEstimate
-import Definitions.Def_EH_Vaughan
 import Theorems.Thm_ElliottHalberstam_sum_weighted_comm
 import Theorems.Thm_ElliottHalberstam_twist_mul
 import Theorems.Thm_ElliottHalberstam_typeII_block_le
@@ -67,7 +65,6 @@ open Finset ArithmeticFunction
 open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
 open ElliottHalberstam
 open scoped Classical
-open ElliottHalberstam in
 theorem solution {Q : ℕ} (hQ : 1 ≤ Q) {U V : ℕ} (hU : 1 ≤ U) (hV : 1 ≤ V) (N : ℕ) :
     ∑ q ∈ Icc 1 Q, (q : ℝ) / q.totient *
         ∑ χ : DirichletCharacter ℂ q with χ.IsPrimitive,

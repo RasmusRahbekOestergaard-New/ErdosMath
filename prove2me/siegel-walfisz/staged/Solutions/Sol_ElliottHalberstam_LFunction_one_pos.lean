@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_SiegelApplication
 import Theorems.Thm_ElliottHalberstam_LFunction_ofReal_im
 import Theorems.Thm_ElliottHalberstam_exists_zero_of_re_neg
 
@@ -8,7 +9,6 @@ open scoped ComplexOrder LSeries.notation
 open DirichletCharacter
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) (hχ2 : χ ^ 2 = 1) :
     ∃ l > (0 : ℝ), LFunction χ 1 = (l : ℂ) := by
   have him : (LFunction χ 1).im = 0 := by

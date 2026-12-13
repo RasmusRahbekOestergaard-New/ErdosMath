@@ -1,9 +1,9 @@
 import Mathlib
-import Definitions.Def_EH_LFunctionLowerBounds
-import Definitions.Def_EH_SmoothedSums
+import Definitions.Def_EH_UnsmoothedSums
 
 open Finset
 open scoped ArithmeticFunction.vonMangoldt
+open ElliottHalberstam
 
 theorem ElliottHalberstam.exists_norm_sum_vmLog_le (hS : SiegelStatement) (k : ℕ) {A : ℝ} (hA : 0 < A) :
     ∃ C > (0 : ℝ), ∃ y₁ : ℝ, ∀ y : ℝ, y₁ ≤ y → ∀ (q : ℕ) [NeZero q]

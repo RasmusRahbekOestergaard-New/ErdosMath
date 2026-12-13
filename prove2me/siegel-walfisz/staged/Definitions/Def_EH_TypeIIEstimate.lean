@@ -1,4 +1,6 @@
 import Mathlib
+import Definitions.Def_EH_Decoupling
+import Definitions.Def_EH_TypeI
 
 open Finset ArithmeticFunction
 open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta

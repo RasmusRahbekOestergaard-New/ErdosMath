@@ -1,7 +1,8 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_LargeModuli
+import Definitions.Def_EH_Conductor
 import Definitions.Def_EH_SiegelWalfisz
+import Definitions.Def_EH_PartialSummation
 import Theorems.Thm_ElliottHalberstam_ehLevelPsi_of_nonpos
 import Theorems.Thm_ElliottHalberstam_absorb
 import Theorems.Thm_ElliottHalberstam_natLog_add_one_le
@@ -41,7 +42,6 @@ end
 
 open Finset ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution (hSW : SiegelWalfiszStatement) :
     BombieriVinogradovStatementPsi := by
   intro θ hθ

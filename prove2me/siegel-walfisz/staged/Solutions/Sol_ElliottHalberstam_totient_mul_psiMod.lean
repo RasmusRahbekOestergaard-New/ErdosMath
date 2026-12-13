@@ -1,11 +1,9 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_CharacterExpansion
 import Theorems.Thm_ElliottHalberstam_sum_conj_char_mul_char
 
 open Finset ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {q : ℕ} [NeZero q] (x : ℝ) (a : (ZMod q)ˣ) :
     (q.totient : ℂ) * (psiMod x q a : ℂ) =
       ∑ χ : DirichletCharacter ℂ q, (starRingEnd ℂ) (χ a) * psiChar x χ := by

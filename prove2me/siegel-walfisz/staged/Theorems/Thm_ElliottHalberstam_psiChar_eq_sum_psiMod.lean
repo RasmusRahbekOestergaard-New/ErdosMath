@@ -1,8 +1,8 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_CharacterExpansion
 
 open Finset ArithmeticFunction
+open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
 
 theorem ElliottHalberstam.psiChar_eq_sum_psiMod (χ : DirichletCharacter ℂ q) (x : ℝ) :

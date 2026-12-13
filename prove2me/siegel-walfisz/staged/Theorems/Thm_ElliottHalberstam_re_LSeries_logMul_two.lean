@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_LFunctionLowerBounds
 
 open Finset LSeries Filter Topology Nat
+open ElliottHalberstam
 
 theorem ElliottHalberstam.re_LSeries_logMul_two {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n)
     (habs : abscissaOfAbsConv (fun n ↦ (a n : ℂ)) ≤ 1) (n : ℕ) :

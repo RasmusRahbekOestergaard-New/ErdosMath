@@ -1,11 +1,9 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_ThetaForm
 import Theorems.Thm_ElliottHalberstam_sum_abs_EPsi_sub_ETheta_isSmall
 
 open Finset Real ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {θ : ℝ} (hθ : θ < 1) : EHLevelPsi θ ↔ EHLevelTheta θ := by
   constructor
   · intro h A hA

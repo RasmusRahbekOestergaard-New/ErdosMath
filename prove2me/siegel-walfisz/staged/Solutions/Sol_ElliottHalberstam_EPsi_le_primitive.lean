@@ -1,6 +1,5 @@
 import Mathlib
-import Definitions.Def_EH_Basic
-import Definitions.Def_EH_CharacterExpansion
+import Definitions.Def_EH_Conductor
 import Theorems.Thm_ElliottHalberstam_totient_mul_EPsi_le
 import Theorems.Thm_ElliottHalberstam_norm_psiChar_sub_primitive_le
 import Theorems.Thm_ElliottHalberstam_sum_vonMangoldt_not_coprime_le
@@ -9,7 +8,6 @@ import Theorems.Thm_ElliottHalberstam_norm_psiChar_one_sub_le
 open Finset ArithmeticFunction
 open ElliottHalberstam
 open scoped Classical
-open ElliottHalberstam in
 theorem solution {q : ℕ} [NeZero q] (x : ℝ) :
     EPsi x q ≤ ((q.totient : ℝ))⁻¹ *
         ∑ χ ∈ (univ.erase (1 : DirichletCharacter ℂ q)), ‖psiChar x χ.primitiveCharacter‖ +

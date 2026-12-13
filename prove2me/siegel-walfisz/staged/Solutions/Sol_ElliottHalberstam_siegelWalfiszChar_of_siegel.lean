@@ -1,8 +1,6 @@
 import Mathlib
-import Definitions.Def_EH_CharacterExpansion
-import Definitions.Def_EH_LFunctionLowerBounds
+import Definitions.Def_EH_UnsmoothedSums
 import Definitions.Def_EH_SiegelWalfiszReduction
-import Definitions.Def_EH_SmoothedSums
 import Theorems.Thm_ElliottHalberstam_absorb
 import Theorems.Thm_ElliottHalberstam_exists_norm_sum_vmLog_le
 import Theorems.Thm_ElliottHalberstam_norm_sum_mul_le_abel_aux
@@ -45,7 +43,6 @@ open Finset
 open scoped ArithmeticFunction.vonMangoldt
 open ElliottHalberstam
 set_option maxHeartbeats 1000000 in
-open ElliottHalberstam in
 theorem solution (hS : SiegelStatement) : SiegelWalfiszCharStatement := by
   intro A hA
   set k : ℕ := ⌈16 * A⌉₊ + 15 with hk

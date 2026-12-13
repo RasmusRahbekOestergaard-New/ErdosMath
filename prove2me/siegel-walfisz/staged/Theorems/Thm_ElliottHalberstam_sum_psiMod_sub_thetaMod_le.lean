@@ -1,8 +1,8 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_ThetaForm
 
 open Finset Real ArithmeticFunction
+open ElliottHalberstam
 
 theorem ElliottHalberstam.sum_psiMod_sub_thetaMod_le {x : ℝ} (hx : 1 ≤ x) (Q : ℕ) (a : ∀ q : ℕ, ZMod q) {T : ℝ}
     (hT : 0 < T) :

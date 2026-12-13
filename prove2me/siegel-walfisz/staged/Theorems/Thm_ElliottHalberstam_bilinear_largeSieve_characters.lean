@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_LargeSieveCharacters
 
 open Finset
+open ElliottHalberstam
 open scoped Classical
 
 theorem ElliottHalberstam.bilinear_largeSieve_characters {Q : ℕ} (hQ : 1 ≤ Q) (K₀ N₀ : ℤ) (K N : ℕ)

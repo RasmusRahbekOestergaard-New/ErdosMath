@@ -1,7 +1,9 @@
 import Mathlib
+import Definitions.Def_EH_LFunctionLowerBounds
 
 open Finset LSeries Filter Topology
 open scoped ArithmeticFunction.vonMangoldt
+open ElliottHalberstam
 
 theorem ElliottHalberstam.LSeries_logMul_iterate_leibniz {f g : ℕ → ℂ} (hf : abscissaOfAbsConv f ≤ 1)
     (hg : abscissaOfAbsConv g ≤ 1)

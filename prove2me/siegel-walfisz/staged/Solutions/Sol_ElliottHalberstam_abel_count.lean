@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_PartialSummation
 
 section
 open Finset Real ArithmeticFunction
@@ -15,7 +16,6 @@ end
 
 open Finset Real ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution (f : ℕ → ℝ) (hf : f 1 = 0) {N : ℕ} (hN : 2 ≤ N) :
     ∑ m ∈ Ioc 0 N, f m = (∑ m ∈ Ioc 0 N, f m * Real.log m) / Real.log N +
       ∑ n ∈ Ico 2 N, (∑ m ∈ Ioc 0 n, f m * Real.log m) *

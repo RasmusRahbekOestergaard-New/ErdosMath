@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_SiegelWalfiszReduction
 import Theorems.Thm_ElliottHalberstam_le_totient_mul
 
 section
@@ -14,7 +15,6 @@ end
 
 open Finset ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {q : ℕ} (hq : 1 ≤ q) : ((q.totient : ℝ))⁻¹ ≤ 3 / √(q : ℝ) := by
   have hq1 : (1 : ℝ) ≤ q := by exact_mod_cast hq
   have hq0 : (0 : ℝ) < q := by linarith

@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_EH_LargeSieve
 
 open Finset
+open ElliottHalberstam
 
 theorem ElliottHalberstam.sum_spaced_le {ι : Type*} [DecidableEq ι] (α : ι → ℝ) (s : Finset ι) {δ : ℝ}
     (hδ : 0 < δ) (hsep : ∀ r ∈ s, ∀ r' ∈ s, r ≠ r' → δ ≤ distInt (α r - α r')) (r : ι)

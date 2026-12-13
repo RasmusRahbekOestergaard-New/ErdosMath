@@ -23,7 +23,6 @@ end
 
 open MeasureTheory Complex Real Set Filter FourierTransform
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {b : ℕ → ℂ} {c y : ℝ} (hc : 1 ≤ c) (hy : 0 < y)
     (hb : LSeriesSummable b c) {G : ℝ → ℝ} (hG : Integrable G)
     (hbound : ∀ ξ : ℝ, ‖LSeries b ((c : ℂ) + 2 * π * ξ * I)‖ * ‖perronKernel c ξ‖ ≤ G ξ) :

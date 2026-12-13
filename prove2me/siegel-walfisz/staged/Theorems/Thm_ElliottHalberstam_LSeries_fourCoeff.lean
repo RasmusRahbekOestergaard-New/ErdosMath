@@ -5,6 +5,7 @@ open ArithmeticFunction hiding log
 open scoped ComplexOrder
 open DirichletCharacter LSeries
 open scoped LSeries.notation
+open ElliottHalberstam
 variable {q1 q2 q3 : ℕ}
 
 theorem ElliottHalberstam.LSeries_fourCoeff [NeZero q1] [NeZero q2] [NeZero q3] (χ1 : DirichletCharacter ℂ q1)

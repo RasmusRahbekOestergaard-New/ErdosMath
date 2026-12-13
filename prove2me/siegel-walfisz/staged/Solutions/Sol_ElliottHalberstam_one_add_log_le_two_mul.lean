@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_LFunctionLowerBounds
 
 open Finset Filter Topology
+open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
 theorem solution {q : ℕ} [NeZero q] {r r' : ℝ} (hr1 : 1 ≤ r) (hr' : 1 ≤ r')
     (h : r' ≤ 2 * r) :

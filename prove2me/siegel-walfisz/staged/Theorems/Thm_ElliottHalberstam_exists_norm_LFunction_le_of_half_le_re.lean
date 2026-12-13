@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_LFunctionStrip
 
 open Finset Filter Topology
+open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
 
 theorem ElliottHalberstam.exists_norm_LFunction_le_of_half_le_re :

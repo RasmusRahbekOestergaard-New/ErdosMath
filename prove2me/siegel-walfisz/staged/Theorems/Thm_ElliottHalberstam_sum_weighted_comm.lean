@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_Decoupling
 
 open Finset
+open ElliottHalberstam
 
 theorem ElliottHalberstam.sum_weighted_comm {T : Type*} (S : Finset ℕ) (T' : Finset T) (w : ℕ → ℝ) (c : T → ℝ)
     {β : ℕ → Type*} (s : ∀ q, Finset (β q)) (g : T → ∀ q, β q → ℝ) :

@@ -1,8 +1,5 @@
 import Mathlib
-import Definitions.Def_EH_Basic
-import Definitions.Def_EH_LFunctionLowerBounds
-import Definitions.Def_EH_SiegelWalfisz
-import Definitions.Def_EH_SiegelWalfiszReduction
+import Definitions.Def_EH_SiegelTheorem
 import Theorems.Thm_ElliottHalberstam_bombieriVinogradovStatement_iff_psi
 import Theorems.Thm_ElliottHalberstam_bombieriVinogradov_of_siegelWalfisz
 import Theorems.Thm_ElliottHalberstam_siegelWalfisz_of_char
@@ -71,5 +68,4 @@ open ArithmeticFunction hiding log
 open scoped ComplexOrder LSeries.notation
 open DirichletCharacter
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution : BombieriVinogradovStatement := bombieriVinogradovPi_of_siegel siegel

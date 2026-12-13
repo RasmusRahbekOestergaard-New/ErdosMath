@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_EH_TypeIIEstimate
-import Definitions.Def_EH_Vaughan
 import Theorems.Thm_ElliottHalberstam_bilinear_largeSieve_block
 import Theorems.Thm_ElliottHalberstam_block_const_le
 
@@ -57,7 +56,6 @@ open Finset ArithmeticFunction
 open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
 open ElliottHalberstam
 open scoped Classical
-open ElliottHalberstam in
 theorem solution {Q : ℕ} (hQ : 1 ≤ Q) {U V M : ℕ} (hU : 1 ≤ U) (hV : 1 ≤ V)
     (hM : U ≤ M) (N : ℕ) :
     ∑ q ∈ Icc 1 Q, (q : ℝ) / q.totient *

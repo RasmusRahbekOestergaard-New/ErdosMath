@@ -1,11 +1,11 @@
 import Mathlib
+import Definitions.Def_EH_DirichletSeriesBounds
 import Theorems.Thm_ElliottHalberstam_exists_norm_LSeries_periodic_le
 import Theorems.Thm_ElliottHalberstam_norm_LSeries_one_le
 
 open Finset
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution :
     ∃ C > (0 : ℝ), ∀ (q : ℕ) [NeZero q] (s : ℂ), 1 < s.re →
       ‖LSeries (fun n ↦ (1 : DirichletCharacter ℂ q) (n : ZMod q)) s‖

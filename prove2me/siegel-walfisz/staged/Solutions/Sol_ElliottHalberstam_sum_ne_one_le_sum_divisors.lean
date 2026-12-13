@@ -26,7 +26,6 @@ end
 open Finset
 open ElliottHalberstam
 open scoped Classical
-open ElliottHalberstam in
 theorem solution {q : ℕ} [NeZero q] (G : CharPair → ℝ) (hG : ∀ s, 0 ≤ G s) :
     ∑ χ ∈ (univ.erase (1 : DirichletCharacter ℂ q)), G (primitivePair χ) ≤
       ∑ d ∈ q.divisors with 2 ≤ d,

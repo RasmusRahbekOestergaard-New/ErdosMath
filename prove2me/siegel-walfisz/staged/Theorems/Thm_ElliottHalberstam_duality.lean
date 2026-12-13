@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_LargeSieve
 
 open Finset
+open ElliottHalberstam
 
 theorem ElliottHalberstam.duality {ι κ : Type*} (s : Finset ι) (t : Finset κ) (c : ι → κ → ℂ) {D : ℝ}
     (hD : 0 ≤ D)

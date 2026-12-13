@@ -1,9 +1,9 @@
 import Mathlib
 import Definitions.Def_EH_TypeIIEstimate
-import Definitions.Def_EH_Vaughan
 
 open Finset ArithmeticFunction
 open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
+open ElliottHalberstam
 open scoped Classical
 
 theorem ElliottHalberstam.typeII_block_le {Q : ℕ} (hQ : 1 ≤ Q) {U V M : ℕ} (hU : 1 ≤ U) (hV : 1 ≤ V)

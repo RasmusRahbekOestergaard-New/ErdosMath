@@ -1,12 +1,10 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_CharacterExpansion
 import Theorems.Thm_ElliottHalberstam_psiChar_eq_sum_units
 
 open Finset ArithmeticFunction
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) (x : ℝ) :
     ‖psiChar x χ‖ ≤ q.totient * EPsi x q := by
   rw [psiChar_eq_sum_units hχ]

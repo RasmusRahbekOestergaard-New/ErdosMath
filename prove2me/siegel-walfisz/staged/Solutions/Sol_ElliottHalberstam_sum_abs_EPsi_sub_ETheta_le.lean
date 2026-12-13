@@ -1,5 +1,4 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_ThetaForm
 import Theorems.Thm_ElliottHalberstam_sum_inv_totient_le
 import Theorems.Thm_ElliottHalberstam_sum_psiMod_sub_thetaMod_le
@@ -7,7 +6,6 @@ import Theorems.Thm_ElliottHalberstam_exists_abs_EPsi_sub_ETheta_le
 
 open Finset Real ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {x : ℝ} (hx : 1 ≤ x) (Q : ℕ) {T : ℝ} (hT : 0 < T) :
     ∑ q ∈ Icc 1 Q, |EPsi x q - ETheta x q| ≤
       2 * (2 + Real.log x) ^ 2 * (Q * (T + 1) + 8 * x * (2 + Real.log x) ^ 2 / T) +

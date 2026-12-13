@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_EH_Basic
+import Definitions.Def_EH_SiegelWalfiszReduction
 import Theorems.Thm_ElliottHalberstam_card_class_le
 import Theorems.Thm_ElliottHalberstam_inv_totient_le
 
@@ -35,7 +35,6 @@ end
 
 open Finset ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {x : ℝ} (hx : 2 < x) {q : ℕ} (hq : 1 ≤ q) :
     EPsi x q ≤ (x / q + 1) * Real.log x + 3 * x * Real.log x / √(q : ℝ) := by
   have hx0 : 0 < x := by linarith

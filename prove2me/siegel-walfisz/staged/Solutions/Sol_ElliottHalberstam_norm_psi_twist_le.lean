@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_EH_Vaughan
+import Definitions.Def_EH_TypeIIEstimate
 import Theorems.Thm_ElliottHalberstam_vaughan_identity
 import Theorems.Thm_ElliottHalberstam_norm_sum_typeI_le
 import Theorems.Thm_ElliottHalberstam_norm_sum_typeI_le_aux
@@ -7,7 +7,6 @@ import Theorems.Thm_ElliottHalberstam_norm_sum_typeI_le_aux
 open Finset ArithmeticFunction
 open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1)
     (U V N : ℕ) :
     ‖∑ n ∈ Ioc 0 N, (Λ n : ℂ) * χ (n : ZMod q)‖ ≤

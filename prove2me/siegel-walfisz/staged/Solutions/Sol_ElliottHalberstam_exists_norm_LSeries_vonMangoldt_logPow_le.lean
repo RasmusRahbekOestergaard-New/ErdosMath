@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_LFunctionLowerBounds
 import Theorems.Thm_ElliottHalberstam_LSeries_logMul_iterate_leibniz
 import Theorems.Thm_ElliottHalberstam_exists_bound_of_leibniz
 
@@ -23,7 +24,6 @@ end
 open Finset LSeries Filter Topology
 open scoped ArithmeticFunction.vonMangoldt
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution (k : ℕ) :
     ∃ c ≥ (1 : ℝ), ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (s : ℂ), 1 < s.re →
       ∀ P δ : ℝ, 1 ≤ P → 0 < δ → δ ≤ 1 → δ ≤ ‖LSeries (fun n : ℕ ↦ χ n) s‖ →

@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_LFunctionLowerBounds
 
 open Finset Filter Topology
+open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
 
 theorem ElliottHalberstam.exists_le_norm_LSeries_of_sq_ne_one :

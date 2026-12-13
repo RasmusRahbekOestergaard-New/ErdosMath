@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_SiegelApplication
 import Theorems.Thm_ElliottHalberstam_exists_norm_LSeries_char_le_zero
 import Theorems.Thm_ElliottHalberstam_exists_norm_LFunction_one_sub_le
 
@@ -8,7 +9,6 @@ open scoped ComplexOrder LSeries.notation
 open DirichletCharacter
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution :
     ∃ C ≥ (1 : ℝ), ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →
       ‖LFunction χ 1‖ ≤ C * (1 + Real.log q) ^ 2 := by

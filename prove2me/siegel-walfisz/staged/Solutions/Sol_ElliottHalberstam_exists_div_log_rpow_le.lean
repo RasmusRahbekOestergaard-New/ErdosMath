@@ -1,9 +1,9 @@
 import Mathlib
+import Definitions.Def_EH_PartialSummation
 import Theorems.Thm_ElliottHalberstam_exists_polylog_le_rpow
 
 open Finset Real ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {A : ℝ} (hA : 0 < A) :
     ∃ K > (0 : ℝ), ∀ y x : ℝ, 2 ≤ y → y ≤ x →
       y / Real.log y ^ A ≤ K * x / Real.log x ^ A := by

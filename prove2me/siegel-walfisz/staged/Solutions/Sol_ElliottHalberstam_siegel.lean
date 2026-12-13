@@ -1,5 +1,4 @@
 import Mathlib
-import Definitions.Def_EH_LFunctionLowerBounds
 import Definitions.Def_EH_SiegelTheorem
 import Theorems.Thm_ElliottHalberstam_exists_polylog_le_rpow
 import Theorems.Thm_ElliottHalberstam_LFunction_ofReal_im
@@ -48,7 +47,6 @@ open ArithmeticFunction hiding log
 open scoped ComplexOrder LSeries.notation
 open DirichletCharacter
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution : SiegelStatement := by
   intro ε hε
   obtain ⟨C2, hC2, h2⟩ := exists_two_bound

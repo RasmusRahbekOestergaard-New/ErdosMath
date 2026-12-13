@@ -1,6 +1,5 @@
 import Mathlib
-import Definitions.Def_EH_Basic
-import Definitions.Def_EH_ThetaForm
+import Definitions.Def_EH_PartialSummation
 import Theorems.Thm_ElliottHalberstam_ehLevelPsi_iff_ehLevelTheta
 import Theorems.Thm_ElliottHalberstam_ehLevel_of_ehLevelTheta
 import Theorems.Thm_ElliottHalberstam_ehLevelTheta_of_ehLevel
@@ -72,7 +71,6 @@ end
 
 open Finset Real ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution :
     BombieriVinogradovStatement ↔ BombieriVinogradovStatementPsi := by
   constructor

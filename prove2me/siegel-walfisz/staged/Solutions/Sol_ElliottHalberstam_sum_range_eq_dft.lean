@@ -1,10 +1,10 @@
 import Mathlib
+import Definitions.Def_EH_Decoupling
 import Theorems.Thm_ElliottHalberstam_sum_stdAddChar_indicator
 
 open Finset
 open ElliottHalberstam
 variable {P : ℕ} [NeZero P]
-open ElliottHalberstam in
 theorem solution (v : ℕ → ℂ) {K : ℕ} (hK : K < P) :
     ∑ k ∈ range (K + 1), v k =
       ∑ t : ZMod P, ((∑ j ∈ range (K + 1), ZMod.stdAddChar (-(t * (j : ZMod P)))) / P) *

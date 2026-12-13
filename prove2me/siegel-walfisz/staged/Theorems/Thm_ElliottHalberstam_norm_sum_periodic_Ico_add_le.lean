@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_DirichletSeriesBounds
 
 open Finset
+open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
 
 theorem ElliottHalberstam.norm_sum_periodic_Ico_add_le (f : ZMod q → ℂ) (h0 : ∑ i, f i = 0)

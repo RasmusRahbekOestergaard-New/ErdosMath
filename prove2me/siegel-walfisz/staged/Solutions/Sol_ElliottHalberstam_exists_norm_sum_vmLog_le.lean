@@ -1,6 +1,4 @@
 import Mathlib
-import Definitions.Def_EH_LFunctionLowerBounds
-import Definitions.Def_EH_SmoothedSums
 import Definitions.Def_EH_UnsmoothedSums
 import Theorems.Thm_ElliottHalberstam_exists_polylog_le_rpow
 import Theorems.Thm_ElliottHalberstam_exists_norm_sum_vmLog_smooth_le
@@ -11,7 +9,6 @@ open Finset
 open scoped ArithmeticFunction.vonMangoldt
 open ElliottHalberstam
 set_option maxHeartbeats 1000000 in
-open ElliottHalberstam in
 theorem solution (hS : SiegelStatement) (k : ℕ) {A : ℝ} (hA : 0 < A) :
     ∃ C > (0 : ℝ), ∃ y₁ : ℝ, ∀ y : ℝ, y₁ ≤ y → ∀ (q : ℕ) [NeZero q]
       (χ : DirichletCharacter ℂ q), χ ≠ 1 → (q : ℝ) ≤ Real.log y ^ A →

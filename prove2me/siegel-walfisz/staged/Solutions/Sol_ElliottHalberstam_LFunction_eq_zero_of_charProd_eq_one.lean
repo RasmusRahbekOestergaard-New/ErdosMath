@@ -6,7 +6,6 @@ open ArithmeticFunction hiding log
 open scoped ComplexOrder LSeries.notation
 open DirichletCharacter
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {q1 q2 : ℕ} [NeZero q1] [NeZero q2]
     {χ1 : DirichletCharacter ℂ q1} {χ2 : DirichletCharacter ℂ q2} (hχ1 : χ1 ≠ 1)
     (hχ1sq : χ1 ^ 2 = 1) (hχ2 : χ2 ≠ 1) (h : charProd χ1 χ2 = 1) {β : ℝ} (hβ : 0 < β)

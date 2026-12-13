@@ -30,7 +30,6 @@ open ArithmeticFunction hiding log
 open scoped ComplexOrder LSeries.notation
 open DirichletCharacter
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution :
     ∃ C > (0 : ℝ), ∀ (a : ArithmeticFunction ℂ), (∀ n, 0 ≤ a n) → a 1 = 1 →
       (∀ s : ℂ, 1 < s.re → LSeriesSummable ↗a s) →

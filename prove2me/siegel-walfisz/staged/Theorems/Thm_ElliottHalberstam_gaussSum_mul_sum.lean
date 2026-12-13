@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_LargeSieveCharacters
 
 open Finset
+open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
 
 theorem ElliottHalberstam.gaussSum_mul_sum {χ : DirichletCharacter ℂ q} (hχ : χ.IsPrimitive) {κ : Type*}

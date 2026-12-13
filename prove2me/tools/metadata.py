@@ -74,7 +74,7 @@ for b in plan['definitions']:
         'definition_name': name,
         'definition_title': o.get('title', f"Definitions from {b['module'].split('.')[-1]}: " + ', '.join(decls))[:200],
         'definition': read(f'Definitions/Def_{name}.lean'),
-        'natural_language_statement': o.get('statement', 'Definitions used in the formal proof of the Siegel, Siegel–Walfisz and Bombieri–Vinogradov theorems: ' + ', '.join(f'`{d}`' for d in decls) + '. Each is stated in Lean exactly as in the source repository.'),
+        'natural_language_statement': o.get('statement', 'Definitions used in the formal proof of ' + cfg['project_title'] + ': ' + ', '.join(f'`{d}`' for d in decls) + '. Each is stated in Lean exactly as in the source repository.'),
         'source': f"{REPO}/blob/{SHA}/{REL}/{b['module'].replace('.', '/')}.lean",
         'tags': [TAG], 'env': cfg['environment']['mathlib_rev'],
         'depends_on': b['imports_definitions']})
@@ -99,7 +99,7 @@ for n in order:
     else:
         drafts += 1
         nl = (md_from_doc(doc) if doc else f"Auxiliary lemma `{n.split('.')[-1]}`.") + \
-             '\n\n_Role:_ a step in the formal proof of the Bombieri–Vinogradov theorem; the precise statement is the Lean statement above.'
+             '\n\n_Role:_ a step in the formal proof of ' + cfg['project_title'] + '; the precise statement is the Lean statement above.'
     manifest['theorems'].append({
         'theorem_name': n, 'theorem_title': o.get('title', title_from(n, doc)),
         'preamble': pre, 'formal_statement': formal, 'natural_language_statement': nl,

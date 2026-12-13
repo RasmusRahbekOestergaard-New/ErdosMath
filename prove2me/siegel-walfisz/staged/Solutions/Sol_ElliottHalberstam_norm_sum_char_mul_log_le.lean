@@ -25,7 +25,6 @@ end
 open Finset
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) (Y : ℕ) :
     ‖∑ m ∈ Ico 1 (Y + 1), χ (m : ZMod q) * (Real.log m : ℂ)‖ ≤ q * Real.log Y := by
   rcases Nat.eq_zero_or_pos Y with rfl | hY

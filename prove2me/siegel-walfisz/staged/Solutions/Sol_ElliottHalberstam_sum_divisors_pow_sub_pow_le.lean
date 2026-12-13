@@ -17,7 +17,6 @@ end
 
 open Finset
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {k : ℕ} (hk : 3 ≤ k) (y : ℕ) :
     ∑ p ∈ Icc 1 y ×ˢ Icc 1 y, #(p.2 ^ k - p.1 ^ k).divisors ≤
       2 * k * y ^ (k - 1) * ∑ u ∈ Icc 1 y, #u.divisors := by

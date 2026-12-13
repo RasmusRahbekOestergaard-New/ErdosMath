@@ -1,11 +1,11 @@
 import Mathlib
+import Definitions.Def_EH_Decoupling
 import Theorems.Thm_ElliottHalberstam_sum_range_eq_dft
 import Theorems.Thm_ElliottHalberstam_geom_stdAddChar
 
 open Finset
 open ElliottHalberstam
 variable {P : ℕ} [NeZero P]
-open ElliottHalberstam in
 theorem solution (u v : ℕ → ℂ) (D : ℕ) (K : ℕ → ℕ) (hK : ∀ d, K d < P) :
     ‖∑ d ∈ range D, u d * ∑ k ∈ range (K d + 1), v k‖ ≤
       ‖∑ d ∈ range D, u d * (((K d + 1 : ℕ) : ℂ) / P)‖ * ‖∑ k ∈ range P, v k‖ +

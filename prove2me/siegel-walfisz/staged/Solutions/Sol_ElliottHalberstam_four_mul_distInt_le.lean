@@ -21,7 +21,6 @@ end
 
 open Finset
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution (x : ℝ) : 4 * distInt x ≤ ‖eC x - 1‖ := by
   set t := x - round x with ht
   have hx : eC x = eC t := by

@@ -1,9 +1,9 @@
 import Mathlib
+import Definitions.Def_EH_SiegelWalfiszReduction
 import Theorems.Thm_ElliottHalberstam_exists_polylog_le_rpow
 
 open Finset ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {κ A : ℝ} (hκ : 0 ≤ κ) (hA : 0 < A) :
     ∃ C > (0 : ℝ), ∀ x : ℝ, 2 < x → Real.log x ^ κ ≤ C * (x / Real.log x ^ A) := by
   obtain ⟨K, hK, hb⟩ := exists_polylog_le_rpow (B := κ + A) (δ := 1) (by positivity) one_pos

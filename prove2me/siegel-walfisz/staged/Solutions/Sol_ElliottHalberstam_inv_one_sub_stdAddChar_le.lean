@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_EH_LargeSieve
+import Definitions.Def_EH_Decoupling
 import Theorems.Thm_ElliottHalberstam_four_mul_distInt_le
 
 section
@@ -27,7 +27,6 @@ end
 open Finset
 open ElliottHalberstam
 variable {P : ℕ} [NeZero P]
-open ElliottHalberstam in
 theorem solution {n : ℕ} (hn0 : 0 < n) (hnP : n < P) :
     ‖(1 - ZMod.stdAddChar (-(n : ZMod P)) : ℂ)⁻¹‖ / P ≤
       1 / 4 * (1 / (n : ℝ) + 1 / ((P - n : ℕ) : ℝ)) := by

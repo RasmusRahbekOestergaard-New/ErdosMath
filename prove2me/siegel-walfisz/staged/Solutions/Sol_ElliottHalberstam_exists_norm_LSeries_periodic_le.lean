@@ -51,7 +51,6 @@ end
 open Finset
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution (j : ℕ) :
     ∃ C > (0 : ℝ), ∀ (q : ℕ) [NeZero q] (f : ZMod q → ℂ), ∑ i, f i = 0 → (∀ i, ‖f i‖ ≤ 1) →
       ∀ s : ℂ, 1 ≤ s.re →

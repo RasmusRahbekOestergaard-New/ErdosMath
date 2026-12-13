@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_LFunctionLowerBounds
 
 open Finset LSeries Filter Topology Nat
+open ElliottHalberstam
 
 theorem ElliottHalberstam.half_le_residue_mul {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (ha1 : 1 ≤ a 1)
     (habs : abscissaOfAbsConv (fun n ↦ (a n : ℂ)) ≤ 1)

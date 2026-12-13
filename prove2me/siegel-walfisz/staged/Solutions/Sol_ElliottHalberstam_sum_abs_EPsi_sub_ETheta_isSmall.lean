@@ -1,5 +1,4 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_ThetaForm
 import Theorems.Thm_ElliottHalberstam_natLog_le
 import Theorems.Thm_ElliottHalberstam_sum_abs_EPsi_sub_ETheta_le
@@ -7,7 +6,6 @@ import Theorems.Thm_ElliottHalberstam_exists_polylog_le_rpow
 
 open Finset Real ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {θ : ℝ} (hθ : θ < 1) {A : ℝ} (hA : 0 < A) :
     ∃ C > (0 : ℝ), ∀ x : ℝ, 2 < x →
       ∑ q ∈ Icc 1 ⌊x ^ θ⌋₊, |EPsi x q - ETheta x q| ≤ C * x / Real.log x ^ A := by

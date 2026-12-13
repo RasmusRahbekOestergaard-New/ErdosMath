@@ -1,7 +1,8 @@
 import Mathlib
-import Definitions.Def_EH_CharacterExpansion
+import Definitions.Def_EH_Conductor
 
 open Finset ArithmeticFunction
+open ElliottHalberstam
 
 theorem ElliottHalberstam.norm_psiChar_one_sub_le (q : ℕ) (x : ℝ) :
     ‖psiChar x (1 : DirichletCharacter ℂ q) - (Chebyshev.psi x : ℂ)‖ ≤

@@ -1,5 +1,4 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_ThetaForm
 import Theorems.Thm_ElliottHalberstam_sum_card_classes_le
 import Theorems.Thm_ElliottHalberstam_psiMod_sub_thetaMod
@@ -27,7 +26,6 @@ end
 
 open Finset Real ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {x : ℝ} (hx : 1 ≤ x) (Q : ℕ) (a : ∀ q : ℕ, ZMod q) {T : ℝ}
     (hT : 0 < T) :
     ∑ q ∈ Icc 1 Q, (psiMod x q (a q) - thetaMod x q (a q)) ≤

@@ -1,10 +1,10 @@
 import Mathlib
+import Definitions.Def_EH_Decoupling
 import Theorems.Thm_ElliottHalberstam_bilinear_largeSieve_characters
 
 open Finset
 open ElliottHalberstam
 open scoped Classical
-open ElliottHalberstam in
 theorem solution {Q : ℕ} (hQ : 1 ≤ Q) (D P : ℕ) (a b a' b' : ℕ → ℂ)
     (ha : ∀ d, ‖a' d‖ ≤ ‖a d‖) (hb : ∀ k, ‖b' k‖ ≤ ‖b k‖) :
     ∑ q ∈ Icc 1 Q, (q : ℝ) / q.totient *

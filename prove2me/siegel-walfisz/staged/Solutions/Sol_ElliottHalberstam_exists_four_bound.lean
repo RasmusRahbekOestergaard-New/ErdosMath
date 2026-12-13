@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_EH_SiegelCoefficients
+import Definitions.Def_EH_SiegelTheorem
 import Theorems.Thm_ElliottHalberstam_exists_norm_LFunction_le_of_half_le_re
 import Theorems.Thm_ElliottHalberstam_fourCoeff_nonneg
 import Theorems.Thm_ElliottHalberstam_LSeries_fourCoeff
@@ -78,7 +78,6 @@ open ArithmeticFunction hiding log
 open scoped ComplexOrder LSeries.notation
 open DirichletCharacter
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution :
     ∃ C > (0 : ℝ), ∀ (q1 : ℕ) [NeZero q1] (χ1 : DirichletCharacter ℂ q1) (q2 : ℕ) [NeZero q2]
       (χ2 : DirichletCharacter ℂ q2) (q3 : ℕ) [NeZero q3] (χ3 : DirichletCharacter ℂ q3),

@@ -1,9 +1,11 @@
 import Mathlib
+import Definitions.Def_EH_SiegelApplication
 
 open Finset Filter Topology
 open ArithmeticFunction hiding log
 open scoped ComplexOrder LSeries.notation
 open DirichletCharacter
+open ElliottHalberstam
 
 theorem ElliottHalberstam.exists_residue_lower_bound :
     ∃ C > (0 : ℝ), ∀ (a : ArithmeticFunction ℂ), (∀ n, 0 ≤ a n) → a 1 = 1 →

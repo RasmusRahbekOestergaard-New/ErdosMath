@@ -1,6 +1,11 @@
 import Mathlib
+import Definitions.Def_EH_LargeModuli
+import Definitions.Def_EH_Conductor
+import Definitions.Def_EH_SiegelWalfisz
+import Definitions.Def_EH_PartialSummation
 
 open Finset ArithmeticFunction
+open ElliottHalberstam
 theorem solution {L a b p r s x w c Sφ small JQ JN lN lN1 ψV Q Q₁ U N sU sN : ℝ}
     (hL : 0 ≤ L) (ha : 0 ≤ a) (hb : 0 ≤ b) (hp : 0 < p) (hr : 0 < r) (hs : 0 ≤ s) (hx : 0 ≤ x)
     (hw : 0 ≤ w) (_ : 0 ≤ c)

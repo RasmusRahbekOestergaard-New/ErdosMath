@@ -1,5 +1,4 @@
 import Mathlib
-import Definitions.Def_EH_LargeSieve
 import Definitions.Def_EH_LargeSieveCharacters
 
 section
@@ -22,7 +21,6 @@ end
 
 open Finset
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {Q : ℕ} : ∀ p ∈ fareyIndex Q, ∀ p' ∈ fareyIndex Q, p ≠ p' →
     1 / (Q : ℝ) ^ 2 ≤ distInt (fareyPoint p - fareyPoint p') := by
   rintro ⟨q, b⟩ hp ⟨q', b'⟩ hp' hne

@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_EH_LargeSieve
 
 open Finset
+open ElliottHalberstam
 variable {ι : Type*}
 variable [DecidableEq ι]
 

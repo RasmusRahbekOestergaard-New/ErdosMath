@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_EH_ThetaForm
 
 open Finset Real ArithmeticFunction
+open ElliottHalberstam
 
 theorem ElliottHalberstam.card_properPowers_le (X q : ℕ) (a : ZMod q) :
     #(properPowers X q a) ≤

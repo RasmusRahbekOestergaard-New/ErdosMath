@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_LargeSieveCharacters
 import Theorems.Thm_ElliottHalberstam_parseval_zmod
 
 section
@@ -26,7 +27,6 @@ end
 open Finset
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution {χ : DirichletCharacter ℂ q} (hχ : χ.IsPrimitive) :
     ‖gaussSum χ ZMod.stdAddChar‖ ^ 2 = q := by
   have h1 := parseval_zmod (fun j ↦ χ j)

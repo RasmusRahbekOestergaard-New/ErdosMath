@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_LFunctionLowerBounds
 import Theorems.Thm_ElliottHalberstam_exists_norm_LSeries_periodic_le
 
 section
@@ -34,7 +35,6 @@ end
 open Finset Filter Topology
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution :
     ∃ C ≥ (1 : ℝ), ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →
       ∀ s : ℂ, 1 < s.re → s.re ≤ 2 → |s.im| ≤ 1 →

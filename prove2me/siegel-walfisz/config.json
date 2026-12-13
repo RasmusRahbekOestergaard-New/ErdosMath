@@ -23,5 +23,6 @@
  "environment": {
   "lean": "leanprover/lean4:v4.33.1",
   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
- }
+ },
+ "project_title": "the Siegel, Siegel–Walfisz and Bombieri–Vinogradov theorems"
 }

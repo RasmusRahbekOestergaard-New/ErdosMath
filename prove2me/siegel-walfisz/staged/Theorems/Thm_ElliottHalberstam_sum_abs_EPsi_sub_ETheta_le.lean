@@ -1,8 +1,8 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_ThetaForm
 
 open Finset Real ArithmeticFunction
+open ElliottHalberstam
 
 theorem ElliottHalberstam.sum_abs_EPsi_sub_ETheta_le {x : ℝ} (hx : 1 ≤ x) (Q : ℕ) {T : ℝ} (hT : 0 < T) :
     ∑ q ∈ Icc 1 Q, |EPsi x q - ETheta x q| ≤

@@ -155,7 +155,6 @@ end
 open Finset Filter Topology
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution (Φ : ZMod q → ℂ) (h0 : ∑ i, Φ i = 0) (h1 : ∀ i, ‖Φ i‖ ≤ 1)
     {s : ℂ} (hs : 0 < s.re) : ZMod.LFunction Φ s = stripSeries Φ s := by
   have hU : IsOpen {s : ℂ | 0 < s.re} := isOpen_lt continuous_const Complex.continuous_re

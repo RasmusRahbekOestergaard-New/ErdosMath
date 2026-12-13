@@ -14,7 +14,6 @@ end
 
 open Finset Real ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution (X q : ℕ) (a : ZMod q) :
     #(properPowers X q a) ≤
       ∑ k ∈ Icc 2 (Nat.log 2 X), #{m ∈ Icc 1 (kroot k X) | ((m ^ k : ℕ) : ZMod q) = a} := by

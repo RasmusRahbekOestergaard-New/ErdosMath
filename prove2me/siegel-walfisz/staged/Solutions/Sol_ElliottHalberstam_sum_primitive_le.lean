@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_EH_LargeSieve
+import Definitions.Def_EH_LargeSieveCharacters
 import Theorems.Thm_ElliottHalberstam_norm_gaussSum_sq
 import Theorems.Thm_ElliottHalberstam_gaussSum_mul_sum
 import Theorems.Thm_ElliottHalberstam_sum_characters_normSq
@@ -44,7 +44,6 @@ open Finset
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
 open scoped Classical
-open ElliottHalberstam in
 theorem solution (M : ℤ) (N : ℕ) (a : ℕ → ℂ) :
     (q : ℝ) * ∑ χ : DirichletCharacter ℂ q with χ.IsPrimitive,
         ‖∑ n ∈ range N, a n * χ⁻¹ (-((M + n : ℤ) : ZMod q))‖ ^ 2 ≤

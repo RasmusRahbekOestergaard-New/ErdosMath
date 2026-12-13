@@ -4,7 +4,6 @@ import Theorems.Thm_ElliottHalberstam_half_le_norm_add_mul_I
 
 open MeasureTheory Complex Real Set Filter FourierTransform
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {c : ℝ} (hc : 1 ≤ c) (ξ : ℝ) :
     ‖perronKernel c ξ‖ ≤ 4 * (1 + ‖ξ‖) ^ (-(2 : ℝ)) := by
   have h1 := half_le_norm_add_mul_I hc ξ

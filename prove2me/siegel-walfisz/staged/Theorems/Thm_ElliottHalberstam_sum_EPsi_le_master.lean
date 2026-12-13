@@ -1,8 +1,9 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_LargeModuli
+import Definitions.Def_EH_Conductor
 
 open Finset ArithmeticFunction
+open ElliottHalberstam
 open scoped Classical
 
 theorem ElliottHalberstam.sum_EPsi_le_master (x : ℝ) (Q : ℕ) {Q₁ U V : ℕ} (hQ₁ : 1 ≤ Q₁) (hU : 1 ≤ U)

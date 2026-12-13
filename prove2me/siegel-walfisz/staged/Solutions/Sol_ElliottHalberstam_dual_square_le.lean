@@ -41,7 +41,6 @@ open Finset
 open ElliottHalberstam
 variable {ι : Type*}
 variable [DecidableEq ι]
-open ElliottHalberstam in
 theorem solution (α : ι → ℝ) (s : Finset ι) {δ : ℝ} (hδ : 0 < δ)
     (hsep : ∀ r ∈ s, ∀ r' ∈ s, r ≠ r' → δ ≤ distInt (α r - α r')) (b : ι → ℂ) (c : ℝ)
     (K : ℕ) :

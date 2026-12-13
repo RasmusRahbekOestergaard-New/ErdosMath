@@ -1,5 +1,4 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_ThetaForm
 import Theorems.Thm_ElliottHalberstam_psiMod_sub_thetaMod
 
@@ -18,7 +17,6 @@ end
 
 open Finset Real ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution (x : ℝ) {q : ℕ} (hq : 1 ≤ q) :
     ∃ a : ZMod q, |EPsi x q - ETheta x q| ≤
       (psiMod x q a - thetaMod x q a) +

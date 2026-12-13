@@ -1,6 +1,6 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_LargeModuli
+import Definitions.Def_EH_Conductor
 import Theorems.Thm_ElliottHalberstam_norm_psiChar_le
 
 section
@@ -42,7 +42,6 @@ end
 open Finset ArithmeticFunction
 open ElliottHalberstam
 open scoped Classical
-open ElliottHalberstam in
 theorem solution {d : ℕ} (hd : 2 ≤ d) (x : ℝ) :
     ((d.totient : ℝ))⁻¹ * primSum ⌊x⌋₊ d ≤ d * EPsi x d := by
   have : NeZero d := ⟨by omega⟩

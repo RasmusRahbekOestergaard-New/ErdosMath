@@ -3,6 +3,7 @@ import Definitions.Def_EH_TypeIIEstimate
 
 open Finset ArithmeticFunction
 open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
+open ElliottHalberstam
 open scoped Classical
 
 theorem ElliottHalberstam.sum_primitive_psi_le {Q : ℕ} (hQ : 1 ≤ Q) {U V : ℕ} (hU : 1 ≤ U) (hV : 1 ≤ V) (N : ℕ) :

@@ -1,11 +1,9 @@
 import Mathlib
-import Definitions.Def_EH_Basic
 import Definitions.Def_EH_CharacterExpansion
 import Theorems.Thm_ElliottHalberstam_totient_mul_abs_psiMod_sub_le
 
 open Finset ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {q : ℕ} [NeZero q] (x : ℝ) :
     (q.totient : ℝ) * EPsi x q ≤
       ‖psiChar x (1 : DirichletCharacter ℂ q) - (Chebyshev.psi x : ℂ)‖ +

@@ -1,6 +1,4 @@
 import Mathlib
-import Definitions.Def_EH_Basic
-import Definitions.Def_EH_CharacterExpansion
 import Definitions.Def_EH_Conductor
 import Theorems.Thm_ElliottHalberstam_sum_ne_one_le_sum_divisors
 import Theorems.Thm_ElliottHalberstam_sum_divisors_weight_le
@@ -9,7 +7,6 @@ import Theorems.Thm_ElliottHalberstam_EPsi_le_primitive
 open Finset ArithmeticFunction
 open ElliottHalberstam
 open scoped Classical
-open ElliottHalberstam in
 theorem solution (x : ℝ) (Q : ℕ) :
     ∑ q ∈ Icc 1 Q, EPsi x q ≤
       (∑ k ∈ Icc 1 Q, ((k.totient : ℝ))⁻¹) *

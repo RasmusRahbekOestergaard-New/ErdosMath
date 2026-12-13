@@ -1,9 +1,9 @@
 import Mathlib
+import Definitions.Def_EH_Conductor
 import Theorems.Thm_ElliottHalberstam_sum_inv_totient_multiples_le
 
 open Finset
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution (Q : ℕ) (P : ℕ → ℝ) (hP : ∀ d, 0 ≤ P d) :
     ∑ q ∈ Icc 1 Q, ((q.totient : ℝ))⁻¹ * ∑ d ∈ q.divisors with 2 ≤ d, P d ≤
       (∑ k ∈ Icc 1 Q, ((k.totient : ℝ))⁻¹) * ∑ d ∈ Icc 2 Q, ((d.totient : ℝ))⁻¹ * P d := by

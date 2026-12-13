@@ -23,7 +23,6 @@ end
 open Finset
 open ElliottHalberstam
 variable {P : ℕ} [NeZero P]
-open ElliottHalberstam in
 theorem solution : decoupleConst P ≤ 2 + Real.log P := by
   have hP1 : 1 ≤ P := NeZero.pos P
   set g : ℕ → ℝ := fun n ↦ if n = 0 then 0 else

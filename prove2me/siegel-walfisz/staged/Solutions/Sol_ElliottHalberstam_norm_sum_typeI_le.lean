@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_EH_TypeI
-import Definitions.Def_EH_Vaughan
 import Theorems.Thm_ElliottHalberstam_norm_sum_char_mul_log_le
 import Theorems.Thm_ElliottHalberstam_twist_mul
 
@@ -28,7 +27,6 @@ open Finset ArithmeticFunction
 open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
 open ElliottHalberstam
 variable {q : ℕ}
-open ElliottHalberstam in
 theorem solution [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) (U N : ℕ) :
     ‖∑ n ∈ Ioc 0 N, ((low (μ : ArithmeticFunction ℝ) U * log) n : ℂ) * χ (n : ZMod q)‖ ≤
       U * (q * Real.log N) := by

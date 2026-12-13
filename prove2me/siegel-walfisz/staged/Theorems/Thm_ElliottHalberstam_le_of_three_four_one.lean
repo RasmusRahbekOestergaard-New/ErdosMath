@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_LFunctionLowerBounds
 
 open Finset Filter Topology
+open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
 
 theorem ElliottHalberstam.le_of_three_four_one {P L R a b T x κ c : ℝ} (hP : 0 ≤ P) (hL : 0 ≤ L) (hR : 0 ≤ R)

@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_SiegelApplication
 import Theorems.Thm_ElliottHalberstam_one_le_re_LSeries_two
 
 section
@@ -40,7 +41,6 @@ open scoped ComplexOrder LSeries.notation
 open DirichletCharacter
 open ElliottHalberstam
 variable {q : ℕ} [NeZero q]
-open ElliottHalberstam in
 theorem solution {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) (hχ2 : χ ^ 2 = 1) :
     0 < (LFunction χ 2).re := by
   have h2 : (1 : ℝ) < ((2 : ℂ)).re := by simp

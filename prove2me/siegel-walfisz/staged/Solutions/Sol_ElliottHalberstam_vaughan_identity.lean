@@ -17,7 +17,6 @@ end
 open ArithmeticFunction
 open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution (U V : ℕ) :
     (Λ : ArithmeticFunction ℝ) =
       low Λ V + low (μ : ArithmeticFunction ℝ) U * log

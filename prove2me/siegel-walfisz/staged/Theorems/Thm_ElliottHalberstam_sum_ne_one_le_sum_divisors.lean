@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_EH_Conductor
 
 open Finset
+open ElliottHalberstam
 open scoped Classical
 
 theorem ElliottHalberstam.sum_ne_one_le_sum_divisors {q : ℕ} [NeZero q] (G : CharPair → ℝ) (hG : ∀ s, 0 ≤ G s) :

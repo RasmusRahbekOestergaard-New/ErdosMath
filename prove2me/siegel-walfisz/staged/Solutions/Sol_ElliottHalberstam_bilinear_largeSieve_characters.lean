@@ -1,10 +1,10 @@
 import Mathlib
+import Definitions.Def_EH_LargeSieveCharacters
 import Theorems.Thm_ElliottHalberstam_largeSieve_characters
 
 open Finset
 open ElliottHalberstam
 open scoped Classical
-open ElliottHalberstam in
 theorem solution {Q : ℕ} (hQ : 1 ≤ Q) (K₀ N₀ : ℤ) (K N : ℕ)
     (a b : ℕ → ℂ) :
     ∑ q ∈ Icc 1 Q, (q : ℝ) / q.totient *

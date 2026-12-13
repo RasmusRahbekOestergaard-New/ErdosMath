@@ -3,7 +3,6 @@ import Theorems.Thm_ElliottHalberstam_inv_card_add_one_le_prod
 
 open Finset
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution (q : ℕ) : q ≤ q.totient * (Nat.log 2 q + 1) := by
   rcases Nat.eq_zero_or_pos q with rfl | hq
   · simp

@@ -5,7 +5,6 @@ open Finset ArithmeticFunction
 open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
 open ElliottHalberstam
 variable {q : ℕ}
-open ElliottHalberstam in
 theorem solution (χ : DirichletCharacter ℂ q) (f g : ArithmeticFunction ℝ) :
     twist χ (f * g) = twist χ f * twist χ g := by
   ext n

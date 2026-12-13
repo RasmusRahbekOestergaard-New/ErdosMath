@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_Decoupling
 
 open Finset
+open ElliottHalberstam
 open scoped Classical
 
 theorem ElliottHalberstam.bilinear_largeSieve_dominated {Q : ℕ} (hQ : 1 ≤ Q) (D P : ℕ) (a b a' b' : ℕ → ℂ)

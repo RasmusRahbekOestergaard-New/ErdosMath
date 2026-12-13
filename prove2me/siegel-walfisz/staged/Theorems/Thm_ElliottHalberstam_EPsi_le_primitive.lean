@@ -1,8 +1,8 @@
 import Mathlib
-import Definitions.Def_EH_Basic
-import Definitions.Def_EH_CharacterExpansion
+import Definitions.Def_EH_Conductor
 
 open Finset ArithmeticFunction
+open ElliottHalberstam
 open scoped Classical
 
 theorem ElliottHalberstam.EPsi_le_primitive {q : ℕ} [NeZero q] (x : ℝ) :

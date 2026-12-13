@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_Vaughan
 
 open Finset ArithmeticFunction
 open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta

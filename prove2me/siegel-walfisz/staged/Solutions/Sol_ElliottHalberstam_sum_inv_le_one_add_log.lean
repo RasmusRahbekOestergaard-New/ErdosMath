@@ -1,6 +1,8 @@
 import Mathlib
+import Definitions.Def_EH_Decoupling
 
 open Finset
+open ElliottHalberstam
 variable {P : ℕ} [NeZero P]
 omit [NeZero P] in
 theorem solution {N : ℕ} (hN : 1 ≤ N) :

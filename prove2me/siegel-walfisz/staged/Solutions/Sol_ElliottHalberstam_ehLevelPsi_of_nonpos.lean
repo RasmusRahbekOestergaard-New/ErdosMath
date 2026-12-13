@@ -16,7 +16,6 @@ end
 
 open Finset Real ArithmeticFunction
 open ElliottHalberstam
-open ElliottHalberstam in
 theorem solution {θ : ℝ} (hθ : θ ≤ 0) : EHLevelPsi θ := by
   intro A _
   refine ⟨1, one_pos, fun x hx ↦ ?_⟩
