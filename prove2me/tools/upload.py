@@ -3,6 +3,7 @@
 
     upload.py <package_dir>            # dry run: prints what would be sent, sends nothing
     upload.py <package_dir> --live     # really uploads (needs PROVE2ME_API_KEY)
+    upload.py <package_dir> --only=A,B # only these theorems and their solutions (definitions always)
 
 Order: definitions (dependencies first), then theorem statements (leaves first, targets included),
 then solutions via /verify (leaves first). Every accepted item is recorded in
@@ -18,6 +19,10 @@ import json, os, sys, time, urllib.error, urllib.request, urllib.parse, uuid
 API = 'https://prove2.me/api/v1'
 pkg = sys.argv[1]; LIVE = '--live' in sys.argv
 man = json.load(open(os.path.join(pkg, 'upload_manifest.json')))
+ONLY = next((a.split('=', 1)[1].split(',') for a in sys.argv if a.startswith('--only=')), None)
+if ONLY:  # upload only these theorems (and their solutions), e.g. to test the server's limits first
+    man['theorems'] = [t for t in man['theorems'] if t['theorem_name'] in ONLY]
+    man['solutions'] = [s for s in man['solutions'] if s['theorem_name'] in ONLY]
 STATE = os.path.join(pkg, 'upload_state.json')
 state = json.load(open(STATE)) if os.path.exists(STATE) else {'definitions': {}, 'theorems': {}, 'solutions': {}}
 import threading
