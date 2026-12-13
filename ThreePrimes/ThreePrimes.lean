@@ -4,3 +4,6 @@ import ThreePrimes.Spacing
 import ThreePrimes.ExpSums
 import ThreePrimes.TypeII
 import ThreePrimes.Vinogradov
+import ThreePrimes.Ramanujan
+import ThreePrimes.MajorArcs
+import ThreePrimes.PsiBounds
