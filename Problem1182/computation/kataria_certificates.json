@@ -1,0 +1,106 @@
+[
+ {
+  "n": 13,
+  "edges": 25,
+  "parts": [
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "g6": "LhG_WdADIQbCPP",
+  "source": "Kataria (Sovi11/erdos-1182)"
+ },
+ {
+  "n": 14,
+  "edges": 30,
+  "parts": [
+   5,
+   5,
+   5,
+   6,
+   6
+  ],
+  "g6": "M?Ciah__[KpSkAz??",
+  "source": "Kataria (Sovi11/erdos-1182)"
+ },
+ {
+  "n": 15,
+  "edges": 34,
+  "parts": [
+   5,
+   6,
+   6,
+   6,
+   6
+  ],
+  "g6": "N???GskWrhN?dUg`YC?",
+  "source": "Kataria (Sovi11/erdos-1182)"
+ },
+ {
+  "n": 16,
+  "edges": 40,
+  "parts": [
+   5,
+   6,
+   6,
+   7,
+   7
+  ],
+  "g6": "OlSggUDOhAaDAD`AgOlAD",
+  "source": "Kataria (Sovi11/erdos-1182)"
+ },
+ {
+  "n": 17,
+  "edges": 44,
+  "parts": [
+   6,
+   7,
+   6,
+   7,
+   7
+  ],
+  "g6": "P???W_dKaUigd_i@WNMPCscC",
+  "source": "Kataria (Sovi11/erdos-1182)"
+ },
+ {
+  "n": 18,
+  "edges": 45,
+  "parts": [
+   7,
+   7,
+   7,
+   7,
+   7
+  ],
+  "g6": "QzKWWKB_Y@cBCBA@__WCB_ON?_W",
+  "source": "Kataria (Sovi11/erdos-1182)"
+ },
+ {
+  "n": 19,
+  "edges": 55,
+  "parts": [
+   7,
+   7,
+   7,
+   8,
+   8
+  ],
+  "g6": "RzMYXKRAWH_R?R_HgAX?Rc@NGA[???",
+  "source": "Kataria (Sovi11/erdos-1182)"
+ },
+ {
+  "n": 20,
+  "edges": 54,
+  "parts": [
+   7,
+   8,
+   8,
+   8,
+   8
+  ],
+  "g6": "SjKW[LBGW``B`A?`cGW`BACMCGYCG[???",
+  "source": "Kataria (Sovi11/erdos-1182)"
+ }
+]
