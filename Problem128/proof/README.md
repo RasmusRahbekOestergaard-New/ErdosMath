@@ -522,8 +522,13 @@ including the ORDER pieces and the 'H' cuts: 0 failures.
 |---|---|---|---|---|
 | depth 38, coordinate splits | 25 563 | 6 604 | 55.0% | 2.0% |
 | + 2 levels with ORDER and 'H' cuts | 47 801 | 6 831 | 86.0% | 21.8% |
+| + 6 levels with ORDER and 'H' cuts | 119 345 | 15 600 | 92.9% | 38.7% |
 
-The new leaves are HALF 9 588, ORDER 2 733, FOLD 1 672, ST 214 and LEMMA 234, besides 2 629
-empty cells. At the sampled gap points the largest value of 50·f is 0.78. The sample
-experiment above suggests that the gain per level falls off with depth; the deeper refinements
-will show whether a complete certificate is within reach.
+Both trees were checked exactly with 0 failures; the +6 tree took 95 min to search and 4 min
+to verify. At the sampled gap points the largest value of 50·f is 0.78.
+
+From +2 to +6 the uncovered share of P_δ fell from 78% to 61% (factor 0.78) while the gap
+leaves grew ×2.3. If that rate held, a complete certificate would be out of reach. It may
+not hold: in the cells inspected, a certificate starts to work once the cell width is about
+0.03, so the rate should improve as the cells approach that width (depth about 50–55). The
+next refinements measure this.
