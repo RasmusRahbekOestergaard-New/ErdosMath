@@ -5,7 +5,7 @@ and the table below says where each one stands.
 
 | Problem | Category | Verification | Summary |
 |---|---|---|---|
-| [5](Problem5) | Partial | Lean (complete) | Limit points S of (p_{n+1} − p_n)/log n, on the formal-conjectures definitions: 0 ∈ S (from bounded gaps), ∞ ∈ S (Westzynthius), S ∩ [1/98304, 16] ≠ ∅ (first half of Erdős–Ricci), via a Lean proof of Selberg's bound for prime pairs n, n + d. All known theorems; the conjecture S = [0, ∞] stays open |
+| [5](Problem5) | Partial | Lean (complete) | Limit points S of (p_{n+1} − p_n)/log n, on the formal-conjectures definitions: 0 ∈ S (from bounded gaps), ∞ ∈ S (Westzynthius), and S has positive Lebesgue measure (Erdős–Ricci), via a Lean proof of Selberg's bound for prime pairs n, n + d. All known theorems, formalised; the conjecture S = [0, ∞] stays open |
 | [111](Problem111) | Exposition | Lean (complete) | Human-readable proof of Plasma AI's Lean solution (answer: yes), with a Lean bridge between the two statements |
 | [128](Problem128) | Partial | Lean (complete) | Statement and first reduction in Lean, the conjecture proved for blow-ups of C₅, and a search over small blow-up templates |
 | [307](Problem307) | Partial | Lean (complete) | Known reductions in Lean, and a proof that a solution needs at least 60 primes |

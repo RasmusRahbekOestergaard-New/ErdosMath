@@ -7,3 +7,7 @@ import Erdos5.Averages
 import Erdos5.Rho
 import Erdos5.TwinSieve
 import Erdos5.PositiveLimitPoint
+import Erdos5.SecondMoment
+import Erdos5.DistinctGaps
+import Erdos5.PositiveMeasure
+import Erdos5.FormalConjectures
