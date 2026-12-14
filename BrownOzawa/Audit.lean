@@ -17,3 +17,5 @@ import BrownOzawa
 #print axioms BrownOzawa.exists_cp_iff_hat_nonneg
 #print axioms BrownOzawa.cstarMatrix_nonneg_iff
 #print axioms BrownOzawa.GNSUniqueness.exists_ext_unitarilyEquivalent
+#print axioms BrownOzawa.tendsto_cfc_mul_sub_mul_cfc
+#print axioms BrownOzawa.tendsto_quasicentral_decomposition

@@ -91,6 +91,21 @@ f(x) = ⟨ρ(x)v, v⟩ on A₀.
 
 Mathlib's GNS construction (`PositiveLinearMap.GNS`, `gnsStarAlgHom`) is used for L²(A, f) and π_f.
 
+## Quasicentral approximate decompositions (Proposition 1.2.2)
+
+[`BrownOzawa/Quasicentral.lean`](BrownOzawa/Quasicentral.lean): let (eᵢ) be a net of positive
+contractions in a unital C\*-algebra A with ‖eᵢx − xeᵢ‖ → 0 for every x, and let a, b ∈ A with
+(a − b)eᵢ → a − b (for instance a − b in an ideal I and (eᵢ) ⊆ I an approximate unit for I).
+
+| Name | Statement |
+|---|---|
+| `tendsto_quasicentral_decomposition` | (1 − eᵢ)^{1/2} b (1 − eᵢ)^{1/2} + eᵢ^{1/2} a eᵢ^{1/2} → a |
+| `tendsto_cfc_mul_sub_mul_cfc` | ‖f(eᵢ)x − xf(eᵢ)‖ → 0 for every f continuous on [0, 1] |
+| `norm_mul_cfc_sqrt_one_sub_sq_le` | ‖y(1 − e)^{1/2}‖² ≤ ‖y − ye‖ ‖y‖ |
+
+The book's step ‖(1 − eᵢ)x‖ → ‖x + I‖ is replaced by the last estimate, so no quotient algebra is
+needed. Theorem 1.2.1 (existence of quasicentral approximate units) is not formalised.
+
 ## Completely positive maps into matrix algebras (Proposition 1.5.14)
 
 [`BrownOzawa/IntoMatrices.lean`](BrownOzawa/IntoMatrices.lean):
