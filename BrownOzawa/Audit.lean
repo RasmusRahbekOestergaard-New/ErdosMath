@@ -11,3 +11,6 @@ import BrownOzawa
 #print axioms BrownOzawa.map_mul_right_of_eq
 #print axioms BrownOzawa.multiplicativeDomain
 #print axioms BrownOzawa.isClosed_multiplicativeDomain
+#print axioms BrownOzawa.exists_cp_iff_choi_nonneg
+#print axioms BrownOzawa.choiEquiv
+#print axioms BrownOzawa.isCompletelyPositive_ofChoi_mul_star
