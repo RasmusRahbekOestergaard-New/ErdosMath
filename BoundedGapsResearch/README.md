@@ -65,7 +65,7 @@ These are upper bounds found by search; we did not prove them minimal.
 
 | k | 30 | 31 | 32 | 33 | 34 | 35 | 36 | **37** | 38 | 39 | 40 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| H(k) ≤ | 138 | 140 | 146 | 152 | 156 | 158 | 162 | **168** | 176 | 182 | 186 |
+| H(k) ≤ | 136 | 140 | 146 | 152 | 156 | 158 | 162 | **168** | 176 | 182 | 186 |
 
 The next step, k = 37, is unusually valuable: it saves 8 (176 → 168).
 
@@ -109,6 +109,40 @@ The next step, k = 37, is unusually valuable: it saves 8 (176 → 168).
    Each extra 10% in ω is roughly one k step (about 6 to 8 in the gap). This is hard analytic number
    theory, not something to test numerically.
 5. **Aim at k = 37 specifically.** It is the cheapest next target per unit of gain (176 → 168).
+
+## 5. Update, 14 December 2026: 168 is claimed, and 166 is not a tuple width
+
+A claim of **168** from 37-tuples appeared on 13 December (Xinrui Li,
+[PrimeGaps168](https://github.com/Clrs17/PrimeGaps168); Lean proof conditional on seven analytic
+inputs and 60 integral inequalities; normalised surplus 0.000596). Its introduction also cites
+conditional claims of 160/156 (Liu) and 158 (Glazer), which rest on a hybrid large-sieve estimate;
+we have not read or checked those.
+
+**Exact H(k) (computed, exhaustive).** [`scripts/exact_hk.cpp`](scripts/exact_hk.cpp) enumerates
+every choice of one removed residue class per odd prime ≤ k, and
+[`scripts/exact_hk_check.cpp`](scripts/exact_hk_check.cpp) is an independent element-by-element
+backtracking search. Both agree: **H(36) = 162, H(37) = 168, H(38) = 176**, and there is no
+admissible 37-tuple of diameter ≤ 166. The table in §2b is therefore exact (with H(30) corrected
+from 138 to 136); see [`data/exact_hk_table.txt`](data/exact_hk_table.txt) for k = 2..50 and
+[`data/exact_hk_crosscheck.txt`](data/exact_hk_crosscheck.txt). Below 168 the possible tuple
+widths are 162, 158, 156, 152; never 166, 164 or 160.
+
+**Could 166 come from excluding the endpoint pair? (argument, not machine-checked.)** Both
+168-wide 37-tuples become 166-wide or 162-wide when one endpoint is dropped, so "two primes, not
+both endpoints" would give 166. But any criterion whose prime side is linear in per-position
+weights is convex and symmetric in the two endpoint weights, so its optimum under c₁ + c₃₇ ≤ 1 is
+at a corner, which is the 36-tuple problem. Within this family 166 is never easier than 162.
+
+**Sharper M_k (computed).** [`scripts/mk_sym.py`](scripts/mk_sym.py) uses Polymath8b's full
+symmetric-polynomial basis with exact rational evaluation ([`data/mk_sym.txt`](data/mk_sym.txt)).
+At degree 14: M₃₅ ≥ 3.6045, M₃₆ ≥ 3.6276, M₃₇ ≥ 3.6498, M₃₈ ≥ 3.6713, and M₅₀ ≥ 3.879. This
+supersedes §2a and §3: the P₁, P₂ basis there gives valid but weak lower bounds, the plain-simplex
+crossover at level 0.5253 is near k ≈ 45–50 rather than 67, and "degree is exhausted" was an
+artefact of that basis.
+
+**Distance to 162 (heuristic).** M₃₆/M₃₇ ≈ 0.994, so k = 36 needs about 0.55–0.6% more sieve
+efficiency, while the 168 paper has 0.06% to spare: roughly a tenth of a step. The same method
+without a new ingredient should not reach 162.
 
 ## Reproducing
 

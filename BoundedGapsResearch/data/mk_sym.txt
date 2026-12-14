@@ -1,0 +1,22 @@
+# scripts/mk_sym.py : exact-rational certified lower bounds for M_k (eps=0) and M_{k,eps}
+# basis (1+eps-P1)^a m_lambda, lambda even parts, a+|lambda|<=d.  Values rounded down.
+# NOT converged in d (Polymath8b report M_54 > 4.00238 and M_{50,1/25} > 4.0043 with larger degree).
+k=4 d=10 eps=0 basis=70 M_lower=1.84540650
+k=5 d=8 eps=0 basis=40 M_lower=2.00710908
+k=35 d=14 eps=0 basis=195 M_lower=3.60451948
+k=36 d=14 eps=0 basis=195 M_lower=3.62758050
+k=37 d=14 eps=0 basis=195 M_lower=3.64982525
+k=38 d=14 eps=0 basis=195 M_lower=3.67128953
+k=50 d=14 eps=0 basis=195 M_lower=3.87874662
+k=54 d=10 eps=0 basis=71 M_lower=3.83798894
+k=54 d=14 eps=0 basis=195 M_lower=3.93162924
+k=54 d=18 eps=0 basis=471 M_lower=3.97747643
+k=36 d=12 eps=1/40 basis=120 M_lower=3.66884436
+k=36 d=12 eps=1/50 basis=120 M_lower=3.66316071
+k=36 d=12 eps=1/70 basis=120 M_lower=3.65332056
+k=37 d=12 eps=1/40 basis=120 M_lower=3.68916205
+k=37 d=12 eps=1/50 basis=120 M_lower=3.68378474
+k=37 d=12 eps=1/70 basis=120 M_lower=3.67420972
+k=50 d=10 eps=1/25 basis=71 M_lower=3.81891126
+k=50 d=12 eps=1/25 basis=120 M_lower=3.87959827
+# ratios: M_36/M_37 = 0.99391 (eps=0, d=14); 0.99449 (eps=1/40, d=12); M_35/M_36 = 0.99364
