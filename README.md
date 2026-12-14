@@ -12,6 +12,7 @@ and the table below says where each one stands.
 | [488](Problem488) | False | Lean (complete) | Counterexample from smooth numbers; Lean proof of the negation |
 | [524](Problem524) | Exposition | Lean (complete) | Solved by Salem–Zygmund and Letwin–Sawhney; copy of Sigurd Høystad's Lean proof (Apache 2.0) of both envelopes, with a deterministic liminf constant |
 | [528](Problem528) | Partial | Lean (complete) | Lean statement; existence of the connective constant, k ≤ C_k ≤ 2k − 1 and the bridge lower bound; computer-checked 2.4522 ≤ C₂ ≤ 2.7819 |
+| [617](Problem617) | Exposition | Lean (complete, conditional on Brooks's theorem) | Solved for r ≤ 9 by others; review of Sneiderman's r = 6 proof and a Lean proof of r = 6 with one stated hypothesis, the Δ ≤ 6 case of Brooks's theorem |
 | [881](Problem881) | Exposition | Lean (complete) | Solved by others (yes for k ≤ 2, no for k ≥ 3); review of a flawed attempt, and Lean proofs of the k = 1 case and the private-target reduction |
 | [910](Problem910) | Exposition | Lean (complete) | Complete Lean proof of Rudin's CH theorem (a connected M ⊆ ℝ² with M \ N countable for every nondegenerate connected N ⊆ M), checked against the exact formal-conjectures statement `erdos_910.variants.rudin_CH` |
 | [995](Problem995) | Exposition | Lean (complete) | Solved by Ho (answer: no); copy of Sigurd Høystad's Lean proof (Apache 2.0) of the disproof and the sharp N√(log N) growth scale |
