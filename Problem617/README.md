@@ -1,4 +1,4 @@
-# Erdős Problem 617, r = 6: a Lean proof conditional on Brooks's theorem
+# Erdős Problem 617, r = 6: a complete Lean proof
 
 Erdős Problem 617 ([erdosproblems.com/617](https://www.erdosproblems.com/617)), the Erdős–Gyárfás
 balanced colouring problem: in every r-colouring of the edges of K_{r²+1}, are there r + 1 vertices
@@ -22,18 +22,23 @@ proved here as `P_ge_58`. The degree-6 case of the 19-vertex lemma uses a differ
 
 | Theorem | Statement |
 |---|---|
-| `Erdos617.statement_six` | `BrooksSix → Statement 6`: every 6-colouring of the edges of K₃₇ has 7 vertices whose K₇ misses a colour |
+| `Erdos617.statement_six` | `Statement 6`: every 6-colouring of the edges of K₃₇ has 7 vertices whose K₇ misses a colour |
+| `Erdos617.brooksSix` | The case of Brooks's theorem used: a K₇-free graph on 37 vertices with maximum degree ≤ 6 has an independent 7-set |
 | `Erdos617.T31` | On 31 vertices, if every 7-set spans ≤ 16 edges ("admissible") and the independence number is ≤ 5, there are ≥ 97 edges |
 | `Erdos617.P3`, `Q19`, `P4`, `H25` | The clique lemmas for 18, 19, 24 and 25 vertices |
 | `Erdos617.P_ge_58` | 11 vertices, α ≤ 2, no K₆ ⇒ ≥ 29 edges |
 
 ```
 'Erdos617.statement_six' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Erdos617.T31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos617.brooksSix' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-There is no `sorry` and no `native_decide`. The one classical input not proved here is stated as a
-hypothesis:
+There is no `sorry` and no `native_decide`. The one classical input, Brooks's theorem (not in
+Mathlib), comes from Lovász's proof as formalised in
+[google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
+(`PaperLib/Combinatorics/SimpleGraph/Brooks.lean` and `Degeneracy.lean`, Apache License 2.0, see
+`LICENSE-Brooks`). The parts needed are copied into `Erdos617/Brooks.lean` with one helper lemma
+added for this Mathlib version. The case used is stated as
 
 ```lean
 def BrooksSix : Prop :=
@@ -41,8 +46,7 @@ def BrooksSix : Prop :=
     (∀ v, G.degree v ≤ 6) → ∃ s : Finset (Fin 37), s.card = 7 ∧ G.IsIndepSet (s : Set (Fin 37))
 ```
 
-This is the case of Brooks's theorem that the proof uses (a K₇-free graph with maximum degree 6 is
-6-colourable, so 37 vertices give an independent 7-set). Mathlib does not have Brooks's theorem yet.
+and the conditional versions `erdos617_six_of_brooks` and `statement_six_of_brooks` are kept.
 
 Edge counts are doubled throughout: `P G W` counts ordered adjacent pairs in W.
 
@@ -63,5 +67,7 @@ lake build
 | `Erdos617/Small.lean` | the 18-vertex lemma `P3` |
 | `Erdos617/Q19.lean` | the 19-vertex lemma `Q19` |
 | `Erdos617/Big.lean` | `H25`, `P4` and `T31` |
+| `Erdos617/Brooks.lean` | Brooks's theorem, vendored from google-deepmind/formal-papers (Apache 2.0) |
 | `Erdos617/Main.lean` | the statement, the least-colour argument and `statement_six` |
+| `LICENSE-Brooks` | Apache License 2.0, for `Erdos617/Brooks.lean` |
 | `note.md` | review of Sneiderman's r = 6 proof |

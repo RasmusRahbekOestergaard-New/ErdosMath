@@ -1,4 +1,5 @@
 import Erdos617.Big
+import Erdos617.Brooks
 
 /-!
 # Erdős Problem 617, r = 6
@@ -9,7 +10,8 @@ Every 6-colouring of the edges of `K₃₇` has seven vertices whose induced `K�
 The proof uses one classical input, the special case of **Brooks's theorem** that a graph on 37
 vertices with maximum degree at most six and no `K₇` has an independent set of size seven
 (Brooks: such a graph is 6-colourable, and some colour class has at least ⌈37/6⌉ = 7 vertices).
-Brooks's theorem is not in Mathlib, so it enters as the hypothesis `BrooksSix`.
+It is stated as `BrooksSix` and proved as `brooksSix` from the Brooks proof vendored in
+`Erdos617.Brooks`, so `statement_six` is unconditional.
 -/
 
 open Finset
@@ -121,7 +123,7 @@ lemma least_colour (hB : BrooksSix) (G : SimpleGraph (Fin 37)) [DecidableRel G.A
 
 
 /-- **Erdős Problem 617 for six colours**, assuming the needed case of Brooks's theorem. -/
-theorem erdos617_six (hB : BrooksSix) (χ : Sym2 (Fin 37) → Fin 6) :
+theorem erdos617_six_of_brooks (hB : BrooksSix) (χ : Sym2 (Fin 37) → Fin 6) :
     ∃ S : Finset (Fin 37), S.card = 7 ∧ ∃ c : Fin 6, ∀ x ∈ S, ∀ y ∈ S, x ≠ y → χ s(x, y) ≠ c := by
   by_contra hno
   push Not at hno
@@ -167,6 +169,23 @@ theorem erdos617_six (hB : BrooksSix) (χ : Sym2 (Fin 37) → Fin 6) :
   exact least_colour hB (colourGraph χ c) (hAdm c) (hα c) hc
 
 /-- Erdős Problem 617 holds for `r = 6`, given the case of Brooks's theorem stated above. -/
-theorem statement_six (hB : BrooksSix) : Statement 6 := erdos617_six hB
+theorem statement_six_of_brooks (hB : BrooksSix) : Statement 6 := erdos617_six_of_brooks hB
+
+/-- The needed case of Brooks's theorem, from the vendored proof in `Erdos617.Brooks`. -/
+theorem brooksSix : BrooksSix := by
+  intro G _ hfree hdeg
+  have hcol : G.Colorable 6 :=
+    SimpleGraph.colorable_of_forall_degree_le_of_cliqueFree (by norm_num) hdeg hfree
+  obtain ⟨s, hs⟩ := SimpleGraph.exists_isNIndepSet_of_colorable (n := 7) hcol (by simp)
+  exact ⟨s, hs.card_eq, hs.isIndepSet⟩
+
+/-- **Erdős Problem 617 for six colours**: every 6-colouring of the edges of `K₃₇` has seven
+vertices whose `K₇` misses a colour. -/
+theorem erdos617_six (χ : Sym2 (Fin 37) → Fin 6) :
+    ∃ S : Finset (Fin 37), S.card = 7 ∧ ∃ c : Fin 6, ∀ x ∈ S, ∀ y ∈ S, x ≠ y → χ s(x, y) ≠ c :=
+  erdos617_six_of_brooks brooksSix χ
+
+/-- Erdős Problem 617 holds for `r = 6`. -/
+theorem statement_six : Statement 6 := statement_six_of_brooks brooksSix
 
 end Erdos617
