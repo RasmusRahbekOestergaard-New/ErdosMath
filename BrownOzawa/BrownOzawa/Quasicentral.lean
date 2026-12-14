@@ -87,7 +87,7 @@ lemma norm_aeval_commutator_le {e : A} (he1 : ‖e‖ ≤ 1) (x : A) (p : ℝ[X]
 
 /-- **Asymptotic commutation**: if `‖eᵢ x - x eᵢ‖ → 0`, then `‖g(eᵢ) x - x g(eᵢ)‖ → 0` for every
 `g` continuous on `[0, 1]`. -/
-theorem tendsto_cfc_mul_sub_mul_cfc {ι : Type*} {l : Filter ι} {e : ι → A}
+theorem tendsto_cfc_mul_sub_mul_cfc {x : A} {ι : Type*} {l : Filter ι} {e : ι → A}
     (he0 : ∀ i, 0 ≤ e i) (he1 : ∀ i, ‖e i‖ ≤ 1)
     (hqc : Tendsto (fun i => e i * x - x * e i) l (𝓝 0)) {g : ℝ → ℝ}
     (hg : ContinuousOn g (Set.Icc 0 1)) :
