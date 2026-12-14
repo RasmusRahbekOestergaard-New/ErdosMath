@@ -54,7 +54,7 @@ theorem mem_limitPointSet_iff (x : ℝ) : x ∈ limitPointSet ↔
 infinitely many `n` with `|normalizedGap n - x| < ε`. -/
 theorem mem_limitPointSet_iff_frequently (x : ℝ) : x ∈ limitPointSet ↔
     ∀ ε > 0, ∃ᶠ n in atTop, |normalizedGap n - x| < ε := by
-  rw [limitPointSet, mem_setOf_eq, mapClusterPt_iff_frequently]
+  rw [limitPointSet, Set.mem_ofPred_eq, mapClusterPt_iff_frequently]
   constructor
   · intro h ε hε
     exact (h _ (Metric.ball_mem_nhds x hε)).mono fun n hn => by
