@@ -14,3 +14,6 @@ import BrownOzawa
 #print axioms BrownOzawa.exists_cp_iff_choi_nonneg
 #print axioms BrownOzawa.choiEquiv
 #print axioms BrownOzawa.isCompletelyPositive_ofChoi_mul_star
+#print axioms BrownOzawa.exists_cp_iff_hat_nonneg
+#print axioms BrownOzawa.cstarMatrix_nonneg_iff
+#print axioms BrownOzawa.GNSUniqueness.exists_ext_unitarilyEquivalent
