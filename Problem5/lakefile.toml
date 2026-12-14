@@ -1,0 +1,18 @@
+name = "Erdos5"
+defaultTargets = ["Erdos5"]
+
+# `BoundedGaps` (in this repository) proves p_{n+1} − p_n ≤ 246 infinitely often, from
+# AxiomMath's PrimeGapsLib and the Bombieri–Vinogradov proof in `ElliottHalberstam`.
+[[require]]
+name = "BoundedGaps"
+path = "../BoundedGaps"
+
+# Mathlib is pinned to the revision PrimeGapsLib and `BoundedGaps` use (it comes last, so its
+# own dependency versions take precedence).
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "288f16d9a07189233a9bc5e1c143c38d1f3f4d37"
+
+[[lean_lib]]
+name = "Erdos5"
