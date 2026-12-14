@@ -1,4 +1,4 @@
-# Erdős Problem 617 in Lean: r = 6 complete, r = 8 up to one computer-checked step
+# Erdős Problem 617 in Lean: r = 6 complete, r = 8 and r = 9 up to computer-checked steps
 
 Erdős Problem 617 ([erdosproblems.com/617](https://www.erdosproblems.com/617)), the Erdős–Gyárfás
 balanced colouring problem: in every r-colouring of the edges of K_{r²+1}, are there r + 1 vertices
@@ -98,6 +98,41 @@ Everything else is proved, and the proof differs from Sneiderman's in three plac
 | `Erdos617/R8/Cover.lean` | the cover endgame for `floor23` |
 | `Erdos617/R8/P23.lean` | `floor23` |
 | `Erdos617/R8/Main.lean` | `H24d8`, `floor24`, Turán's bound, the peeling chain, Brooks for k = 8, `statement_eight_of` |
+
+## r = 9: Lean proof with two finite hypotheses
+
+| Theorem | Statement |
+|---|---|
+| `Erdos617.R9.statement_nine_of` | `H26 → H27 → Statement 9`: every 9-colouring of the edges of K₈₂ has 10 vertices whose K₁₀ misses a colour |
+| `Erdos617.R9.floor26`, `floor27` | `P₃(26) ≥ 121` and `𝒫₃(27) = ∅`, from `H26`, `H27` and the ladder |
+| `Erdos617.R9.bridge37` | `P₄(37) ≥ 192` (Sneiderman's bridge lemma) |
+| `Erdos617.R9.empty2`, `empty3` | no member of the family with α ≤ 2 on 18 vertices, or α ≤ 3 on 28 |
+| `Erdos617.R9.no_regular18` | no 8-regular triangle-free graph on 18 vertices has α ≤ 8 |
+
+```
+'Erdos617.R9.statement_nine_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The two hypotheses are the parts of Sneiderman's two terminal statements that he settles by
+computer, stated for the family `Fam 3` (ten-set cap, colour density, α ≤ 3, no K₉):
+
+```lean
+def H26 : Prop := ∀ (V : Type) [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  (W : Finset V), Fam G 3 W → W.card = 26 → (∀ x ∈ W, 8 ≤ dg G x W) → P G W ≤ 240 → False
+def H27 : Prop := ∀ (V : Type) [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  (W : Finset V), Fam G 3 W → W.card = 27 → (∀ x ∈ W, 9 ≤ dg G x W) → False
+```
+
+`H26` is the degree-8 branch (his two-row exclusion, which rests on a 14-type catalogue) and the
+degree-9 branch (his order-26 finite exclusion) of `P₃(26) ≥ 121`. `H27` is the degree-9 branch
+(two-row exclusion) and the 10-regular endpoint (50 LRAT certificates) of `𝒫₃(27) = ∅`. The
+lower-degree branches follow from `empty2`. Kang–Pikhurko and Andrásfai–Erdős–Sós are not used:
+the 18-vertex case of the ladder is `no_regular18`, proved directly.
+
+Files: `Erdos617/R9/Defs.lean` (ten-set cap, K₉ peeling, accounting), `Table.lean` (floor
+tables, 83 entries), `Floors.lean` (family, density, rows), `Ladder.lean` (`no_regular18`,
+`empty2`, `empty3`), `Main.lean` (hypotheses, floors at 26/27/37, Turán, peeling chain, Brooks for
+k = 9, `statement_nine_of`).
 
 ## Build
 
