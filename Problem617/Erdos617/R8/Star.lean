@@ -30,6 +30,9 @@ variable (L) in
 /-- Every nine vertices of `B` span at least seven edges. -/
 def Low9 (B : Finset V) : Prop := ∀ S ⊆ B, S.card = 9 → 14 ≤ P L S
 
+lemma dg_pos_of_adj' {b w : V} {S : Finset V} (hw : w ∈ S) (h : L.Adj b w) : 1 ≤ dg L b S := by
+  rw [dg_eq_card]; exact Finset.card_pos.mpr ⟨w, Finset.mem_filter.mpr ⟨hw, h⟩⟩
+
 lemma dg_insert_of_notMem {b c : V} {S : Finset V} (hc : c ∉ S) :
     dg L b (insert c S) = dg L b S + (if L.Adj b c then 1 else 0) := by
   unfold dg; rw [Finset.sum_insert hc]; ring
@@ -241,6 +244,136 @@ lemma no_regular16 (hB : B.card = 16) (hreg : ∀ x ∈ B, dg L x B = 7) : False
     omega
   rw [cr_symm] at hcrN
   omega
+
+include hT hα h9 hz hd in
+/-- **Fifteen vertices.** If every degree is at most seven and some vertex has degree seven,
+the graph has at most 50 edges. -/
+lemma P_le_100_of_deg7 (hB : B.card = 15) (hΔ : ∀ x ∈ B, dg L x B ≤ 7) : P L B ≤ 100 := by
+  have hsplit := card_split (G := L) hz
+  have hQ : (nn L z B).card = 7 := by omega
+  have hNc := card_nbz hd
+  have hsum := card_highs_add_lows (L := L) (z := z) (B := B)
+  have hH := card_highs_le hT hα hz hd
+  have hLo := card_lows_le hT h9 hz hd
+  have hHB : ∀ r ∈ highs L z B, r ∈ B := fun r hr => nn_subset z B (Finset.mem_filter.mp hr).1
+  have hQsplit : nn L z B = highs L z B ∪ lows L z B := by
+    rw [highs, lows, Finset.filter_union_filter_not_eq]
+  have hdisj : Disjoint (highs L z B) (lows L z B) := by
+    rw [highs, lows]; exact Finset.disjoint_filter_filter_not _ _ _
+  have hHind : Indep L (highs L z B) := by
+    intro b hb c hc hbc
+    rw [highs, Finset.mem_filter] at hb hc
+    exact high_nonadj hT hb.1 hc.1 hb.2 hc.2 hNc
+  have hPB : P L B = P L (nn L z B) + 2 * cr L (nn L z B) (nb L z B) + 14 := by
+    rw [P_split (G := L) hz, P_of_indep (nb_indep hT hz), hd, cr_symm]; ring
+  have hpN : ∀ b, dg L b (nb L z B) ≤ 7 := fun b => by rw [← hNc]; exact dg_le_card _ _
+  rcases (show (lows L z B).card = 1 ∨ (lows L z B).card = 2 by omega) with h1 | h2
+  · -- one low vertex `x` and six highs
+    obtain ⟨x, hxL⟩ := Finset.card_eq_one.mp h1
+    have hxL' : x ∈ lows L z B := by rw [hxL]; simp
+    have hxQ : x ∈ nn L z B := (Finset.mem_filter.mp hxL').1
+    have hxB : x ∈ B := nn_subset z B hxQ
+    have hHc : (highs L z B).card = 6 := by omega
+    set s := dg L x (highs L z B) with hs
+    set px := dg L x (nb L z B) with hpx
+    have hPQ : P L (nn L z B) = 2 * s := by
+      rw [hQsplit, hxL, P_union (by rw [← hxL]; exact hdisj), P_of_indep hHind, P_singleton,
+        cr_symm, cr_singleton_left]; ring
+    have hcrQ : cr L (nn L z B) (nb L z B) = ∑ r ∈ highs L z B, dg L r (nb L z B) + px := by
+      rw [hQsplit, hxL, cr_union_left (by rw [← hxL]; exact hdisj), cr_singleton_left]
+      rfl
+    have hhigh : ∀ r ∈ highs L z B,
+        dg L r (nb L z B) + px * (if L.Adj x r then 1 else 0) ≤ 7 := by
+      intro r hr
+      by_cases hxr : L.Adj x r
+      · have := dg_add_le_of_adj hT hz hxB (hHB r hr) hxr
+        rw [if_pos hxr]; omega
+      · rw [if_neg hxr]; have := hpN r; omega
+    have hHsum : ∑ r ∈ highs L z B, dg L r (nb L z B) + px * s ≤ 42 := by
+      have := Finset.sum_le_sum hhigh
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum] at this
+      simp only [Finset.sum_const, hHc, smul_eq_mul] at this
+      exact this
+    -- `x` has a neighbour in `N`, else `N ∪ {x}` is independent
+    have hpx1 : 1 ≤ px := by
+      by_contra h0
+      have h0' : px = 0 := by omega
+      have hxN : x ∉ nb L z B := fun h => Finset.disjoint_left.mp (disjoint_nb_nn z B) h hxQ
+      have hI : Indep L (insert x (nb L z B)) := by
+        refine indep_insert (nb_indep hT hz) (fun w hw hadj => ?_)
+        have := dg_pos_of_adj' hw hadj
+        omega
+      have := hα _ (Finset.insert_subset hxB (nb_subset z B)) hI
+      rw [Finset.card_insert_of_notMem hxN, hNc] at this; omega
+    -- `x` has a high neighbour, else `{z, x} ∪ highs` is independent
+    have hs1 : 1 ≤ s := by
+      by_contra h0
+      have h0' : s = 0 := by omega
+      have hxH : x ∉ highs L z B := fun h => Finset.disjoint_left.mp hdisj h hxL'
+      have hzxH : z ∉ insert x (highs L z B) := by
+        rw [Finset.mem_insert, not_or]
+        exact ⟨fun h => by subst h; exact v_not_mem_nn _ B hxQ,
+          fun h => v_not_mem_nn z B (Finset.mem_filter.mp h).1⟩
+      have hI : Indep L (insert z (insert x (highs L z B))) := by
+        refine indep_insert (indep_insert hHind (fun w hw hadj => ?_)) (fun w hw => ?_)
+        · have := dg_pos_of_adj' hw hadj; omega
+        · rcases Finset.mem_insert.mp hw with rfl | hw
+          · exact not_adj_of_mem_nn hxQ
+          · exact not_adj_of_mem_nn (Finset.mem_filter.mp hw).1
+      have hsub : insert z (insert x (highs L z B)) ⊆ B :=
+        Finset.insert_subset hz (Finset.insert_subset hxB (fun r hr => hHB r hr))
+      have := hα _ hsub hI
+      rw [Finset.card_insert_of_notMem hzxH, Finset.card_insert_of_notMem hxH, hHc] at this
+      omega
+    have hkey : s + px ≤ 1 + px * s := by
+      obtain ⟨s', hs'⟩ : ∃ s', s = s' + 1 := ⟨s - 1, by omega⟩
+      obtain ⟨p', hp'⟩ : ∃ p', px = p' + 1 := ⟨px - 1, by omega⟩
+      rw [hs', hp']; nlinarith [Nat.zero_le (p' * s')]
+    rw [hPB, hPQ, hcrQ]
+    omega
+  · -- two adjacent low vertices and five highs
+    obtain ⟨x, y, hxy, hxyL⟩ := Finset.card_eq_two.mp h2
+    have hxL : x ∈ lows L z B := by rw [hxyL]; simp
+    have hyL : y ∈ lows L z B := by rw [hxyL]; simp
+    obtain ⟨hadj, hpx, hpy⟩ := lows_pair hT h9 hz hd hxL hyL hxy
+    have hxB : x ∈ B := nn_subset z B (Finset.mem_filter.mp hxL).1
+    have hyB : y ∈ B := nn_subset z B (Finset.mem_filter.mp hyL).1
+    have hHc : (highs L z B).card = 5 := by omega
+    set s := dg L x (highs L z B) + dg L y (highs L z B) with hs
+    have hPQ : P L (nn L z B) = 2 + 2 * s := by
+      rw [hQsplit, P_union hdisj, P_of_indep hHind, hxyL, cr_symm]
+      have hPxy : P L ({x, y} : Finset V) = 2 := by
+        rw [show ({x, y} : Finset V) = insert x {y} from rfl, P_insert (by simpa using hxy),
+          P_singleton, dg_singleton, if_pos hadj]
+      have hcr : cr L ({x, y} : Finset V) (highs L z B) = s := by
+        unfold cr; rw [Finset.sum_pair hxy]
+      rw [hPxy, hcr]
+    have hhigh : ∀ r ∈ highs L z B, dg L r (nb L z B) + 3 * ((if L.Adj x r then 1 else 0) +
+        (if L.Adj y r then 1 else 0)) ≤ 7 := by
+      intro r hr
+      have hrB := hHB r hr
+      have hpr := hpN r
+      by_cases hxr : L.Adj x r
+      · have hyr : ¬ L.Adj y r := fun hyr => hT x hxB y hyB r hrB hadj hyr hxr
+        have := dg_add_le_of_adj hT hz hxB hrB hxr
+        rw [if_pos hxr, if_neg hyr]; omega
+      · by_cases hyr : L.Adj y r
+        · have := dg_add_le_of_adj hT hz hyB hrB hyr
+          rw [if_neg hxr, if_pos hyr]; omega
+        · rw [if_neg hxr, if_neg hyr]; omega
+    have hHsum : ∑ r ∈ highs L z B, dg L r (nb L z B) + 3 * s ≤ 35 := by
+      have := Finset.sum_le_sum hhigh
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_add_distrib] at this
+      simp only [Finset.sum_const, hHc, smul_eq_mul] at this
+      have e : ∑ r ∈ highs L z B, (if L.Adj x r then 1 else 0) +
+          ∑ r ∈ highs L z B, (if L.Adj y r then 1 else 0) = s := rfl
+      omega
+    have hcrQ : cr L (nn L z B) (nb L z B) = 6 + ∑ r ∈ highs L z B, dg L r (nb L z B) := by
+      rw [hQsplit, cr_union_left hdisj, hxyL]
+      unfold cr
+      rw [Finset.sum_pair hxy, hpx, hpy]; ring
+    rw [hPB, hPQ, hcrQ]
+    omega
 
 end star
 
