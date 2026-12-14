@@ -1,0 +1,221 @@
+k=2 d=0 exists=NO nodes=1 complete_assignments=0
+k=2 d=2 exists=YES nodes=1 complete_assignments=1 max_survivors=2 witness=[0,2]
+H(2) = 2
+k=3 d=2 exists=NO nodes=1 complete_assignments=0
+k=3 d=4 exists=NO nodes=1 complete_assignments=0
+k=3 d=6 exists=YES nodes=3 complete_assignments=2 max_survivors=3 witness=[0,4,6]
+H(3) = 6
+k=4 d=6 exists=NO nodes=1 complete_assignments=0
+k=4 d=8 exists=YES nodes=2 complete_assignments=1 max_survivors=4 witness=[0,2,6,8]
+H(4) = 8
+k=5 d=8 exists=NO nodes=1 complete_assignments=0
+k=5 d=10 exists=NO nodes=1 complete_assignments=0
+k=5 d=12 exists=YES nodes=5 complete_assignments=2 max_survivors=5 witness=[0,4,6,10,12]
+H(5) = 12
+k=6 d=12 exists=NO nodes=1 complete_assignments=0
+k=6 d=14 exists=NO nodes=2 complete_assignments=0
+k=6 d=16 exists=YES nodes=5 complete_assignments=1 max_survivors=6 witness=[0,4,6,10,12,16]
+H(6) = 16
+k=7 d=16 exists=NO nodes=1 complete_assignments=0
+k=7 d=18 exists=NO nodes=3 complete_assignments=0
+k=7 d=20 exists=YES nodes=8 complete_assignments=2 max_survivors=7 witness=[0,2,6,8,12,18,20]
+H(7) = 20
+k=8 d=20 exists=NO nodes=2 complete_assignments=0
+k=8 d=22 exists=NO nodes=4 complete_assignments=0
+k=8 d=24 exists=NO nodes=6 complete_assignments=0
+k=8 d=26 exists=YES nodes=15 complete_assignments=4 max_survivors=8 witness=[0,6,8,14,18,20,24,26]
+H(8) = 26
+k=9 d=26 exists=NO nodes=4 complete_assignments=0
+k=9 d=28 exists=NO nodes=4 complete_assignments=0
+k=9 d=30 exists=YES nodes=18 complete_assignments=6 max_survivors=9 witness=[0,4,6,10,16,18,24,28,30]
+H(9) = 30
+k=10 d=30 exists=NO nodes=4 complete_assignments=0
+k=10 d=32 exists=YES nodes=9 complete_assignments=2 max_survivors=10 witness=[0,2,6,8,12,18,20,26,30,32]
+H(10) = 32
+k=11 d=32 exists=NO nodes=4 complete_assignments=0
+k=11 d=34 exists=NO nodes=4 complete_assignments=0
+k=11 d=36 exists=YES nodes=12 complete_assignments=2 max_survivors=11 witness=[0,4,6,10,16,18,24,28,30,34,36]
+H(11) = 36
+k=12 d=36 exists=NO nodes=4 complete_assignments=0
+k=12 d=38 exists=NO nodes=5 complete_assignments=0
+k=12 d=40 exists=NO nodes=8 complete_assignments=0
+k=12 d=42 exists=YES nodes=17 complete_assignments=2 max_survivors=12 witness=[0,6,10,12,16,22,24,30,34,36,40,42]
+H(12) = 42
+k=13 d=42 exists=NO nodes=6 complete_assignments=0
+k=13 d=44 exists=NO nodes=10 complete_assignments=0
+k=13 d=46 exists=NO nodes=15 complete_assignments=0
+k=13 d=48 exists=YES nodes=44 complete_assignments=12 max_survivors=13 witness=[0,4,6,10,16,18,24,28,30,34,40,46,48]
+H(13) = 48
+k=14 d=48 exists=NO nodes=10 complete_assignments=0
+k=14 d=50 exists=YES nodes=21 complete_assignments=2 max_survivors=14 witness=[0,2,6,8,12,18,20,26,30,32,36,42,48,50]
+H(14) = 50
+k=15 d=50 exists=NO nodes=6 complete_assignments=0
+k=15 d=52 exists=NO nodes=10 complete_assignments=0
+k=15 d=54 exists=NO nodes=16 complete_assignments=0
+k=15 d=56 exists=YES nodes=39 complete_assignments=10 max_survivors=15 witness=[0,6,8,14,20,24,26,30,36,38,44,48,50,54,56]
+H(15) = 56
+k=16 d=56 exists=NO nodes=11 complete_assignments=0
+k=16 d=58 exists=NO nodes=19 complete_assignments=0
+k=16 d=60 exists=YES nodes=27 complete_assignments=2 max_survivors=16 witness=[0,4,6,10,16,18,24,28,30,34,40,46,48,54,58,60]
+H(16) = 60
+k=17 d=60 exists=NO nodes=12 complete_assignments=0
+k=17 d=62 exists=NO nodes=19 complete_assignments=0
+k=17 d=64 exists=NO nodes=23 complete_assignments=0
+k=17 d=66 exists=YES nodes=57 complete_assignments=14 max_survivors=17 witness=[0,4,6,10,16,18,24,28,30,34,40,46,48,54,58,60,66]
+H(17) = 66
+k=18 d=66 exists=NO nodes=17 complete_assignments=0
+k=18 d=68 exists=NO nodes=21 complete_assignments=0
+k=18 d=70 exists=YES nodes=35 complete_assignments=4 max_survivors=18 witness=[0,4,6,10,16,18,24,28,30,34,40,46,48,54,58,60,66,70]
+H(18) = 70
+k=19 d=70 exists=NO nodes=18 complete_assignments=0
+k=19 d=72 exists=NO nodes=21 complete_assignments=0
+k=19 d=74 exists=NO nodes=27 complete_assignments=0
+k=19 d=76 exists=YES nodes=89 complete_assignments=32 max_survivors=19 witness=[0,4,6,10,16,18,24,28,30,34,40,46,48,54,58,60,66,70,76]
+H(19) = 76
+k=20 d=76 exists=NO nodes=19 complete_assignments=0
+k=20 d=78 exists=NO nodes=23 complete_assignments=0
+k=20 d=80 exists=YES nodes=59 complete_assignments=16 max_survivors=20 witness=[0,2,6,8,12,20,26,30,36,38,42,48,50,56,62,66,68,72,78,80]
+H(20) = 80
+k=21 d=80 exists=NO nodes=19 complete_assignments=0
+k=21 d=82 exists=NO nodes=19 complete_assignments=0
+k=21 d=84 exists=YES nodes=55 complete_assignments=16 max_survivors=21 witness=[0,4,6,10,12,16,24,30,34,40,42,46,52,54,60,66,70,72,76,82,84]
+H(21) = 84
+k=22 d=84 exists=NO nodes=19 complete_assignments=0
+k=22 d=86 exists=NO nodes=20 complete_assignments=0
+k=22 d=88 exists=NO nodes=23 complete_assignments=0
+k=22 d=90 exists=YES nodes=84 complete_assignments=14 max_survivors=22 witness=[0,4,10,12,18,22,24,28,34,40,42,48,52,54,60,64,70,78,82,84,88,90]
+H(22) = 90
+k=23 d=90 exists=NO nodes=21 complete_assignments=0
+k=23 d=92 exists=NO nodes=35 complete_assignments=0
+k=23 d=94 exists=YES nodes=96 complete_assignments=24 max_survivors=23 witness=[0,4,10,12,18,22,24,28,34,40,42,48,52,54,60,64,70,78,82,84,88,90,94]
+H(23) = 94
+k=24 d=94 exists=NO nodes=20 complete_assignments=0
+k=24 d=96 exists=NO nodes=37 complete_assignments=0
+k=24 d=98 exists=NO nodes=62 complete_assignments=0
+k=24 d=100 exists=YES nodes=157 complete_assignments=46 max_survivors=24 witness=[0,4,6,10,16,18,24,28,30,34,40,46,48,54,58,60,66,70,76,84,88,94,96,100]
+H(24) = 100
+k=25 d=100 exists=NO nodes=29 complete_assignments=0
+k=25 d=102 exists=NO nodes=49 complete_assignments=0
+k=25 d=104 exists=NO nodes=73 complete_assignments=0
+k=25 d=106 exists=NO nodes=104 complete_assignments=0
+k=25 d=108 exists=NO nodes=159 complete_assignments=0
+k=25 d=110 exists=YES nodes=448 complete_assignments=104 max_survivors=25 witness=[0,6,8,14,20,24,30,36,38,44,50,54,56,66,68,78,80,84,86,90,96,98,104,108,110]
+H(25) = 110
+k=26 d=110 exists=NO nodes=94 complete_assignments=0
+k=26 d=112 exists=NO nodes=129 complete_assignments=0
+k=26 d=114 exists=YES nodes=240 complete_assignments=6 max_survivors=26 witness=[0,4,6,10,12,16,24,30,34,40,42,46,52,60,66,70,72,76,82,84,90,94,96,100,112,114]
+H(26) = 114
+k=27 d=114 exists=NO nodes=81 complete_assignments=0
+k=27 d=116 exists=NO nodes=123 complete_assignments=0
+k=27 d=118 exists=NO nodes=182 complete_assignments=0
+k=27 d=120 exists=YES nodes=345 complete_assignments=28 max_survivors=27 witness=[0,4,6,10,16,18,28,30,34,36,48,58,60,64,66,70,76,78,84,88,94,100,106,108,114,118,120]
+H(27) = 120
+k=28 d=120 exists=NO nodes=105 complete_assignments=0
+k=28 d=122 exists=NO nodes=159 complete_assignments=0
+k=28 d=124 exists=NO nodes=222 complete_assignments=0
+k=28 d=126 exists=YES nodes=425 complete_assignments=26 max_survivors=28 witness=[0,4,6,16,18,28,30,34,36,40,46,48,54,58,60,70,78,84,88,90,96,100,106,114,118,120,124,126]
+H(28) = 126
+k=29 d=126 exists=NO nodes=134 complete_assignments=0
+k=29 d=128 exists=NO nodes=188 complete_assignments=0
+k=29 d=130 exists=YES nodes=322 complete_assignments=36 max_survivors=29 witness=[0,4,6,10,16,18,28,30,34,36,48,58,60,64,66,70,76,78,84,88,94,100,106,108,114,118,120,126,130]
+H(29) = 130
+k=30 d=130 exists=NO nodes=106 complete_assignments=0
+k=30 d=132 exists=NO nodes=166 complete_assignments=0
+k=30 d=134 exists=NO nodes=251 complete_assignments=0
+k=30 d=136 exists=YES nodes=406 complete_assignments=18 max_survivors=30 witness=[0,4,6,10,16,18,28,30,34,36,48,58,60,64,66,70,76,78,84,88,94,100,106,108,114,118,120,126,130,136]
+H(30) = 136
+k=31 d=136 exists=NO nodes=138 complete_assignments=0
+k=31 d=138 exists=NO nodes=198 complete_assignments=0
+k=31 d=140 exists=YES nodes=598 complete_assignments=216 max_survivors=31 witness=[0,2,6,8,12,18,20,26,30,32,36,42,48,50,56,62,68,72,78,86,90,96,98,102,110,116,120,128,132,138,140]
+H(31) = 140
+k=32 d=140 exists=NO nodes=130 complete_assignments=0
+k=32 d=142 exists=NO nodes=175 complete_assignments=0
+k=32 d=144 exists=NO nodes=270 complete_assignments=0
+k=32 d=146 exists=YES nodes=944 complete_assignments=420 max_survivors=32 witness=[0,6,8,14,18,26,30,36,44,48,50,56,60,68,74,78,84,90,96,98,104,110,114,116,120,126,128,134,138,140,144,146]
+H(32) = 146
+k=33 d=146 exists=NO nodes=163 complete_assignments=0
+k=33 d=148 exists=NO nodes=212 complete_assignments=0
+k=33 d=150 exists=NO nodes=343 complete_assignments=0
+k=33 d=152 exists=YES nodes=2520 complete_assignments=1560 max_survivors=33 witness=[0,6,8,12,18,20,26,32,36,38,42,48,50,60,62,66,78,80,92,96,98,102,110,116,120,122,126,132,138,140,146,150,152]
+H(33) = 152
+k=34 d=152 exists=NO nodes=200 complete_assignments=0
+k=34 d=154 exists=NO nodes=281 complete_assignments=0
+k=34 d=156 exists=YES nodes=2852 complete_assignments=1836 max_survivors=34 witness=[0,4,10,16,18,24,28,36,40,46,54,58,60,66,70,78,84,88,94,100,106,108,114,120,124,126,130,136,138,144,148,150,154,156]
+H(34) = 156
+k=35 d=156 exists=NO nodes=186 complete_assignments=0
+k=35 d=158 exists=YES nodes=411 complete_assignments=120 max_survivors=35 witness=[0,2,6,12,18,20,26,30,38,42,48,56,60,62,68,72,80,86,90,96,102,108,110,116,122,126,128,132,138,140,146,150,152,156,158]
+H(35) = 158
+k=36 d=158 exists=NO nodes=141 complete_assignments=0
+k=36 d=160 exists=NO nodes=170 complete_assignments=0
+k=36 d=162 exists=YES nodes=325 complete_assignments=64 max_survivors=36 witness=[0,4,6,10,16,22,24,30,34,42,46,52,60,64,66,72,76,84,90,94,100,106,112,114,120,126,130,132,136,142,144,150,154,156,160,162]
+H(36) = 162
+k=37 d=162 exists=NO nodes=132 complete_assignments=0
+k=37 d=164 exists=NO nodes=160 complete_assignments=0
+k=37 d=166 exists=NO nodes=191 complete_assignments=0
+k=37 d=168 exists=YES nodes=464 complete_assignments=168 max_survivors=37 witness=[0,6,10,12,16,22,28,30,36,40,48,52,58,66,70,72,78,82,90,96,100,106,112,118,120,126,132,136,138,142,148,150,156,160,162,166,168]
+H(37) = 168
+k=38 d=168 exists=NO nodes=144 complete_assignments=0
+k=38 d=170 exists=NO nodes=181 complete_assignments=0
+k=38 d=172 exists=NO nodes=224 complete_assignments=0
+k=38 d=174 exists=NO nodes=339 complete_assignments=0
+k=38 d=176 exists=YES nodes=686 complete_assignments=140 max_survivors=38 witness=[0,6,8,14,18,20,24,30,36,38,44,50,56,60,66,74,78,84,86,90,98,104,108,116,120,126,128,134,140,144,146,150,156,164,168,170,174,176]
+H(38) = 176
+k=39 d=176 exists=NO nodes=202 complete_assignments=0
+k=39 d=178 exists=NO nodes=265 complete_assignments=0
+k=39 d=180 exists=NO nodes=424 complete_assignments=0
+k=39 d=182 exists=YES nodes=2145 complete_assignments=1186 max_survivors=39 witness=[0,2,6,12,20,26,30,36,38,42,48,50,56,62,66,68,72,78,80,90,92,96,108,110,122,126,128,132,140,146,150,152,156,162,168,170,176,180,182]
+H(39) = 182
+k=40 d=182 exists=NO nodes=271 complete_assignments=0
+k=40 d=184 exists=NO nodes=378 complete_assignments=0
+k=40 d=186 exists=YES nodes=1879 complete_assignments=1012 max_survivors=40 witness=[0,4,10,16,18,24,28,30,34,40,46,48,54,60,66,70,76,84,88,94,96,100,108,114,118,126,130,136,138,144,150,154,156,160,166,174,178,180,184,186]
+H(40) = 186
+k=41 d=186 exists=NO nodes=234 complete_assignments=0
+k=41 d=188 exists=YES nodes=1602 complete_assignments=1064 max_survivors=41 witness=[0,2,6,12,18,20,26,30,32,36,42,48,50,56,62,68,72,78,86,90,96,98,102,110,116,120,128,132,138,140,146,152,156,158,162,168,176,180,182,186,188]
+H(41) = 188
+k=42 d=188 exists=NO nodes=166 complete_assignments=0
+k=42 d=190 exists=NO nodes=194 complete_assignments=0
+k=42 d=192 exists=NO nodes=270 complete_assignments=0
+k=42 d=194 exists=NO nodes=387 complete_assignments=0
+k=42 d=196 exists=YES nodes=1474 complete_assignments=800 max_survivors=42 witness=[0,4,10,12,16,22,24,30,36,40,42,46,52,54,60,64,66,82,84,100,102,106,112,114,120,124,126,136,142,144,150,154,156,162,166,172,180,184,186,190,192,196]
+H(42) = 196
+k=43 d=196 exists=NO nodes=206 complete_assignments=0
+k=43 d=198 exists=NO nodes=316 complete_assignments=0
+k=43 d=200 exists=YES nodes=7312 complete_assignments=6048 max_survivors=43 witness=[0,2,6,8,12,18,20,26,30,32,36,42,48,50,56,62,68,72,78,86,90,96,98,102,110,116,120,128,132,138,140,146,152,156,158,162,176,180,182,186,188,198,200]
+H(43) = 200
+k=44 d=200 exists=NO nodes=190 complete_assignments=0
+k=44 d=202 exists=NO nodes=257 complete_assignments=0
+k=44 d=204 exists=NO nodes=388 complete_assignments=0
+k=44 d=206 exists=NO nodes=574 complete_assignments=0
+k=44 d=208 exists=NO nodes=814 complete_assignments=0
+k=44 d=210 exists=YES nodes=25890 complete_assignments=21532 max_survivors=44 witness=[0,4,6,10,16,18,24,28,30,34,40,46,48,54,60,66,70,76,84,88,94,96,100,108,114,118,126,130,136,138,144,150,154,156,160,174,178,180,184,186,196,198,208,210]
+H(44) = 210
+k=45 d=210 exists=NO nodes=481 complete_assignments=0
+k=45 d=212 exists=YES nodes=4440 complete_assignments=3192 max_survivors=45 witness=[0,2,6,8,12,18,20,26,30,32,36,42,48,50,56,62,68,72,78,86,90,96,98,102,110,116,120,128,132,138,140,146,152,156,158,162,176,180,182,186,188,198,200,210,212]
+H(45) = 212
+k=46 d=212 exists=NO nodes=282 complete_assignments=0
+k=46 d=214 exists=NO nodes=420 complete_assignments=0
+k=46 d=216 exists=YES nodes=3462 complete_assignments=2376 max_survivors=46 witness=[0,4,6,16,18,28,30,34,36,40,54,58,60,64,70,76,78,84,88,96,100,106,114,118,120,126,130,138,144,148,154,160,166,168,174,180,184,186,190,196,198,204,208,210,214,216]
+H(46) = 216
+k=47 d=216 exists=NO nodes=262 complete_assignments=0
+k=47 d=218 exists=NO nodes=378 complete_assignments=0
+k=47 d=220 exists=NO nodes=550 complete_assignments=0
+k=47 d=222 exists=NO nodes=822 complete_assignments=0
+k=47 d=224 exists=NO nodes=1124 complete_assignments=0
+k=47 d=226 exists=YES nodes=34307 complete_assignments=28672 max_survivors=47 witness=[0,4,6,12,16,30,34,40,42,46,52,54,60,66,70,72,76,82,84,90,94,96,112,114,130,132,136,142,144,150,154,156,166,172,174,180,184,186,192,196,202,210,214,216,220,222,226]
+H(47) = 226
+k=48 d=226 exists=NO nodes=683 complete_assignments=0
+k=48 d=228 exists=NO nodes=952 complete_assignments=0
+k=48 d=230 exists=NO nodes=1221 complete_assignments=0
+k=48 d=232 exists=NO nodes=1456 complete_assignments=0
+k=48 d=234 exists=NO nodes=1847 complete_assignments=0
+k=48 d=236 exists=YES nodes=6233 complete_assignments=3360 max_survivors=48 witness=[0,6,8,14,18,24,26,48,50,54,56,60,66,68,74,78,80,84,90,96,98,104,110,116,120,126,134,138,144,150,158,164,168,176,180,186,188,194,200,204,206,210,216,224,228,230,234,236]
+H(48) = 236
+k=49 d=236 exists=NO nodes=1274 complete_assignments=0
+k=49 d=238 exists=NO nodes=1532 complete_assignments=0
+k=49 d=240 exists=YES nodes=5934 complete_assignments=3360 max_survivors=49 witness=[0,4,10,12,18,22,28,30,52,54,58,60,64,70,72,78,82,84,88,94,100,102,108,114,120,124,130,138,142,148,154,162,168,172,180,184,190,192,198,204,208,210,214,220,228,232,234,238,240]
+H(49) = 240
+k=50 d=240 exists=NO nodes=1182 complete_assignments=0
+k=50 d=242 exists=NO nodes=1498 complete_assignments=0
+k=50 d=244 exists=NO nodes=1897 complete_assignments=0
+k=50 d=246 exists=YES nodes=45052 complete_assignments=37400 max_survivors=50 witness=[0,4,6,10,16,18,24,28,34,36,60,64,66,70,76,78,84,88,90,94,100,106,108,114,120,126,130,136,144,148,154,156,160,168,174,178,186,190,196,198,204,214,216,220,226,234,238,240,244,246]
+H(50) = 246

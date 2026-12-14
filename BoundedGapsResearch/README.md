@@ -65,7 +65,7 @@ These are upper bounds found by search; we did not prove them minimal.
 
 | k | 30 | 31 | 32 | 33 | 34 | 35 | 36 | **37** | 38 | 39 | 40 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| H(k) ≤ | 138 | 140 | 146 | 152 | 156 | 158 | 162 | **168** | 176 | 182 | 186 |
+| H(k) ≤ | 136 | 140 | 146 | 152 | 156 | 158 | 162 | **168** | 176 | 182 | 186 |
 
 The next step, k = 37, is unusually valuable: it saves 8 (176 → 168).
 
@@ -110,6 +110,129 @@ The next step, k = 37, is unusually valuable: it saves 8 (176 → 168).
    theory, not something to test numerically.
 5. **Aim at k = 37 specifically.** It is the cheapest next target per unit of gain (176 → 168).
 
+## 5. Update, 14 December 2026: 168 is claimed, and 166 is not a tuple width
+
+A claim of **168** from 37-tuples appeared on 13 December (Xinrui Li,
+[PrimeGaps168](https://github.com/Clrs17/PrimeGaps168); Lean proof conditional on seven analytic
+inputs and 60 integral inequalities; normalised surplus 0.000596). Its introduction also cites
+conditional claims of 160/156 (Liu) and 158 (Glazer), which rest on a hybrid large-sieve estimate;
+we have not read or checked those.
+
+**Exact H(k) (computed, exhaustive).** [`scripts/exact_hk.cpp`](scripts/exact_hk.cpp) enumerates
+every choice of one removed residue class per odd prime ≤ k, and
+[`scripts/exact_hk_check.cpp`](scripts/exact_hk_check.cpp) is an independent element-by-element
+backtracking search. Both agree: **H(36) = 162, H(37) = 168, H(38) = 176**, and there is no
+admissible 37-tuple of diameter ≤ 166. The table in §2b is therefore exact (with H(30) corrected
+from 138 to 136); see [`data/exact_hk_table.txt`](data/exact_hk_table.txt) for k = 2..50 and
+[`data/exact_hk_crosscheck.txt`](data/exact_hk_crosscheck.txt). Below 168 the possible tuple
+widths are 162, 158, 156, 152; never 166, 164 or 160.
+
+**Could 166 come from excluding the endpoint pair? (argument, not machine-checked.)** Both
+168-wide 37-tuples become 166-wide or 162-wide when one endpoint is dropped, so "two primes, not
+both endpoints" would give 166. But any criterion whose prime side is linear in per-position
+weights is convex and symmetric in the two endpoint weights, so its optimum under c₁ + c₃₇ ≤ 1 is
+at a corner, which is the 36-tuple problem. Within this family 166 is never easier than 162.
+
+**Sharper M_k (computed).** [`scripts/mk_sym.py`](scripts/mk_sym.py) uses Polymath8b's full
+symmetric-polynomial basis with exact rational evaluation ([`data/mk_sym.txt`](data/mk_sym.txt)).
+At degree 14: M₃₅ ≥ 3.6045, M₃₆ ≥ 3.6276, M₃₇ ≥ 3.6498, M₃₈ ≥ 3.6713, and M₅₀ ≥ 3.879. This
+supersedes §2a and §3: the P₁, P₂ basis there gives valid but weak lower bounds, the plain-simplex
+crossover at level 0.5253 is near k ≈ 45–50 rather than 67, and "degree is exhausted" was an
+artefact of that basis.
+
+**Distance to 162 (heuristic).** M₃₆/M₃₇ ≈ 0.994, so k = 36 needs about 0.55–0.6% more sieve
+efficiency, while the 168 paper has 0.06% to spare: roughly a tenth of a step. The same method
+without a new ingredient should not reach 162.
+
+## 6. The "one-hit" criterion behind the 158 and 156 claims (14 December 2026)
+
+Sources read: the Glazer / GPT-6.3 Astra manuscript for 158 (repository `elliotglazer/astra-6-3-math`,
+commit 83f91d4, TeX sources) and Jihao Liu's 156 paper (13 December). Both are **explicitly
+conditional**. Nothing below is a proof; the model in 6c is ours.
+
+### 6a. The criterion
+
+Let r(n) count the primes among n + h_i. If D ≥ 0 and D ≥ H pointwise and Σ_n ω(n)(r(n)H(n) − D(n)) > 0
+for a nonnegative weight ω, then some n has r(n) ≥ 2. In the 158 manuscript, with F a long divisor sum
+(total exponent ≤ 0.2866), U a short one (≤ 0.2622), R = F − U, masked parts B, C, G = F − B, Z = U − C
+and V any real function of n:
+
+- H = 2GZ − Z² (= G² − (G − Z)²), the score at a prime hit;
+- D = (G − VR)² + (VF − (C − B))² + B²;
+- D − H = (VF − (G − Z))² + (VR + B)² + (C − B)², an identity (we checked it numerically).
+
+V is a "multiplier": a constant plus truncated Möbius sums ("probes") on single positions and products
+on pairs, of exponent ≤ 0.186, so each square in D has length ≤ x^0.4726. Liu generalises D to a
+positive-definite quadratic form in the 98 products FΦ_α, RΦ_α (Φ_α = products of up to five probes,
+exponent ≤ 0.213, total 2(0.2866 + 0.213) = 0.9992 < 1), certified by exact pivots.
+
+Which side needs what:
+
+- **Integer side (D).** Only counting integers in progressions of modulus below x. No distribution
+  estimate for primes, no Bombieri–Vinogradov, no Young. All of the quoted multiplier gain
+  (9600 millionths in the 158 manuscript; ‖F‖² − D₀ ≈ 45000 millionths in Liu) is computed here.
+- **Prime side (H).** The short square Z² and the mixed product GZ at primes. The free range needs
+  level 0.525858; beyond it the mixed term is paid for through signed identities on "rows" up to
+  level 0.54122, which use the manuscripts' own new estimates (bilinear B, one-smooth L, ternary T,
+  ordinary O). The Young hybrid large sieve (7.5) enters only through the alternative ternary estimate:
+  rows S74–S81 in the 158 manuscript; rows S74–S81 **and** C1–C3 in Liu's.
+
+### 6b. Soundness
+
+The pointwise logic is valid, and the criterion is never logically stronger than the classical one with
+the nonnegative weight D: rH − D ≤ (r − 1)D. What it buys is computability: D may be a sum of squares of
+sieves almost as long as x^{1/2}, far longer than anything that can be evaluated at primes, while at
+primes only the minorant H ≤ D is needed. So the gain is not a free lunch, and its size (about 10% of
+‖R‖²) is not implausible. The catch is elsewhere:
+
+1. The quoted "gain" is not intrinsic. With a constant multiplier the criterion is exactly the standard
+   signed minorant W² ≥ 2WU − U² after the substitution W = αF + βU (see 6c), so part of any reported
+   gain is a reparametrisation of the trial. Only the n-dependent part of V is new.
+2. The prime side pays about 8.5% of the norm in shell prices (Liu, Table 1: ‖√π EU‖² = 1.135 against
+   2⟨EF, EU⟩ = 2.0945) and the final margins are 245.6 (158) and 71.4 (156) millionths. Liu notes that
+   a change in the price of one group of rectangles can exceed the margin.
+3. The distribution estimates are new, long and unrefereed, and the 158 authors themselves list open
+   doubts (Y1–Y7) about the proof of Young's theorem.
+4. The numerical certificates are 34- and 35-dimensional enclosures partly in native floating point.
+   We did not rerun them.
+5. Liu's larger margin (206.9 millionths) also assumes a character-sum bound (7.4) derived from a
+   claimed proof of GRH for Dirichlet L-functions; Theorem 1.1 itself avoids it.
+
+### 6c. Our model
+
+[`scripts/onehit_model.py`](scripts/onehit_model.py) puts the criterion on the Maynard–Tao simplex:
+F on (1+ε)·R_k, U on (1−ε)·R_k, so every prime-side product has modulus ≤ x^θ for a level θ
+(θ = 1/2 is Bombieri–Vinogradov) and the criterion is value > 2/θ. Exact rational Gram matrices,
+degree 10, ε = 1/40 ([`data/onehit_model.txt`](data/onehit_model.txt)):
+
+| k | plain M_k | Polymath M_{k,ε} | common-U minorant, D = F² | D = (αF+βU)², α = 0.9 | two squares, constant V = 0.1 |
+|---|---|---|---|---|---|
+| 35 | 3.5639 | 3.6201 | 3.6156 | 3.6151 | 3.6148 |
+| 36 | 3.5840 | 3.6395 | 3.6349 | 3.6344 | 3.6341 |
+| 37 | 3.6033 | 3.6580 | 3.6533 | 3.6528 | 3.6525 |
+
+**A constant multiplier gains nothing.** For α² + 2αβ = 1 the quotient [2J(F,U) − J(U,U)]/‖αF+βU‖²
+equals [2J(W,U') − J(U',U')]/‖W‖² with W = αF + βU, U' = U/α, so its supremum is that of the plain
+signed minorant; the table agrees to the accuracy of the basis. The model cannot represent an
+n-dependent V (that needs the one- and two-probe kernels of the 158 manuscript, §13), so **we have no
+independent estimate of the n-dependent gain**.
+
+### 6d. What survives unconditionally
+
+- Dropping Young costs the S-family its top eight rows (levels 0.5319–0.5325) in the 158 route and
+  additionally C1–C3 in the 156 route. With margins of 0.025% and 0.007% neither claim can be expected
+  to survive as it stands. This is our inference; no Young-free certificate exists.
+- One step in k is worth 0.61% (37 → 36), 0.64% (36 → 35) and 0.66% (35 → 34). A Young-free rerun of the
+  158 construction at k = 36 would have about 0.6% of slack to absorb the lost rows, against 8.5% paid
+  in total. So **162 is the plausible target of this route without Young, 158 is doubtful, 156 is not
+  supported**. This is a heuristic, and "unconditional" would still rest on the manuscripts' own
+  unrefereed estimates B, L, T (direct case) and O.
+- With refereed inputs only (Bombieri–Vinogradov and Polymath8a), the best bound remains 246.
+
+What we could certify ourselves: the tuple and pointwise identities (done), the integer-side
+quadratic forms (elementary, but a 35-dimensional computation), and the price recurrence of the 158
+manuscript with rows S74–S81 removed. Not the distribution estimates.
+
 ## Reproducing
 
 ```
@@ -117,4 +240,7 @@ pip install mpmath
 python3 scripts/maynard_mk.py 105 11        # M_105 >= 4.0021 (about 4 s)
 python3 scripts/mk_table.py 11 30,38,50     # several k at once
 python3 scripts/admissible.py 36 40 20000   # narrow admissible tuples
+pip install python-flint
+python3 scripts/mk_sym.py 37 14 0            # certified M_37 >= 3.6498 (about 40 s)
+python3 scripts/onehit_model.py 36 10 1/40   # one-hit model (about 8 min)
 ```
