@@ -1,0 +1,10 @@
+name = "BrownOzawa"
+defaultTargets = ["BrownOzawa"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "dee8aebd1fb112149d288e7514efd6949189b4e1"
+
+[[lean_lib]]
+name = "BrownOzawa"
