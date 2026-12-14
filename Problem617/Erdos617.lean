@@ -6,3 +6,11 @@ import Erdos617.Q19
 import Erdos617.Big
 import Erdos617.Brooks
 import Erdos617.Main
+import Erdos617.R8.Defs
+import Erdos617.R8.Table
+import Erdos617.R8.Floors
+import Erdos617.R8.Star
+import Erdos617.R8.Ladder
+import Erdos617.R8.Cover
+import Erdos617.R8.P23
+import Erdos617.R8.Main
