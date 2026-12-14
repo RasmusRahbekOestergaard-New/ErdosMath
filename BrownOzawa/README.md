@@ -40,6 +40,27 @@ Positivity of the form is the one place complete positivity is used: the matrix 
 R\*R for the matrix R with first row (b₁, …, bₙ), so φₙ([bᵢ\*bⱼ]) ≥ 0, and a positive operator
 matrix N gives ∑ᵢⱼ ⟨ξᵢ, Nᵢⱼξⱼ⟩ ≥ 0. Boundedness of π(a) uses ‖a‖²1 − a\*a = c\*c.
 
+## Schwarz inequality and multiplicative domains (Proposition 1.5.7, Definition 1.5.8)
+
+For a contractive completely positive map φ : A → 𝔹(H) (contractive meaning ‖φ(1)‖ ≤ 1):
+
+[`BrownOzawa/Schwarz.lean`](BrownOzawa/Schwarz.lean):
+
+| Name | Statement |
+|---|---|
+| `schwarz` | φ(a)\*φ(a) ≤ φ(a\*a) (Schwarz inequality) |
+| `map_mul_left_of_eq` | if φ(a\*a) = φ(a)\*φ(a) then φ(ba) = φ(b)φ(a) for all b (bimodule property) |
+| `map_mul_right_of_eq` | if φ(aa\*) = φ(a)φ(a)\* then φ(ab) = φ(a)φ(b) for all b |
+| `multiplicativeDomain` | A_φ = {a : φ(a\*a) = φ(a)\*φ(a), φ(aa\*) = φ(a)φ(a)\*} as a ⋆-subalgebra |
+| `isClosed_multiplicativeDomain` | A_φ is norm closed, so a C\*-subalgebra |
+| `map_mul_of_mem_multiplicativeDomain` | φ(ab) = φ(a)φ(b) and φ(ba) = φ(b)φ(a) for a ∈ A_φ |
+
+The book states this for φ : A → B with any C\*-algebra B and passes to B ⊆ 𝔹(H) through a
+faithful representation. Mathlib has no universal faithful representation yet, so the codomain
+here is 𝔹(H). The proof is the book's: φ(a\*a) − φ(a)\*φ(a) = (π(a)V)\*(1 − VV\*)(π(a)V) with
+‖V‖ ≤ 1. For the bimodule property, the book takes (1 − VV\*)^{1/2}; here the square root is
+avoided by using P − P² ≥ 0 for P = 1 − VV\*, which gives ‖Py‖² ≤ ⟨Py, y⟩.
+
 ## Building
 
 ```
