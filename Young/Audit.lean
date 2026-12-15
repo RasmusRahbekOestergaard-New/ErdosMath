@@ -9,3 +9,4 @@ import Young
 #print axioms Young.Hybrid.hybridLargeSieve
 #print axioms Young.Hybrid.trivial_bound
 #print axioms Young.Hybrid.youngBound_of_mul_prime
+#print axioms Young.Hybrid.youngBound_of_mul_prime_Q

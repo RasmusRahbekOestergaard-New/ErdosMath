@@ -7,3 +7,6 @@ import Young.Hybrid.Statement
 import Young.Hybrid.Trivial
 import Young.Hybrid.Norm
 import Young.Hybrid.MonoN
+import Young.Hybrid.Characters
+import Young.Hybrid.Duality
+import Young.Hybrid.MonoQ
