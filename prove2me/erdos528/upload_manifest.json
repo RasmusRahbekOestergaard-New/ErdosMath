@@ -1,0 +1,211 @@
+{
+ "tag": "erdos-528",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "E528_Basic",
+   "definition_title": "Definitions from Basic: IsBridge, IsSAW, left, right, Step, rev, vec, b, bridges, connectiveConstant, f, f_submul, instDecidablePredForallFinStepIsBridge, instDecidablePredForallFinStepIsSAW, isSAW_of",
+   "definition": "import Mathlib\n\nopen Finset Filter Topology\n\nnamespace Erdos528\n\n/-- A unit step in `ℤᵏ`: a coordinate and a sign (`true` = `+1`). -/\nabbrev Step (k : ℕ) := Fin k × Bool\n\nvariable {k : ℕ}\n\n/-- The vector `± eᵢ` of a step. -/\ndef Step.vec (s : Step k) : Fin k → ℤ := Pi.single s.1 (if s.2 then 1 else -1)\n\n/-- The opposite step. -/\ndef Step.rev (s : Step k) : Step k := (s.1, !s.2)\n\n/-- The `i`-th step vector of a walk, and `0` past its end. -/\ndef stepVec {n : ℕ} (w : Fin n → Step k) (i : ℕ) : Fin k → ℤ :=\n  if h : i < n then (w ⟨i, h⟩).vec else 0\n\n/-- The position of a walk after `j` steps. -/\ndef pos {n : ℕ} (w : Fin n → Step k) (j : ℕ) : Fin k → ℤ :=\n  ∑ i ∈ range j, stepVec w i\n\n/-- A walk is self-avoiding if it never visits the same point twice. -/\ndef IsSAW {n : ℕ} (w : Fin n → Step k) : Prop :=\n  ∀ a, a ≤ n → ∀ b, b ≤ n → pos w a = pos w b → a = b\n\ninstance {n : ℕ} : DecidablePred (@IsSAW k n) := fun w => by\n  unfold IsSAW; infer_instance\n\n/-- The self-avoiding walks of `n` steps in `ℤᵏ`. -/\ndef saws (k n : ℕ) : Finset (Fin n → Step k) := univ.filter IsSAW\n\n/-- `f(n, k)`: the number of self-avoiding walks of `n` steps in `ℤᵏ` from the origin. -/\ndef f (n k : ℕ) : ℕ := (saws k n).card\n\nsection Cut\n\nvariable {m n : ℕ}\n\n/-- The first `m` steps of a walk of `m + n` steps. -/\ndef left (w : Fin (m + n) → Step k) : Fin m → Step k := fun i => w (Fin.castAdd n i)\n\n/-- The last `n` steps of a walk of `m + n` steps. -/\ndef right (w : Fin (m + n) → Step k) : Fin n → Step k := fun i => w (Fin.natAdd m i)\n\nlemma stepVec_left (w : Fin (m + n) → Step k) {i : ℕ} (hi : i < m) :\n    stepVec (left w) i = stepVec w i := by\n  simp [stepVec, left, hi, show i < m + n by omega]\n\nlemma stepVec_right (w : Fin (m + n) → Step k) (i : ℕ) :\n    stepVec (right w) i = stepVec w (m + i) := by\n  by_cases hi : i < n\n  · simp [stepVec, right, hi, show m + i < m + n by omega]\n  · simp [stepVec, hi, show ¬ m + i < m + n by omega]\n\nlemma pos_left (w : Fin (m + n) → Step k) {j : ℕ} (hj : j ≤ m) :\n    pos (left w) j = pos w j := by\n  unfold pos\n  refine sum_congr rfl fun i hi => stepVec_left w ?_\n  simp at hi; omega\n\nlemma pos_add (w : Fin (m + n) → Step k) (j : ℕ) :\n    pos w (m + j) = pos w m + pos (right w) j := by\n  unfold pos\n  rw [sum_range_add]\n  simp [stepVec_right]\n\nlemma left_right_inj {w w' : Fin (m + n) → Step k} (hl : left w = left w')\n    (hr : right w = right w') : w = w' := by\n  funext i\n  refine Fin.addCases (fun i => ?_) (fun i => ?_) i\n  · exact congrFun hl i\n  · exact congrFun hr i\n\nlemma IsSAW.left {w : Fin (m + n) → Step k} (hw : IsSAW w) : IsSAW (left w) := by\n  intro a ha b hb hab\n  rw [pos_left w ha, pos_left w hb] at hab\n  exact hw a (by omega) b (by omega) hab\n\nlemma IsSAW.right {w : Fin (m + n) → Step k} (hw : IsSAW w) : IsSAW (right w) := by\n  intro a ha b hb hab\n  have := hw (m + a) (by omega) (m + b) (by omega) (by rw [pos_add, pos_add, hab])\n  omega\n\nend Cut\n\n/-- **Submultiplicativity.** Cutting a self-avoiding walk of `m + n` steps after `m` steps gives\ntwo self-avoiding walks, and the pair determines the walk. -/\ntheorem f_submul (m n k : ℕ) : f (m + n) k ≤ f m k * f n k := by\n  unfold f\n  rw [← card_product]\n  refine card_le_card_of_injOn (fun w => (left w, right w)) ?_ ?_\n  · intro w hw\n    simp only [saws, coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hw\n    simp [saws, hw.left, hw.right]\n  · intro w _ w' _ h\n    simp only [Prod.mk.injEq] at h\n    exact left_right_inj h.1 h.2\n\nlemma sum_coords_vec_true (i : Fin k) : ∑ x, (Step.vec (i, true)) x = 1 := by\n  simp [Step.vec]\n\nlemma sum_coords_pos_of_forall_true {n : ℕ} (w : Fin n → Step k) (hw : ∀ i, (w i).2 = true)\n    {j : ℕ} (hj : j ≤ n) : ∑ x, pos w j x = j := by\n  induction j with\n  | zero => simp [pos]\n  | succ j ih =>\n    have hjn : j < n := by omega\n    rw [pos, sum_range_succ, ← pos]\n    simp only [Pi.add_apply, sum_add_distrib, ih (by omega), stepVec, hjn, dif_pos]\n    have : w ⟨j, hjn⟩ = ((w ⟨j, hjn⟩).1, true) := Prod.ext rfl (hw _)\n    rw [this, sum_coords_vec_true]\n    push_cast; ring\n\nlemma isSAW_of_forall_true {n : ℕ} (w : Fin n → Step k) (hw : ∀ i, (w i).2 = true) :\n    IsSAW w := by\n  intro a ha b hb hab\n  have := congrArg (fun v => ∑ x, v x) hab\n  simp only [sum_coords_pos_of_forall_true w hw ha, sum_coords_pos_of_forall_true w hw hb] at this\n  exact_mod_cast this\n\n/-- Walks that only step in positive directions are self-avoiding, so `kⁿ ≤ f(n, k)`. -/\ntheorem pow_le_f (n k : ℕ) : k ^ n ≤ f n k := by\n  have : (univ : Finset (Fin n → Fin k)).card = k ^ n := by simp\n  rw [← this, f]\n  refine card_le_card_of_injOn (fun c i => (c i, true)) ?_ ?_\n  · intro c _\n    simp only [saws, coe_filter, mem_univ, true_and, Set.mem_ofPred_eq]\n    exact isSAW_of_forall_true _ fun _ => rfl\n  · intro c _ c' _ h\n    funext i\n    exact congrArg Prod.fst (congrFun h i)\n\nlemma one_le_f (n : ℕ) (hk : 1 ≤ k) : 1 ≤ f n k :=\n  le_trans (one_le_pow₀ hk) (pow_le_f n k)\n\n/-- `log f(n, k)`, a subadditive sequence. -/\nnoncomputable def u (k : ℕ) (n : ℕ) : ℝ := Real.log (f n k)\n\nlemma u_subadditive (hk : 1 ≤ k) : Subadditive (u k) := by\n  intro m n\n  have hm : (0 : ℝ) < f m k := by exact_mod_cast one_le_f m hk\n  have hn : (0 : ℝ) < f n k := by exact_mod_cast one_le_f n hk\n  unfold u\n  rw [← Real.log_mul hm.ne' hn.ne']\n  apply Real.log_le_log (by exact_mod_cast one_le_f (m + n) hk)\n  exact_mod_cast f_submul m n k\n\n/-- The connective constant `C_k = lim f(n, k)^{1/n}`. -/\nnoncomputable def connectiveConstant (k : ℕ) : ℝ :=\n  limUnder atTop fun n : ℕ => (f n k : ℝ) ^ (1 / (n : ℝ))\n\nsection Bridges\n\n/-- A *bridge* in direction `i`: a self-avoiding walk whose `i`-th coordinate after `j ≥ 1` steps\nis strictly above its start and at most its end. -/\ndef IsBridge (i : Fin k) {n : ℕ} (w : Fin n → Step k) : Prop :=\n  IsSAW w ∧ ∀ j, 1 ≤ j → j ≤ n → 0 < pos w j i ∧ pos w j i ≤ pos w n i\n\ninstance (i : Fin k) {n : ℕ} : DecidablePred (@IsBridge k i n) := fun w => by\n  unfold IsBridge; infer_instance\n\n/-- The bridges of `n` steps in direction `i`. -/\ndef bridges (i : Fin k) (n : ℕ) : Finset (Fin n → Step k) := univ.filter (IsBridge i)\n\n/-- `b(n)`: the number of bridges of `n` steps in direction `i`. -/\ndef b (i : Fin k) (n : ℕ) : ℕ := (bridges i n).card\n\nend Bridges\n\nend Erdos528\n",
+   "natural_language_statement": "Definitions used in the formal proof of Erdos Problem 528: `IsBridge`, `IsSAW`, `left`, `right`, `Step`, `rev`, `vec`, `b`, `bridges`, `connectiveConstant`, `f`, `f_submul`, `instDecidablePredForallFinStepIsBridge`, `instDecidablePredForallFinStepIsSAW`, `isSAW_of_forall_true`, `left`, `left_right_inj`, `one_le_f`, `pos`, `pos_add`, `pos_left`, `pow_le_f`, `right`, `saws`, `stepVec`, `stepVec_left`, `stepVec_right`, `sum_coords_pos_of_forall_true`, `sum_coords_vec_true`, `u`, `u_subadditive`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean",
+   "tags": [
+    "erdos-528"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos528.f_succ_succ_le",
+   "theorem_title": "Each self-avoiding walk of n + 1 steps extends in at most 2k - 1 ways",
+   "preamble": "import Mathlib\nimport Definitions.Def_E528_Basic\n\nopen Finset Filter Topology\nopen Erdos528\nvariable {k : ℕ}\n",
+   "formal_statement": "theorem Erdos528.f_succ_succ_le (n k : ℕ) : f (n + 2) k ≤ (2 * k - 1) * f (n + 1) k := by sorry",
+   "natural_language_statement": "Each self-avoiding walk of `n + 1` steps extends in at most `2k - 1` ways.\n\n_Role:_ part of the known results on Erdős Problem 528 (erdosproblems.com/528, open): the connective constant C_k of self-avoiding walks in ℤ^k exists and k ≤ C_k ≤ 2k − 1 (Hammersley–Morton), with rigorous upper bounds from exact walk counts and lower bounds from bridge counts. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean#L185-L211",
+   "tags": [
+    "erdos-528"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos528.f_le_two_mul",
+   "theorem_title": "A crude form used for the limit",
+   "preamble": "import Mathlib\nimport Definitions.Def_E528_Basic\n\nopen Finset Filter Topology\nopen Erdos528\nvariable {k : ℕ}\n",
+   "formal_statement": "theorem Erdos528.f_le_two_mul (n : ℕ) (hk : 1 ≤ k) : f n k ≤ 2 * (2 * k - 1) ^ n := by sorry",
+   "natural_language_statement": "A crude form used for the limit: `f(n, k) ≤ 2 (2k - 1)ⁿ` when `k ≥ 1`.\n\n_Role:_ part of the known results on Erdős Problem 528 (erdosproblems.com/528, open): the connective constant C_k of self-avoiding walks in ℤ^k exists and k ≤ C_k ≤ 2k − 1 (Hammersley–Morton), with rigorous upper bounds from exact walk counts and lower bounds from bridge counts. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean#L226-L236",
+   "tags": [
+    "erdos-528"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos528.connectiveConstant_le_root",
+   "theorem_title": "C_k is the infimum of f(n, k)^{1/n}",
+   "preamble": "import Mathlib\nimport Definitions.Def_E528_Basic\n\nopen Finset Filter Topology\nopen Erdos528\nvariable {k : ℕ}\n",
+   "formal_statement": "theorem Erdos528.connectiveConstant_le_root (hk : 1 ≤ k) {n : ℕ} (hn : n ≠ 0) :\n    connectiveConstant k ≤ (f n k : ℝ) ^ (1 / (n : ℝ)) := by sorry",
+   "natural_language_statement": "`C_k` is the infimum of `f(n, k)^{1/n}`: every exact count gives a rigorous upper bound.\n\n_Role:_ part of the known results on Erdős Problem 528 (erdosproblems.com/528, open): the connective constant C_k of self-avoiding walks in ℤ^k exists and k ≤ C_k ≤ 2k − 1 (Hammersley–Morton), with rigorous upper bounds from exact walk counts and lower bounds from bridge counts. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean#L285-L289",
+   "tags": [
+    "erdos-528"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos528.connectiveConstant_le",
+   "theorem_title": "The trivial upper bound C_k ≤ 2k - 1",
+   "preamble": "import Mathlib\nimport Definitions.Def_E528_Basic\n\nopen Finset Filter Topology\nopen Erdos528\nvariable {k : ℕ}\n",
+   "formal_statement": "theorem Erdos528.connectiveConstant_le (hk : 1 ≤ k) : connectiveConstant k ≤ 2 * k - 1 := by sorry",
+   "natural_language_statement": "The trivial upper bound `C_k ≤ 2k - 1`.\n\n_Role:_ part of the known results on Erdős Problem 528 (erdosproblems.com/528, open): the connective constant C_k of self-avoiding walks in ℤ^k exists and k ≤ C_k ≤ 2k − 1 (Hammersley–Morton), with rigorous upper bounds from exact walk counts and lower bounds from bridge counts. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean#L302-L320",
+   "tags": [
+    "erdos-528"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos528.IsBridge.append",
+   "theorem_title": "Concatenating two bridges gives a bridge",
+   "preamble": "import Mathlib\nimport Definitions.Def_E528_Basic\n\nopen Finset Filter Topology\nopen Erdos528\nvariable {k : ℕ}\n",
+   "formal_statement": "theorem Erdos528.IsBridge.append {i : Fin k} {m n : ℕ} {t : Fin m → Step k} {u : Fin n → Step k}\n    (ht : IsBridge i t) (hu : IsBridge i u) : IsBridge i (Fin.append t u) := by sorry",
+   "natural_language_statement": "Concatenating two bridges gives a bridge.\n\n_Role:_ part of the known results on Erdős Problem 528 (erdosproblems.com/528, open): the connective constant C_k of self-avoiding walks in ℤ^k exists and k ≤ C_k ≤ 2k − 1 (Hammersley–Morton), with rigorous upper bounds from exact walk counts and lower bounds from bridge counts. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean#L358-L403",
+   "tags": [
+    "erdos-528"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos528.b_supermul",
+   "theorem_title": "Bridges are supermultiplicative",
+   "preamble": "import Mathlib\nimport Definitions.Def_E528_Basic\n\nopen Finset Filter Topology\nopen Erdos528\nvariable {k : ℕ}\n",
+   "formal_statement": "theorem Erdos528.b_supermul (i : Fin k) (m n : ℕ) : b i m * b i n ≤ b i (m + n) := by sorry",
+   "natural_language_statement": "Bridges are supermultiplicative: `b(m) b(n) ≤ b(m + n)`.\n\n_Role:_ part of the known results on Erdős Problem 528 (erdosproblems.com/528, open): the connective constant C_k of self-avoiding walks in ℤ^k exists and k ≤ C_k ≤ 2k − 1 (Hammersley–Morton), with rigorous upper bounds from exact walk counts and lower bounds from bridge counts. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean#L405-L419",
+   "tags": [
+    "erdos-528"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos528.root_b_le_connectiveConstant",
+   "theorem_title": "Bridge lower bound",
+   "preamble": "import Mathlib\nimport Definitions.Def_E528_Basic\n\nopen Finset Filter Topology\nopen Erdos528\nvariable {k : ℕ}\n",
+   "formal_statement": "theorem Erdos528.root_b_le_connectiveConstant (hk : 1 ≤ k) (i : Fin k) {n : ℕ} (hn : n ≠ 0) :\n    (b i n : ℝ) ^ (1 / (n : ℝ)) ≤ connectiveConstant k := by sorry",
+   "natural_language_statement": "**Bridge lower bound.** `b(n)^{1/n} ≤ C_k` for every `n`: every exact count of bridges gives a rigorous lower bound on the connective constant.\n\n_Role:_ part of the known results on Erdős Problem 528 (erdosproblems.com/528, open): the connective constant C_k of self-avoiding walks in ℤ^k exists and k ≤ C_k ≤ 2k − 1 (Hammersley–Morton), with rigorous upper bounds from exact walk counts and lower bounds from bridge counts. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean#L442-L458",
+   "tags": [
+    "erdos-528"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos528.erdos_528_known",
+   "theorem_title": "Erdős Problem 528",
+   "preamble": "import Mathlib\nimport Definitions.Def_E528_Basic\n\nopen Finset Filter Topology\nopen Erdos528\nvariable {k : ℕ}\n",
+   "formal_statement": "theorem Erdos528.erdos_528_known (hk : 1 ≤ k) :\n    Tendsto (fun n : ℕ => (f n k : ℝ) ^ (1 / (n : ℝ))) atTop (𝓝 (connectiveConstant k)) ∧\n      (k : ℝ) ≤ connectiveConstant k ∧ connectiveConstant k ≤ 2 * k - 1 := by sorry",
+   "natural_language_statement": "**Erdős Problem 528** (open): determine `C_k`. What is known and proved here: the limit exists and `k ≤ C_k ≤ 2k - 1`.\n\n_Role:_ part of the known results on Erdős Problem 528 (erdosproblems.com/528, open): the connective constant C_k of self-avoiding walks in ℤ^k exists and k ≤ C_k ≤ 2k − 1 (Hammersley–Morton), with rigorous upper bounds from exact walk counts and lower bounds from bridge counts. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean#L462-L467",
+   "tags": [
+    "erdos-528"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "Erdos528.f_succ_succ_le",
+   "file": "Solutions/Sol_Erdos528_f_succ_succ_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean#L185-L211). Helper lemmas inlined: `no_reversal`, `vec_rev`, `card_step`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos528.f_le_two_mul",
+   "file": "Solutions/Sol_Erdos528_f_le_two_mul.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean#L226-L236). The proof uses the platform theorems `Erdos528.f_succ_succ_le`. Helper lemmas inlined: `f_one_le`, `f_succ_le`.",
+   "imports_theorems": [
+    "Erdos528.f_succ_succ_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos528.connectiveConstant_le_root",
+   "file": "Solutions/Sol_Erdos528_connectiveConstant_le_root.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean#L285-L289). Helper lemmas inlined: `bddBelow_u`, `connectiveConstant_eq`, `root_eq_exp`, `tendsto_exp_lim`, `u_nonneg`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos528.connectiveConstant_le",
+   "file": "Solutions/Sol_Erdos528_connectiveConstant_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean#L302-L320). The proof uses the platform theorems `Erdos528.f_le_two_mul`. Helper lemmas inlined: `bddBelow_u`, `connectiveConstant_eq`, `root_eq_exp`, `tendsto_exp_lim`, `u_nonneg`.",
+   "imports_theorems": [
+    "Erdos528.f_le_two_mul"
+   ]
+  },
+  {
+   "theorem_name": "Erdos528.IsBridge.append",
+   "file": "Solutions/Sol_Erdos528_IsBridge_append.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean#L358-L403). Helper lemmas inlined: `le_end`, `left_append`, `pos_zero`, `right_append`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos528.b_supermul",
+   "file": "Solutions/Sol_Erdos528_b_supermul.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean#L405-L419). The proof uses the platform theorems `Erdos528.IsBridge.append`. Helper lemmas inlined: `left_append`, `right_append`.",
+   "imports_theorems": [
+    "Erdos528.IsBridge.append"
+   ]
+  },
+  {
+   "theorem_name": "Erdos528.root_b_le_connectiveConstant",
+   "file": "Solutions/Sol_Erdos528_root_b_le_connectiveConstant.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean#L442-L458). The proof uses the platform theorems `Erdos528.b_supermul`. Helper lemmas inlined: `b_le_f`, `b_pow_le`, `bddBelow_u`, `connectiveConstant_eq`, `root_eq_exp`, `tendsto_connectiveConstant`, `tendsto_exp_lim`, `u_nonneg`.",
+   "imports_theorems": [
+    "Erdos528.b_supermul"
+   ]
+  },
+  {
+   "theorem_name": "Erdos528.erdos_528_known",
+   "file": "Solutions/Sol_Erdos528_erdos_528_known.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem528/Erdos528/Basic.lean#L462-L467). The proof uses the platform theorems `Erdos528.connectiveConstant_le`. Helper lemmas inlined: `bddBelow_u`, `connectiveConstant_eq`, `le_connectiveConstant`, `root_eq_exp`, `tendsto_connectiveConstant`, `tendsto_exp_lim`, `u_nonneg`.",
+   "imports_theorems": [
+    "Erdos528.connectiveConstant_le"
+   ]
+  }
+ ]
+}

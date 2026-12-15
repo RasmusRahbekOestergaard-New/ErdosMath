@@ -1,0 +1,22 @@
+{
+ "project_dir": "../../Problem488",
+ "prefix": "Erdos488",
+ "roots": [
+  "Erdos488.not_statement"
+ ],
+ "def_prefix": "E488",
+ "bundle_full_module": false,
+ "source_rel": "Problem488",
+ "tag": "erdos-488",
+ "auto_ascii": true,
+ "project_title": "Erdos Problem 488",
+ "graph": "graph.jsonl",
+ "out_dir": "staged",
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "source_sha": "5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ }
+}

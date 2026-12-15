@@ -1,0 +1,52 @@
+{
+ "project_dir": "../../ElliottHalberstam",
+ "prefix": "ElliottHalberstam",
+ "roots": [
+  "ElliottHalberstam.FriedlanderGranvilleStrongStatement.weak",
+  "ElliottHalberstam.baseline_meets_test_iff",
+  "ElliottHalberstam.ehLevel_of_nonpos",
+  "ElliottHalberstam.elliottHalberstamConjecture_iff",
+  "ElliottHalberstam.elliottHalberstamConjecture_iff_largeConductorTail",
+  "ElliottHalberstam.elliottHalberstamConjecture_iff_offDiagonalTail",
+  "ElliottHalberstam.elliottHalberstamConjecture_iff_primitiveCancellation",
+  "ElliottHalberstam.exceptionalFourth_baseline",
+  "ElliottHalberstam.exceptionalResidues_card",
+  "ElliottHalberstam.friedlanderGranvilleStatement",
+  "ElliottHalberstam.level05001_iff_weight",
+  "ElliottHalberstam.level05001_of_level05005",
+  "ElliottHalberstam.level05005_iff_weight",
+  "ElliottHalberstam.many_exceptional_of_not_ehLevel",
+  "ElliottHalberstam.primeGapsBombieriVinogradov",
+  "ElliottHalberstam.psiMod_eq_sum_characters",
+  "ElliottHalberstam.referenceLevel_EH",
+  "ElliottHalberstam.trimmedError_saving",
+  "ElliottHalberstam.vaughan_identity_apply"
+ ],
+ "def_prefix": "EH",
+ "bundle_full_module": false,
+ "source_rel": "ElliottHalberstam",
+ "tag": "elliott-halberstam",
+ "auto_ascii": false,
+ "project_title": "the Elliott-Halberstam conjecture: statement and structural results",
+ "graph": "graph.jsonl",
+ "out_dir": "staged",
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "source_sha": "5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "published": [
+  "../siegel-walfisz",
+  "../bdh"
+ ],
+ "prefixes": {},
+ "renames": {
+  "norm_sum_typeI'_le": "norm_sum_typeI_le_aux",
+  "exists_norm_LSeries_char_le\u2080": "exists_norm_LSeries_char_le_zero",
+  "norm_sum_mul_le_abel'": "norm_sum_mul_le_abel_aux",
+  "sum_divisors_weight_le'": "sum_divisors_weight_le_prime",
+  "\u039b2": "Lambda2"
+ }
+}

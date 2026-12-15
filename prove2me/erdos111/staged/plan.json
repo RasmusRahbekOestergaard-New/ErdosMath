@@ -1,0 +1,231 @@
+{
+ "definitions": [
+  {
+   "definition_name": "E111_Bridge",
+   "module": "Erdos111.Bridge",
+   "declarations": [
+    "FC.Erdos111Statement",
+    "FC.bipartiteDistance",
+    "FC.chromaticCardinal",
+    "FC.hG",
+    "Plasma.Erdos111Statement",
+    "Plasma.bipartizationNumber",
+    "Plasma.chromaticCardinal",
+    "Plasma.h"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    53,
+    40,
+    49,
+    45,
+    77,
+    64,
+    73,
+    68
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Plasma.chromaticCardinal_eq",
+   "slug": "Plasma_chromaticCardinal_eq",
+   "module": "Erdos111.Bridge",
+   "source_lines": [
+    83,
+    93
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The two chromatic cardinals are the same. "
+   ],
+   "statement_definitions": [
+    "E111_Bridge"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos111Bridge.bipartizationNumber_le",
+   "slug": "Erdos111Bridge_bipartizationNumber_le",
+   "module": "Erdos111.Bridge",
+   "source_lines": [
+    116,
+    140
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Deleting edges inside `H` can only be cheaper than deleting edges inside the induced graph\non its vertex set. "
+   ],
+   "statement_definitions": [
+    "E111_Bridge"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos111Bridge.bot_isBipartite",
+    "Erdos111Bridge.exists_bipartiteDistance"
+   ]
+  },
+  {
+   "theorem_name": "Erdos111Bridge.bddAbove_hG_set",
+   "slug": "Erdos111Bridge_bddAbove_hG_set",
+   "module": "Erdos111.Bridge",
+   "source_lines": [
+    142,
+    155
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For `n ≥ 1` the set defining `hG G n` is bounded above (by `n * n`). "
+   ],
+   "statement_definitions": [
+    "E111_Bridge"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos111Bridge.bot_isBipartite"
+   ]
+  },
+  {
+   "theorem_name": "Erdos111Bridge.finite_edgeSet_induce",
+   "slug": "Erdos111Bridge_finite_edgeSet_induce",
+   "module": "Erdos111.Bridge",
+   "source_lines": [
+    157,
+    167
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The edges of the induced subgraph `(⊤ : G.Subgraph).induce S` with `S` finite form a finite\nset. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos111Bridge.bipartiteDistance_le",
+   "slug": "Erdos111Bridge_bipartiteDistance_le",
+   "module": "Erdos111.Bridge",
+   "source_lines": [
+    169,
+    200
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Conversely, the induced graph on a finite set `S` costs at most what its induced subgraph\ncosts. "
+   ],
+   "statement_definitions": [
+    "E111_Bridge"
+   ],
+   "proof_imports_theorems": [
+    "Erdos111Bridge.finite_edgeSet_induce"
+   ],
+   "inlined_helpers": [
+    "Erdos111Bridge.bot_isBipartite"
+   ]
+  },
+  {
+   "theorem_name": "Erdos111Bridge.hG_le_h",
+   "slug": "Erdos111Bridge_hG_le_h",
+   "module": "Erdos111.Bridge",
+   "source_lines": [
+    211,
+    226
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " formal-conjectures' `hG G n` is at most Plasma's `h G n`, for `n ≥ 1`. "
+   ],
+   "statement_definitions": [
+    "E111_Bridge"
+   ],
+   "proof_imports_theorems": [
+    "Erdos111Bridge.bddAbove_hG_set",
+    "Erdos111Bridge.bipartiteDistance_le",
+    "Erdos111Bridge.bipartizationNumber_le"
+   ],
+   "inlined_helpers": [
+    "Erdos111Bridge.bddAbove_h_set"
+   ]
+  },
+  {
+   "theorem_name": "Erdos111Bridge.h_le_hG",
+   "slug": "Erdos111Bridge_h_le_hG",
+   "module": "Erdos111.Bridge",
+   "source_lines": [
+    228,
+    245
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Plasma's `h G n` is at most formal-conjectures' `hG G n`, for `n ≥ 1`. "
+   ],
+   "statement_definitions": [
+    "E111_Bridge"
+   ],
+   "proof_imports_theorems": [
+    "Erdos111Bridge.bddAbove_hG_set",
+    "Erdos111Bridge.bipartizationNumber_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos111Bridge.fc_erdos_111_of_plasma",
+   "slug": "Erdos111Bridge_fc_erdos_111_of_plasma",
+   "module": "Erdos111.Bridge",
+   "source_lines": [
+    247,
+    254
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Bridge.** Plasma's `erdos_111` (the statement its Lean proof is checked against) implies\nthe `erdos_111` of formal-conjectures. "
+   ],
+   "statement_definitions": [
+    "E111_Bridge"
+   ],
+   "proof_imports_theorems": [
+    "Plasma.chromaticCardinal_eq",
+    "Erdos111Bridge.h_le_hG"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos111Bridge.plasma_erdos_111_of_fc",
+   "slug": "Erdos111Bridge_plasma_erdos_111_of_fc",
+   "module": "Erdos111.Bridge",
+   "source_lines": [
+    266,
+    273
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " The converse bridge: the formal-conjectures statement implies Plasma's (for `Type`). So the\ntwo Lean statements of Erdős Problem 111 are equivalent. "
+   ],
+   "statement_definitions": [
+    "E111_Bridge"
+   ],
+   "proof_imports_theorems": [
+    "Erdos111Bridge.hG_le_h",
+    "Erdos111Bridge.h_le_hG",
+    "Plasma.chromaticCardinal_eq"
+   ],
+   "inlined_helpers": [
+    "Erdos111Bridge.h_eq_hG"
+   ]
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [],
+ "published_theorems_used": [],
+ "published_decls_used": []
+}

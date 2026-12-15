@@ -1,0 +1,21 @@
+{
+ "theorems": {
+  "Erdos881.IsAsymptoticAddBasisOfOrder.mono": {
+   "title": "Supersets of an asymptotic basis are asymptotic bases",
+   "statement": "If `A ⊆ A'` and `A` is an asymptotic additive basis of order `k` (every sufficiently large integer is a sum of `k` elements of `A`), then so is `A'`.\n\n_Role:_ a basic lemma for Erdős Problem 881 (erdosproblems.com/881). The precise statement is the Lean statement."
+  },
+  "Erdos881.private_target_criterion": {
+   "title": "Private-target criterion",
+   "statement": "**Private-target criterion.** Let `A` be a basis of order `k` in which every element `a` has infinitely many private targets, integers that are not sums of `k + 1` elements of `A \\ {a}`. Then `A` is minimal in the sense of Problem 881, and no infinite deletion leaves a basis of order `k + 1`. This is the mechanism of the known counterexamples for `k ≥ 3`.\n\n_Role:_ a step towards Erdős Problem 881 (erdosproblems.com/881), which others settled in December 2026 (yes for k ≤ 2, no for k ≥ 3); this formalises the k = 1 case and the private-target reduction. The precise statement is the Lean statement."
+  },
+  "Erdos881.not_statement_of_private_targets": {
+   "title": "So, to answer Problem 881 negatively, it suffices to build one set with private targets",
+   "statement": "So, to answer Problem 881 negatively, it suffices to build one set with private targets.\n\n_Role:_ a step towards Erdős Problem 881 (erdosproblems.com/881), which others settled in December 2026 (yes for k ≤ 2, no for k ≥ 3); this formalises the k = 1 case and the private-target reduction. The precise statement is the Lean statement."
+  },
+  "Erdos881.order_one": {
+   "title": "The answer is yes for k = 1",
+   "statement": "**The answer is yes for `k = 1`**, even without minimality. A basis of order `1` contains every `n ≥ N`; delete the multiples of `4` above `N`. Every large `n` is `x + y` with `x ∈ {M, M + 1}`, `M = 4N + 1`, and `y = n - x` chosen not divisible by `4`.\n\n_Role:_ a step towards Erdős Problem 881 (erdosproblems.com/881), which others settled in December 2026 (yes for k ≤ 2, no for k ≥ 3); this formalises the k = 1 case and the private-target reduction. The precise statement is the Lean statement."
+  }
+ },
+ "definitions": {}
+}

@@ -1,0 +1,49 @@
+{
+ "project_dir": "../../WassermanFaust",
+ "prefix": "WassermanFaust",
+ "roots": [
+  "WassermanFaust.IsBernoulli.covariance_asym_null",
+  "WassermanFaust.IsBernoulli.covariance_mutual_asym",
+  "WassermanFaust.IsBernoulli.covariance_mutual_null",
+  "WassermanFaust.IsBernoulli.mean_asym",
+  "WassermanFaust.IsBernoulli.mean_mutual",
+  "WassermanFaust.IsBernoulli.mean_null",
+  "WassermanFaust.IsBernoulli.variance_asym",
+  "WassermanFaust.IsBernoulli.variance_mutual",
+  "WassermanFaust.IsBernoulli.variance_null",
+  "WassermanFaust.SignedDigraph.isBalanced_iff_exists_bipartition",
+  "WassermanFaust.SignedGraph.IsBalanced.isClusterable",
+  "WassermanFaust.SignedGraph.isBalanced_iff_triangles",
+  "WassermanFaust.SignedGraph.sgn_add_self",
+  "WassermanFaust.SignedGraph.theorem_6_1",
+  "WassermanFaust.SignedGraph.theorem_6_2",
+  "WassermanFaust.degreeCentralization_eq_one_iff",
+  "WassermanFaust.degreeCentralization_le_one",
+  "WassermanFaust.degreeCentralization_nonneg"
+ ],
+ "def_prefix": "WF",
+ "bundle_full_module": false,
+ "source_rel": "WassermanFaust",
+ "tag": "wasserman-faust",
+ "auto_ascii": true,
+ "project_title": "Theorems from Wasserman and Faust, Social Network Analysis",
+ "graph": "graph.jsonl",
+ "out_dir": "staged",
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "source_sha": "5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "published": [
+  "../holland-leinhardt"
+ ],
+ "prefixes": {
+  "HollandLeinhardt": "../../HollandLeinhardt"
+ },
+ "source_rels": {
+  "WassermanFaust": "WassermanFaust",
+  "HollandLeinhardt": "HollandLeinhardt"
+ }
+}

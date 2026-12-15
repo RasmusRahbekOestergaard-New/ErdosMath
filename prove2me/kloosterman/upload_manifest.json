@@ -1,0 +1,290 @@
+{
+ "tag": "kloosterman-sums",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "KL_Basic",
+   "definition_title": "Definitions from Basic: kloosterman",
+   "definition": "import Mathlib\n\nopen Finset\n\nnamespace Kloosterman\n\nvariable {q : ℕ} [NeZero q]\n\n/-- The Kloosterman sum `K(a, b; q) = ∑_{x ∈ (ℤ/q)ˣ} e((a x + b x⁻¹)/q)`. -/\nnoncomputable def kloosterman (a b : ZMod q) : ℂ :=\n  ∑ x : (ZMod q)ˣ, ZMod.stdAddChar (a * (x : ZMod q) + b * ((x⁻¹ : (ZMod q)ˣ) : ZMod q))\n\nend Kloosterman\n",
+   "natural_language_statement": "Definitions used in the formal proof of Kloosterman sums: `kloosterman`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Basic.lean",
+   "tags": [
+    "kloosterman-sums"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  },
+  {
+   "definition_name": "KL_Moments",
+   "definition_title": "Definitions from Moments: fourCount",
+   "definition": "import Mathlib\nimport Definitions.Def_KL_Basic\n\nopen Finset\n\nnamespace Kloosterman\n\nvariable {q : ℕ} [NeZero q]\n\n/-- `N(q)`: the number of units `x₁, x₂, y₁, y₂` mod `q` with `x₁ + x₂ = y₁ + y₂` and\n`x₁⁻¹ + x₂⁻¹ = y₁⁻¹ + y₂⁻¹`. -/\nnoncomputable def fourCount (q : ℕ) [NeZero q] : ℕ :=\n  (univ.filter fun st : ((ZMod q)ˣ × (ZMod q)ˣ) × ((ZMod q)ˣ × (ZMod q)ˣ) ↦\n    (st.1.1 : ZMod q) + (st.1.2 : ZMod q) = (st.2.1 : ZMod q) + (st.2.2 : ZMod q) ∧\n    ((st.1.1⁻¹ : (ZMod q)ˣ) : ZMod q) + ((st.1.2⁻¹ : (ZMod q)ˣ) : ZMod q) =\n      ((st.2.1⁻¹ : (ZMod q)ˣ) : ZMod q) + ((st.2.2⁻¹ : (ZMod q)ˣ) : ZMod q)).card\n\nsection prime\n\nvariable {p : ℕ} [Fact p.Prime]\n\nend prime\n\nend Kloosterman\n",
+   "natural_language_statement": "Definitions used in the formal proof of Kloosterman sums: `fourCount`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Moments.lean",
+   "tags": [
+    "kloosterman-sums"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "KL_Basic"
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Kloosterman.kloosterman_unit_eq",
+   "theorem_title": "K(u, b) = K(1, b u) for a unit u",
+   "preamble": "import Mathlib\nimport Definitions.Def_KL_Basic\n\nopen Finset\nopen Kloosterman\nvariable {q : ℕ} [NeZero q]\n",
+   "formal_statement": "theorem Kloosterman.kloosterman_unit_eq (b : ZMod q) (u : (ZMod q)ˣ) :\n    kloosterman (u : ZMod q) b = kloosterman 1 (b * (u : ZMod q)) := by sorry",
+   "natural_language_statement": "`K(u, b) = K(1, b u)` for a unit `u`.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Basic.lean#L67-L70",
+   "tags": [
+    "kloosterman-sums"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Kloosterman.kloosterman_im",
+   "theorem_title": "Kloosterman sums are real",
+   "preamble": "import Mathlib\nimport Definitions.Def_KL_Basic\n\nopen Finset\nopen Kloosterman\nvariable {q : ℕ} [NeZero q]\n",
+   "formal_statement": "theorem Kloosterman.kloosterman_im (a b : ZMod q) : (kloosterman a b).im = 0 := by sorry",
+   "natural_language_statement": "Kloosterman sums are real: the imaginary part vanishes.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Basic.lean#L88-L90",
+   "tags": [
+    "kloosterman-sums"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Kloosterman.norm_kloosterman_le",
+   "theorem_title": "The trivial bound |K(a, b; q)| ≤ φ(q)",
+   "preamble": "import Mathlib\nimport Definitions.Def_KL_Basic\n\nopen Finset\nopen Kloosterman\nvariable {q : ℕ} [NeZero q]\n",
+   "formal_statement": "theorem Kloosterman.norm_kloosterman_le (a b : ZMod q) : ‖kloosterman a b‖ ≤ q.totient := by sorry",
+   "natural_language_statement": "The trivial bound `|K(a, b; q)| ≤ φ(q)`.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Basic.lean#L92-L96",
+   "tags": [
+    "kloosterman-sums"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Kloosterman.kloosterman_zero_zero",
+   "theorem_title": "K(0, 0; q) = φ(q)",
+   "preamble": "import Mathlib\nimport Definitions.Def_KL_Basic\n\nopen Finset\nopen Kloosterman\nvariable {q : ℕ} [NeZero q]\n",
+   "formal_statement": "theorem Kloosterman.kloosterman_zero_zero : kloosterman (0 : ZMod q) 0 = q.totient := by sorry",
+   "natural_language_statement": "`K(0, 0; q) = φ(q)`.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Basic.lean#L98-L100",
+   "tags": [
+    "kloosterman-sums"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Kloosterman.kloosterman_zero_right",
+   "theorem_title": "For a prime modulus and a ≠ 0, K(a, 0; p) = −1 (a Ramanujan sum)",
+   "preamble": "import Mathlib\nimport Definitions.Def_KL_Basic\n\nopen Finset\nopen Kloosterman\nvariable {q : ℕ} [NeZero q]\n",
+   "formal_statement": "theorem Kloosterman.kloosterman_zero_right {p : ℕ} [Fact p.Prime] {a : ZMod p} (ha : a ≠ 0) :\n    kloosterman a 0 = -1 := by sorry",
+   "natural_language_statement": "For a prime modulus and `a ≠ 0`, `K(a, 0; p) = −1` (a Ramanujan sum).\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Basic.lean#L102-L126",
+   "tags": [
+    "kloosterman-sums"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Kloosterman.sum_norm_sq_addChar",
+   "theorem_title": "Parseval in two variables",
+   "preamble": "import Mathlib\nimport Definitions.Def_KL_Moments\n\nopen Finset\nopen Kloosterman\nvariable {q : ℕ} [NeZero q]\n",
+   "formal_statement": "theorem Kloosterman.sum_norm_sq_addChar {ι : Type*} [Fintype ι] (u w : ι → ZMod q) :\n    ∑ ab : ZMod q × ZMod q, ‖∑ s, ZMod.stdAddChar (ab.1 * u s + ab.2 * w s)‖ ^ 2 =\n      (q : ℝ) ^ 2 * (univ.filter fun st : ι × ι ↦ u st.1 = u st.2 ∧ w st.1 = w st.2).card := by sorry",
+   "natural_language_statement": "**Parseval in two variables.** For points `(u s, w s)` of `(ℤ/q)²`, `∑_{a, b} |∑_s e((a u_s + b w_s)/q)|² = q² · #{(s, t) : u_s = u_t and w_s = w_t}`.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Moments.lean#L30-L60",
+   "tags": [
+    "kloosterman-sums"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Kloosterman.sum_norm_sq_kloosterman",
+   "theorem_title": "The second moment",
+   "preamble": "import Mathlib\nimport Definitions.Def_KL_Moments\n\nopen Finset\nopen Kloosterman\nvariable {q : ℕ} [NeZero q]\n",
+   "formal_statement": "theorem Kloosterman.sum_norm_sq_kloosterman :\n    ∑ ab : ZMod q × ZMod q, ‖kloosterman ab.1 ab.2‖ ^ 2 = (q : ℝ) ^ 2 * q.totient := by sorry",
+   "natural_language_statement": "The second moment: `∑_{a, b mod q} |K(a, b; q)|² = q² φ(q)`.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Moments.lean#L62-L75",
+   "tags": [
+    "kloosterman-sums"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Kloosterman.totient_mul_norm_pow_four_le",
+   "theorem_title": "If a is a unit then φ(q) |K(a, b; q)|⁴ ≤ q² N(q)",
+   "preamble": "import Mathlib\nimport Definitions.Def_KL_Moments\n\nopen Finset\nopen Kloosterman\nvariable {q : ℕ} [NeZero q]\n",
+   "formal_statement": "theorem Kloosterman.totient_mul_norm_pow_four_le (a : (ZMod q)ˣ) (b : ZMod q) :\n    (q.totient : ℝ) * ‖kloosterman (a : ZMod q) b‖ ^ 4 ≤ (q : ℝ) ^ 2 * fourCount q := by sorry",
+   "natural_language_statement": "If `a` is a unit then `φ(q) |K(a, b; q)|⁴ ≤ q² N(q)`: the `φ(q)` pairs `(a u, b u⁻¹)` all have the same Kloosterman sum.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Moments.lean#L107-L127",
+   "tags": [
+    "kloosterman-sums"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Kloosterman.fourCount_le",
+   "theorem_title": "For a prime p, the solutions counted by N(p) have {y₁, y₂} = {x₁, x₂} or x₁ + x₂ = y₁ + y₂ = 0, so N(p) ≤ 3 (p − 1)²",
+   "preamble": "import Mathlib\nimport Definitions.Def_KL_Moments\n\nopen Finset\nopen Kloosterman\nvariable {q : ℕ} [NeZero q]\nvariable {p : ℕ} [Fact p.Prime]\n",
+   "formal_statement": "theorem Kloosterman.fourCount_le : fourCount p ≤ 3 * (p - 1) ^ 2 := by sorry",
+   "natural_language_statement": "For a prime `p`, the solutions counted by `N(p)` have `{y₁, y₂} = {x₁, x₂}` or `x₁ + x₂ = y₁ + y₂ = 0`, so `N(p) ≤ 3 (p − 1)²`.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Moments.lean#L133-L192",
+   "tags": [
+    "kloosterman-sums"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Kloosterman.norm_kloosterman_pow_four_le_of_unit",
+   "theorem_title": "Kloosterman's bound",
+   "preamble": "import Mathlib\nimport Definitions.Def_KL_Moments\n\nopen Finset\nopen Kloosterman\nvariable {q : ℕ} [NeZero q]\nvariable {p : ℕ} [Fact p.Prime]\n",
+   "formal_statement": "theorem Kloosterman.norm_kloosterman_pow_four_le_of_unit (a : (ZMod p)ˣ) (b : ZMod p) :\n    ‖kloosterman (a : ZMod p) b‖ ^ 4 ≤ 3 * (p : ℝ) ^ 3 := by sorry",
+   "natural_language_statement": "**Kloosterman's bound**, fourth-power form, for a unit `a`: `|K(a, b; p)|⁴ ≤ 3 p³`.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Moments.lean#L194-L210",
+   "tags": [
+    "kloosterman-sums"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Kloosterman.norm_kloosterman_le_rpow",
+   "theorem_title": "Kloosterman's bound",
+   "preamble": "import Mathlib\nimport Definitions.Def_KL_Moments\n\nopen Finset\nopen Kloosterman\nvariable {q : ℕ} [NeZero q]\nvariable {p : ℕ} [Fact p.Prime]\n",
+   "formal_statement": "theorem Kloosterman.norm_kloosterman_le_rpow {a b : ZMod p} (h : a ≠ 0 ∨ b ≠ 0) :\n    ‖kloosterman a b‖ ≤ 2 * (p : ℝ) ^ (3 / 4 : ℝ) := by sorry",
+   "natural_language_statement": "**Kloosterman's bound**: for a prime `p` and `(a, b) ≠ (0, 0)`, `|K(a, b; p)| ≤ 2 p^{3/4}`.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Moments.lean#L221-L233",
+   "tags": [
+    "kloosterman-sums"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "Kloosterman.kloosterman_unit_eq",
+   "file": "Solutions/Sol_Kloosterman_kloosterman_unit_eq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Basic.lean#L67-L70). Helper lemmas inlined: `kloosterman_mul_unit`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Kloosterman.kloosterman_im",
+   "file": "Solutions/Sol_Kloosterman_kloosterman_im.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Basic.lean#L88-L90). Helper lemmas inlined: `conj_kloosterman`, `conj_stdAddChar`, `norm_stdAddChar`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Kloosterman.norm_kloosterman_le",
+   "file": "Solutions/Sol_Kloosterman_norm_kloosterman_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Basic.lean#L92-L96).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Kloosterman.kloosterman_zero_zero",
+   "file": "Solutions/Sol_Kloosterman_kloosterman_zero_zero.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Basic.lean#L98-L100).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Kloosterman.kloosterman_zero_right",
+   "file": "Solutions/Sol_Kloosterman_kloosterman_zero_right.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Basic.lean#L102-L126). Helper lemmas inlined: `sum_stdAddChar_mul`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Kloosterman.sum_norm_sq_addChar",
+   "file": "Solutions/Sol_Kloosterman_sum_norm_sq_addChar.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Moments.lean#L30-L60). Helper lemmas inlined: `conj_stdAddChar`, `norm_stdAddChar`, `sum_stdAddChar_mul`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Kloosterman.sum_norm_sq_kloosterman",
+   "file": "Solutions/Sol_Kloosterman_sum_norm_sq_kloosterman.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Moments.lean#L62-L75). The proof uses the platform theorems `Kloosterman.sum_norm_sq_addChar`.",
+   "imports_theorems": [
+    "Kloosterman.sum_norm_sq_addChar"
+   ]
+  },
+  {
+   "theorem_name": "Kloosterman.totient_mul_norm_pow_four_le",
+   "file": "Solutions/Sol_Kloosterman_totient_mul_norm_pow_four_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Moments.lean#L107-L127). The proof uses the platform theorems `Kloosterman.sum_norm_sq_addChar`. Helper lemmas inlined: `kloosterman_mul_unit`, `kloosterman_mul_unit_inv`, `kloosterman_sq`, `sum_norm_pow_four_kloosterman`.",
+   "imports_theorems": [
+    "Kloosterman.sum_norm_sq_addChar"
+   ]
+  },
+  {
+   "theorem_name": "Kloosterman.fourCount_le",
+   "file": "Solutions/Sol_Kloosterman_fourCount_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Moments.lean#L133-L192).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Kloosterman.norm_kloosterman_pow_four_le_of_unit",
+   "file": "Solutions/Sol_Kloosterman_norm_kloosterman_pow_four_le_of_unit.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Moments.lean#L194-L210). The proof uses the platform theorems `Kloosterman.totient_mul_norm_pow_four_le`, `Kloosterman.fourCount_le`.",
+   "imports_theorems": [
+    "Kloosterman.totient_mul_norm_pow_four_le",
+    "Kloosterman.fourCount_le"
+   ]
+  },
+  {
+   "theorem_name": "Kloosterman.norm_kloosterman_le_rpow",
+   "file": "Solutions/Sol_Kloosterman_norm_kloosterman_le_rpow.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Kloosterman/Kloosterman/Moments.lean#L221-L233). The proof uses the platform theorems `Kloosterman.norm_kloosterman_pow_four_le_of_unit`. Helper lemmas inlined: `kloosterman_comm`, `norm_kloosterman_pow_four_le`.",
+   "imports_theorems": [
+    "Kloosterman.norm_kloosterman_pow_four_le_of_unit"
+   ]
+  }
+ ]
+}

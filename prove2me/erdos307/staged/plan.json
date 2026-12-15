@@ -1,0 +1,139 @@
+{
+ "definitions": [
+  {
+   "definition_name": "E307_Basic",
+   "module": "Erdos307.Basic",
+   "declarations": [
+    "Erdos307.num"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    30
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos307.prod_pos_of",
+   "slug": "Erdos307_prod_pos_of",
+   "module": "Erdos307.Basic",
+   "source_lines": [
+    56,
+    57
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos307.structure_thm",
+   "slug": "Erdos307_structure_thm",
+   "module": "Erdos307.Basic",
+   "source_lines": [
+    71,
+    115
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Structure theorem.** If `P` and `Q` are sets of pairwise coprime positive integers with\n`(∑_P 1/p)(∑_Q 1/q) = 1`, then `num P = ∏ Q`, `num Q = ∏ P` and `∏ P`, `∏ Q` are coprime. "
+   ],
+   "statement_definitions": [
+    "E307_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos307.num_cast",
+    "Erdos307.num_coprime_mem",
+    "Erdos307.num_coprime_prod",
+    "Erdos307.num_empty",
+    "Erdos307.num_insert"
+   ]
+  },
+  {
+   "theorem_name": "Erdos307.num_insert_two",
+   "slug": "Erdos307_num_insert_two",
+   "module": "Erdos307.Sixty",
+   "source_lines": [
+    22,
+    30
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Adding one element `r` to `R`: the two quantities of the square test. "
+   ],
+   "statement_definitions": [
+    "E307_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos307.num_insert"
+   ]
+  },
+  {
+   "theorem_name": "Erdos307.kill_prime",
+   "slug": "Erdos307_kill_prime",
+   "module": "Erdos307.Sixty",
+   "source_lines": [
+    32,
+    43
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If a prime `ℓ` divides `α` and `M'` is not a square mod `ℓ`, then `r α + M'` is never a\nsquare. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos307.kill_jacobi",
+   "slug": "Erdos307_kill_jacobi",
+   "module": "Erdos307.Sixty",
+   "source_lines": [
+    45,
+    52
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Jacobi-symbol version: no factorisation of `d` is needed. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos307.kill_prime"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos307.tail_bound",
+   "slug": "Erdos307_tail_bound",
+   "module": "Erdos307.Sixty",
+   "source_lines": [
+    54,
+    65
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Tail bound.** In a solution with `r ∈ Q` (primes, or pairwise coprime positive integers),\n`r * ∏ Q' = num P` where `Q' = Q.erase r`; in particular `r ≤ num P`. "
+   ],
+   "statement_definitions": [
+    "E307_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos307.structure_thm"
+   ],
+   "inlined_helpers": []
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [],
+ "published_theorems_used": [],
+ "published_decls_used": []
+}

@@ -1,7 +1,7 @@
 # Packages for Prove2Me
 
 This folder holds results from this repository, cut into the form that
-[Prove2Me](https://prove2.me) accepts. All ten packages below have been uploaded, and every
+[Prove2Me](https://prove2.me) accepts. All the packages below have been uploaded, and every
 theorem in them shows as Proved on the site.
 
 Prove2Me stores a project as three kinds of item:
@@ -32,6 +32,17 @@ never by retyping them.
 | [`brown-ozawa-extra/`](brown-ozawa-extra) | Brown–Ozawa Theorem 2.6.8 (Følner direction), Proposition 3.3.7 and Section 4.1, from [`BrownOzawaExtra/`](../BrownOzawaExtra) | `folner_to_net`, `universal`, `commuting`, `faithful`, `FourierModel.faithful_iff`, ... | 3 definition bundles, 18 theorems |
 | [`brown-ozawa-419/`](brown-ozawa-419) | Brown–Ozawa Proposition 4.1.9, the canonical expectation on the reduced crossed product, from [`BrownOzawaExtra/`](../BrownOzawaExtra) | `Regular.proposition419` | 1 definition bundle, 7 theorems (reuses `brown-ozawa-extra`) |
 | [`brown-ozawa-517/`](brown-ozawa-517) | Brown–Ozawa Theorem 5.1.7, amenable-action conditions, from [`BrownOzawaExtra/`](../BrownOzawaExtra) | `compact_iff_beta`, `compact_iff_approx` | 1 definition bundle, 6 theorems |
+| [`kloosterman/`](kloosterman) | Kloosterman sums: they are real, the trivial bound, Kloosterman's bound and the mean square, from [`Kloosterman/`](../Kloosterman) | `norm_kloosterman_le_rpow`, `sum_norm_sq_kloosterman`, ... | 2 definition bundles, 11 theorems |
+| [`augmented-rank/`](augmented-rank) | The augmented rank criterion (ordinary and symbolic powers), from [`AugmentedRank/`](../AugmentedRank) | `pow_eq_symbolicPow_of_le_card`, `pow_eq_symbolicPow_of_le_dim` | 3 definition bundles, 14 theorems |
+| [`erdos111/`](erdos111) | Erdős Problem 111: the formal-conjectures and the PLASMA statements are equivalent, from [`Problem111/`](../Problem111) | `fc_erdos_111_of_plasma`, `plasma_erdos_111_of_fc` | 1 definition bundle, 9 theorems |
+| [`erdos128/`](erdos128) | Erdős Problem 128: reductions and the Grötzsch-graph case, from [`Problem128/`](../Problem128) | `exists_half_le_strong`, `grotzsch_Hstar`, ... | 5 definition bundles, 32 theorems |
+| [`erdos307/`](erdos307) | Erdős Problem 307: the lemmas of the computer search, from [`Problem307/`](../Problem307) | `kill_jacobi`, `tail_bound`, ... | 1 definition bundle, 6 theorems (`card_ge_60` is left out: it uses `native_decide`) |
+| [`erdos488/`](erdos488) | Erdős Problem 488: the statement is false, from [`Problem488/`](../Problem488) | `not_statement` | 4 definition bundles, 13 theorems |
+| [`erdos528/`](erdos528) | Erdős Problem 528: bounds on the connective constant, from [`Problem528/`](../Problem528) | `erdos_528_known`, `connectiveConstant_le_root`, ... | 1 definition bundle, 8 theorems |
+| [`erdos881/`](erdos881) | Erdős Problem 881: a reduction of the negative answer to one set with private targets, from [`Problem881/`](../Problem881) | `not_statement_of_private_targets`, `order_one`, `mono` | 1 definition bundle, 4 theorems |
+| [`erdos1182/`](erdos1182) | Erdős Problem 1182: bounds on F, from [`Problem1182/`](../Problem1182) | `F_ge_pred`, `F_lt_choose` | 1 definition bundle, 12 theorems |
+| [`wasserman-faust/`](wasserman-faust) | Dyad-census means, variances and covariances from Wasserman and Faust, *Social Network Analysis*, from [`WassermanFaust/`](../WassermanFaust) | `mean_mutual`, `variance_asym`, `covariance_mutual_null`, ... | 4 new definition bundles, 34 theorems (reuses `holland-leinhardt`) |
+| [`eh-structure/`](eh-structure) | The Elliott–Halberstam conjecture: equivalent forms (π, ϑ, ψ, primitive and large-conductor characters, off-diagonal tails, exceptional moduli), the Friedlander–Granville endpoint and the PrimeGapsLib Bombieri–Vinogradov bridge, from [`ElliottHalberstam/`](../ElliottHalberstam) | `elliottHalberstamConjecture_iff_offDiagonalTail`, `friedlanderGranvilleStatement`, ... | 12 new definition bundles, 53 theorems (reuses `siegel-walfisz` and `bdh`; the conditional `level0500x_of_fourth` results are left out) |
 
 A package can reuse items that an earlier package already uploaded: `"published"` in
 `config.json` lists those packages. Their definition bundles and theorem statements are imported
@@ -69,7 +80,9 @@ Each package has
 | `bdh` | 4/4 | 18/18 | 18/18 |
 | `three-primes` | 30/30 | 86/86 | 86/86 |
 
-Reused items that still match the source: 17/17 in `bdh`, 35/35 in `three-primes`.
+Reused items that still match the source: 17/17 in `bdh`, 35/35 in `three-primes`, 42/42 in `eh-structure`.
+
+The packages after `three-primes` in the table above passed the same three checks in full.
 
 (Definition counts include theorems that live inside definition bundles: `@[simp]` lemmas,
 theorems used inside statements, and theorems used by definitions.) Here the slowest solution

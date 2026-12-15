@@ -1,0 +1,19 @@
+import Mathlib
+import Definitions.Def_E128_Basic
+import Theorems.Thm_Erdos128_not_denseOnHalves_of_isIndepSet
+
+open Erdos128
+open SimpleGraph
+theorem solution {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+    [DecidableRel G.Adj] (hfree : G.CliqueFree 3) (hG : DenseOnHalves G) (v : V) :
+    2 * G.degree v + 1 < Fintype.card V := by
+  by_contra h
+  replace h := not_lt.mp h
+  apply not_denseOnHalves_of_isIndepSet _ (s := G.neighborSet v) _ hG
+  · intro a ha b hb hab hadj
+    exact hfree {v, a, b} (by
+      rw [is3Clique_triple_iff]
+      exact ⟨ha, hb, hadj⟩)
+  · have : (G.neighborSet v).ncard = G.degree v := by
+      rw [← card_neighborFinset_eq_degree, ← Set.ncard_coe_finset, coe_neighborFinset]
+    omega

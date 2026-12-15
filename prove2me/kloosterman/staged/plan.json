@@ -1,0 +1,271 @@
+{
+ "definitions": [
+  {
+   "definition_name": "KL_Basic",
+   "module": "Kloosterman.Basic",
+   "declarations": [
+    "Kloosterman.kloosterman"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    47
+   ]
+  },
+  {
+   "definition_name": "KL_Moments",
+   "module": "Kloosterman.Moments",
+   "declarations": [
+    "Kloosterman.fourCount"
+   ],
+   "imports_definitions": [
+    "KL_Basic"
+   ],
+   "lines": [
+    77
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Kloosterman.kloosterman_unit_eq",
+   "slug": "Kloosterman_kloosterman_unit_eq",
+   "module": "Kloosterman.Basic",
+   "source_lines": [
+    67,
+    70
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " `K(u, b) = K(1, b u)` for a unit `u`. "
+   ],
+   "statement_definitions": [
+    "KL_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Kloosterman.kloosterman_mul_unit"
+   ]
+  },
+  {
+   "theorem_name": "Kloosterman.kloosterman_im",
+   "slug": "Kloosterman_kloosterman_im",
+   "module": "Kloosterman.Basic",
+   "source_lines": [
+    88,
+    90
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Kloosterman sums are real: the imaginary part vanishes. "
+   ],
+   "statement_definitions": [
+    "KL_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Kloosterman.conj_kloosterman",
+    "Kloosterman.conj_stdAddChar",
+    "Kloosterman.norm_stdAddChar"
+   ]
+  },
+  {
+   "theorem_name": "Kloosterman.norm_kloosterman_le",
+   "slug": "Kloosterman_norm_kloosterman_le",
+   "module": "Kloosterman.Basic",
+   "source_lines": [
+    92,
+    96
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " The trivial bound `|K(a, b; q)| ≤ φ(q)`. "
+   ],
+   "statement_definitions": [
+    "KL_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Kloosterman.kloosterman_zero_zero",
+   "slug": "Kloosterman_kloosterman_zero_zero",
+   "module": "Kloosterman.Basic",
+   "source_lines": [
+    98,
+    100
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " `K(0, 0; q) = φ(q)`. "
+   ],
+   "statement_definitions": [
+    "KL_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Kloosterman.kloosterman_zero_right",
+   "slug": "Kloosterman_kloosterman_zero_right",
+   "module": "Kloosterman.Basic",
+   "source_lines": [
+    102,
+    126
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " For a prime modulus and `a ≠ 0`, `K(a, 0; p) = −1` (a Ramanujan sum). "
+   ],
+   "statement_definitions": [
+    "KL_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Kloosterman.sum_stdAddChar_mul"
+   ]
+  },
+  {
+   "theorem_name": "Kloosterman.sum_norm_sq_addChar",
+   "slug": "Kloosterman_sum_norm_sq_addChar",
+   "module": "Kloosterman.Moments",
+   "source_lines": [
+    30,
+    60
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Parseval in two variables.** For points `(u s, w s)` of `(ℤ/q)²`,\n`∑_{a, b} |∑_s e((a u_s + b w_s)/q)|² = q² · #{(s, t) : u_s = u_t and w_s = w_t}`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Kloosterman.conj_stdAddChar",
+    "Kloosterman.norm_stdAddChar",
+    "Kloosterman.sum_stdAddChar_mul"
+   ]
+  },
+  {
+   "theorem_name": "Kloosterman.sum_norm_sq_kloosterman",
+   "slug": "Kloosterman_sum_norm_sq_kloosterman",
+   "module": "Kloosterman.Moments",
+   "source_lines": [
+    62,
+    75
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " The second moment: `∑_{a, b mod q} |K(a, b; q)|² = q² φ(q)`. "
+   ],
+   "statement_definitions": [
+    "KL_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Kloosterman.sum_norm_sq_addChar"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Kloosterman.totient_mul_norm_pow_four_le",
+   "slug": "Kloosterman_totient_mul_norm_pow_four_le",
+   "module": "Kloosterman.Moments",
+   "source_lines": [
+    107,
+    127
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If `a` is a unit then `φ(q) |K(a, b; q)|⁴ ≤ q² N(q)`: the `φ(q)` pairs `(a u, b u⁻¹)` all\nhave the same Kloosterman sum. "
+   ],
+   "statement_definitions": [
+    "KL_Basic",
+    "KL_Moments"
+   ],
+   "proof_imports_theorems": [
+    "Kloosterman.sum_norm_sq_addChar"
+   ],
+   "inlined_helpers": [
+    "Kloosterman.kloosterman_mul_unit",
+    "Kloosterman.kloosterman_mul_unit_inv",
+    "Kloosterman.kloosterman_sq",
+    "Kloosterman.sum_norm_pow_four_kloosterman"
+   ]
+  },
+  {
+   "theorem_name": "Kloosterman.fourCount_le",
+   "slug": "Kloosterman_fourCount_le",
+   "module": "Kloosterman.Moments",
+   "source_lines": [
+    133,
+    192
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For a prime `p`, the solutions counted by `N(p)` have `{y₁, y₂} = {x₁, x₂}` or\n`x₁ + x₂ = y₁ + y₂ = 0`, so `N(p) ≤ 3 (p − 1)²`. "
+   ],
+   "statement_definitions": [
+    "KL_Moments"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Kloosterman.norm_kloosterman_pow_four_le_of_unit",
+   "slug": "Kloosterman_norm_kloosterman_pow_four_le_of_unit",
+   "module": "Kloosterman.Moments",
+   "source_lines": [
+    194,
+    210
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Kloosterman's bound**, fourth-power form, for a unit `a`: `|K(a, b; p)|⁴ ≤ 3 p³`. "
+   ],
+   "statement_definitions": [
+    "KL_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Kloosterman.totient_mul_norm_pow_four_le",
+    "Kloosterman.fourCount_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Kloosterman.norm_kloosterman_le_rpow",
+   "slug": "Kloosterman_norm_kloosterman_le_rpow",
+   "module": "Kloosterman.Moments",
+   "source_lines": [
+    221,
+    233
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Kloosterman's bound**: for a prime `p` and `(a, b) ≠ (0, 0)`,\n`|K(a, b; p)| ≤ 2 p^{3/4}`. "
+   ],
+   "statement_definitions": [
+    "KL_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Kloosterman.norm_kloosterman_pow_four_le_of_unit"
+   ],
+   "inlined_helpers": [
+    "Kloosterman.kloosterman_comm",
+    "Kloosterman.norm_kloosterman_pow_four_le"
+   ]
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [],
+ "published_theorems_used": [],
+ "published_decls_used": []
+}

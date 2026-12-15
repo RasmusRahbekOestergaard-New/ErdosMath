@@ -1,0 +1,444 @@
+{
+ "definitions": [
+  {
+   "definition_name": "AR_Basic",
+   "module": "AugmentedRank.Basic",
+   "declarations": [
+    "AugmentedRank.Halving",
+    "AugmentedRank.IsCover",
+    "AugmentedRank.PowMem",
+    "AugmentedRank.PowMem.add",
+    "AugmentedRank.PowMem.sum",
+    "AugmentedRank.SymbMem",
+    "AugmentedRank.half",
+    "AugmentedRank.ind",
+    "AugmentedRank.powMem_zero"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    127,
+    40,
+    36,
+    56,
+    91,
+    43,
+    28,
+    22,
+    49
+   ]
+  },
+  {
+   "definition_name": "AR_Rounding",
+   "module": "AugmentedRank.Rounding",
+   "declarations": [
+    "AugmentedRank.augCol",
+    "AugmentedRank.augMatrix",
+    "AugmentedRank.augRank",
+    "AugmentedRank.bound"
+   ],
+   "imports_definitions": [
+    "AR_Basic"
+   ],
+   "lines": [
+    13,
+    21,
+    25,
+    28
+   ]
+  },
+  {
+   "definition_name": "AR_Ideal",
+   "module": "AugmentedRank.Ideal",
+   "declarations": [
+    "AugmentedRank.indF",
+    "AugmentedRank.killVars",
+    "AugmentedRank.prodExps",
+    "AugmentedRank.sqfreeIdeal",
+    "AugmentedRank.symbolicPow",
+    "AugmentedRank.varIdeal"
+   ],
+   "imports_definitions": [
+    "AR_Rounding"
+   ],
+   "lines": [
+    22,
+    151,
+    35,
+    31,
+    18,
+    110
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "AugmentedRank.ind_le_one",
+   "slug": "AugmentedRank_ind_le_one",
+   "module": "AugmentedRank.Basic",
+   "source_lines": [
+    25,
+    26
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "AR_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "AugmentedRank.PowMem.symbMem",
+   "slug": "AugmentedRank_PowMem_symbMem",
+   "module": "AugmentedRank.Basic",
+   "source_lines": [
+    103,
+    120
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The easy inclusion `I^t ⊆ I^(t)`. "
+   ],
+   "statement_definitions": [
+    "AR_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "AugmentedRank.Halving.homogeneous",
+   "slug": "AugmentedRank_Halving_homogeneous",
+   "module": "AugmentedRank.Basic",
+   "source_lines": [
+    131,
+    151
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Halving gives that the \"order\" function is homogeneous: if `x^a ∈ I^m` and\n`x^{Na} ∈ I^{Nm+1}`, then `x^a ∈ I^{m+1}`. (This is reducedness of `gr_I R` on monomials.) "
+   ],
+   "statement_definitions": [
+    "AR_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "AugmentedRank.PowMem.nsmul"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.symbMem_imp_powMem_of_homogeneous",
+   "slug": "AugmentedRank_symbMem_imp_powMem_of_homogeneous",
+   "module": "AugmentedRank.Basic",
+   "source_lines": [
+    153,
+    241
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Mengerian lemma.** If the order function is homogeneous, then `I^(t) = I^t` for all `t`.\n\nProof: strong induction on `∑ aᵢ`. Let `j < k` be maximal with `x^a ∈ I^j`. If removing one unit\nof some coordinate drops `x^a` out of `I^j`, induction gives a light cover. Otherwise, adding up\npackings of `j` edges in each `a - eᵢ` (over the support `S` of `a`) and one edge inside `S`\ngives `|S| j + 1` edges in `|S| a`, contradicting homogeneity. "
+   ],
+   "statement_definitions": [
+    "AR_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "AugmentedRank.PowMem.mono",
+    "AugmentedRank.SymbMem.of_le",
+    "AugmentedRank.powMem_one"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.exists_even_subfamily",
+   "slug": "AugmentedRank_exists_even_subfamily",
+   "module": "AugmentedRank.Rounding",
+   "source_lines": [
+    42,
+    80
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " More than `r(I)` columns of `Ã` (repetitions allowed) are linearly dependent over `𝔽₂`, so a\nnonempty subfamily sums to zero: it has even size and its exponent vectors sum to an even vector. "
+   ],
+   "statement_definitions": [
+    "AR_Basic",
+    "AR_Rounding"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "AugmentedRank.zmod2_cases"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.rounding",
+   "slug": "AugmentedRank_rounding",
+   "module": "AugmentedRank.Rounding",
+   "source_lines": [
+    82,
+    146
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Lemma 2.1 (rounding lemma).** Assume `I^t = I^(t)` for `1 ≤ t ≤ N(I)`. For any list of\n`q` generators (given as `f` on a finite index set `T`, repetitions allowed) with exponent sum `v`,\n`x^{H(v)} ∈ I^{⌈q/2⌉}`. "
+   ],
+   "statement_definitions": [
+    "AR_Basic",
+    "AR_Rounding"
+   ],
+   "proof_imports_theorems": [
+    "AugmentedRank.exists_even_subfamily"
+   ],
+   "inlined_helpers": [
+    "AugmentedRank.PowMem.mono",
+    "AugmentedRank.half_mono",
+    "AugmentedRank.one_le_sum_ind"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.halving_of_hyp",
+   "slug": "AugmentedRank_halving_of_hyp",
+   "module": "AugmentedRank.Rounding",
+   "source_lines": [
+    148,
+    162
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Corollary 2.2.** Under the hypothesis of Lemma 2.1, `x^{2a} ∈ I^{2q+1} ⇒ x^a ∈ I^{q+1}`. "
+   ],
+   "statement_definitions": [
+    "AR_Basic",
+    "AR_Rounding"
+   ],
+   "proof_imports_theorems": [
+    "AugmentedRank.rounding"
+   ],
+   "inlined_helpers": [
+    "AugmentedRank.PowMem.mono"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.indF_singleton",
+   "slug": "AugmentedRank_indF_singleton",
+   "module": "AugmentedRank.Ideal",
+   "source_lines": [
+    27,
+    28
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "AR_Ideal"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "AugmentedRank.coe_indF"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.mem_sqfreeIdeal_pow_iff",
+   "slug": "AugmentedRank_mem_sqfreeIdeal_pow_iff",
+   "module": "AugmentedRank.Ideal",
+   "source_lines": [
+    91,
+    101
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `I^t` is the monomial ideal of the exponent vectors described by `PowMem`. "
+   ],
+   "statement_definitions": [
+    "AR_Basic",
+    "AR_Ideal"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "AugmentedRank.coe_indF",
+    "AugmentedRank.image_monomial_mul",
+    "AugmentedRank.mem_span_image_monomial_iff",
+    "AugmentedRank.prodExps_succ",
+    "AugmentedRank.sqfreeIdeal_pow"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.eq_varIdeal_of_mem_minimalPrimes",
+   "slug": "AugmentedRank_eq_varIdeal_of_mem_minimalPrimes",
+   "module": "AugmentedRank.Ideal",
+   "source_lines": [
+    232,
+    245
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Every minimal prime of `I` is generated by the variables of a vertex cover. "
+   ],
+   "statement_definitions": [
+    "AR_Basic",
+    "AR_Ideal"
+   ],
+   "proof_imports_theorems": [
+    "AugmentedRank.PowMem.symbMem",
+    "AugmentedRank.mem_sqfreeIdeal_pow_iff"
+   ],
+   "inlined_helpers": [
+    "AugmentedRank.PowMem.mono",
+    "AugmentedRank.PowMem.nsmul",
+    "AugmentedRank.PowMem.of_le",
+    "AugmentedRank.PowMem.of_succ",
+    "AugmentedRank.X_mem_varIdeal_iff",
+    "AugmentedRank.coe_indF",
+    "AugmentedRank.coeff_killVars",
+    "AugmentedRank.killVars_monomial",
+    "AugmentedRank.mem_varIdeal_iff",
+    "AugmentedRank.mem_varIdeal_pow_iff",
+    "AugmentedRank.monomial_indF_eq_prod",
+    "AugmentedRank.powMem_one",
+    "AugmentedRank.powMem_singletons_iff",
+    "AugmentedRank.sqfreeIdeal_le_iff",
+    "AugmentedRank.sqfreeIdeal_le_varIdeal",
+    "AugmentedRank.varIdeal_eq_ker",
+    "AugmentedRank.varIdeal_isPrime",
+    "AugmentedRank.varIdeal_le_iff"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.mem_symbolicPow_iff",
+   "slug": "AugmentedRank_mem_symbolicPow_iff",
+   "module": "AugmentedRank.Ideal",
+   "source_lines": [
+    247,
+    260
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `I^(t)` is the monomial ideal of the exponent vectors described by `SymbMem`. "
+   ],
+   "statement_definitions": [
+    "AR_Basic",
+    "AR_Ideal"
+   ],
+   "proof_imports_theorems": [
+    "AugmentedRank.PowMem.symbMem",
+    "AugmentedRank.mem_sqfreeIdeal_pow_iff",
+    "AugmentedRank.eq_varIdeal_of_mem_minimalPrimes"
+   ],
+   "inlined_helpers": [
+    "AugmentedRank.PowMem.mono",
+    "AugmentedRank.PowMem.nsmul",
+    "AugmentedRank.PowMem.of_le",
+    "AugmentedRank.PowMem.of_succ",
+    "AugmentedRank.X_mem_varIdeal_iff",
+    "AugmentedRank.coe_indF",
+    "AugmentedRank.coeff_killVars",
+    "AugmentedRank.killVars_monomial",
+    "AugmentedRank.mem_varIdeal_iff",
+    "AugmentedRank.mem_varIdeal_pow_iff",
+    "AugmentedRank.monomial_indF_eq_prod",
+    "AugmentedRank.powMem_one",
+    "AugmentedRank.powMem_singletons_iff",
+    "AugmentedRank.sqfreeIdeal_le_iff",
+    "AugmentedRank.sqfreeIdeal_le_varIdeal",
+    "AugmentedRank.varIdeal_eq_ker",
+    "AugmentedRank.varIdeal_isPrime"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.pow_eq_symbolicPow_iff",
+   "slug": "AugmentedRank_pow_eq_symbolicPow_iff",
+   "module": "AugmentedRank.Ideal",
+   "source_lines": [
+    262,
+    276
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `I^t = I^(t)` iff every exponent vector in `I^(t)` is in `I^t`. "
+   ],
+   "statement_definitions": [
+    "AR_Basic",
+    "AR_Ideal"
+   ],
+   "proof_imports_theorems": [
+    "AugmentedRank.PowMem.symbMem",
+    "AugmentedRank.mem_symbolicPow_iff",
+    "AugmentedRank.mem_sqfreeIdeal_pow_iff"
+   ],
+   "inlined_helpers": [
+    "AugmentedRank.mem_iff_monomial_mem"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.pow_eq_symbolicPow_of_le_dim",
+   "slug": "AugmentedRank_pow_eq_symbolicPow_of_le_dim",
+   "module": "AugmentedRank.Ideal",
+   "source_lines": [
+    287,
+    292
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Corollary 3.1.** It suffices to check `t ≤ ⌈(n+1)/2⌉`. "
+   ],
+   "statement_definitions": [
+    "AR_Ideal"
+   ],
+   "proof_imports_theorems": [
+    "AugmentedRank.halving_of_hyp",
+    "AugmentedRank.symbMem_imp_powMem_of_homogeneous",
+    "AugmentedRank.pow_eq_symbolicPow_iff",
+    "AugmentedRank.Halving.homogeneous"
+   ],
+   "inlined_helpers": [
+    "AugmentedRank.Halving.symbMem_imp_powMem",
+    "AugmentedRank.augRank_le_succ",
+    "AugmentedRank.main",
+    "AugmentedRank.pow_eq_symbolicPow_of_le_bound"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.pow_eq_symbolicPow_of_le_card",
+   "slug": "AugmentedRank_pow_eq_symbolicPow_of_le_card",
+   "module": "AugmentedRank.Ideal",
+   "source_lines": [
+    294,
+    301
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Remark 3.2 / Montaño–Núñez-Betancourt, Theorem 4.8.** It suffices to check\n`t ≤ ⌈μ(I)/2⌉`, where `μ(I) = |E|` is the number of generators. "
+   ],
+   "statement_definitions": [
+    "AR_Ideal"
+   ],
+   "proof_imports_theorems": [
+    "AugmentedRank.halving_of_hyp",
+    "AugmentedRank.symbMem_imp_powMem_of_homogeneous",
+    "AugmentedRank.pow_eq_symbolicPow_iff",
+    "AugmentedRank.Halving.homogeneous"
+   ],
+   "inlined_helpers": [
+    "AugmentedRank.Halving.symbMem_imp_powMem",
+    "AugmentedRank.augRank_le_card",
+    "AugmentedRank.main",
+    "AugmentedRank.pow_eq_symbolicPow_of_le_bound"
+   ]
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [],
+ "published_theorems_used": [],
+ "published_decls_used": []
+}

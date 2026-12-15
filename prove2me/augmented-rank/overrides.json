@@ -1,0 +1,61 @@
+{
+ "theorems": {
+  "AugmentedRank.ind_le_one": {
+   "title": "Indicator vectors are 0/1",
+   "statement": "For a finite set `e ⊆ {0, …, n−1}` and an index `i`, the indicator `ind e i` is at most 1.\n\n_Role:_ a basic lemma in the formalisation of Nasernejad and Toledo's augmented-rank criterion (arXiv:2612.01060). The precise statement is the Lean statement."
+  },
+  "AugmentedRank.PowMem.symbMem": {
+   "title": "The easy inclusion I^t ⊆ I^(t)",
+   "statement": "The easy inclusion `I^t ⊆ I^(t)`.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement."
+  },
+  "AugmentedRank.Halving.homogeneous": {
+   "title": "Halving gives that the \"order\" function is homogeneous",
+   "statement": "Halving gives that the \"order\" function is homogeneous: if `x^a ∈ I^m` and `x^{Na} ∈ I^{Nm+1}`, then `x^a ∈ I^{m+1}`. (This is reducedness of `gr_I R` on monomials.)\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement."
+  },
+  "AugmentedRank.symbMem_imp_powMem_of_homogeneous": {
+   "title": "Mengerian lemma",
+   "statement": "**Mengerian lemma.** If the order function is homogeneous, then `I^(t) = I^t` for all `t`. Proof: strong induction on `∑ aᵢ`. Let `j < k` be maximal with `x^a ∈ I^j`. If removing one unit of some coordinate drops `x^a` out of `I^j`, induction gives a light cover. Otherwise, adding up packings of `j` edges in each `a - eᵢ` (over the support `S` of `a`) and one edge inside `S` gives `|S| j + 1` edges in `|S| a`, contradicting homogeneity.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement."
+  },
+  "AugmentedRank.exists_even_subfamily": {
+   "title": "More than r(I) columns of Ã (repetitions allowed) are linearly dependent over 𝔽₂, so a nonempty subfamily sums to zero",
+   "statement": "More than `r(I)` columns of `Ã` (repetitions allowed) are linearly dependent over `𝔽₂`, so a nonempty subfamily sums to zero: it has even size and its exponent vectors sum to an even vector.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement."
+  },
+  "AugmentedRank.rounding": {
+   "title": "Lemma 2.1 (rounding lemma)",
+   "statement": "**Lemma 2.1 (rounding lemma).** Assume `I^t = I^(t)` for `1 ≤ t ≤ N(I)`. For any list of `q` generators (given as `f` on a finite index set `T`, repetitions allowed) with exponent sum `v`, `x^{H(v)} ∈ I^{⌈q/2⌉}`.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement."
+  },
+  "AugmentedRank.halving_of_hyp": {
+   "title": "Corollary 2.2",
+   "statement": "**Corollary 2.2.** Under the hypothesis of Lemma 2.1, `x^{2a} ∈ I^{2q+1} ⇒ x^a ∈ I^{q+1}`.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement."
+  },
+  "AugmentedRank.indF_singleton": {
+   "title": "Exponent vector of a single variable",
+   "statement": "For a single index `i`, the exponent vector `indF {i}` is `Finsupp.single i 1`, i.e. the monomial `x_i`.\n\n_Role:_ a basic lemma in the formalisation of Nasernejad and Toledo's augmented-rank criterion (arXiv:2612.01060). The precise statement is the Lean statement."
+  },
+  "AugmentedRank.mem_sqfreeIdeal_pow_iff": {
+   "title": "I^t is the monomial ideal of the exponent vectors described by PowMem",
+   "statement": "`I^t` is the monomial ideal of the exponent vectors described by `PowMem`.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement."
+  },
+  "AugmentedRank.eq_varIdeal_of_mem_minimalPrimes": {
+   "title": "Every minimal prime of I is generated by the variables of a vertex cover",
+   "statement": "Every minimal prime of `I` is generated by the variables of a vertex cover.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement."
+  },
+  "AugmentedRank.mem_symbolicPow_iff": {
+   "title": "I^(t) is the monomial ideal of the exponent vectors described by SymbMem",
+   "statement": "`I^(t)` is the monomial ideal of the exponent vectors described by `SymbMem`.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement."
+  },
+  "AugmentedRank.pow_eq_symbolicPow_iff": {
+   "title": "I^t = I^(t) iff every exponent vector in I^(t) is in I^t",
+   "statement": "`I^t = I^(t)` iff every exponent vector in `I^(t)` is in `I^t`.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement."
+  },
+  "AugmentedRank.pow_eq_symbolicPow_of_le_dim": {
+   "title": "Corollary 3.1",
+   "statement": "**Corollary 3.1.** It suffices to check `t ≤ ⌈(n+1)/2⌉`.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement."
+  },
+  "AugmentedRank.pow_eq_symbolicPow_of_le_card": {
+   "title": "Remark 3.2 / Montaño–Núñez-Betancourt, Theorem 4.8",
+   "statement": "**Remark 3.2 / Montaño–Núñez-Betancourt, Theorem 4.8.** It suffices to check `t ≤ ⌈μ(I)/2⌉`, where `μ(I) = |E|` is the number of generators.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement."
+  }
+ },
+ "definitions": {}
+}

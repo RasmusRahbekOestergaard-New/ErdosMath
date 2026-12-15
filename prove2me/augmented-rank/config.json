@@ -1,0 +1,25 @@
+{
+ "project_dir": "../../AugmentedRank",
+ "prefix": "AugmentedRank",
+ "roots": [
+  "AugmentedRank.indF_singleton",
+  "AugmentedRank.ind_le_one",
+  "AugmentedRank.pow_eq_symbolicPow_of_le_card",
+  "AugmentedRank.pow_eq_symbolicPow_of_le_dim"
+ ],
+ "def_prefix": "AR",
+ "bundle_full_module": false,
+ "source_rel": "AugmentedRank",
+ "tag": "augmented-rank",
+ "auto_ascii": true,
+ "project_title": "Augmented rank criterion",
+ "graph": "graph.jsonl",
+ "out_dir": "staged",
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "source_sha": "5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ }
+}

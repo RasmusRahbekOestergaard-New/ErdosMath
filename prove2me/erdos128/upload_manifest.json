@@ -1,0 +1,824 @@
+{
+ "tag": "erdos-128",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "E128_Basic",
+   "definition_title": "Definitions from Basic: DenseOnHalves, Statement",
+   "definition": "import Mathlib\n\nnamespace Erdos128\n\nopen SimpleGraph\n\n/-- Every vertex set of size at least `⌊n/2⌋` induces more than `n²/50` edges. -/\ndef DenseOnHalves {V : Type*} [Fintype V] (G : SimpleGraph V) : Prop :=\n  ∀ V' : Set V, 2 * V'.ncard + 1 ≥ Fintype.card V →\n    50 * (G.induce V').edgeSet.ncard > Fintype.card V ^ 2\n\n/-- Erdős Problem 128, exactly as stated in formal-conjectures. -/\ndef Statement : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    (∀ V' : Set V, 2 * V'.ncard + 1 ≥ Fintype.card V →\n      50 * (G.induce V').edgeSet.ncard > Fintype.card V ^ 2) → ¬ G.CliqueFree 3\n\nend Erdos128\n",
+   "natural_language_statement": "Definitions used in the formal proof of Erdos Problem 128: `DenseOnHalves`, `Statement`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Basic.lean",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  },
+  {
+   "definition_name": "E128_Blowup",
+   "definition_title": "Definitions from Blowup: classCard",
+   "definition": "import Mathlib\nimport Definitions.Def_E128_Basic\n\nnamespace Erdos128\n\nopen SimpleGraph Finset\n\n/-- Size of the `k`-th class of a homomorphism to `C₅`. -/\nnoncomputable def classCard {V : Type*} {G : SimpleGraph V}\n    (f : G →g cycleGraph 5) (k : Fin 5) : ℕ :=\n  Nat.card {v // f v = k}\n\nend Erdos128\n",
+   "natural_language_statement": "Definitions used in the formal proof of Erdos Problem 128: `classCard`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Blowup.lean",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "E128_Basic"
+   ]
+  },
+  {
+   "definition_name": "E128_Slab",
+   "definition_title": "Definitions from Slab: B, Indep, IsInducedC5, U, cand, cyc, e5, edgeW, eps, fold, merged, nbrs, pos",
+   "definition": "import Mathlib\n\nnamespace Erdos128.Slab\n\nopen Finset\n\nnoncomputable section\n\n/-- A set of positions with no two cyclically consecutive ones. -/\ndef Indep (S : Finset (Fin 5)) : Prop := ∀ j : Fin 5, ¬ (j ∈ S ∧ j + 1 ∈ S)\n\n/-- The positions `k` such that every element of `S` is a cycle-neighbour `k ± 1` of `k`. -/\ndef cand (S : Finset (Fin 5)) : Finset (Fin 5) :=\n  univ.filter fun k => ∀ j ∈ S, j = k - 1 ∨ j = k + 1\n\n/-- The position a vertex with cycle-neighbourhood `S` folds to, given the target `i`. It\nprefers `i`, then `i + 2`. -/\ndef pos (S : Finset (Fin 5)) (i : Fin 5) : Fin 5 :=\n  if i ∈ cand S then i else if i + 2 ∈ cand S then i + 2 else if i + 1 ∈ cand S then i + 1\n  else if i + 3 ∈ cand S then i + 3 else i + 4\n\n/-- Edge weight of a weighting of `C₅`. -/\ndef e5 (z : Fin 5 → ℝ) : ℝ := ∑ j, z j * z (j + 1)\n\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n\n/-- Edge weight `e(y) = ∑_{uv ∈ E} y_u y_v` (each edge once). -/\ndef edgeW (y : V → ℝ) : ℝ := (∑ u, ∑ v, if G.Adj u v then y u * y v else 0) / 2\n\n/-- `c` is an induced 5-cycle `c 0 – c 1 – c 2 – c 3 – c 4 – c 0`. -/\nstructure IsInducedC5 (c : Fin 5 → V) : Prop where\n  inj : Function.Injective c\n  adj : ∀ i j, G.Adj (c i) (c j) ↔ (j = i + 1 ∨ i = j + 1)\n\nvariable (c : Fin 5 → V)\n\n/-- The vertices of the cycle. -/\ndef cyc : Finset V := univ.image c\n\n/-- The positions of the cycle-neighbours of `v`. -/\ndef nbrs (v : V) : Finset (Fin 5) := univ.filter fun j => G.Adj v (c j)\n\n/-- Vertices outside the cycle with at most one neighbour on it. -/\ndef U : Finset V := univ.filter fun v => v ∉ cyc c ∧ (nbrs G c v).card ≤ 1\n\n/-- `ε = x(U)`. -/\ndef eps (x : V → ℝ) : ℝ := ∑ v ∈ U G c, x v\n\n/-- `B = ∑ x_u x_v` over ordered pairs with `u ∈ U`, `v ∉ C`, `u ~ v`. -/\ndef B (x : V → ℝ) : ℝ := ∑ u, ∑ v, if u ∈ U G c ∧ v ∉ cyc c ∧ G.Adj u v then x u * x v else 0\n\n/-- The folding onto `C₅` for target position `i`. -/\nnoncomputable def fold (i : Fin 5) (v : V) : Fin 5 :=\n  if v ∈ cyc c then Function.invFun c v else pos (nbrs G c v) i\n\nvariable {G c}\n\n/-- Folded weights for target `i`. -/\nnoncomputable def merged (x : V → ℝ) (i j : Fin 5) : ℝ :=\n  ∑ v, if fold G c i v = j then x v else 0\n\nend\n\nend Erdos128.Slab\n",
+   "natural_language_statement": "Definitions used in the formal proof of Erdos Problem 128: `B`, `Indep`, `IsInducedC5`, `U`, `cand`, `cyc`, `e5`, `edgeW`, `eps`, `fold`, `merged`, `nbrs`, `pos`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  },
+  {
+   "definition_name": "E128_StrongSlab",
+   "definition_title": "Definitions from StrongSlab: Bbar, Feasible, badIn, cycAdj, epsStar, instDecidableCycAdj, lfold, mass, pairW, pos2",
+   "definition": "import Mathlib\nimport Definitions.Def_E128_Slab\n\nnamespace Erdos128.Slab\n\nopen Finset\n\nnoncomputable section\n\n/-- Adjacency in `C₅`. -/\ndef cycAdj (a b : Fin 5) : Prop := b = a + 1 ∨ a = b + 1\n\ninstance (a b : Fin 5) : Decidable (cycAdj a b) := by unfold cycAdj; infer_instance\n\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n\n/-- Weight that the fold `f` sends to position `j`. -/\ndef mass (f : V → Fin 5) (x : V → ℝ) (j : Fin 5) : ℝ := ∑ v, if f v = j then x v else 0\n\n/-- Weight of the edges with both ends folded into `used` that `f` does not send to edges of\n`C₅` (each edge counted once). -/\ndef badIn (f : V → Fin 5) (used : Finset (Fin 5)) (x : V → ℝ) : ℝ :=\n  (∑ u, ∑ v, if G.Adj u v ∧ ¬ cycAdj (f u) (f v) ∧ f u ∈ used ∧ f v ∈ used then x u * x v\n    else 0) / 2\n\nvariable {G}\n\n/-- Weight of the two full classes `i, i+2` of the fold `f`. -/\ndef pairW (f : V → Fin 5) (x : V → ℝ) (i : Fin 5) : ℝ := mass f x i + mass f x (i + 2)\n\n/-- Feasibility of the ten halves: for each target `i`, the missing weight `1/2 - P_i` is\nnonnegative and fits into each of the classes `i+3`, `i+4`. -/\ndef Feasible (π : Fin 5 → V → Fin 5) (x : V → ℝ) : Prop :=\n  ∀ i, 0 ≤ 1 / 2 - pairW (π i) x i ∧ 1 / 2 - pairW (π i) x i ≤ mass (π i) x (i + 3) ∧\n    1 / 2 - pairW (π i) x i ≤ mass (π i) x (i + 4)\n\nvariable (G) in\n/-- Average weight of the bad edges inside the ten halves. -/\ndef Bbar (π : Fin 5 → V → Fin 5) (x : V → ℝ) : ℝ :=\n  (∑ i, (badIn G (π i) {i, i + 2, i + 3} x + badIn G (π i) {i, i + 2, i + 4} x)) / 10\n\n/-- Fold position with a lean `s`: the candidate positions are tried in the order `i`, `i+2`\n(both possible: the lean decides), `i+1`, `i+3`, `i+4`. -/\ndef pos2 (S : Finset (Fin 5)) (i : Fin 5) (s : Bool) : Fin 5 :=\n  if i ∈ cand S ∧ i + 2 ∈ cand S then (if s then i else i + 2)\n  else if i ∈ cand S then i else if i + 2 ∈ cand S then i + 2\n  else if i + 1 ∈ cand S then i + 1 else if i + 3 ∈ cand S then i + 3 else i + 4\n\nvariable (G) in\n/-- The fold for target `i` with leans `σ`. -/\ndef lfold (c : Fin 5 → V) (σ : V → Bool) (i : Fin 5) (v : V) : Fin 5 :=\n  if v ∈ cyc c then Function.invFun c v else pos2 (nbrs G c v) i (σ v)\n\nvariable (G) in\n/-- `ε* = x(singles) + 3·x(free)`. -/\ndef epsStar (c : Fin 5 → V) (x : V → ℝ) : ℝ :=\n  ∑ v ∈ U G c, (if (nbrs G c v).card = 0 then 3 else 1) * x v\n\nend\n\nend Erdos128.Slab\n",
+   "natural_language_statement": "Definitions used in the formal proof of Erdos Problem 128: `Bbar`, `Feasible`, `badIn`, `cycAdj`, `epsStar`, `instDecidableCycAdj`, `lfold`, `mass`, `pairW`, `pos2`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "E128_Slab"
+   ]
+  },
+  {
+   "definition_name": "E128_Grotzsch",
+   "definition_title": "Definitions from Grotzsch: apexFold, grotzsch, grotzschEdges, instDecidableRelFinOfNatNatAdjGrotzsch, outer",
+   "definition": "import Mathlib\nimport Definitions.Def_E128_StrongSlab\n\nnamespace Erdos128.Slab\n\nopen Finset\n\n/-- The 20 edges of the Grötzsch graph. -/\ndef grotzschEdges : List (Fin 11 × Fin 11) :=\n  [(0, 1), (1, 2), (2, 3), (3, 4), (4, 0),\n   (5, 4), (5, 1), (6, 0), (6, 2), (7, 1), (7, 3), (8, 2), (8, 4), (9, 3), (9, 0),\n   (5, 10), (6, 10), (7, 10), (8, 10), (9, 10)]\n\n/-- The Grötzsch graph. -/\ndef grotzsch : SimpleGraph (Fin 11) where\n  Adj a b := (a, b) ∈ grotzschEdges ∨ (b, a) ∈ grotzschEdges\n  symm := ⟨fun _ _ h => Or.symm h⟩\n  loopless := ⟨by decide⟩\n\ninstance : DecidableRel grotzsch.Adj := fun a b =>\n  inferInstanceAs (Decidable ((a, b) ∈ grotzschEdges ∨ (b, a) ∈ grotzschEdges))\n\n/-- The outer cycle `u₀ … u₄`. -/\ndef outer (i : Fin 5) : Fin 11 := Fin.castLE (by norm_num : 5 ≤ 11) i\n\n/-- The fold `u_i ↦ i`, `w_i ↦ i`, `z ↦ 0`. -/\ndef apexFold : Fin 11 → Fin 5 := ![0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0]\n\nend Erdos128.Slab\n",
+   "natural_language_statement": "Definitions used in the formal proof of Erdos Problem 128: `apexFold`, `grotzsch`, `grotzschEdges`, `instDecidableRelFinOfNatNatAdjGrotzsch`, `outer`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Grotzsch.lean",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "E128_StrongSlab"
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos128.statement_iff",
+   "theorem_title": "Unfolding the statement of Erdős Problem 128",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Basic\n\nopen Erdos128\nopen SimpleGraph\n",
+   "formal_statement": "theorem Erdos128.statement_iff :\n    Statement ↔ ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n      DenseOnHalves G → ¬ G.CliqueFree 3 := by sorry",
+   "natural_language_statement": "`Statement` (Erdős Problem 128 in the form used here) holds if and only if every finite graph `G` that is dense on halves (every set of `⌊n/2⌋` vertices spans more than `n²/50` edges; `DenseOnHalves G`) contains a triangle.\n\n_Role:_ the statement of Erdős Problem 128 (erdosproblems.com/128). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Basic.lean#L30-L32",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos128.statement_of_maximal",
+   "theorem_title": "Reduction to maximal triangle-free graphs",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Basic\n\nopen Erdos128\nopen SimpleGraph\n",
+   "formal_statement": "theorem Erdos128.statement_of_maximal\n    (h : ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.CliqueFree 3 →\n      (∀ H', G ≤ H' → H'.CliqueFree 3 → H' = G) → ¬ DenseOnHalves G) :\n    Statement := by sorry",
+   "natural_language_statement": "**Reduction to maximal triangle-free graphs.** Erdős Problem 128 holds as soon as it holds for maximal triangle-free graphs: a triangle-free counterexample can always be completed to a maximal triangle-free counterexample on the same vertex set.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Basic.lean#L54-L63",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos128.not_denseOnHalves_of_isIndepSet",
+   "theorem_title": "An independent set of at least ⌊n/2⌋ vertices is a half with no edges, so the graph is not dense on halves",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Basic\n\nopen Erdos128\nopen SimpleGraph\n",
+   "formal_statement": "theorem Erdos128.not_denseOnHalves_of_isIndepSet {V : Type*} [Fintype V] {G : SimpleGraph V} {s : Set V}\n    (hs : G.IsIndepSet s) (hcard : 2 * s.ncard + 1 ≥ Fintype.card V) : ¬ DenseOnHalves G := by sorry",
+   "natural_language_statement": "An independent set of at least `⌊n/2⌋` vertices is a half with no edges, so the graph is not dense on halves.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Basic.lean#L65-L79",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.degree_lt_of_denseOnHalves",
+   "theorem_title": "In a triangle-free graph that is dense on halves, every vertex has degree below ⌊n/2⌋",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Basic\n\nopen Erdos128\nopen SimpleGraph\n",
+   "formal_statement": "theorem Erdos128.degree_lt_of_denseOnHalves {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n    [DecidableRel G.Adj] (hfree : G.CliqueFree 3) (hG : DenseOnHalves G) (v : V) :\n    2 * G.degree v + 1 < Fintype.card V := by sorry",
+   "natural_language_statement": "In a triangle-free graph that is dense on halves, every vertex has degree below `⌊n/2⌋`: its neighbourhood is an independent set.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Basic.lean#L81-L95",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos128.blowup_arith",
+   "theorem_title": "The numerical heart of the argument",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Blowup\n\nopen Erdos128\nopen SimpleGraph Finset\n",
+   "formal_statement": "theorem Erdos128.blowup_arith (b0 b1 b2 b3 b4 : ℕ)\n    (h3 : b2 + b4 ≤ b4 + b1)\n    (h4 : b3 + b0 ≤ b4 + b1) (hle : b1 ≤ b4) (hs : 2 * (b1 + b4) + 1 < b0 + b1 + b2 + b3 + b4) :\n    2 * ((b0 + b1 + b2 + b3 + b4) / 2 - (b1 + b4)) ≤ b2 ∧\n      50 * (((b0 + b1 + b2 + b3 + b4) / 2 - (b1 + b4)) * b1) ≤ (b0 + b1 + b2 + b3 + b4) ^ 2 := by sorry",
+   "natural_language_statement": "The numerical heart of the argument: with the class sizes normalised as in the module docstring, `t = ⌊n/2⌋ - (b₁ + b₄)` vertices fit in class 2, and `50·t·b₁ ≤ n²`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Blowup.lean#L34-L50",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.induce_edgeSet_ncard_le_mul",
+   "theorem_title": "If every edge of G inside S joins a vertex of T to a vertex of Y, then S spans at most |T|·|Y| edges",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Blowup\n\nopen Erdos128\nopen SimpleGraph Finset\n",
+   "formal_statement": "theorem Erdos128.induce_edgeSet_ncard_le_mul {V : Type*} {G : SimpleGraph V} {S T Y : Set V}\n    (hT : T.Finite) (hY : Y.Finite)\n    (h : ∀ p ∈ S, ∀ q ∈ S, G.Adj p q → p ∈ T ∧ q ∈ Y ∨ p ∈ Y ∧ q ∈ T) :\n    (G.induce S).edgeSet.ncard ≤ T.ncard * Y.ncard := by sorry",
+   "natural_language_statement": "If every edge of `G` inside `S` joins a vertex of `T` to a vertex of `Y`, then `S` spans at most `|T|·|Y|` edges.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Blowup.lean#L54-L72",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.not_denseOnHalves_of_hom_normalised",
+   "theorem_title": "The normalised case",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Blowup\n\nopen Erdos128\nopen SimpleGraph Finset\n",
+   "formal_statement": "theorem Erdos128.not_denseOnHalves_of_hom_normalised {V : Type*} [Fintype V] {G : SimpleGraph V}\n    (f : G →g cycleGraph 5)\n    (hmax : ∀ j, classCard f (j - 1) + classCard f (j + 1) ≤ classCard f (-1) + classCard f 1)\n    (hle : classCard f 1 ≤ classCard f (-1)) : ¬ DenseOnHalves G := by sorry",
+   "natural_language_statement": "The normalised case: `a₄ + a₁` is the largest sum `a_{i-1} + a_{i+1}` and `a₁ ≤ a₄`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Blowup.lean#L101-L167",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.not_denseOnHalves_of_hom_rotated",
+   "theorem_title": "Reduce to a₁ ≤ a₄ by reflecting",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Blowup\n\nopen Erdos128\nopen SimpleGraph Finset\n",
+   "formal_statement": "theorem Erdos128.not_denseOnHalves_of_hom_rotated {V : Type*} [Fintype V] {G : SimpleGraph V}\n    (f : G →g cycleGraph 5)\n    (hmax : ∀ j, classCard f (j - 1) + classCard f (j + 1) ≤ classCard f (-1) + classCard f 1) :\n    ¬ DenseOnHalves G := by sorry",
+   "natural_language_statement": "Reduce to `a₁ ≤ a₄` by reflecting.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Blowup.lean#L171-L185",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.not_denseOnHalves_of_hom_cycleGraph",
+   "theorem_title": "The blow-up case of Erdős Problem 128",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Blowup\n\nopen Erdos128\nopen SimpleGraph Finset\n",
+   "formal_statement": "theorem Erdos128.not_denseOnHalves_of_hom_cycleGraph {V : Type*} [Fintype V] {G : SimpleGraph V}\n    (f : G →g cycleGraph 5) : ¬ DenseOnHalves G := by sorry",
+   "natural_language_statement": "**The blow-up case of Erdős Problem 128.** A graph with a homomorphism to `C₅` (a subgraph of a blow-up of `C₅`, with any class sizes) is never dense on halves: some set of at least `⌊n/2⌋` vertices spans at most `n²/50` edges.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Blowup.lean#L187-L200",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.not_denseOnHalves_of_colorable_two",
+   "theorem_title": "Bipartite graphs (more generally, 2-colourable graphs) are never dense on halves",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Blowup\n\nopen Erdos128\nopen SimpleGraph Finset\n",
+   "formal_statement": "theorem Erdos128.not_denseOnHalves_of_colorable_two {V : Type*} [Fintype V] {G : SimpleGraph V}\n    (hG : G.Colorable 2) : ¬ DenseOnHalves G := by sorry",
+   "natural_language_statement": "Bipartite graphs (more generally, `2`-colourable graphs) are never dense on halves.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Blowup.lean#L202-L208",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos128.statement_of_hom_cycleGraph_case",
+   "theorem_title": "Corollary",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Blowup\n\nopen Erdos128\nopen SimpleGraph Finset\n",
+   "formal_statement": "theorem Erdos128.statement_of_hom_cycleGraph_case :\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V), DenseOnHalves G → IsEmpty (G →g cycleGraph 5) := by sorry",
+   "natural_language_statement": "**Corollary.** A counterexample to Erdős Problem 128 admits no homomorphism to `C₅`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Blowup.lean#L210-L213",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos128.Slab.c5_zero",
+   "theorem_title": "The C₅ lemma with the largest non-adjacent pair at positions 0, 2",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Slab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\n",
+   "formal_statement": "theorem Erdos128.Slab.c5_zero (m0 m1 m2 m3 m4 : ℝ) (h0 : 0 ≤ m0) (h1 : 0 ≤ m1) (h2 : 0 ≤ m2) (h3 : 0 ≤ m3)\n    (h4 : 0 ≤ m4) (hs : m0 + m1 + m2 + m3 + m4 = 1)\n    (hP1 : m1 + m3 ≤ m0 + m2) (hP4 : m4 + m1 ≤ m0 + m2) :\n    ∃ z0 z1 z2 z3 z4 : ℝ, (0 ≤ z0 ∧ z0 ≤ m0) ∧ (0 ≤ z1 ∧ z1 ≤ m1) ∧ (0 ≤ z2 ∧ z2 ≤ m2) ∧\n      (0 ≤ z3 ∧ z3 ≤ m3) ∧ (0 ≤ z4 ∧ z4 ≤ m4) ∧ z0 + z1 + z2 + z3 + z4 = 1 / 2 ∧\n      z0 * z1 + z1 * z2 + z2 * z3 + z3 * z4 + z4 * z0 ≤\n        max 0 (1 / 50 - 3 / 20 * (m0 + m2 - 2 / 5)) := by sorry",
+   "natural_language_statement": "The C₅ lemma with the largest non-adjacent pair at positions `0, 2`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean#L89-L121",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.Slab.c5_lemma",
+   "theorem_title": "The C₅ lemma",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Slab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\n",
+   "formal_statement": "theorem Erdos128.Slab.c5_lemma (m : Fin 5 → ℝ) (hm0 : ∀ j, 0 ≤ m j) (hm1 : ∑ j, m j = 1) (i₀ : Fin 5) :\n    ∃ z : Fin 5 → ℝ, (∀ j, 0 ≤ z j ∧ z j ≤ m j) ∧ ∑ j, z j = 1 / 2 ∧\n      e5 z ≤ max 0 (1 / 50 - 3 / 20 * (m i₀ + m (i₀ + 2) - 2 / 5)) := by sorry",
+   "natural_language_statement": "**The C₅ lemma.** If `m i₀ + m (i₀ + 2) ≥ Q` for some `i₀`, the `C₅` blow-up with weights `m` has a half `z` with `e5 z ≤ max 0 (1/50 - 3/20·(Q - 2/5))`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean#L125-L165",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.Slab.adj_cases",
+   "theorem_title": "Every edge either folds onto an edge of C₅ or joins U to the outside of C",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Slab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\nvariable (c : Fin 5 → V)\nvariable {G c}\n",
+   "formal_statement": "theorem Erdos128.Slab.adj_cases (hG : G.CliqueFree 3) (hC : IsInducedC5 G c) (i : Fin 5) {u v : V}\n    (huv : G.Adj u v) :\n    (fold G c i v = fold G c i u + 1 ∨ fold G c i u = fold G c i v + 1) ∨\n      (u ∈ U G c ∧ v ∉ cyc c) ∨ (v ∈ U G c ∧ u ∉ cyc c) := by sorry",
+   "natural_language_statement": "Every edge either folds onto an edge of `C₅` or joins `U` to the outside of `C`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean#L233-L262",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.Slab.count_target",
+   "theorem_title": "Each vertex lands in positions i, i+2 for at least 2 targets i, and vertices of U for at least 3",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Slab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\nvariable (c : Fin 5 → V)\nvariable {G c}\n",
+   "formal_statement": "theorem Erdos128.Slab.count_target (hG : G.CliqueFree 3) (hC : IsInducedC5 G c) (v : V) :\n    ((if v ∈ U G c then 3 else 2 : ℕ) : ℝ) ≤\n      ((univ.filter fun i => fold G c i v = i ∨ fold G c i v = i + 2).card : ℝ) := by sorry",
+   "natural_language_statement": "Each vertex lands in positions `i, i+2` for at least 2 targets `i`, and vertices of `U` for at least 3.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean#L264-L280",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_good_target",
+   "theorem_title": "Averaging",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Slab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\nvariable (c : Fin 5 → V)\nvariable {G c}\n",
+   "formal_statement": "theorem Erdos128.Slab.exists_good_target (hG : G.CliqueFree 3) (hC : IsInducedC5 G c) {x : V → ℝ}\n    (hx0 : ∀ v, 0 ≤ x v) (hx1 : ∑ v, x v = 1) :\n    ∃ i, (2 + eps G c x) / 5 ≤\n      merged (G := G) (c := c) x i i + merged (G := G) (c := c) x i (i + 2) := by sorry",
+   "natural_language_statement": "**Averaging.** Some target `i` has `m i + m (i+2) ≥ (2 + ε)/5`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean#L295-L329",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.Slab.pullback",
+   "theorem_title": "Pull-back",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Slab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\nvariable (c : Fin 5 → V)\nvariable {G c}\n",
+   "formal_statement": "theorem Erdos128.Slab.pullback (hG : G.CliqueFree 3) (hC : IsInducedC5 G c) {x : V → ℝ}\n    (hx0 : ∀ v, 0 ≤ x v) (i : Fin 5) (z : Fin 5 → ℝ)\n    (hz : ∀ j, 0 ≤ z j ∧ z j ≤ merged (G := G) (c := c) x i j) (hzs : ∑ j, z j = 1 / 2) :\n    ∃ y : V → ℝ, (∀ v, 0 ≤ y v ∧ y v ≤ x v) ∧ ∑ v, y v = 1 / 2 ∧\n      edgeW G y ≤ e5 z + B G c x := by sorry",
+   "natural_language_statement": "**Pull-back.** A half of the folded `C₅` gives a half of `G` with at most `B` more edge weight.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean#L331-L420",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_le",
+   "theorem_title": "The C₅ slab lemma",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Slab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\nvariable (c : Fin 5 → V)\nvariable {G c}\n",
+   "formal_statement": "theorem Erdos128.Slab.exists_half_le (hG : G.CliqueFree 3) (hC : IsInducedC5 G c) (x : V → ℝ)\n    (hx0 : ∀ v, 0 ≤ x v) (hx1 : ∑ v, x v = 1) :\n    ∃ y : V → ℝ, (∀ v, 0 ≤ y v ∧ y v ≤ x v) ∧ ∑ v, y v = 1 / 2 ∧\n      edgeW G y ≤ max 0 (1 / 50 - 3 / 100 * eps G c x) + B G c x := by sorry",
+   "natural_language_statement": "**The C₅ slab lemma.** For a triangle-free `G` with an induced 5-cycle `c` and weights `x`, there is a half `y` with `e(y) ≤ max 0 (1/50 - 3ε/100) + B`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean#L422-L436",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_le_of_offCycle_le",
+   "theorem_title": "Corollary",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Slab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\nvariable (c : Fin 5 → V)\nvariable {G c}\n",
+   "formal_statement": "theorem Erdos128.Slab.exists_half_le_of_offCycle_le (hG : G.CliqueFree 3) (hC : IsInducedC5 G c)\n    (x : V → ℝ) (hx0 : ∀ v, 0 ≤ x v) (hx1 : ∑ v, x v = 1)\n    (hW : ∑ v ∈ univ.filter (· ∉ cyc c), x v ≤ 3 / 100) :\n    ∃ y : V → ℝ, (∀ v, 0 ≤ y v ∧ y v ≤ x v) ∧ ∑ v, y v = 1 / 2 ∧ edgeW G y ≤ 1 / 50 := by sorry",
+   "natural_language_statement": "**Corollary.** If at most `3/100` of the weight lies outside the induced 5-cycle, there is a half with edge weight at most `1/50`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean#L438-L465",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_pair_ge",
+   "theorem_title": "Some pair of non-adjacent positions carries at least 2/5",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_StrongSlab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\nvariable {G}\nomit [DecidableEq V] in\n",
+   "formal_statement": "theorem Erdos128.Slab.exists_pair_ge {x : V → ℝ} (hx1 : ∑ v, x v = 1) (f : V → Fin 5) :\n    ∃ i, 2 / 5 ≤ mass f x i + mass f x (i + 2) := by sorry",
+   "natural_language_statement": "Some pair of non-adjacent positions carries at least `2/5`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L63-L74",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.Slab.pullback_gen",
+   "theorem_title": "Pull-back along any fold",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_StrongSlab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\nvariable {G}\nomit [DecidableEq V] in\n",
+   "formal_statement": "theorem Erdos128.Slab.pullback_gen {x : V → ℝ} (hx0 : ∀ v, 0 ≤ x v) (f : V → Fin 5) (z : Fin 5 → ℝ)\n    (hz : ∀ j, 0 ≤ z j ∧ z j ≤ mass f x j) (hzs : ∑ j, z j = 1 / 2)\n    (used : Finset (Fin 5)) (hused : ∀ j, z j ≠ 0 → j ∈ used) :\n    ∃ y : V → ℝ, (∀ v, 0 ≤ y v ∧ y v ≤ x v) ∧ ∑ v, y v = 1 / 2 ∧\n      edgeW G y ≤ e5 z + badIn G f used x := by sorry",
+   "natural_language_statement": "**Pull-back along any fold.** A half `z` of the folded weights gives a half of `G` whose edge weight exceeds `e5 z` by at most the bad edges inside the support of `z`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L88-L163",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_fold",
+   "theorem_title": "Fold lemma",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_StrongSlab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\nvariable {G}\nomit [DecidableEq V] in\n",
+   "formal_statement": "theorem Erdos128.Slab.exists_half_fold {x : V → ℝ} (hx0 : ∀ v, 0 ≤ x v) (hx1 : ∑ v, x v = 1)\n    (f : V → Fin 5) (i₀ : Fin 5) :\n    ∃ y : V → ℝ, (∀ v, 0 ≤ y v ∧ y v ≤ x v) ∧ ∑ v, y v = 1 / 2 ∧\n      edgeW G y ≤ max 0 (1 / 50 - 3 / 20 * (mass f x i₀ + mass f x (i₀ + 2) - 2 / 5)) +\n        badIn G f univ x := by sorry",
+   "natural_language_statement": "**Fold lemma.** For any map `f : V → Fin 5` and any position `i₀`, some half has edge weight at most `max 0 (1/50 - 3/20·(m i₀ + m (i₀+2) - 2/5))` plus the weight of the edges that `f` does not send to edges of `C₅`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L166-L176",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_le_of_hom",
+   "theorem_title": "Homomorphisms to C₅",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_StrongSlab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\nvariable {G}\nomit [DecidableEq V] in\n",
+   "formal_statement": "theorem Erdos128.Slab.exists_half_le_of_hom {x : V → ℝ} (hx0 : ∀ v, 0 ≤ x v) (hx1 : ∑ v, x v = 1)\n    (f : V → Fin 5) (hf : ∀ u v, G.Adj u v → cycAdj (f u) (f v)) :\n    ∃ y : V → ℝ, (∀ v, 0 ≤ y v ∧ y v ≤ x v) ∧ ∑ v, y v = 1 / 2 ∧ edgeW G y ≤ 1 / 50 := by sorry",
+   "natural_language_statement": "**Homomorphisms to `C₅`** (weighted version). If every edge of `G` folds onto an edge of `C₅`, every weighting has a half with edge weight at most `1/50`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L190-L201",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos128.Slab.half_target",
+   "theorem_title": "One of the ten halves",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_StrongSlab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\nvariable {G}\nomit [DecidableEq V] in\n",
+   "formal_statement": "theorem Erdos128.Slab.half_target {x : V → ℝ} (hx0 : ∀ v, 0 ≤ x v) (f : V → Fin 5) (i : Fin 5) (b : Bool)\n    (ht0 : 0 ≤ 1 / 2 - pairW f x i) (ht3 : 1 / 2 - pairW f x i ≤ mass f x (i + 3))\n    (ht4 : 1 / 2 - pairW f x i ≤ mass f x (i + 4)) :\n    ∃ y : V → ℝ, (∀ v, 0 ≤ y v ∧ y v ≤ x v) ∧ ∑ v, y v = 1 / 2 ∧\n      edgeW G y ≤ (1 / 2 - pairW f x i) * (if b then mass f x (i + 2) else mass f x i) +\n        badIn G f (if b then {i, i + 2, i + 3} else {i, i + 2, i + 4}) x := by sorry",
+   "natural_language_statement": "One of the ten halves: classes `i`, `i+2` whole, and `1/2 - P_i` from class `i+3` (if `b`) or `i+4` (if not).\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L220-L265",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_avg",
+   "theorem_title": "Averaging over the ten halves",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_StrongSlab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\nvariable {G}\nomit [DecidableEq V] in\n",
+   "formal_statement": "theorem Erdos128.Slab.exists_half_avg {x : V → ℝ} (hx0 : ∀ v, 0 ≤ x v) (π : Fin 5 → V → Fin 5)\n    (hF : Feasible π x) :\n    ∃ y : V → ℝ, (∀ v, 0 ≤ y v ∧ y v ≤ x v) ∧ ∑ v, y v = 1 / 2 ∧\n      edgeW G y ≤ (∑ i, (1 / 2 - pairW (π i) x i) * pairW (π i) x i) / 10 + Bbar G π x := by sorry",
+   "natural_language_statement": "**Averaging over the ten halves.**\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L268-L298",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos128.Slab.pos2_mem",
+   "theorem_title": "The fold respects the cycle",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_StrongSlab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\nvariable {G}\n",
+   "formal_statement": "theorem Erdos128.Slab.pos2_mem : ∀ S : Finset (Fin 5), Indep S → ∀ i s, pos2 S i s ∈ cand S := by sorry",
+   "natural_language_statement": "The fold respects the cycle: every cycle-neighbour sits next to the chosen position.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L329-L330",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos128.Slab.pos2_single",
+   "theorem_title": "A single (one cycle-neighbour) never lands in a partial class i+3, i+4",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_StrongSlab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\nvariable {G}\n",
+   "formal_statement": "theorem Erdos128.Slab.pos2_single : ∀ S : Finset (Fin 5), S.card = 1 → ∀ i s,\n    pos2 S i s = i ∨ pos2 S i s = i + 2 ∨ pos2 S i s = i + 1 := by sorry",
+   "natural_language_statement": "A single (one cycle-neighbour) never lands in a partial class `i+3`, `i+4`: it is in a full class or parked in the unused class `i+1`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L332-L335",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_le_strong",
+   "theorem_title": "Strengthened slab lemma",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_StrongSlab\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\nvariable {G}\n",
+   "formal_statement": "theorem Erdos128.Slab.exists_half_le_strong (hG : G.CliqueFree 3) {c : Fin 5 → V} (hC : IsInducedC5 G c)\n    (σ : V → Bool) (x : V → ℝ) (hx0 : ∀ v, 0 ≤ x v) (hx1 : ∑ v, x v = 1)\n    (hF : Feasible (lfold G c σ) x) :\n    ∃ y : V → ℝ, (∀ v, 0 ≤ y v ∧ y v ≤ x v) ∧ ∑ v, y v = 1 / 2 ∧\n      edgeW G y ≤ 1 / 50 - 3 / 100 * epsStar G c x - epsStar G c x ^ 2 / 50 +\n        Bbar G (lfold G c σ) x := by sorry",
+   "natural_language_statement": "**Strengthened slab lemma.** Let `G` be triangle-free with an induced 5-cycle `c`, choose a lean `σ v` for every vertex, and assume the ten halves built from the folds `lfold G c σ i` are feasible. Then some half has edge weight at most `1/50 - 3ε*/100 - ε*²/50 + Bbar`, where `ε* = x(singles) + 3·x(free)` and `Bbar` is the average weight of bad edges inside the ten halves.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L401-L414",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos128.Slab.grotzsch_cliqueFree",
+   "theorem_title": "The Grötzsch graph is triangle-free",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Grotzsch\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\n",
+   "formal_statement": "theorem Erdos128.Slab.grotzsch_cliqueFree : grotzsch.CliqueFree 3 := by sorry",
+   "natural_language_statement": "The Grötzsch graph `grotzsch` (11 vertices: an outer 5-cycle, five inner vertices and an apex) contains no triangle.\n\n_Role:_ part of the Grötzsch-graph case study for Erdős Problem 128 (erdosproblems.com/128). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Grotzsch.lean#L45-L49",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos128.Slab.outer_isInducedC5",
+   "theorem_title": "The outer cycle of the Grötzsch graph is an induced 5-cycle",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Grotzsch\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\n",
+   "formal_statement": "theorem Erdos128.Slab.outer_isInducedC5 : IsInducedC5 grotzsch outer := by sorry",
+   "natural_language_statement": "The outer five vertices `outer` of the Grötzsch graph form an induced 5-cycle.\n\n_Role:_ part of the Grötzsch-graph case study for Erdős Problem 128 (erdosproblems.com/128). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Grotzsch.lean#L54-L56",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos128.Slab.grotzsch_apex_zero",
+   "theorem_title": "Apex weight 0",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Grotzsch\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\n",
+   "formal_statement": "theorem Erdos128.Slab.grotzsch_apex_zero (x : Fin 11 → ℝ) (hx0 : ∀ v, 0 ≤ x v) (hx1 : ∑ v, x v = 1)\n    (hz : x 10 = 0) :\n    ∃ y : Fin 11 → ℝ, (∀ v, 0 ≤ y v ∧ y v ≤ x v) ∧ ∑ v, y v = 1 / 2 ∧\n      edgeW grotzsch y ≤ 1 / 50 := by sorry",
+   "natural_language_statement": "**Apex weight 0.** If the apex carries no weight, some half has edge weight at most `1/50`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Grotzsch.lean#L65-L76",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos128.Slab.grotzsch_Hstar",
+   "theorem_title": "The half H*",
+   "preamble": "import Mathlib\nimport Definitions.Def_E128_Grotzsch\n\nopen Erdos128\nopen Erdos128.Slab\nopen Finset\n",
+   "formal_statement": "theorem Erdos128.Slab.grotzsch_Hstar (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)\n    (hs : 5 * a + 5 * b + c = 1) (hc6 : c ≤ 1 / 6)\n    (hreg : 2 * b + 3 * c / 25 ≤ 7 / 50) :\n    ∃ y : Fin 11 → ℝ,\n      (∀ v, 0 ≤ y v ∧ y v ≤ (![a, a, a, a, a, b, b, b, b, b, c] : Fin 11 → ℝ) v) ∧\n      ∑ v, y v = 1 / 2 ∧ edgeW grotzsch y ≤ 1 / 50 := by sorry",
+   "natural_language_statement": "**The half `H*`** for D₅-symmetric weights near the balanced outer `C₅`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Grotzsch.lean#L78-L99",
+   "tags": [
+    "erdos-128"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "Erdos128.statement_iff",
+   "file": "Solutions/Sol_Erdos128_statement_iff.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Basic.lean#L30-L32).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos128.statement_of_maximal",
+   "file": "Solutions/Sol_Erdos128_statement_of_maximal.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Basic.lean#L54-L63). Helper lemmas inlined: `mono`, `exists_maximal_cliqueFree`, `induce_edgeSet_ncard_mono`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos128.not_denseOnHalves_of_isIndepSet",
+   "file": "Solutions/Sol_Erdos128_not_denseOnHalves_of_isIndepSet.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Basic.lean#L65-L79).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos128.degree_lt_of_denseOnHalves",
+   "file": "Solutions/Sol_Erdos128_degree_lt_of_denseOnHalves.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Basic.lean#L81-L95). The proof uses the platform theorems `Erdos128.not_denseOnHalves_of_isIndepSet`.",
+   "imports_theorems": [
+    "Erdos128.not_denseOnHalves_of_isIndepSet"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.blowup_arith",
+   "file": "Solutions/Sol_Erdos128_blowup_arith.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Blowup.lean#L34-L50).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos128.induce_edgeSet_ncard_le_mul",
+   "file": "Solutions/Sol_Erdos128_induce_edgeSet_ncard_le_mul.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Blowup.lean#L54-L72).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos128.not_denseOnHalves_of_hom_normalised",
+   "file": "Solutions/Sol_Erdos128_not_denseOnHalves_of_hom_normalised.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Blowup.lean#L101-L167). The proof uses the platform theorems `Erdos128.blowup_arith`, `Erdos128.not_denseOnHalves_of_isIndepSet`, `Erdos128.induce_edgeSet_ncard_le_mul`.",
+   "imports_theorems": [
+    "Erdos128.blowup_arith",
+    "Erdos128.not_denseOnHalves_of_isIndepSet",
+    "Erdos128.induce_edgeSet_ncard_le_mul"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.not_denseOnHalves_of_hom_rotated",
+   "file": "Solutions/Sol_Erdos128_not_denseOnHalves_of_hom_rotated.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Blowup.lean#L171-L185). The proof uses the platform theorems `Erdos128.not_denseOnHalves_of_hom_normalised`. Helper lemmas inlined: `classCard_comp`, `negIso`, `rotIso`.",
+   "imports_theorems": [
+    "Erdos128.not_denseOnHalves_of_hom_normalised"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.not_denseOnHalves_of_hom_cycleGraph",
+   "file": "Solutions/Sol_Erdos128_not_denseOnHalves_of_hom_cycleGraph.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Blowup.lean#L187-L200). The proof uses the platform theorems `Erdos128.not_denseOnHalves_of_hom_rotated`. Helper lemmas inlined: `classCard_comp`, `rotIso`.",
+   "imports_theorems": [
+    "Erdos128.not_denseOnHalves_of_hom_rotated"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.not_denseOnHalves_of_colorable_two",
+   "file": "Solutions/Sol_Erdos128_not_denseOnHalves_of_colorable_two.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Blowup.lean#L202-L208). The proof uses the platform theorems `Erdos128.not_denseOnHalves_of_hom_cycleGraph`.",
+   "imports_theorems": [
+    "Erdos128.not_denseOnHalves_of_hom_cycleGraph"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.statement_of_hom_cycleGraph_case",
+   "file": "Solutions/Sol_Erdos128_statement_of_hom_cycleGraph_case.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Blowup.lean#L210-L213). The proof uses the platform theorems `Erdos128.not_denseOnHalves_of_hom_cycleGraph`.",
+   "imports_theorems": [
+    "Erdos128.not_denseOnHalves_of_hom_cycleGraph"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.c5_zero",
+   "file": "Solutions/Sol_Erdos128_Slab_c5_zero.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean#L89-L121).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos128.Slab.c5_lemma",
+   "file": "Solutions/Sol_Erdos128_Slab_c5_lemma.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean#L125-L165). The proof uses the platform theorems `Erdos128.Slab.c5_zero`. Helper lemmas inlined: `sum_five`.",
+   "imports_theorems": [
+    "Erdos128.Slab.c5_zero"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.adj_cases",
+   "file": "Solutions/Sol_Erdos128_Slab_adj_cases.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean#L233-L262). Helper lemmas inlined: `fold_cyc`, `fold_next`, `fold_off`, `instDecidableIndep`, `nbrs_indep`, `not_triangle`, `pos_mem`, `pos_shadow`, `shadow_adj`, `shadow_form`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos128.Slab.count_target",
+   "file": "Solutions/Sol_Erdos128_Slab_count_target.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean#L264-L280). Helper lemmas inlined: `count_ge`, `cyc_count`, `fold_cyc`, `fold_off`, `instDecidableIndep`, `nbrs_indep`, `not_triangle`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_good_target",
+   "file": "Solutions/Sol_Erdos128_Slab_exists_good_target.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean#L295-L329). The proof uses the platform theorems `Erdos128.Slab.count_target`. Helper lemmas inlined: `ne_add_two`.",
+   "imports_theorems": [
+    "Erdos128.Slab.count_target"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.pullback",
+   "file": "Solutions/Sol_Erdos128_Slab_pullback.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean#L331-L420). The proof uses the platform theorems `Erdos128.Slab.adj_cases`. Helper lemmas inlined: `merged_nonneg`, `sum_five`.",
+   "imports_theorems": [
+    "Erdos128.Slab.adj_cases"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_le",
+   "file": "Solutions/Sol_Erdos128_Slab_exists_half_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean#L422-L436). The proof uses the platform theorems `Erdos128.Slab.c5_lemma`, `Erdos128.Slab.pullback`, `Erdos128.Slab.exists_good_target`. Helper lemmas inlined: `merged_nonneg`, `merged_sum`.",
+   "imports_theorems": [
+    "Erdos128.Slab.c5_lemma",
+    "Erdos128.Slab.pullback",
+    "Erdos128.Slab.exists_good_target"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_le_of_offCycle_le",
+   "file": "Solutions/Sol_Erdos128_Slab_exists_half_le_of_offCycle_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Slab.lean#L438-L465). The proof uses the platform theorems `Erdos128.Slab.exists_half_le`.",
+   "imports_theorems": [
+    "Erdos128.Slab.exists_half_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_pair_ge",
+   "file": "Solutions/Sol_Erdos128_Slab_exists_pair_ge.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L63-L74). Helper lemmas inlined: `mass_sum`, `sum_five`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos128.Slab.pullback_gen",
+   "file": "Solutions/Sol_Erdos128_Slab_pullback_gen.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L88-L163). Helper lemmas inlined: `mass_nonneg`, `sum_fiber_mul`, `sum_five`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_fold",
+   "file": "Solutions/Sol_Erdos128_Slab_exists_half_fold.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L166-L176). The proof uses the platform theorems `Erdos128.Slab.pullback_gen`, `Erdos128.Slab.c5_lemma`. Helper lemmas inlined: `mass_nonneg`, `mass_sum`.",
+   "imports_theorems": [
+    "Erdos128.Slab.pullback_gen",
+    "Erdos128.Slab.c5_lemma"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_le_of_hom",
+   "file": "Solutions/Sol_Erdos128_Slab_exists_half_le_of_hom.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L190-L201). The proof uses the platform theorems `Erdos128.Slab.exists_pair_ge`, `Erdos128.Slab.exists_half_fold`. Helper lemmas inlined: `exists_half_le_of_badIn_eq_zero`.",
+   "imports_theorems": [
+    "Erdos128.Slab.exists_pair_ge",
+    "Erdos128.Slab.exists_half_fold"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.half_target",
+   "file": "Solutions/Sol_Erdos128_Slab_half_target.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L220-L265). The proof uses the platform theorems `Erdos128.Slab.pullback_gen`. Helper lemmas inlined: `mass_nonneg`, `sum_five`.",
+   "imports_theorems": [
+    "Erdos128.Slab.pullback_gen"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_avg",
+   "file": "Solutions/Sol_Erdos128_Slab_exists_half_avg.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L268-L298). The proof uses the platform theorems `Erdos128.Slab.half_target`.",
+   "imports_theorems": [
+    "Erdos128.Slab.half_target"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.pos2_mem",
+   "file": "Solutions/Sol_Erdos128_Slab_pos2_mem.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L329-L330). Helper lemmas inlined: `instDecidableIndep`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos128.Slab.pos2_single",
+   "file": "Solutions/Sol_Erdos128_Slab_pos2_single.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L332-L335).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_le_strong",
+   "file": "Solutions/Sol_Erdos128_Slab_exists_half_le_strong.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/StrongSlab.lean#L401-L414). The proof uses the platform theorems `Erdos128.Slab.exists_half_avg`. Helper lemmas inlined: `avg_bound`, `cyc_count`, `exists_half_avg_le`, `instDecidableIndep`, `lfold_count`, `nbrs_indep`, `ne_add_two`, `not_triangle`, `pos2_count`, `sum_five`, `sum_pairW_ge`.",
+   "imports_theorems": [
+    "Erdos128.Slab.exists_half_avg"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.grotzsch_cliqueFree",
+   "file": "Solutions/Sol_Erdos128_Slab_grotzsch_cliqueFree.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Grotzsch.lean#L45-L49). Helper lemmas inlined: `grotzsch_no_triangle`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos128.Slab.outer_isInducedC5",
+   "file": "Solutions/Sol_Erdos128_Slab_outer_isInducedC5.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Grotzsch.lean#L54-L56).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos128.Slab.grotzsch_apex_zero",
+   "file": "Solutions/Sol_Erdos128_Slab_grotzsch_apex_zero.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Grotzsch.lean#L65-L76). The proof uses the platform theorems `Erdos128.Slab.exists_pair_ge`, `Erdos128.Slab.exists_half_fold`. Helper lemmas inlined: `apexFold_bad`, `exists_half_le_of_badIn_eq_zero`.",
+   "imports_theorems": [
+    "Erdos128.Slab.exists_pair_ge",
+    "Erdos128.Slab.exists_half_fold"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.grotzsch_Hstar",
+   "file": "Solutions/Sol_Erdos128_Slab_grotzsch_Hstar.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem128/Erdos128/Grotzsch.lean#L78-L99).",
+   "imports_theorems": []
+  }
+ ]
+}
