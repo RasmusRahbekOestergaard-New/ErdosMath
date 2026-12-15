@@ -462,10 +462,10 @@ Not used: the hybrid sieve hypothesis (`hybrid:young`), Lemma `hybrid:reduction`
 `hybrid:fourth`.
 
 Items 2–8 are unrefereed and we have not verified them. For item 9, three of the four numerical
-propositions are now certified in ball arithmetic at k = 36 (8h); the fourth, `marked:bound`
-(the multiplier gain Q), is still a double-precision value with a recomputed error allowance.
-The ledger is therefore not certified. A rigorous version still needs a ball-arithmetic evaluation
-of the finite contraction in Q, and a line-by-line check of items 2–8 with 36 positions.
+propositions are certified in ball arithmetic at k = 36 (8h), and the fourth, `marked:bound`
+(the multiplier gain Q), by Arb tables plus double arithmetic with a-priori rounding bounds (8i).
+So the numerical side of the ledger is certified, given the manuscript's formulas. What is still
+missing for a proof is a line-by-line check of items 2–8 with 36 positions.
 
 ### 8g. GRH and the hybrid step
 
@@ -478,9 +478,9 @@ needed.
 
 ### 8h. Rigorous enclosures at 36 sites, and the removed rows checked (15 December 2026)
 
-**Status: two of the three ledger lines are certified; the multiplier line is not. The ledger is
-not certified, and this is not a proof of H₁ ≤ 162. The analytic chapters remain assumed and
-unverified.**
+**Status when this subsection was written: two of the three ledger lines certified, the multiplier
+line not. The multiplier line is certified in 8i. This is still not a proof of H₁ ≤ 162: the
+analytic chapters remain assumed and unverified.**
 
 *The removed rows.* `notes/young_free_rows.md` goes through the comparison, prices, signed, costs
 and ternary chapters by label. Findings: the hybrid hypothesis enters only through the alternative
@@ -513,7 +513,7 @@ P(F,U) − ‖F‖² > −.00886604580 (manuscript: > −.008867, `data/cert_pfu
 
 Together: **total > Q − .00430647448**, so the ledger is positive as soon as Q > .0043065.
 
-*Not certified: the multiplier gain.* Q = .009639795797 at k = 36 is a numpy double-precision
+*The multiplier gain (superseded by 8i).* Q = .009639795797 at k = 36 is a numpy double-precision
 value (8c, 8d). The same program reproduces the manuscript's three certified contractions at
 k = 35 to 5·10⁻¹⁴, and the k = 36 value differs from that run only in the backgrounds and scalar
 counts; this is evidence, not an enclosure. What was made rigorous is the error allowance that
@@ -536,9 +536,67 @@ agree with the manuscript's table when the modulus is replaced by |Re| + |Im| as
 If the double-precision Q is accepted with the allowance, Q > .0095659 and the total exceeds
 .0052594, that is 5630 millionths of ‖F‖². The required Q is less than half the computed one.
 
-What a full certificate of Q would need: the five single-site arrays (about 10⁸ complex numbers)
-and their cyclic convolutions in ball arithmetic, or an a-priori rounding analysis of our own
-program in the style of `marked:round`. Neither was done in this run.
+A full certificate of Q is in 8i.
+
+### 8i. The multiplier gain certified, and the combined statement (15 December 2026)
+
+**Certified:** for k = 36, the printed profiles and the printed multiplier coefficients,
+
+    Q = 2M(F,R) − (26/25)N(F,F) − (14/13)N(R,R) > .0095258029
+
+(`data/cert_q_k36_nu191.txt`; the finite contraction is .00963979579663 and the total error is
+below .000114). Here M and N are the orbit polynomials `probes:orbits` with 36 sites paired with
+the tests `kernel:test`. The inequality is certified given these statements of the manuscript,
+which are analytic and not verified by us: the kernel formulas of the chapter `kernel`
+(`kernel:jumps`, `kernel:cap`), the orbit polynomials `probes:orbits`, the density inversion
+`unmarked:inverse`, the mass bounds `kernel:mass` (with the constants recomputed for 36 sites:
+.29548, .24402, .12259, .17975, .14845, so the enlarged bound for E is the one used) and the
+Wiener bound `kernel:wiener`.
+
+Method (`scripts/cert_q_site.py`, about 2.5 min; `scripts/cert_q.py`, about 4.5 min). The
+discretisation is the manuscript's (cells of .001, Legendre orders 0–11, cyclic transform of length
+1024, frequencies ν ≤ 191), but every truncation is bounded from the computed data instead of by
+a recurrence on printed tables. All transcendental values come from Arb tables on one-dimensional
+grids. The long sums are IEEE double with the standard bound γ_n·Σ|terms|, valid for any
+summation order, so the BLAS matrix products are covered. This is not pure ball arithmetic.
+
+| error source | bound at k = 36 | at k = 35 |
+|---|---|---|
+| site arrays (quadrature in t on complex discs, interpolation in the cell on a Bernstein ellipse, dropped orders 12–19, rounding), propagated through the products with dropped orders 12–23 and rounding; cost by `kernel:wiener` | 9.1·10⁻⁶ | 9.7·10⁻⁶ |
+| transforms and final sums | 3.3·10⁻⁷ | 3.6·10⁻⁷ |
+| test moments, numerical | 2.5·10⁻⁷ | 2.7·10⁻⁷ |
+| profile knots moved to the mesh (5.225·10⁻¹⁶; sup-norm error of the tests times `kernel:mass`) | 1.00·10⁻⁴ | 1.07·10⁻⁴ |
+| frequencies 191 < ν ≤ 800 | 4.0·10⁻⁶ | 1.1·10⁻⁵ |
+| Fourier inversion | 3.2·10⁻⁷ | 3.1·10⁻⁷ |
+| total | 1.14·10⁻⁴ | 1.29·10⁻⁴ |
+
+Gate (`data/cert_q_k35_nu191.txt`): at k = 35 the same program gives M(F,R), N(F,F), N(R,R) within
+6.6·10⁻¹⁵, 3.6·10⁻¹⁶ and 3.2·10⁻¹⁵ of the manuscript's certified centres, and Q > .0096112599
+(manuscript: > .009600). The site arrays are integrated over the region x + y ≤ .5735, which
+contains every label ≤ Y and lies inside the manuscript's region, so `kernel:mass` applies.
+
+Caveats. The two scripts are new and have had no independent review. The rounding model assumes
+IEEE double arithmetic in numpy and the BLAS. numpy's `exp` is used only inside error majorants,
+with an allowance of 10⁻¹² relative.
+
+**Combined statement at k = 36 without the rows S74–S81.** With the three certified inequalities
+(8h and this subsection),
+
+    P(F,U) − ‖F‖² + Q − mask loss > −.0038326003 + .0095258029 − .0004738743 = .0052193283 > 0,
+
+which is more than 5588 millionths of ‖F‖² (‖F‖² < .9340228930). By the one-hit criterion
+`intro:criterion` this gives H₁ ≤ 162 **if** the analytic statements listed in 8f hold with 36
+positions. Those statements are unrefereed and we have not verified them, so this is a certified
+numerical ledger, not a proof.
+
+**Position relative to the 158 and 156 claims.** Version 6 of Liu's paper (15 December 2026) states
+liminf ≤ 156 without a hypothesis. It uses the four distribution estimates of the 158 manuscript
+and says that the rational large sieve inequality needed in one case of the fourth follows from
+Young's published theorem (its Lemma 2.8); it also says the 158 manuscript now deduces that
+inequality from Young's theorem. We have not checked that deduction; our copy of the 158 manuscript
+(commit 83f91d4) states the inequality as a hypothesis. Both 158 and 156 use it. The ledger above
+uses neither Young's theorem nor the hybrid sieve inequality: on this route, 162 with 36 positions
+is the best value we know that avoids that input altogether.
 
 ## Reproducing
 
@@ -562,4 +620,7 @@ python3 scripts/glazer_mask.py path/to/data.tex 36 noyoung_reopt    # mask loss 
 python3 scripts/cert_pfu.py path/to/data.tex 36 noyoung_reopt 4     # certified prime side (about 1 min)
 python3 scripts/cert_mask.py path/to/data.tex 36 noyoung_reopt 4    # certified mask loss (about 7 min)
 python3 scripts/cert_marked_allow.py path/to/data.tex 36            # multiplier error allowance (about 1 min)
+python3 scripts/cert_q_site.py outdir 191                            # certified site arrays (about 2.5 min, 1 GB)
+python3 scripts/cert_q.py path/to/data.tex outdir 35 191             # gate against the manuscript (about 4.5 min)
+python3 scripts/cert_q.py path/to/data.tex outdir 36 191             # certified Q at 36 sites
 ```
