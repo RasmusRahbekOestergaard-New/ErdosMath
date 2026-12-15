@@ -29,3 +29,8 @@ in [3·10^7, 3.02·10^7) and on all known record primes. `run_worker.sh` self-te
 A block near 170M takes about 28 minutes on 4 cores and grows in proportion to p.
 Median about 12 days, mean about 23 days; about 1 time in 5 a(17) lies above 2^30 and needs another program.
 A prime with 18+ equal factorials is a(17) only when every block below it is done (check with status.py).
+
+## As run (started 15 Dec 2026)
+The four sessions were started as workers 1, 2, 3, 4 with N = 4. Worker 4 scans k = 4, 8, 12, … (the k ≡ 0 class
+without k = 0), so block 0 = [169916012, 170416012) was scanned separately by the coordinating session
+(`done_w0.txt`, no hits with 17+). Together they cover every block; `status.py` reads all `done_w*.txt` files.
