@@ -438,7 +438,9 @@ def skeleton(m, keep, body_sorry=()):
 # ---------------------------------------------------------------- definitions bundles
 def_mods = sorted({D[n]['module'] for n in bundled - pub_bundled}, key=MODIDX.get)
 def bundle_name(m):
-    return DEFPFX + '_' + '_'.join(m.split('.') if cfg.get('bundle_full_module') else m.split('.')[1:])
+    b = DEFPFX + '_' + '_'.join(m.split('.') if cfg.get('bundle_full_module') else m.split('.')[1:])
+    # a module that already has a published bundle gets a fresh name for its new declarations
+    return b + cfg.get('clash_suffix', 'More') if b in PUB_BUNDLE_MOD else b
 BUNDLE_MOD = {bundle_name(m): m for m in ALLMODS}
 BUNDLE_MOD.update(PUB_BUNDLE_MOD)
 PUB_BY_MOD = collections.defaultdict(list)
@@ -461,7 +463,10 @@ def ctx_bundles(mods, extra=()):
     cand = {bundle_name(x) for x in ms if x in def_mods_set} | {b for x in ms for b in PUB_BY_MOD.get(x, [])} | set(extra)
     def cl(b): return proj_closure(BUNDLE_MOD[b]) - {BUNDLE_MOD[b]}
     covered = set()
-    for b in cand: covered |= {bundle_name(x) for x in cl(b) if x in def_mods_set} | {pb for x in cl(b) for pb in PUB_BY_MOD.get(x, [])}
+    for b in cand:
+        # a published bundle imports only published bundles, so it never covers a new one
+        if b not in PUB_BUNDLE_MOD: covered |= {bundle_name(x) for x in cl(b) if x in def_mods_set}
+        covered |= {pb for x in cl(b) for pb in PUB_BY_MOD.get(x, [])}
     return sorted(cand - covered, key=lambda b: MODIDX[BUNDLE_MOD[b]])
 def_mods_set = set(def_mods)
 

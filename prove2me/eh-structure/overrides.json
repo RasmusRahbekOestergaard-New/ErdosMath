@@ -1,1 +1,217 @@
-{}
+{
+ "theorems": {
+  "ElliottHalberstam.elliottHalberstamConjecture_iff": {
+   "title": "The Elliott–Halberstam conjecture, unfolded",
+   "statement": "Unfolded, the conjecture has exactly the shape of `ElliottHalberstamConjecture.elliott_halberstam` in formal-conjectures.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.ehLevel_of_nonpos": {
+   "title": "For θ ≤ 0, only q = 1 is summed, and E(x; 1) = 0, so EH(θ) holds trivially",
+   "statement": "For `θ ≤ 0`, only `q = 1` is summed, and `E(x; 1) = 0`, so `EH(θ)` holds trivially.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.psiMod_eq_sum_characters": {
+   "title": "ψ(x; q, a) = (1/φ(q)) ∑_χ χ̄(a) ψ(x, χ) for a coprime to q",
+   "statement": "`ψ(x; q, a) = (1/φ(q)) ∑_χ χ̄(a) ψ(x, χ)` for `a` coprime to `q`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.E_le_trivial": {
+   "title": "A trivial bound for the discrepancy E(n; q)",
+   "statement": "For `n : ℕ` and `q ≥ 1`, the maximal discrepancy `E(n; q)` of primes up to `n` in reduced residue classes mod `q` is at most `(n/q + 1) + 2n/φ(q)`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.elliottHalberstamConjecture_iff_theta": {
+   "title": "The π form of the Elliott–Halberstam conjecture is equivalent to the ϑ form",
+   "statement": "**The `π` form of the Elliott–Halberstam conjecture is equivalent to the `ϑ` form.**\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.vaughan_identity_apply": {
+   "title": "Vaughan's identity for n > V",
+   "statement": "Vaughan's identity at `n > V`: the term `Λ_{≤V}` drops out.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.primitiveWave_error": {
+   "title": "Error of replacing ψ(x; q, a) by its primitive-character wave",
+   "statement": "The principal term and each induction error cost at most the same sum T. There are exactly φ(q) such terms, cancelling the normalisation.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.abs_EPsi_sub_EPrimitive_le": {
+   "title": "E_ψ and E_primitive differ by at most the cost of induction",
+   "statement": "The two maxima differ by at most the cost of induction, even when their maximising residues differ.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.sum_abs_EPsi_sub_EPrimitive_le": {
+   "title": "Summed cost of passing to primitive characters is O(Q log² x)",
+   "statement": "Linear dependence on Q, up to logarithms, instead of Q² log x.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation": {
+   "title": "The ψ form of EH(θ) is equivalent to primitive cancellation",
+   "statement": "For `θ < 1`, the `ψ` form `EHLevelPsi θ` of the Elliott–Halberstam estimate at level `θ` holds if and only if `PrimitiveCancellation θ`, the same estimate with each character replaced by its inducing primitive character. Both directions preserve the level, including at and above 1/2.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.elliottHalberstamConjecture_iff_primitiveCancellation": {
+   "title": "The full conjecture is equivalent to the primitive cancellation estimates",
+   "statement": "The full conjecture is equivalent to the primitive cancellation estimates.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.smallConductorWave_le": {
+   "title": "Each inducing primitive character occurs at most once at modulus q",
+   "statement": "Each inducing primitive character occurs at most once at modulus q.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.abs_EPrimitive_sub_ELarge_le": {
+   "title": "Dropping small-conductor characters changes the maximum by at most their mass",
+   "statement": "Comparing the maxima does not require the maximising residues to agree.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.sum_smallConductorMass_le": {
+   "title": "A finite estimate for arbitrary Q and D, including D = 0 and D > Q",
+   "statement": "A finite estimate for arbitrary Q and D, including D = 0 and D > Q.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.smallConductorMass_saving": {
+   "title": "The dropped mass saves any fixed power of log x, uniformly in Q ≤ x and D ≤ (log x)^B",
+   "statement": "The dropped mass saves any fixed power of log x, uniformly in Q ≤ x and D ≤ (log x)^B. The Siegel–Walfisz exponent pays for D² and the sum of reciprocal totients.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.sum_abs_EPrimitive_sub_ELarge_saving": {
+   "title": "Dropping small-conductor characters is negligible on average",
+   "statement": "Even the sum of absolute changes in the maxima is negligible.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.primitiveBound_iff_largeConductorBound": {
+   "title": "Primitive bound is equivalent to the large-conductor bound",
+   "statement": "For `θ < 1`, `A > 0`, `B ≥ 0`: the level-`θ` bound for `EPrimitive` saving `(log x)^A` holds if and only if `LargeConductorBound θ A B`, where characters of conductor at most `(log x)^B` are dropped. The transfer preserves `θ` and `A`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.elliottHalberstamConjecture_iff_largeConductor": {
+   "title": "EH is equivalent to large-conductor estimates",
+   "statement": "**Stage 7.** It suffices to prove a large-conductor estimate for each level strictly between 1/2 and 1 and each A > 0. The cutoff exponent B > 0 may depend on θ and A, but must be fixed before x is chosen. The endpoint θ = 1/2 follows by monotonicity from any larger level.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.largeConductorBound_iff_tail": {
+   "title": "Large-conductor bound equals its tail above x^σ",
+   "statement": "For `σ < 1/2`, `A > 0`, `B ≥ 0`: `LargeConductorBound θ A B` holds if and only if `LargeConductorTail σ θ A B`, the same bound restricted to moduli above `x^σ`. Bombieri–Vinogradov pays for the moduli up to `x^σ`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.elliottHalberstamConjecture_iff_largeConductorTail": {
+   "title": "EH is equivalent to large-conductor tail estimates above x^σ",
+   "statement": "Final target for any chosen σ < 1/2. Neither small moduli nor characters of polylogarithmic conductor need to be estimated again.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.primitiveEnergy_sieve": {
+   "title": "The large sieve applied to the von Mangoldt coefficients",
+   "statement": "The large sieve applied to the von Mangoldt coefficients.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.primitiveEnergy_block": {
+   "title": "On a dyadic block trade the sieve weight d/φ(d) for 1/φ(d)",
+   "statement": "On a dyadic block trade the sieve weight d/φ(d) for 1/φ(d).\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.primitiveEnergy_tail": {
+   "title": "A finite estimate for the weighted primitive tail",
+   "statement": "A finite estimate for the weighted primitive tail.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.sum_characterDiagonal_le": {
+   "title": "Count each primitive inducer once at each multiple of its conductor",
+   "statement": "Count each primitive inducer once at each multiple of its conductor.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.sum_diagonalRoot_sq_le": {
+   "title": "Cauchy–Schwarz with reciprocal totients, followed by the large sieve",
+   "statement": "Cauchy–Schwarz with reciprocal totients, followed by the large sieve.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.diagonalRoot_saving": {
+   "title": "The diagonal is negligible at every fixed level below one",
+   "statement": "The diagonal is negligible at every fixed level below one. The choice B = 2A + 7 accounts for the square root and all logarithmic losses.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.offDiagonal_sandwich": {
+   "title": "The off-diagonal captures the large wave to within one diagonal root",
+   "statement": "The off-diagonal captures the large wave to within one diagonal root.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.elliottHalberstamConjecture_iff_offDiagonalTail": {
+   "title": "EH is equivalent to off-diagonal character tail estimates",
+   "statement": "**Stage 8.** All remaining cancellation is between distinct characters.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.half_le_E": {
+   "title": "If q is an odd prime with π(x) + 1 < q and 2 ≤ x, then E(x; q) ≥ 1/2",
+   "statement": "If `q` is an odd prime with `π(x) + 1 < q` and `2 ≤ x`, then `E(x; q) ≥ 1/2`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.sum_E_Icc_ge": {
+   "title": "∑_{q ≤ x} E(x; q) ≥ π(x)/4 - 1 for x ≥ 2",
+   "statement": "`∑_{q ≤ x} E(x; q) ≥ π(x)/4 - 1` for `x ≥ 2`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.primeCounting_ge": {
+   "title": "Chebyshev's lower bound π(n) ≥ n / (2 log n) for n ≥ 18",
+   "statement": "Chebyshev's lower bound in a convenient form: `π(n) ≥ n / (2 log n)` for `n ≥ 18`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.friedlanderGranvilleStatement": {
+   "title": "The Elliott–Halberstam bound fails with the sum over all q ≤ x",
+   "statement": "**The Elliott–Halberstam bound fails with the sum over all `q ≤ x`.** This is the statement recorded as `FriedlanderGranvilleStatement`; in this form it is elementary.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.FriedlanderGranvilleStrongStatement.weak": {
+   "title": "The strong form implies the weak one (the sum over more moduli is larger)",
+   "statement": "The strong form implies the weak one (the sum over more moduli is larger).\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.totient_mul_E_le_four": {
+   "title": "φ(q) · E(x; q) ≤ 4x",
+   "statement": "Elementary upper bound on the full maximum.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.ordinaryModuli_saving": {
+   "title": "Every nonexceptional modulus is accounted for, uniformly up to θ = 1",
+   "statement": "Every nonexceptional modulus is accounted for, uniformly up to θ = 1.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.primeWindow_of_exceptional": {
+   "title": "The window estimate follows from control on the exceptional moduli only",
+   "statement": "The window estimate follows from control on the exceptional moduli only.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.ehLevel_iff_exceptionalWeight": {
+   "title": "EH(θ) is equivalent to a bound on the exceptional weight",
+   "statement": "For `σ < 1/2` and `θ ≤ 1`, the level-`θ` Elliott–Halberstam estimate `EHLevel θ` holds if and only if `ExceptionalWeightBound σ θ`: the total reciprocal-totient weight of the exceptional moduli in the window above `x^σ` saves every power of `log x`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.primeWindow_E_le": {
+   "title": "On the window above x^σ, the maximum discrepancy is at most 12 log x times x^(1-σ)",
+   "statement": "On the window above x^σ, the maximum discrepancy is at most 12 log x times x^(1-σ).\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.exceptionalFourth_baseline": {
+   "title": "An explicit baseline for the exceptional fourth moment",
+   "statement": "An explicit baseline for the exceptional fourth moment. It uses no distribution hypothesis. Its exponent falls short for θ ≥ 1/2 when σ < 1/2.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.baseline_meets_test_iff": {
+   "title": "When the fourth-moment baseline meets the power test",
+   "statement": "`4 − 3σ < 4 − 3θ` holds if and only if `θ < σ`: the explicit baseline for the exceptional fourth moment meets the strict power test only when `θ < σ`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.referenceLevel_EH": {
+   "title": "Elliott–Halberstam holds at the reference level 0.49999",
+   "statement": "`EHLevel` holds at `referenceLevel = 49999/100000`, a consequence of the Bombieri–Vinogradov theorem.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.level05005_iff_weight": {
+   "title": "EH(0.5005) is equivalent to an exceptional-weight bound",
+   "statement": "`EHLevel (1001/2000)` holds if and only if `ExceptionalWeightBound referenceLevel (1001/2000)`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.level05001_iff_weight": {
+   "title": "EH(0.5001) is equivalent to an exceptional-weight bound",
+   "statement": "`EHLevel (5001/10000)` holds if and only if `ExceptionalWeightBound referenceLevel (5001/10000)`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.level05001_of_level05005": {
+   "title": "EH at level 0.5005 implies EH at level 0.5001",
+   "statement": "If `EHLevel (1001/2000)` holds then so does `EHLevel (5001/10000)` (monotonicity in the level).\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.exceptionalWeight_mul_le_card": {
+   "title": "Exceptional weight is bounded by a cardinality count",
+   "statement": "A cardinality test for the exceptional weight. Every exceptional modulus exceeds x^σ, so its reciprocal totient is at most 3 log x / x^σ.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.many_exceptional_of_not_ehLevel": {
+   "title": "Failure forces arbitrarily large clusters of exceptional moduli",
+   "statement": "Failure forces arbitrarily large clusters of exceptional moduli. The exponent A is fixed before the size threshold N and multiplier K.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.E_le_succ": {
+   "title": "The trivial bound E(n; q) ≤ n + 1",
+   "statement": "The trivial bound `E(n; q) ≤ n + 1`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.primeGapsBombieriVinogradov": {
+   "title": "The Bombieri–Vinogradov hypothesis of PrimeGapsLib holds",
+   "statement": "**The Bombieri–Vinogradov hypothesis of PrimeGapsLib holds.**\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.character_wave_parseval": {
+   "title": "Parseval for an arbitrary subset of characters, including the empty set",
+   "statement": "Parseval for an arbitrary subset of characters, including the empty set.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.residueRMS_le": {
+   "title": "Transfer to the original residues with a uniform error in each class",
+   "statement": "Transfer to the original residues with a uniform error in each class.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.residueRMS_saving": {
+   "title": "Unconditional RMS analogue of the ψ statement at every fixed level below 1",
+   "statement": "Unconditional RMS analogue of the ψ statement at every fixed level below 1.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.exceptionalResidues_card": {
+   "title": "At each modulus at most a fraction (log x)^(-2B) is discarded",
+   "statement": "At each modulus at most a fraction (log x)^(-2B) is discarded.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  },
+  "ElliottHalberstam.trimmedError_saving": {
+   "title": "Unconditional maximum after removing the stated exceptional fraction",
+   "statement": "Unconditional maximum after removing the stated exceptional fraction. The removed classes may depend on both x and q.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement."
+  }
+ },
+ "definitions": {}
+}

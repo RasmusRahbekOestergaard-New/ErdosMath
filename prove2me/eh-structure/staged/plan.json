@@ -1,23 +1,28 @@
 {
  "definitions": [
   {
-   "definition_name": "EH_Basic",
+   "definition_name": "EH_BasicMore",
    "module": "ElliottHalberstam.Basic",
    "declarations": [
     "ElliottHalberstam.FriedlanderGranvilleStatement"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_Basic"
+   ],
    "lines": [
     83
    ]
   },
   {
-   "definition_name": "EH_ThetaForm",
+   "definition_name": "EH_ThetaFormMore",
    "module": "ElliottHalberstam.ThetaForm",
    "declarations": [
     "ElliottHalberstam.ElliottHalberstamConjectureTheta"
    ],
-   "imports_definitions": [],
+   "imports_definitions": [
+    "EH_BasicMore",
+    "EH_ThetaForm"
+   ],
    "lines": [
     42
    ]
@@ -31,6 +36,7 @@
     "ElliottHalberstam.primitiveWave"
    ],
    "imports_definitions": [
+    "EH_ThetaFormMore",
     "EH_Conductor",
     "EH_PartialSummation"
    ],
@@ -107,6 +113,7 @@
     "ElliottHalberstam.FriedlanderGranvilleStrongStatement"
    ],
    "imports_definitions": [
+    "EH_BasicMore",
     "EH_Basic"
    ],
    "lines": [
@@ -124,6 +131,7 @@
     "ElliottHalberstam.primeWindow"
    ],
    "imports_definitions": [
+    "EH_ThetaFormMore",
     "EH_SiegelTheorem"
    ],
    "lines": [
@@ -169,6 +177,7 @@
     "PrimeGapsChallenge.pi"
    ],
    "imports_definitions": [
+    "EH_ThetaFormMore",
     "EH_SiegelTheorem"
    ],
    "lines": [
@@ -296,11 +305,11 @@
    ],
    "statement_definitions": [
     "EH_Basic",
-    "EH_ThetaForm"
+    "EH_ThetaFormMore"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.ehLevel_of_ehLevelTheta",
-    "ElliottHalberstam.ehLevelTheta_of_ehLevel"
+    "ElliottHalberstam.ehLevelTheta_of_ehLevel",
+    "ElliottHalberstam.ehLevel_of_ehLevelTheta"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.EHLevel.mono",
@@ -353,9 +362,9 @@
    ],
    "proof_imports_theorems": [
     "ElliottHalberstam.norm_psiChar_one_sub_le",
-    "ElliottHalberstam.totient_mul_psiMod",
     "ElliottHalberstam.sum_vonMangoldt_not_coprime_le_card",
-    "ElliottHalberstam.norm_psiChar_sub_primitive_le"
+    "ElliottHalberstam.norm_psiChar_sub_primitive_le",
+    "ElliottHalberstam.totient_mul_psiMod"
    ],
    "inlined_helpers": []
   },
@@ -445,9 +454,9 @@
     "EH_PrimitiveCancellation"
    ],
    "proof_imports_theorems": [
+    "ElliottHalberstam.elliottHalberstamConjecture_iff_theta",
     "ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta",
-    "ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation",
-    "ElliottHalberstam.elliottHalberstamConjecture_iff_theta"
+    "ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.elliottHalberstamConjecturePsi_iff_theta",
@@ -517,8 +526,8 @@
     "EH_LargeConductor"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.sum_divisors_weight_le",
-    "ElliottHalberstam.primSum_small_le"
+    "ElliottHalberstam.primSum_small_le",
+    "ElliottHalberstam.sum_divisors_weight_le"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.primSum_nonneg"
@@ -541,9 +550,9 @@
     "EH_LargeConductor"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.siegelWalfisz",
+    "ElliottHalberstam.sum_inv_totient_le_sq",
     "ElliottHalberstam.sum_smallConductorMass_le",
-    "ElliottHalberstam.sum_inv_totient_le_sq"
+    "ElliottHalberstam.siegelWalfisz"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.EPsi_nonneg"
@@ -567,8 +576,8 @@
     "EH_PrimitiveCancellation"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.smallConductorMass_saving",
-    "ElliottHalberstam.abs_EPrimitive_sub_ELarge_le"
+    "ElliottHalberstam.abs_EPrimitive_sub_ELarge_le",
+    "ElliottHalberstam.smallConductorMass_saving"
    ],
    "inlined_helpers": []
   },
@@ -612,10 +621,10 @@
     "EH_LargeConductor"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta",
-    "ElliottHalberstam.bombieriVinogradovPsi",
     "ElliottHalberstam.elliottHalberstamConjecture_iff_theta",
+    "ElliottHalberstam.bombieriVinogradovPsi",
     "ElliottHalberstam.primitiveBound_iff_largeConductorBound",
+    "ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta",
     "ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation"
    ],
    "inlined_helpers": [
@@ -790,8 +799,8 @@
    "proof_imports_theorems": [
     "ElliottHalberstam.sum_characterDiagonal_le",
     "ElliottHalberstam.sum_inv_totient_le_sq",
-    "ElliottHalberstam.natLog_add_one_le",
-    "ElliottHalberstam.primitiveEnergy_tail"
+    "ElliottHalberstam.primitiveEnergy_tail",
+    "ElliottHalberstam.natLog_add_one_le"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.characterDiagonal_nonneg",
@@ -816,8 +825,8 @@
     "EH_CharacterDiagonal"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.absorb",
-    "ElliottHalberstam.sum_diagonalRoot_sq_le"
+    "ElliottHalberstam.sum_diagonalRoot_sq_le",
+    "ElliottHalberstam.absorb"
    ],
    "inlined_helpers": []
   },
@@ -864,13 +873,13 @@
     "EH_CharacterOffDiagonal"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta",
-    "ElliottHalberstam.bombieriVinogradovPsi",
-    "ElliottHalberstam.elliottHalberstamConjecture_iff_theta",
-    "ElliottHalberstam.offDiagonal_sandwich",
     "ElliottHalberstam.largeConductorBound_iff_tail",
+    "ElliottHalberstam.elliottHalberstamConjecture_iff_theta",
     "ElliottHalberstam.diagonalRoot_saving",
+    "ElliottHalberstam.offDiagonal_sandwich",
+    "ElliottHalberstam.bombieriVinogradovPsi",
     "ElliottHalberstam.primitiveBound_iff_largeConductorBound",
+    "ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta",
     "ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation"
    ],
    "inlined_helpers": [
@@ -957,11 +966,11 @@
     " **The Elliott–Halberstam bound fails with the sum over all `q ≤ x`.** This is the statement\nrecorded as `FriedlanderGranvilleStatement`; in this form it is elementary. "
    ],
    "statement_definitions": [
-    "EH_Basic"
+    "EH_BasicMore"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.sum_E_Icc_ge",
-    "ElliottHalberstam.primeCounting_ge"
+    "ElliottHalberstam.primeCounting_ge",
+    "ElliottHalberstam.sum_E_Icc_ge"
    ],
    "inlined_helpers": []
   },
@@ -979,7 +988,7 @@
     " The strong form implies the weak one (the sum over more moduli is larger). "
    ],
    "statement_definitions": [
-    "EH_Basic",
+    "EH_BasicMore",
     "EH_Endpoint"
    ],
    "proof_imports_theorems": [],
@@ -1072,8 +1081,8 @@
     "EH_ExceptionalModuli"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.totient_mul_E_le_four",
     "ElliottHalberstam.bombieriVinogradov",
+    "ElliottHalberstam.totient_mul_E_le_four",
     "ElliottHalberstam.primeWindow_of_exceptional"
    ],
    "inlined_helpers": [
@@ -1132,9 +1141,9 @@
     "EH_PrimeFourthMoment"
    ],
    "proof_imports_theorems": [
+    "ElliottHalberstam.sum_inv_totient_le_sq",
     "ElliottHalberstam.totient_mul_E_le_four",
-    "ElliottHalberstam.primeWindow_E_le",
-    "ElliottHalberstam.sum_inv_totient_le_sq"
+    "ElliottHalberstam.primeWindow_E_le"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.E_nonneg",
@@ -1290,8 +1299,8 @@
     "EH_ExceptionalModuli"
    ],
    "proof_imports_theorems": [
-    "ElliottHalberstam.ehLevel_iff_exceptionalWeight",
-    "ElliottHalberstam.exceptionalWeight_mul_le_card"
+    "ElliottHalberstam.exceptionalWeight_mul_le_card",
+    "ElliottHalberstam.ehLevel_iff_exceptionalWeight"
    ],
    "inlined_helpers": []
   },
@@ -1381,9 +1390,9 @@
    ],
    "proof_imports_theorems": [
     "ElliottHalberstam.smallConductorWave_le",
-    "ElliottHalberstam.character_wave_parseval",
     "ElliottHalberstam.primitiveWave_error",
-    "ElliottHalberstam.natLog_add_one_le"
+    "ElliottHalberstam.natLog_add_one_le",
+    "ElliottHalberstam.character_wave_parseval"
    ],
    "inlined_helpers": [
     "ElliottHalberstam.characterDiagonal_nonneg",
@@ -1413,9 +1422,9 @@
    ],
    "proof_imports_theorems": [
     "ElliottHalberstam.smallConductorMass_saving",
+    "ElliottHalberstam.residueRMS_le",
     "ElliottHalberstam.diagonalRoot_saving",
-    "ElliottHalberstam.absorb",
-    "ElliottHalberstam.residueRMS_le"
+    "ElliottHalberstam.absorb"
    ],
    "inlined_helpers": []
   },

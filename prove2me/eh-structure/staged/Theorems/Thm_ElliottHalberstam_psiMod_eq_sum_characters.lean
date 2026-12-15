@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_BasicMore
 import Definitions.Def_EH_CharacterExpansion
 
 open Finset ArithmeticFunction

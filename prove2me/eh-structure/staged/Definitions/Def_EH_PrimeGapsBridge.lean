@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_EH_ThetaFormMore
 import Definitions.Def_EH_SiegelTheorem
 
 open Finset Real
@@ -11,6 +12,9 @@ noncomputable def Real.primeCountingZMod (x : ℝ) (q : ℕ) (a : ZMod q) : ℕ 
 -- from PNT+
 noncomputable def pi (x : ℝ) : ℝ :=
   ⌊x⌋₊.primeCounting
+
+local notation "π(" x "; " q ", " a ")" => Real.primeCountingZMod x q a
+local notation "π(" x ")" => pi x
 
 open Nat in
 -- Corresponds to (1.3) in James Maynard's paper *Small gaps between primes*.
