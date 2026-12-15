@@ -22,3 +22,4 @@ import Young.Hybrid.Lemma54
 import Young.Hybrid.Orthogonality
 import Young.Hybrid.SmoothWeight
 import Young.Hybrid.CharDecomp
+import Young.Hybrid.ConductorSplit

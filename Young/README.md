@@ -101,6 +101,9 @@ and primitive-character forms) is the starting point. Stages:
      Δ₂ ≤ S (`youngBound2_of_smooth`).
    - [`Hybrid/CharDecomp.lean`](Young/Hybrid/CharDecomp.lean): for coprime levels every character
      mod qp is χψ for a unique pair (`prodChar_bijective`), so character sums split.
+   - [`Hybrid/ConductorSplit.lean`](Young/Hybrid/ConductorSplit.lean): q = r_k q′ (k-smooth part
+     times k-coprime part), Young's size cond_{q′}(ψ)·r_k of ψ mod qk (equal to q for primitive
+     ψ), and the conductor split S ≤ S_∞ − S_{≤Y} for Y ≤ Q/4 (`smoothSum_le_sub`).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
