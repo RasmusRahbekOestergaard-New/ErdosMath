@@ -9,7 +9,7 @@
    "definition_name": "WilsonFactorials",
    "definition_title": "Hyperfactorial",
    "definition": "import Mathlib.Algebra.BigOperators.Intervals\n\nnamespace WilsonFactorials\n\n/-- The hyperfactorial `H(n) = ∏_{k=1}^{n} k^k` (OEIS A002109), with empty product `H(0) = 1`. -/\ndef hyperFactorial (n : ℕ) : ℕ := ∏ k ∈ Finset.Icc 1 n, k ^ k\n\nend WilsonFactorials\n",
-   "natural_language_statement": "`hyperFactorial n` is the hyperfactorial $H(n) = \\prod_{k=1}^{n} k^k$ (OEIS A002109), with $H(0) = 1$.\n\nSource: C. Aebi and G. Cairns, *Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials*, arXiv:1302.3676. Lean proof by Rasmus Østergaard.",
+   "natural_language_statement": "`hyperFactorial n` is the hyperfactorial $H(n) = \\prod_{k=1}^{n} k^k$ (OEIS A002109), with $H(0) = 1$.\n\nSource: C. Aebi and G. Cairns, *Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials*, arXiv:1302.3676. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
    "source": "C. Aebi and G. Cairns, Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials, https://arxiv.org/abs/1302.3676, hyperfactorial H(n) (Theorem 5)",
    "tags": [
     "wilson-factorials"
@@ -24,7 +24,7 @@
    "theorem_title": "Odd composites n > 9 divide (n-1)!!",
    "preamble": "import Mathlib.FieldTheory.Finite.Basic\nimport Mathlib.Tactic.IntervalCases\nimport Mathlib.NumberTheory.Wilson\nimport Mathlib.Data.Nat.Factorial.DoubleFactorial\nimport Mathlib.Data.Nat.Factorial.SuperFactorial\nimport Definitions.Def_WilsonFactorials\n\nopen Nat Finset\n\n",
    "formal_statement": "theorem WilsonFactorials.composite_double (n : ℕ) (ho : Odd n) (hn : 9 < n) (hc : ¬ n.Prime) :\n    n ∣ doubleFactorial (n - 1) := by sorry",
-   "natural_language_statement": "Let $n > 9$ be an odd composite number. Then $n \\mid (n-1)!!$, where $(n-1)!! = (n-1)(n-3)\\cdots 2$.\n\n_Role:_ Theorem 6 of Aebi–Cairns, the double-factorial analogue of the fact that a composite $n > 4$ divides $(n-1)!$. The bound is sharp: see `exception_nine`.\n\nSource: C. Aebi and G. Cairns, *Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials*, arXiv:1302.3676. Lean proof by Rasmus Østergaard.",
+   "natural_language_statement": "Let $n > 9$ be an odd composite number. Then $n \\mid (n-1)!!$, where $(n-1)!! = (n-1)(n-3)\\cdots 2$.\n\n_Role:_ Theorem 6 of Aebi–Cairns, the double-factorial analogue of the fact that a composite $n > 4$ divides $(n-1)!$. The bound is sharp: see `exception_nine`.\n\nSource: C. Aebi and G. Cairns, *Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials*, arXiv:1302.3676. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
    "source": "C. Aebi and G. Cairns, Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials, https://arxiv.org/abs/1302.3676, Theorem 6",
    "tags": [
     "wilson-factorials"
@@ -39,7 +39,7 @@
    "theorem_title": "The exception n = 9: 8!! is 6 mod 9",
    "preamble": "import Mathlib.FieldTheory.Finite.Basic\nimport Mathlib.Tactic.IntervalCases\nimport Mathlib.NumberTheory.Wilson\nimport Mathlib.Data.Nat.Factorial.DoubleFactorial\nimport Mathlib.Data.Nat.Factorial.SuperFactorial\nimport Definitions.Def_WilsonFactorials\n\nopen Nat Finset\n\n",
    "formal_statement": "theorem WilsonFactorials.exception_nine : doubleFactorial 8 % 9 = 6 := by sorry",
-   "natural_language_statement": "$8!! = 8 \\cdot 6 \\cdot 4 \\cdot 2 = 384 \\equiv 6 \\pmod 9$; in particular $9 \\nmid 8!!$.\n\n_Role:_ shows that the bound $n > 9$ in `composite_double` (Aebi–Cairns, Theorem 6) cannot be lowered.\n\nSource: C. Aebi and G. Cairns, *Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials*, arXiv:1302.3676. Lean proof by Rasmus Østergaard.",
+   "natural_language_statement": "$8!! = 8 \\cdot 6 \\cdot 4 \\cdot 2 = 384 \\equiv 6 \\pmod 9$; in particular $9 \\nmid 8!!$.\n\n_Role:_ shows that the bound $n > 9$ in `composite_double` (Aebi–Cairns, Theorem 6) cannot be lowered.\n\nSource: C. Aebi and G. Cairns, *Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials*, arXiv:1302.3676. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
    "source": "C. Aebi and G. Cairns, Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials, https://arxiv.org/abs/1302.3676, Theorem 6 (the exception n = 9)",
    "tags": [
     "wilson-factorials"
@@ -54,7 +54,7 @@
    "theorem_title": "Complementary factorials mod p",
    "preamble": "import Mathlib.FieldTheory.Finite.Basic\nimport Mathlib.Tactic.IntervalCases\nimport Mathlib.NumberTheory.Wilson\nimport Mathlib.Data.Nat.Factorial.DoubleFactorial\nimport Mathlib.Data.Nat.Factorial.SuperFactorial\nimport Definitions.Def_WilsonFactorials\n\nopen Nat Finset\n\n",
    "formal_statement": "theorem WilsonFactorials.reflection {p : ℕ} [Fact p.Prime] (a b : ℕ) (h : a + b + 1 = p) :\n    (a ! : ZMod p) * (b ! : ZMod p) = (-1 : ZMod p) ^ (a + 1) := by sorry",
-   "natural_language_statement": "Let $p$ be prime and $a + b + 1 = p$. Then $a!\\, b! \\equiv (-1)^{a+1} \\pmod p$ (in $\\mathbb{Z}/p$).\n\n_Role:_ the key lemma behind `super_wilson` and `hyper_wilson`; for $a = 0$ it is Wilson's theorem.\n\nSource: C. Aebi and G. Cairns, *Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials*, arXiv:1302.3676. Lean proof by Rasmus Østergaard.",
+   "natural_language_statement": "Let $p$ be prime and $a + b + 1 = p$. Then $a!\\, b! \\equiv (-1)^{a+1} \\pmod p$ (in $\\mathbb{Z}/p$).\n\n_Role:_ the key lemma behind `super_wilson` and `hyper_wilson`; for $a = 0$ it is Wilson's theorem.\n\nSource: C. Aebi and G. Cairns, *Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials*, arXiv:1302.3676. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
    "source": "C. Aebi and G. Cairns, Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials, https://arxiv.org/abs/1302.3676, auxiliary lemma for Theorems 2 and 5",
    "tags": [
     "wilson-factorials"
@@ -69,7 +69,7 @@
    "theorem_title": "Wilson's theorem for superfactorials",
    "preamble": "import Mathlib.FieldTheory.Finite.Basic\nimport Mathlib.Tactic.IntervalCases\nimport Mathlib.NumberTheory.Wilson\nimport Mathlib.Data.Nat.Factorial.DoubleFactorial\nimport Mathlib.Data.Nat.Factorial.SuperFactorial\nimport Definitions.Def_WilsonFactorials\n\nopen Nat Finset\n\n",
    "formal_statement": "theorem WilsonFactorials.super_wilson (p : ℕ) (hp : p.Prime) :\n    superFactorial (p - 1) ≡ doubleFactorial (p - 1) [MOD p] := by sorry",
-   "natural_language_statement": "For every prime $p$, $\\mathrm{sf}(p-1) \\equiv (p-1)!! \\pmod p$, where $\\mathrm{sf}(n) = \\prod_{k=1}^{n} k!$ is the superfactorial.\n\n_Role:_ Theorem 2 of Aebi–Cairns.\n\nSource: C. Aebi and G. Cairns, *Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials*, arXiv:1302.3676. Lean proof by Rasmus Østergaard.",
+   "natural_language_statement": "For every prime $p$, $\\mathrm{sf}(p-1) \\equiv (p-1)!! \\pmod p$, where $\\mathrm{sf}(n) = \\prod_{k=1}^{n} k!$ is the superfactorial.\n\n_Role:_ Theorem 2 of Aebi–Cairns.\n\nSource: C. Aebi and G. Cairns, *Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials*, arXiv:1302.3676. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
    "source": "C. Aebi and G. Cairns, Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials, https://arxiv.org/abs/1302.3676, Theorem 2",
    "tags": [
     "wilson-factorials"
@@ -84,7 +84,7 @@
    "theorem_title": "Hyperfactorial times superfactorial",
    "preamble": "import Mathlib.FieldTheory.Finite.Basic\nimport Mathlib.Tactic.IntervalCases\nimport Mathlib.NumberTheory.Wilson\nimport Mathlib.Data.Nat.Factorial.DoubleFactorial\nimport Mathlib.Data.Nat.Factorial.SuperFactorial\nimport Definitions.Def_WilsonFactorials\n\nopen Nat Finset\n\n",
    "formal_statement": "theorem WilsonFactorials.hyper_mul_super (n : ℕ) :\n    WilsonFactorials.hyperFactorial n * superFactorial n = (n !) ^ (n + 1) := by sorry",
-   "natural_language_statement": "For all $n$, $H(n)\\, \\mathrm{sf}(n) = (n!)^{n+1}$, where $H(n) = \\prod_{k=1}^{n} k^k$ is the hyperfactorial and $\\mathrm{sf}(n) = \\prod_{k=1}^{n} k!$.\n\n_Role:_ identity used to deduce `hyper_wilson` from `super_wilson`.\n\nSource: C. Aebi and G. Cairns, *Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials*, arXiv:1302.3676. Lean proof by Rasmus Østergaard.",
+   "natural_language_statement": "For all $n$, $H(n)\\, \\mathrm{sf}(n) = (n!)^{n+1}$, where $H(n) = \\prod_{k=1}^{n} k^k$ is the hyperfactorial and $\\mathrm{sf}(n) = \\prod_{k=1}^{n} k!$.\n\n_Role:_ identity used to deduce `hyper_wilson` from `super_wilson`.\n\nSource: C. Aebi and G. Cairns, *Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials*, arXiv:1302.3676. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
    "source": "C. Aebi and G. Cairns, Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials, https://arxiv.org/abs/1302.3676, auxiliary identity for Theorem 5",
    "tags": [
     "wilson-factorials"
@@ -99,7 +99,7 @@
    "theorem_title": "Wilson's theorem for hyperfactorials",
    "preamble": "import Mathlib.FieldTheory.Finite.Basic\nimport Mathlib.Tactic.IntervalCases\nimport Mathlib.NumberTheory.Wilson\nimport Mathlib.Data.Nat.Factorial.DoubleFactorial\nimport Mathlib.Data.Nat.Factorial.SuperFactorial\nimport Definitions.Def_WilsonFactorials\n\nopen Nat Finset\n\n",
    "formal_statement": "theorem WilsonFactorials.hyper_wilson (p : ℕ) (hp : p.Prime) (ho : Odd p) :\n    (WilsonFactorials.hyperFactorial (p - 1) : ZMod p) =\n      (-1 : ZMod p) ^ ((p - 1) / 2) * (doubleFactorial (p - 1) : ZMod p) := by sorry",
-   "natural_language_statement": "For every odd prime $p$, $H(p-1) \\equiv (-1)^{(p-1)/2}\\, (p-1)!! \\pmod p$, where $H(n) = \\prod_{k=1}^{n} k^k$. So the sign is $+$ for $p \\equiv 1 \\pmod 4$ and $-$ for $p \\equiv 3 \\pmod 4$.\n\n_Role:_ Theorem 5 of Aebi–Cairns.\n\nSource: C. Aebi and G. Cairns, *Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials*, arXiv:1302.3676. Lean proof by Rasmus Østergaard.",
+   "natural_language_statement": "For every odd prime $p$, $H(p-1) \\equiv (-1)^{(p-1)/2}\\, (p-1)!! \\pmod p$, where $H(n) = \\prod_{k=1}^{n} k^k$. So the sign is $+$ for $p \\equiv 1 \\pmod 4$ and $-$ for $p \\equiv 3 \\pmod 4$.\n\n_Role:_ Theorem 5 of Aebi–Cairns.\n\nSource: C. Aebi and G. Cairns, *Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials*, arXiv:1302.3676. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
    "source": "C. Aebi and G. Cairns, Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials, https://arxiv.org/abs/1302.3676, Theorem 5",
    "tags": [
     "wilson-factorials"

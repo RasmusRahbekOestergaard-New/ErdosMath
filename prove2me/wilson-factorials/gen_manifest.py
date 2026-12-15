@@ -7,7 +7,7 @@ SRC = "C. Aebi and G. Cairns, Generalizations of Wilson's theorem for double-, h
 LOC = {'composite_double': 'Theorem 6', 'exception_nine': 'Theorem 6 (the exception n = 9)', 'reflection': 'auxiliary lemma for Theorems 2 and 5', 'super_wilson': 'Theorem 2', 'hyper_mul_super': 'auxiliary identity for Theorem 5', 'hyper_wilson': 'Theorem 5'}
 TAGS = ['wilson-factorials']
 CITE = ('Source: C. Aebi and G. Cairns, *Generalizations of Wilson\'s theorem for double-, hyper-, sub- and '
-        'superfactorials*, arXiv:1302.3676. Lean proof by Rasmus Østergaard.')
+        'superfactorials*, arXiv:1302.3676. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.')
 def read(p): return open(os.path.join(S, p), encoding='utf-8').read()
 thms = [
  ('composite_double', 'Odd composites n > 9 divide (n-1)!!', True,
