@@ -170,6 +170,22 @@ than ε/2 and take a subordinate partition of unity (ρⱼ). Then φ(f) = diag(f
 \*-homomorphism, ψ(T) = ∑ⱼ Tⱼⱼ ρⱼ is completely positive because its Choi matrix diag(ρⱼ) is
 positive (Proposition 1.5.12), and ψ(φ(f)) = ∑ⱼ f(xⱼ)ρⱼ is uniformly within ε/2 of f.
 
+## Constructions of nuclear C\*-algebras (Chapter 2)
+
+[`BrownOzawa/NuclearConstructions.lean`](BrownOzawa/NuclearConstructions.lean).
+
+| Name | Statement |
+|---|---|
+| `IsNuclear.of_starAlgEquiv` | nuclearity is invariant under \*-isomorphism |
+| `isNuclear_of_comm` | commutative unital C\*-algebras are nuclear (Proposition 2.4.2, unital case; number unverified) |
+| `IsNuclear.prod` | A ⊕ B is nuclear when A and B are |
+
+The commutative case is `isNuclear_continuousMap` transported along Gelfand duality A ≅ C(Â). For
+A ⊕ B, approximations through Mₖ(ℂ) and Mₗ(ℂ) are put side by side: (a, b) ↦ diag(φ₁(a), φ₂(b)) and
+T ↦ (ψ₁(T₁₁), ψ₂(T₂₂)). Complete positivity into A ⊕ B is checked through the injective
+\*-homomorphism Mₙ(A ⊕ B) → Mₙ(A) ⊕ Mₙ(B), and the corners are contractions because
+diag(T₁₁, 0) = PTP with P = diag(1, 0).
+
 ## Arveson's extension theorem (Theorem 1.6.1)
 
 [`BrownOzawa/BlockOperator.lean`](BrownOzawa/BlockOperator.lean),
