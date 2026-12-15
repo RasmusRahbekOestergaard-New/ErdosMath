@@ -1,6 +1,6 @@
 # Wilson-type congruences for double, super- and hyperfactorials
 
-`WilsonFactorials.lean`, written by Rasmus Rahbek Østergaard, proves three results of
+`WilsonFactorials.lean`, written by Rasmus Rahbek Østergaard with assistance from ChatGPT, proves three results of
 C. Aebi and G. Cairns, *Generalizations of Wilson's theorem for double-, hyper-, sub- and
 superfactorials* ([arXiv:1302.3676](https://arxiv.org/abs/1302.3676)):
 

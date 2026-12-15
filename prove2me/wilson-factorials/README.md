@@ -1,6 +1,6 @@
 # Wilson-type congruences (Aebi–Cairns)
 
-Rasmus Rahbek Østergaard's Lean proof [`FactorialProducts/WilsonFactorials`](../../FactorialProducts/WilsonFactorials)
+Rasmus Rahbek Østergaard's Lean proof (written with assistance from ChatGPT) [`FactorialProducts/WilsonFactorials`](../../FactorialProducts/WilsonFactorials)
 of Theorems 2, 5 and 6 of Aebi and Cairns ([arXiv:1302.3676](https://arxiv.org/abs/1302.3676)),
 cut into Prove2Me items by hand (the file is short, so no declaration graph is needed).
 Uploaded on 15 December 2026; every theorem shows as Proved.
@@ -27,3 +27,7 @@ python3 gen_manifest.py                       # writes upload_manifest.json
 ../tools/setup_staged.sh . && (cd staged && lake build)
 ../tools/upload.py . --live                   # needs PROVE2ME_API_KEY
 ```
+
+The theorem descriptions credit the proof to Rasmus Østergaard with assistance from ChatGPT (added
+by a later edit of each description). The definition's description could not be edited (the API
+has no edit for definitions), so it still says only "Lean proof by Rasmus Østergaard".
