@@ -15,3 +15,15 @@ chunks done 24/64
 chunks done 32/64
 chunks done 40/64
 chunks done 48/64
+chunks done 56/64
+chunks done 64/64
+finite sum |F|^2            = [0.99984195170548 +/- 5.26e-15]
+finite sum 2<EF,EU>         = [2.01299436280069 +/- 2.34e-15]
+finite sum |sqrt q EF|^2    = [0.004432511121075 +/- 2.40e-16]
+finite sum |EU/sqrt p|^2    = [1.017585934515327 +/- 8.48e-16]
+sup bound M for the combined integrand: [525006617035420003793.36060859709 +/- 4.05e-12]   quadrature error (E4): [1.6518155686591972887250388420342e-13 +/- 1.51e-45]
+l1 norms of the columns: F 24.172137269383494 U 25.945621343022648; int q = 0.1720149714204241, int 1/p = 0.32414917522215986
+cost of replacing the densities (E1): [1.1250342463229206813366883740674e-8 +/- 1.92e-40]
+finite P(F,U) - |F|^2 = [-0.00886603454119 +/- 5.69e-15]
+CERTIFIED: P(F,U) - |F|^2 > [-0.0088660457917001150911714735102502 +/- 4.16e-35]   (k=35, prices ms)
+CERTIFIED: [0.99984194045496709591085283727534 +/- 3.68e-33] < |F|^2 < [0.99984196295598499006225115103103 +/- 2.48e-33]

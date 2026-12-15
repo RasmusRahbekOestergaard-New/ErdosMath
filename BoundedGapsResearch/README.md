@@ -428,10 +428,11 @@ numerical ledger in double precision. It is not a proof of H₁ ≤ 162.
 | erased-coordinate bound | weight 1/(L − s + (k−1)x), Cauchy constant kL, step majorant | recomputed: steps (14, 14, 25, 24, 23, 3)/1000 |
 | operator constants | D₁ = kY·log k/(k−1), D_q, D_p with k and k−2 | recomputed: 1.0564, 1.25, 20.8 (3.2 restricted) |
 | mask thresholds, cap, levels, rows, price recurrence | none | unchanged |
-| error allowances | tables behind the 130 millionths in Q and the radii of the numerical propositions | not recomputed for k = 36 |
-| row cost constants | the constants in A_l, J_l and d_i of the costs chapter | no explicit k; we could not check whether one is implicit |
+| error allowances | tables behind the 130 millionths in Q and the radii of the numerical propositions | recomputed for k = 36, see 8h: prime side and mask chain are now certified; the multiplier allowance is 74 millionths in place of 130 |
+| multiplier, per-site coefficients | Σ\|f_j\| < 3.23, Σ a_j\|f_j\| < .136 and the mass bounds (.30, .25, .125, .175, .15) of `kernel:mass` | the linear part contains (k−1)h₀H, so these move: 3.2471, .13905, and (.2955, .2441, .1226, .1798, .1485). The bound .175 for E fails as printed and is replaced by .1798; the constant 10.44 in `marked:ellipse` becomes 10.55 |
+| row cost constants | the constants in A_l, J_l and d_i of the costs chapter | checked (`notes/young_free_rows.md`): no hidden k. They are statements about the simplex of prime exponents and Lemma `costs:ordinary`; the values d₁…d₆ are taken from the manuscript, not recomputed |
 
-No condition fails. The last two rows are the ones we could not check.
+No condition fails. One printed constant (the mass bound for E) has to be enlarged at 36 sites.
 
 ### 8f. What "H₁ ≤ 162" would follow from
 
@@ -448,7 +449,10 @@ By label in the 158 manuscript (commit 83f91d4), each with 36 positions in place
    C1–C3, where the manuscript uses its direct argument.
 7. Proposition `signed:null`, Lemma `costs:ordinary` and the comparison and prices chapters, with
    rows S74–S81 removed. Our rule for the removed rows (those shells are priced by the C1 identity
-   alone) is our reading of the comparison chapter and has not been checked line by line.
+   alone) has now been checked line by line against those chapters (8h, `notes/young_free_rows.md`):
+   it is the alternative the manuscript itself states for each S row, and the re-allocated shares
+   meet every constraint placed on shares. This is a check of consistency with the manuscript's
+   own argument, not a verification of that argument.
 8. Proposition `probes:law` for the multiplier.
 9. The four numerical propositions (`unmarked:bound`, `slabs:bounds`, `virtual:bounds`,
    `marked:bound`) restated for 36 sites and the Young-free prices, with the values of 8d.
@@ -457,10 +461,11 @@ By label in the 158 manuscript (commit 83f91d4), each with 36 positions in place
 Not used: the hybrid sieve hypothesis (`hybrid:young`), Lemma `hybrid:reduction` and Proposition
 `hybrid:fourth`.
 
-Items 2–8 are unrefereed and we have not verified them. Item 9 exists only as the double-precision
-computation above. A rigorous version would need an interval-arithmetic certificate for the four
-numerical propositions at k = 36 (including the error allowances of 8e), and a line-by-line check
-of items 2–8 with 36 positions.
+Items 2–8 are unrefereed and we have not verified them. For item 9, three of the four numerical
+propositions are now certified in ball arithmetic at k = 36 (8h); the fourth, `marked:bound`
+(the multiplier gain Q), is still a double-precision value with a recomputed error allowance.
+The ledger is therefore not certified. A rigorous version still needs a ball-arithmetic evaluation
+of the finite contraction in Q, and a line-by-line check of items 2–8 with 36 positions.
 
 ### 8g. GRH and the hybrid step
 
@@ -470,6 +475,70 @@ determinant switch", subsection "Keeping the short variables together") the weig
 cancellation in character sums with smooth or multiplicative coefficients, not with arbitrary ones,
 so it cannot replace the fourth-moment step there. On the k = 36 ledger above the step is not
 needed.
+
+### 8h. Rigorous enclosures at 36 sites, and the removed rows checked (15 December 2026)
+
+**Status: two of the three ledger lines are certified; the multiplier line is not. The ledger is
+not certified, and this is not a proof of H₁ ≤ 162. The analytic chapters remain assumed and
+unverified.**
+
+*The removed rows.* `notes/young_free_rows.md` goes through the comparison, prices, signed, costs
+and ternary chapters by label. Findings: the hybrid hypothesis enters only through the alternative
+conditions of Estimate T on rows S74–S81. The manuscript itself states that each S row may use the
+C1 identity instead. With those rows removed, every step of `comparison:squares` goes through with
+α_i = 0 and w_j = 0 for j ≥ 74; the prices are V = d₁/w* on those shells and the suffix sums stop
+at 73. That is the rule used in 8b, so no price changes. The share constraints (non-negative, sum
+at most one, w* > 0, w₇₃ > 0) hold for the re-allocated shares in all 282 records and are now
+asserted in `scripts/glazer_prices.py`. No other row's cost or admissibility depends on S74–S81.
+
+*Certified inequalities* (python-flint / Arb balls at 110 bits, exact rationals for the data;
+k = 36, Young-free re-allocated prices, printed profiles):
+
+| inequality | certified value | double precision | file |
+|---|---|---|---|
+| P(F,U) − ‖F‖² > | −.00383260023 | −.00383257693 | `data/cert_pfu_k36_noyoung_reopt.txt` |
+| ‖F‖² < | .93402289297 | .93402286968 | same |
+| mask loss < | .00047387425 | .00047368 | `data/cert_mask_k36_noyoung_reopt.txt` |
+| m, n, j < (millionths) | 7.17581, 7.35260, 5.30807 | 7.1730, 7.3498, 5.3053 | same |
+| S_F, S_U < (millionths) | 13.88022, .45158 | 13.8793, .4513 | same |
+
+The first restates `unmarked:bound`. Its error terms, recomputed rather than borrowed: one-site
+quadrature and Fourier inversion 1.4·10⁻¹² per density entry, final quadrature 8.6·10⁻¹³, and
+2.3·10⁻⁸ for replacing the true densities by the truncated inversion. The mask line restates
+`slabs:bounds` and `virtual:bounds` with the operator constants of `prices:operators`
+(D₁ ≤ 1.056380429, D_q = 1.25, D_p ≤ 20.765035090, the unrestricted value) and the loss formula of
+the conclusion. Both scripts reproduce the manuscript at k = 35 with its own prices:
+P(F,U) − ‖F‖² > −.00886604580 (manuscript: > −.008867, `data/cert_pfu_k35_ms.txt`) and mask loss
+< 487.064 millionths (manuscript: < 487.386, `data/cert_mask_k35_ms.txt`).
+
+Together: **total > Q − .00430647448**, so the ledger is positive as soon as Q > .0043065.
+
+*Not certified: the multiplier gain.* Q = .009639795797 at k = 36 is a numpy double-precision
+value (8c, 8d). The same program reproduces the manuscript's three certified contractions at
+k = 35 to 5·10⁻¹⁴, and the k = 36 value differs from that run only in the backgrounds and scalar
+counts; this is evidence, not an enclosure. What was made rigorous is the error allowance that
+`marked:bound` adds to the finite contraction (`scripts/cert_marked_allow.py`,
+`data/cert_marked_allow_k36.txt`, gate `data/cert_marked_allow_k35.txt`):
+
+| term | k = 35, manuscript | k = 35, ours | k = 36 |
+|---|---|---|---|
+| frequency tail 192 ≤ ν ≤ 800 | < .0000163 | < .0000112 | < .0000041 |
+| inversion error | < .0000011 | < .0000004 | < .0000004 |
+| arithmetic and discretisation of the manuscript's 53-bit procedure | < .000101 | < .0000743 | < .0000696 |
+| total | < .000130 | < .0000857 | < .0000739 |
+
+The tail and inversion costs are certified given `kernel:mass` and `kernel:wiener` (with the mass
+bounds recomputed for 36 sites, 8e). The third row runs the manuscript's recurrence `marked:prod`
+on its printed local table; it bounds the rounding of the manuscript's procedure, not of our numpy
+program, and the local table itself is taken from the manuscript. Our background sums W_m, T′_m
+agree with the manuscript's table when the modulus is replaced by |Re| + |Im| as it does.
+
+If the double-precision Q is accepted with the allowance, Q > .0095659 and the total exceeds
+.0052594, that is 5630 millionths of ‖F‖². The required Q is less than half the computed one.
+
+What a full certificate of Q would need: the five single-site arrays (about 10⁸ complex numbers)
+and their cyclic convolutions in ball arithmetic, or an a-priori rounding analysis of our own
+program in the style of `marked:round`. Neither was done in this run.
 
 ## Reproducing
 
@@ -490,4 +559,7 @@ python3 scripts/glazer_pfu_opt.py path/to/data.tex 36 noyoung_reopt  # forms and
 python3 scripts/glazer_marked_site.py outdir                        # one-site kernel arrays (about 30 s, 1 GB)
 python3 scripts/glazer_marked.py path/to/data.tex outdir 36         # multiplier gain (about 8 min)
 python3 scripts/glazer_mask.py path/to/data.tex 36 noyoung_reopt    # mask loss (about 1 min)
+python3 scripts/cert_pfu.py path/to/data.tex 36 noyoung_reopt 4     # certified prime side (about 1 min)
+python3 scripts/cert_mask.py path/to/data.tex 36 noyoung_reopt 4    # certified mask loss (about 7 min)
+python3 scripts/cert_marked_allow.py path/to/data.tex 36            # multiplier error allowance (about 1 min)
 ```

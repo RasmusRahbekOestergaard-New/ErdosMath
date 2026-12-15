@@ -131,3 +131,13 @@ mixture shares over 2990 to 168233 bin lists). They are taken from the manuscrip
 - All analytic statements cited above (in particular `comparison:mixed` with u_{C1} on S groups, and
   the direct case of Estimate T on the 77 rows).
 - The numerical values of d_1..d_6, of the level cuts and of the a-thresholds, as printed.
+
+## Addendum: the second open item (error allowances at 36 sites)
+
+Recomputed in `scripts/cert_pfu.py`, `scripts/cert_mask.py` and `scripts/cert_marked_allow.py`; see README 8h.
+One k-dependence that the earlier checklist missed: in `kernel` the linear insertion is rewritten with the
+coefficient (k−1)h₀ of H, so the per-site coefficients f_j depend on k. At 36 sites Σ|f_j| = 3.2471 (printed
+bound 3.23), Σ a_j|f_j| = .13905 (printed .136), and the rule of `kernel:mass` gives (.2955, .2441, .1226, .1798,
+.1485) in place of (.30, .25, .125, .175, .15). The printed .175 for E is too small at 36 sites; nothing else
+breaks. The constant 10.44 in `marked:ellipse` becomes 3.2471² < 10.55, which enlarges the 2·10⁻¹³ local rule
+error by about one percent.
