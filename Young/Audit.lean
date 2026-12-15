@@ -28,3 +28,4 @@ import Young
 #print axioms Young.Hybrid.sum_moebius_smooth_eq
 #print axioms Young.Hybrid.card_smooth_le_rpow
 #print axioms Young.Hybrid.youngBound_shift_T
+#print axioms Young.Hybrid.lemma54_two
