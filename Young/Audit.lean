@@ -21,3 +21,5 @@ import Young
 #print axioms Young.Hybrid.lemma54'
 #print axioms Young.Hybrid.sum_norm_sq_lam1
 #print axioms Young.Hybrid.sum_norm_sq_lam1_diag
+#print axioms Young.Hybrid.youngBound2_of_smooth
+#print axioms Young.Hybrid.prodChar_bijective

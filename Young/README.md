@@ -96,6 +96,11 @@ and primitive-character forms) is the starting point. Stages:
      Proposition 5.5. Orthogonality of all characters mod m for natural arguments, the expansion
      of ∑_ψ |∑ α λ_ψ|² into pairs with a₁b₂ ≡ a₂b₁ (mod m), and the diagonal: on coprime pairs
      a₁b₂ = a₂b₁ forces (a₁, b₁) = (a₂, b₂), so the diagonal is φ(m) ∑_{(ab,m)=1} |α|².
+   - [`Hybrid/SmoothWeight.lean`](Young/Hybrid/SmoothWeight.lean): Young's smooth weight w (from a
+     Mathlib bump function) and his smooth sum S with weights w(|t|/T) w(q/Q) qk/φ(qk);
+     Δ₂ ≤ S (`youngBound2_of_smooth`).
+   - [`Hybrid/CharDecomp.lean`](Young/Hybrid/CharDecomp.lean): for coprime levels every character
+     mod qp is χψ for a unique pair (`prodChar_bijective`), so character sums split.
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
