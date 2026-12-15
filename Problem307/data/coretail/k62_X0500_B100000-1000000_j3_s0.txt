@@ -1,0 +1,1 @@
+DONE k 62 X0 500 B1 100000 B2 1000000 j 3 shard 0/4 cores 68279272 Lcore 3 L-survivors 0 nodes 75649658 r2states 2155258551 loopits 56652200035 lookups 56652030450 deferred 1172930702 fallback 0 passes 98 candidates 5379272987 jointime 1713 GB 24 GJ 28 LOOPMAX 500

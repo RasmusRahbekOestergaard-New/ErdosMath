@@ -1,0 +1,1 @@
+DONE k 62 X0 500 B1 100000 B2 1000000 j 7 shard 2/4 cores 0 Lcore 0 L-survivors 0 nodes 1 r2states 0 loopits 0 lookups 0 deferred 0 fallback 0 passes 0 candidates 0 jointime 0 GB 24 GJ 28 LOOPMAX 500
