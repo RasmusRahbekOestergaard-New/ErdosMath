@@ -1,8 +1,10 @@
-# Erdős Problem 1056: OEIS A060427 a(15) = 34614961
+# Erdős Problem 1056: OEIS A060427 a(15) = 34614961, a(16) = 169916011
 
 Erdős Problem 1056 ([erdosproblems.com/1056](https://www.erdosproblems.com/1056)).
 
-**Result: A060427 a(15) = 34614961.**
+**Result: A060427 a(15) = 34614961 and a(16) = 169916011.**
+
+a(16) = 169916011 gives k = 16 for Erdős Problem #1056 (17 equal factorials, see below).
 
 **Priority and credit.** a(15) = 34614961 and a(16) = 169916011 were found first by Paul Lee
 (OEIS A060427, Oct 30 2026), with a full write-up, code, certificates and per-prime data at
@@ -48,8 +50,9 @@ print(len(ms), ms)
 - `search/legacy/` is the original program used to find a(15) (p < 2^26).
 - `verify/` has small independent checkers (C and plain Python) and the heuristic estimate script.
 
-## Search for a(16)
-Stopped. OEIS A060427 now lists a(16) = 169916011. We verified independently that this prime has 17 equal
+## a(16) = 169916011
+OEIS A060427 lists a(16) = 169916011 (Paul Lee, exhaustive search of every prime below 170,201,504).
+Our search stopped once that was published. We verified independently that this prime has 17 equal
 factorials (m! ≡ 140320727 for 17 values of m; see `data/a16_upper_bound.txt`).
 
 Our own search covered every prime in (34614961, 122614962) and found no prime with 17 equal factorials there,

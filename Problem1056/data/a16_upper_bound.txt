@@ -8,3 +8,8 @@ search program, and a direct count of m with m! ≡ 140320727).
 
 So a(16) <= 169916011 (A060427). It equals a(16) if no prime in the
 not-yet-searched range below it has 17 equal factorials; see a16_done.txt.
+
+Update: a(16) = 169916011. OEIS A060427 lists it as a(16), based on Paul Lee's
+exhaustive search of every prime below 170,201,504
+(https://github.com/Paulee314/erdos1056). Our own search independently covers
+(34614961, 122614962); minimality on [122614962, 169916011) rests on his search.
