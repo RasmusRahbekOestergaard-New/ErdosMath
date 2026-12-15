@@ -286,6 +286,7 @@ def work(chunk):
         out[2] += k * A(qv) * half * s3
         if pv is not None:
             out[3] += k * A(pv) * half * s4
+    assert all(o.is_finite() for o in out), 'non-finite ball in a chunk'  # mid_rad_10exp maps these to 0
     return [o.mid_rad_10exp() for o in out]
 
 

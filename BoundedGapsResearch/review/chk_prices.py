@@ -42,7 +42,11 @@ d = [Fr(x, 10**18) for x in ns['D18']]
 h = Fr(2866, 10000) / 3477
 # levels in ordinary units: P, S1..S81 (lower ends of bands), C1..C5, end
 lev = [Fr(525858, 10**6)] + [Fr(-(-286600 * (6379 + i) // 3477), 10**6) for i in range(1, 82)] + [Fr(x, 10**6) for x in (532888, 534040, 535192, 537470, 541220)] + [Fr(1)]
-Dr = [Fr(0)] * 3190
+from flint import arb, fmpq, ctx
+ctx.prec = 300
+def AR(x):
+    return arb(fmpq(x.numerator, x.denominator))
+Dr = [arb(0)] * 3190
 for (jb, Qb, rho, ws, w) in SH:
     v = [None] * 83; v[74] = Fr(0)
     for l in range(73, 0, -1):
@@ -59,15 +63,16 @@ for (jb, Qb, rho, ws, w) in SH:
         V.append(d[l] / ws)
     # float versions suffice for assignment? no: exact assignment
     # shells r with (r + jb) h <= lev[i]  <=>  r <= floor(lev[i]/h) - jb
+    RV = [None] + [AR(rho * V[i]) for i in range(1, 88)]
     cut = [max(0, min(3189, int(lev[i] / h) - jb)) for i in range(88)]
     for i in range(1, 88):
         for r in range(cut[i - 1] + 1, cut[i] + 1):
-            Dr[r] += rho * V[i]
+            Dr[r] += RV[i]
 bad = 0; slack = []
 for r in range(1, 3190):
-    lhs = Fr(int(phat[r]), 10**15)
+    lhs = arb(int(phat[r])) / 10**15
     rhs = 1 / (1 + Dr[r])
-    if not (0 < lhs <= rhs):
+    if not (phat[r] > 0 and lhs <= rhs):      # arb comparison: True only if certain
         bad += 1
     slack.append(float(rhs - lhs))
 print("p_r <= 1/(1+D_r) on all 3189 inner shells:", bad == 0, " max slack", max(slack), " min slack", min(slack))

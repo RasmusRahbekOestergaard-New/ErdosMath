@@ -148,7 +148,8 @@ without a new ingredient should not reach 162.
 
 Sources read: the Glazer / GPT-6.3 Astra manuscript for 158 (repository `elliotglazer/astra-6-3-math`,
 commit 83f91d4, TeX sources) and Jihao Liu's 156 paper (13 December). Both are **explicitly
-conditional**. Nothing below is a proof; the model in 6c is ours.
+conditional** in the versions read here (Liu's version 6 of 15 December states 156 without a
+hypothesis, using Young's theorem as published; see 8i). Nothing below is a proof; the model in 6c is ours.
 
 ### 6a. The criterion
 
@@ -507,7 +508,9 @@ quadrature and Fourier inversion 1.4·10⁻¹² per density entry, final quadrat
 2.3·10⁻⁸ for replacing the true densities by the truncated inversion. The mask line restates
 `slabs:bounds` and `virtual:bounds` with the operator constants of `prices:operators`
 (D₁ ≤ 1.056380429, D_q = 1.25, D_p ≤ 20.765035090, the unrestricted value) and the loss formula of
-the conclusion. Both scripts reproduce the manuscript at k = 35 with its own prices:
+the conclusion. At k = 35 with the manuscript's prices the prime-side script reproduces its bound
+and the mask script reproduces its total loss and four slab sums (its m, n, j bounds are valid but
+slightly weaker than the printed ones, see 8j):
 P(F,U) − ‖F‖² > −.00886604580 (manuscript: > −.008867, `data/cert_pfu_k35_ms.txt`) and mask loss
 < 487.064 millionths (manuscript: < 487.386, `data/cert_mask_k35_ms.txt`).
 
@@ -597,6 +600,76 @@ inequality from Young's theorem. We have not checked that deduction; our copy of
 (commit 83f91d4) states the inequality as a hypothesis. Both 158 and 156 use it. The ledger above
 uses neither Young's theorem nor the hybrid sieve inequality: on this route, 162 with 36 positions
 is the best value we know that avoids that input altogether.
+
+### 8j. Independent review, analytic audit and Lean check (15 December 2026)
+
+Three follow-ups. The first two were done by reviewers that had not written the code or notes
+under review.
+
+**Review of the certificate programs** (test scripts and outputs in [`review/`](review)). No error
+was found that changes a certified number or can affect the sign of the total. All scripts were
+re-run with identical output. Independent tests: a Monte Carlo evaluation of the prime-side
+integrals that samples the product measure directly (6·10⁷ samples; P − ‖F‖² = −.003909 ± .000068
+against the certified −.003833 at k = 36, and −.008747 ± .000123 against −.008866 at k = 35); a
+300-bit recomputation of the prices from the comparison chapter; a 30-digit brute-force check of
+the one-probe site arrays (difference 4.8·10⁻¹⁹); perturbation and mutation tests. Every place
+where k enters was checked against the TeX; one more printed constant fails at 36 sites with the
+Young-free prices (K_U = 2.1 in `virtual:tiny`, the sup is 2.2205) and the mask script already
+takes the larger value. Defects found and fixed here:
+
+1. A non-finite ball returned by a worker would have been read back as exactly zero
+   (`mid_rad_10exp`). This did not occur in any committed run; `cert_pfu.py` and `cert_mask.py`
+   now assert finiteness.
+2. The k = 35 gate of `cert_q.py` was only printed; it is now asserted (centres within 10⁻¹¹).
+3. 8h overstated the mask gate (corrected above): at k = 35 our m, n, j bounds (10.77709,
+   10.89901, 7.71195 millionths) exceed the printed 10.77, 10.891, 7.704 because the small-cut
+   term uses a coarser grid. Valid, weaker; no effect at k = 36.
+
+Rigor of the three lines, as the reviewer words it: the prime side and the mask loss are certified
+in ball arithmetic. The multiplier gain is certified **modulo** the IEEE/BLAS rounding model and
+several majorant constants that are hard-coded in `cert_q_site.py` and `cert_q.py` rather than
+derived in code (sup constants, Gauss rules treated as exact within 10⁻¹², Arb radii dropped at
+the 10⁻²¹ level). The reviewer checked each by hand and found them true with slack; their combined
+effect is far below 10⁻⁵ against a margin of .0052. About 92% of the Q error budget rests on the
+manuscript's mass rule `kernel:mass`; the sign survives if that rule were low by a factor 2.6.
+One small deviation from the manuscript: the literal constraint w₈₁·w* > 0 of `comparison:squares`
+is replaced by w₇₃ > 0, which is what the argument needs once rows 74–81 are zero.
+
+**Audit of the analytic chapters at 36 positions**
+([`notes/analytic_audit_k36.md`](notes/analytic_audit_k36.md)). Findings:
+
+- *Carry-over to 36 positions: holds.* In the arithmetic, local, bilinear, smooth, ternary, signed,
+  costs, comparison and probes chapters k never enters an inequality with a threshold; Y, the cap,
+  the shells, the row table, the terminal bands and every exponent budget are k-free, and the four
+  distribution estimates are stated without reference to k.
+- *Young's theorem is avoided: confirmed.* The hybrid chapter feeds only the alternative case of
+  the ternary estimate. With rows S74–S81 removed, the fallback to the C1 identity needs the
+  bilinear estimate (margin 30), the one-smooth estimate (margin .005248) and the direct ternary
+  estimate (margins 4879, 9752) on C1. The direct ternary window is empty from S74 on, so those
+  rows cannot be rescued without the hybrid sieve.
+- *The Young-free fallback must use the manuscript's C-row data.* Liu's C rows use different
+  short-block cutoffs and need the Young alternative on C1–C3.
+- *Truth of the hypotheses: not established.* The manuscript's external inputs are refereed
+  (Deligne, Katz, and classical results), but the four estimates rest on its own new proofs. Liu's
+  version 6 quotes them and does not re-derive them, so it is not an independent check. The
+  one-smooth and ordinary estimates and the norm-only part of the bilinear estimate could be
+  followed down to Deligne's bounds. **The two weakest links are Lemma `ternary:sieve`** (about
+  900 lines, a new "determinant switch", used with margins of 553 and 847 millionths on S73 and
+  C2; for μ > 0 it claims level 4/7 − 2μ/7 where Polymath8a's Type III estimate gives
+  4/7 − 3μ/7, from memory of that paper) **and Lemma `local:four`** behind the two-period bilinear
+  estimate. Neither has been verified by anyone independent, and we could only check them for
+  consistency. The printed cost constants d₁…d₆ and C-row tables were not recomputed.
+
+**Lean** ([`../BoundedGaps162`](../BoundedGaps162)). The final real arithmetic of the three ledger
+lines and the total is checked in `Ledger.lean`, with the certificate outputs as hypotheses; the
+elementary logic (admissible tuple, one-hit criterion, passage to consecutive primes) is in the
+other files. The quantities are not defined in Lean.
+
+**Where this leaves the statement.** "If the 158 manuscript's statements hold with 36 positions,
+then H₁ ≤ 162 without Young's theorem" now has: the numerical ledger certified as described, the
+programs independently reviewed, the carry-over to 36 positions and the avoidance of Young checked
+by reading, and the final arithmetic in Lean. What is still missing is exactly a verification of
+the manuscript's own new lemmas, above all `ternary:sieve` and `local:four`. This is not a proof.
 
 ## Reproducing
 
