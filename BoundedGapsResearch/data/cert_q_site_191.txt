@@ -1,33 +1,33 @@
-tables done (2 s); Ghat[0] = 248.77
+tables done (1 s); Ghat[0] = 248.77
 r tables done (5 s)
-node 1/20 done (11 s)
+node 1/20 done (12 s)
 node 2/20 done (18 s)
 node 3/20 done (24 s)
-node 4/20 done (31 s)
-node 5/20 done (37 s)
-node 6/20 done (42 s)
-node 7/20 done (48 s)
-node 8/20 done (54 s)
-node 9/20 done (60 s)
-node 10/20 done (66 s)
-node 11/20 done (72 s)
+node 4/20 done (30 s)
+node 5/20 done (35 s)
+node 6/20 done (40 s)
+node 7/20 done (46 s)
+node 8/20 done (53 s)
+node 9/20 done (59 s)
+node 10/20 done (64 s)
+node 11/20 done (71 s)
 node 12/20 done (77 s)
-node 13/20 done (84 s)
-node 14/20 done (90 s)
-node 15/20 done (96 s)
-node 16/20 done (102 s)
-node 17/20 done (109 s)
-node 18/20 done (115 s)
-node 19/20 done (121 s)
-node 20/20 done (127 s)
+node 13/20 done (82 s)
+node 14/20 done (88 s)
+node 15/20 done (94 s)
+node 16/20 done (99 s)
+node 17/20 done (105 s)
+node 18/20 done (111 s)
+node 19/20 done (117 s)
+node 20/20 done (123 s)
 {
  "numax": 191,
  "e_base": {
-  "Bl": 1.643172807671154e-13,
-  "C1": 5.653955182052336e-13,
-  "D": 5.17997044271738e-13,
-  "El": 3.0073994821979374e-14,
-  "Jl": 9.996045531383781e-14
+  "Bl": 1.7005292280203093e-13,
+  "C1": 5.994227895577984e-13,
+  "D": 5.205012001514148e-13,
+  "El": 3.0381347632128824e-14,
+  "Jl": 1.006087579202862e-13
  },
  "parts": {
   "Bl": {
@@ -67,4 +67,4 @@ node 20/20 done (127 s)
   }
  }
 }
-total 136 s
+total 130 s
