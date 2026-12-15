@@ -19,3 +19,5 @@ import Young
 #print axioms Young.Hybrid.youngBound_prim_of_two
 #print axioms Young.Hybrid.lemma54
 #print axioms Young.Hybrid.lemma54'
+#print axioms Young.Hybrid.sum_norm_sq_lam1
+#print axioms Young.Hybrid.sum_norm_sq_lam1_diag
