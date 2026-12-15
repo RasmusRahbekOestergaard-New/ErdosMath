@@ -5,6 +5,13 @@ defaultTargets = ["Young"]
 autoImplicit = false
 relaxedAutoImplicit = false
 
+# The classical large sieve (additive and primitive-character forms) is reused from
+# ../ElliottHalberstam; its two files build unchanged against the Mathlib pinned below.
+[[require]]
+name = "ElliottHalberstam"
+path = "../ElliottHalberstam"
+
+# Mathlib comes last so that this revision (the Carleson project's) takes precedence.
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
