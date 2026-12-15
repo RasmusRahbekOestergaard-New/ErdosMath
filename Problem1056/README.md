@@ -39,7 +39,13 @@ print(len(ms), ms)
 - `search/legacy/` is the original program used to find a(15) (p < 2^26).
 
 ## Search for a(16)
-Ongoing, starting just above a(15). `data/a16_done.txt` lists finished blocks and `data/a16_hits.txt` lists primes with 16 or more equal factorials found so far.
+Stopped. OEIS A060427 now lists a(16) = 169916011. We verified independently that this prime has 17 equal
+factorials (m! ≡ 140320727 for 17 values of m; see `data/a16_upper_bound.txt`).
+
+Our own search covered every prime in (34614961, 122614962) and found no prime with 17 equal factorials there,
+so a(16) > 122614962 is confirmed independently; the range [122614962, 169916011) was not searched by us.
+`data/a16_done.txt` lists finished blocks. `data/a16_hits.txt` lists the 8 primes with 16 equal factorials
+found in that range (all verified with two independent programs).
 
 ## Related
 - Agustín-Aquino & Hernández Santiago, *Infinite tetrads of congruent factorials* (infinitely many primes with
