@@ -1,6 +1,6 @@
-**Independent confirmation of A060427 a(15) = 34614961 (15 consecutive intervals for #1056), plus side data**
+**Independent confirmation of A060427 a(15) = 34614961 and a(16) = 169916011 (Paul Lee's new terms)**
 
-a(15) = 34614961 and a(16) = 169916011 were added to OEIS A060427 by Paul J. Lee (Oct 30 2026). The computation below was done independently and confirms a(15), including minimality, and that 169916011 has 17 equal factorials.
+a(15) = 34614961 and a(16) = 169916011 were found by Paul Lee (OEIS A060427, Oct 30 2026; code, certificates and data at https://github.com/Paulee314/erdos1056). The computation below was done independently, with different code, and agrees with his results exactly, including the lists of primes with 15 and 16 equal factorials.
 
 Let p = 34614961, which is prime. Exactly 16 values of m in [1, p−1] have the same factorial residue, m! ≡ 33919633 (mod p):
 

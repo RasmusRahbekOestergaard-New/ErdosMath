@@ -4,10 +4,14 @@ Erdős Problem 1056 ([erdosproblems.com/1056](https://www.erdosproblems.com/1056
 
 **Result: A060427 a(15) = 34614961.**
 
-**Priority.** a(15) = 34614961 and a(16) = 169916011 were first added to OEIS A060427 by Paul J. Lee
-(Oct 30 2026). The work here is an independent computation, done without knowledge of that entry,
-that confirms a(15) including minimality, confirms that 169916011 has 17 equal factorials, and adds
-side data (primes with 15 and 16 equal factorials).
+**Priority and credit.** a(15) = 34614961 and a(16) = 169916011 were found first by Paul Lee
+(OEIS A060427, Oct 30 2026), with a full write-up, code, certificates and per-prime data at
+https://github.com/Paulee314/erdos1056 (exhaustive search of every prime below 170,201,504).
+Everything in this folder is an independent recomputation, done before we knew of that work, with different code
+(AVX-512 doubles instead of Montgomery multiplication). It agrees with Paul Lee's results exactly:
+a(15) including minimality; 169916011 has 17 equal factorials; the 18 primes with 15 equal factorials below a(15);
+and the 8 primes with 16 equal factorials in (a(15), 122614962) are the same primes as in his
+`results/mac/close_calls_mx15plus.txt`.
 
 a(n) is the least prime p such that some residue occurs n+1 times among 1!, 2!, …, (p−1)! (mod p).
 If m₀ < … < mₙ have equal factorials mod p, the n consecutive intervals (mᵢ₋₁, mᵢ] each have
