@@ -146,4 +146,126 @@ theorem deltaPrime_of_h1 {e : ℝ} (he : 1 ≤ e) (h : H1 e) {η : ℝ} (hη : 0
     _ ≤ C * (B ^ 3 * M) ^ η * (B + M ^ e) :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h1 hC0) (by positivity)
 
+/-! ### The two ends of the chain -/
+
+theorem one_add_log_le {x ε : ℝ} (hx : 1 ≤ x) (hε : 0 < ε) :
+    1 + log x ≤ (1 + 1 / ε) * x ^ ε := by
+  have h1 : log x ≤ x ^ ε / ε := Real.log_le_rpow_div (by linarith) hε
+  have h2 : 1 ≤ x ^ ε := Real.one_le_rpow hx hε.le
+  have e : (1 + 1 / ε) * x ^ ε = x ^ ε + x ^ ε / ε := by ring
+  linarith
+
+/-- **The trivial bound gives `H2(2)`.** -/
+theorem h2_two : H2 2 := by
+  intro ε hε
+  refine ⟨12400 * (1 + 1 / ε) ^ 2, by positivity, fun Q T N k hQ hk hT hN ↦ ?_⟩
+  obtain ⟨hX1, hQX, hkX, hTX, hNX⟩ := le_prod_facts hQ hk hT hN
+  have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  refine youngBound_mono (trivial_bound hQ hk hT hN) ?_
+  set A := Q ^ 2 * k * T
+  set X := Q * k * T * N
+  have hA : 1 ≤ A := by
+    have := one_le_pow₀ (n := 2) hQ
+    have := one_le_mul_of_one_le_of_one_le this hk'
+    exact one_le_mul_of_one_le_of_one_le this hT
+  have hN1 := one_add_log_le hN hε
+  have hT1 := one_add_log_le hT hε
+  have hNT : N ^ ε * T ^ ε ≤ X ^ ε := by
+    rw [← Real.mul_rpow (by linarith) (by linarith)]
+    refine Real.rpow_le_rpow (by positivity) ?_ hε.le
+    have : N * T ≤ X := by
+      have h1 : 1 ≤ Q * k := one_le_mul_of_one_le_of_one_le hQ hk'
+      calc N * T = 1 * T * N := by ring
+        _ ≤ Q * k * T * N := by gcongr
+    exact this
+  have hsq : A * √N ≤ (A ^ 2 + N) / 2 := by
+    have h := sq_nonneg (A - √N)
+    have := Real.sq_sqrt (show (0 : ℝ) ≤ N by linarith)
+    nlinarith
+  show _ ≤ _ * _ * ((Q ^ 2 * k * T) ^ (2 : ℝ) + N)
+  rw [Real.rpow_two]
+  have hlogs : (1 + log N) * (1 + log T) ≤ (1 + 1 / ε) ^ 2 * X ^ ε := by
+    calc (1 + log N) * (1 + log T) ≤ ((1 + 1 / ε) * N ^ ε) * ((1 + 1 / ε) * T ^ ε) :=
+          mul_le_mul hN1 hT1 (by linarith [Real.log_nonneg hT]) (by positivity)
+      _ = (1 + 1 / ε) ^ 2 * (N ^ ε * T ^ ε) := by ring
+      _ ≤ (1 + 1 / ε) ^ 2 * X ^ ε := mul_le_mul_of_nonneg_left hNT (by positivity)
+  have hpos : 0 ≤ A * √N + N := by positivity
+  calc 6200 * (1 + log N) * (1 + log T) * (A * √N + N)
+      = 6200 * ((1 + log N) * (1 + log T)) * (A * √N + N) := by ring
+    _ ≤ 6200 * ((1 + 1 / ε) ^ 2 * X ^ ε) * (A * √N + N) := by gcongr
+    _ ≤ 6200 * ((1 + 1 / ε) ^ 2 * X ^ ε) * (2 * (A ^ 2 + N)) := by
+        gcongr; nlinarith
+    _ = 12400 * (1 + 1 / ε) ^ 2 * X ^ ε * (A ^ 2 + N) := by ring
+
+/-- **`H1(e)` for `e` arbitrarily close to `1` gives Theorem 1.1.** -/
+theorem theorem11_of_h1 (h : ∀ δ : ℝ, 0 < δ → ∃ e, 1 ≤ e ∧ e ≤ 1 + δ ∧ H1 e) : Theorem11 := by
+  intro ε hε
+  obtain ⟨e, he1, he2, he⟩ := h (ε / 2) (by positivity)
+  obtain ⟨C, hC0, hC⟩ := he (ε / 2) (by positivity)
+  refine ⟨C, fun Q T N k hQ hk hT hN ↦ youngBound_mono (hC Q T N k hQ hk hT hN) ?_⟩
+  obtain ⟨hX1, -, -, -, hNX⟩ := le_prod_facts hQ hk hT hN
+  set X := Q * k * T * N
+  have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have hA : 0 ≤ Q ^ 2 * k * T := by positivity
+  have hXh : 1 ≤ X ^ (ε / 2) := Real.one_le_rpow hX1 (by positivity)
+  have hNe : N ^ e ≤ N * X ^ (ε / 2) := by
+    calc N ^ e ≤ N ^ (1 + ε / 2) := Real.rpow_le_rpow_of_exponent_le hN he2
+      _ = N * N ^ (ε / 2) := by rw [Real.rpow_add (by linarith), Real.rpow_one]
+      _ ≤ N * X ^ (ε / 2) := mul_le_mul_of_nonneg_left
+          (Real.rpow_le_rpow (by linarith) hNX (by positivity)) (by linarith)
+  have hXX : X ^ ε = X ^ (ε / 2) * X ^ (ε / 2) := by
+    rw [← Real.rpow_add (by linarith)]; ring_nf
+  have key : Q ^ 2 * k * T + N ^ e ≤ X ^ (ε / 2) * (Q ^ 2 * k * T + N) := by
+    have : Q ^ 2 * k * T ≤ X ^ (ε / 2) * (Q ^ 2 * k * T) := le_mul_of_one_le_left hA hXh
+    nlinarith
+  calc C * X ^ (ε / 2) * (Q ^ 2 * k * T + N ^ e)
+      ≤ C * X ^ (ε / 2) * (X ^ (ε / 2) * (Q ^ 2 * k * T + N)) :=
+        mul_le_mul_of_nonneg_left key (by positivity)
+    _ = C * X ^ ε * (Q ^ 2 * k * T + N) := by rw [hXX]; ring
+
+/-- The exponents `e_n = 1 + 1/(n+1)`, with `2 - 1/e_n = e_{n+1}`. -/
+theorem two_sub_inv_exp (n : ℕ) : 2 - 1 / (1 + 1 / ((n : ℝ) + 1)) = 1 + 1 / (((n + 1 : ℕ) : ℝ) + 1) := by
+  push_cast
+  field_simp
+  ring
+
+/-- **The bootstrap**: Propositions 2.5 and 2.6, iterated from `H2(2)`, give Theorem 1.1. -/
+theorem theorem11_of_props
+    (P25 : ∀ e : ℝ, 1 ≤ e → e ≤ 2 → H1 e → H2 (2 - 1 / e))
+    (P26 : ∀ e : ℝ, 1 ≤ e → e ≤ 2 → H2 e → H1 (2 - 1 / e)) : Theorem11 := by
+  set ex : ℕ → ℝ := fun n ↦ 1 + 1 / ((n : ℝ) + 1) with hex
+  have hex1 : ∀ n, 1 ≤ ex n := fun n ↦ by
+    simp only [hex]
+    have : (0 : ℝ) ≤ 1 / ((n : ℝ) + 1) := by positivity
+    linarith
+  have hex2 : ∀ n, ex n ≤ 2 := fun n ↦ by
+    simp only [hex]
+    have : 1 / ((n : ℝ) + 1) ≤ 1 := by
+      rw [div_le_one (by positivity)]; linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
+    linarith
+  have hstep : ∀ n, 2 - 1 / ex n = ex (n + 1) := fun n ↦ two_sub_inv_exp n
+  have hH2 : ∀ n, H2 (ex (2 * n)) := by
+    intro n
+    induction n with
+    | zero =>
+      have : ex (2 * 0) = 2 := by simp only [hex]; norm_num
+      rw [this]; exact h2_two
+    | succ n ih =>
+      have h1 := P26 _ (hex1 _) (hex2 _) ih
+      rw [hstep] at h1
+      have h2 := P25 _ (hex1 _) (hex2 _) h1
+      rw [hstep] at h2
+      simpa [show 2 * (n + 1) = 2 * n + 1 + 1 by ring] using h2
+  refine theorem11_of_h1 fun δ hδ ↦ ?_
+  obtain ⟨n, hn⟩ := exists_nat_gt (1 / δ)
+  refine ⟨ex (2 * n + 1), hex1 _, ?_, by rw [← hstep]; exact P26 _ (hex1 _) (hex2 _) (hH2 n)⟩
+  simp only [hex]
+  have hpos : (0 : ℝ) < ((2 * n + 1 : ℕ) : ℝ) + 1 := by positivity
+  have : 1 / (((2 * n + 1 : ℕ) : ℝ) + 1) ≤ δ := by
+    rw [div_le_iff₀ hpos]
+    rw [div_lt_iff₀ hδ] at hn
+    push_cast
+    nlinarith
+  linarith
+
 end Young.Hybrid
