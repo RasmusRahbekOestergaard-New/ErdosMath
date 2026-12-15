@@ -233,6 +233,244 @@ What we could certify ourselves: the tuple and pointwise identities (done), the 
 quadratic forms (elementary, but a 35-dimensional computation), and the price recurrence of the 158
 manuscript with rows S74–S81 removed. Not the distribution estimates.
 
+## 7. Measuring the n-dependent multiplier, and where 162 stands (15 December 2026)
+
+### 7a. The model and its validation
+
+[`notes/onehit_probe_derivation.md`](notes/onehit_probe_derivation.md) derives, in the Maynard–Tao
+limit, the integer-side integrals for a multiplier V = c + a·Σ_i L_i with one-position probes
+L_i(n) = Σ_{d | n+h_i} μ(d)(1 − log d/(ρ log R))_+. [`scripts/onehit_probe.py`](scripts/onehit_probe.py)
+evaluates them and optimises the criterion over the trial and over all admissible quadratic forms D.
+Assumptions: lengths in units of log R, R = x^{θ/2}; the primes have level θ for all moduli; F and U
+are functions of the total only, on totals ≤ 1+ε and ≤ 1−ε; each square in D has length
+1 + ε + ρ < 1/θ.
+
+Validation of the kernels:
+
+- **Positivity.** The Gram matrix of {F, U, LF, LU} is positive definite in every case tried; with the
+  same-position derivative term removed it is not.
+- **Limits.** As ρ → 0 the forms tend to the constant-multiplier ones and the gain tends to 0.
+- **Actual integers, k = 1** ([`data/probe_validate_k1.txt`](data/probe_validate_k1.txt)): at x = 10^18,
+  measured/predicted is 1.006–1.008 for one probe and 0.986–0.990 for two probes at one position.
+- **Actual integers, k = 2** ([`data/probe_validate_k2.txt`](data/probe_validate_k2.txt)): consistent,
+  but the resolution is only about 3%.
+
+So the kernels are validated to about 1–2% at one position and structurally by positivity; the
+assembly over 36 positions is checked only by positivity.
+
+### 7b. The measured gain
+
+k = 36, ρ = 0.15, five basis functions each ([`data/onehit_probe.txt`](data/onehit_probe.txt)).
+"Constant V" is the standard signed minorant (the right baseline: see the notes, §4).
+
+| ε | 0.0125 | 0.0175 | 0.02 | 0.025 | 0.03 | 0.0375 | 0.05 |
+|---|---|---|---|---|---|---|---|
+| constant V | 3.11315 | **3.11588** | 3.11532 | 3.11101 | 3.10374 | 3.08896 | 3.05626 |
+| with the probe | 3.11398 | 3.11898 | 3.12030 | **3.12109** | 3.12044 | 3.11775 | 3.10793 |
+
+Best against best, the n-dependent multiplier gains **about 1700 millionths (0.17%)**. At a fixed ε the
+apparent gain is anything from 270 to 17000 millionths, because the probe lets F reach further than is
+optimal without it; quoting a fixed-trial figure overstates the effect. At ε = 0.025 the gain is 3060,
+3240 and 3410 millionths for k = 35, 36, 37, and it falls slowly as the basis grows (4060, 3360, 3240,
+2950 for 3 to 6 functions at k = 36). A second probe length added almost nothing.
+
+This is one probe type in a restricted trial class (functions of the total; baseline 3.12 against
+3.65 for the full symmetric class), without pair probes and without the fragment cap. It shows that
+the effect is real and of order 0.2–0.3%, about a third of one step in k (0.61%). It neither confirms
+nor refutes the 9600 millionths of the 158 manuscript, which uses nine probe bands and pair probes on
+a much richer trial.
+
+### 7c. The 158 price recurrence without the Young rows
+
+[`scripts/glazer_prices.py`](scripts/glazer_prices.py) decodes Table W of the 158 manuscript and
+reruns its integer price recurrence; it reproduces all four printed checksums exactly. Removing rows
+S74–S81 (the only place the hybrid large sieve enters), with a crude re-allocation of the shares,
+raises the excess inner price 1/p − 1 by 11–24% on shells 3000–3140 and by 40–100% on shells
+3160–3175 ([`data/glazer_prices.txt`](data/glazer_prices.txt)). Converting this into a margin needs the
+shell masses of the erased short array. Section 8 computes them: the paid part of the inner cost is
+0.44% of the norm, and removing the rows costs about 770 millionths at k = 35.
+
+### 7d. Where 162 stands
+
+| | Without GRH | Assuming GRH for Dirichlet L-functions |
+|---|---|---|
+| Refereed inputs only | 246 | 246 (GRH gives level 1/2, no more than Bombieri–Vinogradov) |
+| 168 paper's inputs (no Young) | 168 claimed, surplus 596 millionths; k = 36 needs about 5500 more | same |
+| 158 route with Young assumed | 158 claimed (margin 245.6), 156 claimed (71.4) | 156 margin becomes 206.9, also using two lemmas of Liu's 160 paper |
+| 158 route without Young | see section 8: removing the rows costs about 770 millionths; the k = 35 ledger is negative (−400 to −600), the k = 36 ledger is positive (about +5700 of the norm), conditional and in double precision | same: GRH does not replace the hybrid large sieve |
+
+What GRH buys: Liu's character-sum bound (7.4), hence cheaper prices on the last two rows (135.5
+millionths at k = 34). It does not imply Young's large sieve, which is a mean-value bound for
+arbitrary coefficients, and it does not give the estimates B, L, T, O beyond level 1/2.
+
+A k = 36 argument for 162 would use the tuple {0, 2, 6, …, 156, 158, 162} (the 158 tuple plus 162,
+admissible, checked) and needs: the bilinear, one-smooth, direct ternary and ordinary estimates of
+the 158 manuscript; a new 36-position trial with rows P, S1–S73, C1–C5; re-optimised shares; and a
+36-dimensional numerical certificate. Section 8 evaluates the ledger for this case.
+
+## 8. The prime-side functional evaluated: 162 on the 158 route without Young (15 December 2026)
+
+Everything here rests on the 158 manuscript's analytic chapters, which we have not verified and
+which are not refereed. Nothing in this section is a proof of a bound on prime gaps.
+
+### 8a. The evaluator and the gate (computed and reproduced)
+
+`scripts/glazer_pfu.py` evaluates P(F,U) − ‖F‖² = 2⟨EF,EU⟩ − ‖√q·EF‖² − ‖EU/√p‖² − ‖F‖² on the
+capped harmonic measure for the manuscript's product-form trial, following the recipe of its
+chapter "The comparison before the common restriction" (Laplace inversion of the density of the sum
+of k site totals, one erased site). It is an independent double-precision implementation; the
+manuscript's code was not run. At k = 35 with the manuscript's prices (`data/glazer_pfu_gate.txt`):
+
+| quantity | ours | manuscript |
+|---|---|---|
+| A₀₀(0) | 1.00002630904538 | 1.00002630904538 |
+| ∫q, ∫1/p | .1720149714204241, .3241491752221599 | .1720149714204241, .3241491752221598 |
+| ‖F‖² | .999841951705330 | .999841951705476 |
+| 2⟨EF,EU⟩ | 2.012994362800651 | 2.012994362800713 |
+| ‖√q·EF‖² | .004432511121072 | .004432511121075 |
+| ‖EU/√p‖² | 1.017585934515299 | 1.017585934515339 |
+| P(F,U) − ‖F‖² | −.00886603454105 | −.00886603454118 |
+
+All four integrals agree to about 10⁻¹³, far inside the manuscript's stated radii; the number of
+integration pieces (3806) also matches. The gate passes.
+
+### 8b. Without the Young rows (computed, given the manuscript's pricing rules)
+
+Prices from `scripts/glazer_prices.py` with rows S74–S81 removed and the crude per-prefix share
+re-allocation; profiles as printed. In millionths, (P − ‖F‖²)/‖F‖²:
+
+| | manuscript prices | no rows S74–S81 | change |
+|---|---|---|---|
+| k = 35, printed profiles | −8867.4 | −9640.1 | −772.6 |
+| k = 36, same profiles on 36 sites (‖F‖² = .934) | −3223.6 | −4103.3 | −879.7 |
+| k = 35, profiles re-optimised on the same knots | −6317.7 | −7074.8 | −757.1 |
+| k = 36, profiles re-optimised on the same knots | +49.6 | −716.8 | −766.5 |
+
+The paid part of the inner cost, ‖EU/√p‖² − ‖EU‖², is 4425 millionths at k = 35 and rises to 5198
+without the Young rows. (An earlier heuristic in this README put the loss near 10000; it used 8.5%
+for the paid part instead of 0.44% and has been removed.) With the
+shares exactly as printed, the Young-free prices are infinite on shells 3182–3186, where EU is not
+zero, so only the re-allocated variant is usable. A better re-allocation can only move the
+Young-free numbers towards the manuscript-price column.
+
+`scripts/glazer_pfu_opt.py` builds the quadratic forms in the knot values (it reproduces the printed
+profiles' value) and solves for the best profiles. The re-optimised rows are computed, but the
+manuscript's multiplier gain and mask loss were computed for the printed profiles only, so those
+rows cannot be put into its ledger.
+
+### 8c. The multiplier gain and the mask loss: gates (computed and reproduced)
+
+`scripts/glazer_marked_site.py` and `scripts/glazer_marked.py` evaluate the multiplier gain
+Q = 2M(F,R) − (26/25)N(F,F) − (14/13)N(R,R) from the manuscript's recipe (local kernels with one
+and two probes and the fragment cap, Laplace inversion in the mean total, convolution in the
+displacement on cells of width .001). `scripts/glazer_mask.py` evaluates the mask loss from its
+recipe (slab coverings for the removed mass, the erased-coordinate bound, the operator constants).
+Both are independent double-precision implementations. At k = 35
+(`data/glazer_marked_gate.txt`, `data/glazer_mask_gate.txt`):
+
+| quantity | ours | manuscript |
+|---|---|---|
+| M(F,R) | .00995429787403 | .00995429787405 |
+| N(F,F) | .00732249973744 | .00732249973749 |
+| N(R,R) | .00237086570027 | .00237086570029 |
+| Q, finite contraction | .009739956036 | .009739956036 |
+| slab sums FI, UI, JI, FO (millionths) | 5.5852844, 10.861970, 2.5201472, 5.1547696 | the same, to all printed digits |
+| sup of the erased coefficients, F and U | 4.17836367, 2.02203628 | 4.17836410, 2.02203633 |
+| S_F, S_U (millionths) | 21.377, .4066 | < 21.381 + .020, < .4061 + .005 |
+| D_q, D_p, D_1 | 1.215277778, 1.49805, 1.04893 | 1.215277778, 1.499895, 1.05 |
+| mask loss (millionths) | 486.44 | < 487.386 |
+
+The three contractions agree to 5·10⁻¹⁴. The manuscript's 9600 is this Q less an error allowance of
+130 and rounding. The twelve block values of the erased-coordinate bound are each about .001 below
+the printed ones, which include its error allowances; D_p and D_1 differ because the manuscript
+rounds log 2 and log 35 upwards. The mask loss is the manuscript's chain of upper bounds, not the
+exact masked integral. Both gates pass.
+
+### 8d. The full ledger at 36 sites (computed; conditional)
+
+The 36 positions are the 158 tuple and 162. Profiles and multiplier coefficients are as printed,
+with 35 replaced by 36 in every formula (c* = .282921404230). Prices are the Young-free ones of 8b.
+In millionths (`data/glazer_ledger.txt`):
+
+| | k = 35, manuscript prices | k = 35, no rows S74–S81 | k = 36, manuscript prices | k = 36, no rows S74–S81 |
+|---|---|---|---|---|
+| ‖F‖² | .999842 | .999842 | .934023 | .934023 |
+| P(F,U) − ‖F‖² | −8866.0 | −9638.5 | −3010.9 | −3832.6 |
+| multiplier gain Q | +9740.0 | +9740.0 | +9639.8 | +9639.8 |
+| mask loss | −486.4 | −693.1 (−507.5) | −330.0 | −473.7 (−344.8) |
+| total | +387.5 | −591.7 (−406.1) | +6298.8 | +5333.5 (+5462.4) |
+| total / ‖F‖² | +387.5 | −591.8 (−406.2) | +6743.8 | +5710.3 (+5848.3) |
+
+The values in brackets take the maximum in D_p only over the shells that meet the support of U;
+the crude share re-allocation makes 1/p very large on shells 3183–3189, where the erased U
+vanishes, and D_p rises from 1.5 to 20.8 (3.2 with the restriction). The multiplier value is
+unchanged to 12 digits when the frequencies are cut at 127 instead of 191. Re-scaling the multiplier
+by four parameters (constant, the two coefficient vectors, and the cross term; same bands, so the
+pointwise inequalities D ≥ 0 and D ≥ H and the length budgets are untouched) raises Q by 308 at
+k = 35 and by 125 at k = 36; this is not used in the table.
+
+So with every line computed by us: k = 35 without the Young rows is negative for the printed trial,
+and k = 36 without them is positive by about 5700 millionths of the norm. This is a conditional
+numerical ledger in double precision. It is not a proof of H₁ ≤ 162.
+
+### 8e. Where the number of sites enters
+
+| place | k-dependent condition | at k = 36 |
+|---|---|---|
+| tuple | admissible | holds (checked by computer for the 36 positions) |
+| normalisation | C₀ = x/(W·B₀ᵏ); a hit has the same scale | algebraic identity, holds |
+| arithmetic and costs chapters | owner factor (k−1)^ω, products ∏(1 + k/(p−1)) ≪ B₀ᵏ, O_k(p⁻²) local errors | constants only; no numerical threshold; not re-derived line by line |
+| multiplier | support budget Y + 2(.093) = .4726 ≤ .4728; each probe below the cap .14825 | does not involve k; holds |
+| multiplier | c*, b_L and the orbit counts k, k(k−1), … | explicit in k; used with k = 36 |
+| multiplier | displacement range 4(.093) + .222 < 1.024 | does not involve k; holds |
+| prime-side integral | densities for K = k−1, k; Y < 1 (period) and Y < 2(.14825) | hold |
+| slabs | rounded labels below Y/δ + k < 1024 | 610 < 1024, holds |
+| erased-coordinate bound | weight 1/(L − s + (k−1)x), Cauchy constant kL, step majorant | recomputed: steps (14, 14, 25, 24, 23, 3)/1000 |
+| operator constants | D₁ = kY·log k/(k−1), D_q, D_p with k and k−2 | recomputed: 1.0564, 1.25, 20.8 (3.2 restricted) |
+| mask thresholds, cap, levels, rows, price recurrence | none | unchanged |
+| error allowances | tables behind the 130 millionths in Q and the radii of the numerical propositions | not recomputed for k = 36 |
+| row cost constants | the constants in A_l, J_l and d_i of the costs chapter | no explicit k; we could not check whether one is implicit |
+
+No condition fails. The last two rows are the ones we could not check.
+
+### 8f. What "H₁ ≤ 162" would follow from
+
+By label in the 158 manuscript (commit 83f91d4), each with 36 positions in place of 35:
+
+1. The one-hit criterion (Proposition `intro:criterion`); elementary.
+2. Arithmetic chapter: Lemmas `arithmetic:ordinary`, `arithmetic:padding`, `arithmetic:split`,
+   `arithmetic:allocation` and Proposition `arithmetic:law`.
+3. Local chapter: Lemmas `local:box`, `local:incidence`, `local:four`, `local:periods` and
+   Corollary `local:refined`.
+4. Estimate B: Lemma `bilinear:sieve`, Propositions `bilinear:below` and `bilinear:terminal`.
+5. Estimates L and O: Proposition `smooth:terminal`.
+6. Estimate T (Proposition `ternary:prop`, Lemma `ternary:sieve`) only on rows P, S1–S73 and
+   C1–C3, where the manuscript uses its direct argument.
+7. Proposition `signed:null`, Lemma `costs:ordinary` and the comparison and prices chapters, with
+   rows S74–S81 removed. Our rule for the removed rows (those shells are priced by the C1 identity
+   alone) is our reading of the comparison chapter and has not been checked line by line.
+8. Proposition `probes:law` for the multiplier.
+9. The four numerical propositions (`unmarked:bound`, `slabs:bounds`, `virtual:bounds`,
+   `marked:bound`) restated for 36 sites and the Young-free prices, with the values of 8d.
+10. The prime number theorem and Mertens' estimates.
+
+Not used: the hybrid sieve hypothesis (`hybrid:young`), Lemma `hybrid:reduction` and Proposition
+`hybrid:fourth`.
+
+Items 2–8 are unrefereed and we have not verified them. Item 9 exists only as the double-precision
+computation above. A rigorous version would need an interval-arithmetic certificate for the four
+numerical propositions at k = 36 (including the error allowances of 8e), and a line-by-line check
+of items 2–8 with 36 positions.
+
+### 8g. GRH and the hybrid step
+
+No, as the argument stands. In the application (manuscript chapter "Three smooth variables and the
+determinant switch", subsection "Keeping the short variables together") the weights a(m,m′) contain
+"the two α weights", and α(m) is "arbitrary of size x^o(1)" in the lemma they come from. GRH gives
+cancellation in character sums with smooth or multiplicative coefficients, not with arbitrary ones,
+so it cannot replace the fourth-moment step there. On the k = 36 ledger above the step is not
+needed.
+
 ## Reproducing
 
 ```
@@ -243,4 +481,13 @@ python3 scripts/admissible.py 36 40 20000   # narrow admissible tuples
 pip install python-flint
 python3 scripts/mk_sym.py 37 14 0            # certified M_37 >= 3.6498 (about 40 s)
 python3 scripts/onehit_model.py 36 10 1/40   # one-hit model (about 8 min)
+pip install scipy numpy
+python3 scripts/onehit_probe.py 36 0.025 0.15 5      # probe multiplier (about 8 min)
+python3 scripts/probe_validate.py 0.3 0.2 20000000 1e12,1e18
+python3 scripts/glazer_prices.py path/to/data.tex   # needs the 158 manuscript's data appendix
+python3 scripts/glazer_pfu.py path/to/data.tex 35 ms             # the gate (about 30 s)
+python3 scripts/glazer_pfu_opt.py path/to/data.tex 36 noyoung_reopt  # forms and re-optimised profiles
+python3 scripts/glazer_marked_site.py outdir                        # one-site kernel arrays (about 30 s, 1 GB)
+python3 scripts/glazer_marked.py path/to/data.tex outdir 36         # multiplier gain (about 8 min)
+python3 scripts/glazer_mask.py path/to/data.tex 36 noyoung_reopt    # mask loss (about 1 min)
 ```
