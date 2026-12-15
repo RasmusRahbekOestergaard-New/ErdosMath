@@ -1,0 +1,3 @@
+p=937171 count=20 value=602136
+p=2304287 count=20 value=675188
+p=6961043 count=20 value=1172479
