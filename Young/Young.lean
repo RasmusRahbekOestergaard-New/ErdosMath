@@ -17,3 +17,5 @@ import Young.Hybrid.Bootstrap
 import Young.Hybrid.Props
 import Young.Hybrid.Divisor
 import Young.Hybrid.Reduction
+import Young.Hybrid.Delta2
+import Young.Hybrid.Lemma54

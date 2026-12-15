@@ -16,3 +16,6 @@ import Young
 #print axioms Young.Hybrid.card_divisors_le_rpow
 #print axioms Young.Hybrid.youngBound_all_of_prim
 #print axioms Young.Hybrid.theorem11_of_prim
+#print axioms Young.Hybrid.youngBound_prim_of_two
+#print axioms Young.Hybrid.lemma54
+#print axioms Young.Hybrid.lemma54'

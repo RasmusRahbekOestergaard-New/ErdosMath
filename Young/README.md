@@ -86,6 +86,12 @@ and primitive-character forms) is the starting point. Stages:
      primitive θ (the form Section 5 proves) give Theorem 1.1 (`theorem11_of_prim`).
 3. **Theorem 1.6** (family-average side, Section 5): character orthogonality, divisor switching,
    Mellin inversion and a contour shift.
+   - [`Hybrid/Delta2.lean`](Young/Hybrid/Delta2.lean): Young's Δ₂ (5.8), summing over primitive
+     ψ mod qk for all Q/2 < q ≤ Q, and Δ_prim ≤ Δ₂ (`youngBound_prim_of_two`), from the injective
+     map (χ, θ) ↦ χθ.
+   - [`Hybrid/Lemma54.lean`](Young/Hybrid/Lemma54.lean): Lemma 5.4, removing (a₁b₁, a₂b₂) = 1 from
+     the bilinear form by Möbius inversion (`lemma54`, and `lemma54'` with the divisor bound).
+     One Möbius variable e ∣ (a₁b₁, a₂b₂) suffices (Young uses four).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
