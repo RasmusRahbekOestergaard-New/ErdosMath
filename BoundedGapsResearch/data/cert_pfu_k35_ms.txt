@@ -1,0 +1,17 @@
+k=35 variant=ms: 3806 intervals, longest 8.243e-05
+one-site piece 0/1147
+one-site piece 200/1147
+one-site piece 400/1147
+one-site piece 600/1147
+one-site piece 800/1147
+one-site piece 1000/1147
+A00(0) = [1.000026309045377779205616676 +/- 8.68e-28]   one-site quadrature error bounds (max over pairs): [1.2433715324815404881533170307813e-24 +/- 4.25e-56]
+inversion error per entry: K=35 [1.3853090237017638813852299182475e-12 +/- 3.02e-44], K=34 [1.3739447679503647101768126467768e-12 +/- 1.39e-44]
+block bound for nu in (300, 800], largest entry: [1.0426242280961244190249662436471e-20 +/- 4.88e-52]
+sup |v_i| on the complex neighbourhoods: [1840.4454963193188826052596410104 +/- 1.99e-29]
+chunks done 8/64
+chunks done 16/64
+chunks done 24/64
+chunks done 32/64
+chunks done 40/64
+chunks done 48/64
