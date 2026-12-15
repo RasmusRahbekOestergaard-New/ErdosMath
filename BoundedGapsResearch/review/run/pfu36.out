@@ -1,0 +1,29 @@
+k=36 variant=noyoung_reopt: 3806 intervals, longest 8.243e-05
+one-site piece 0/1147
+one-site piece 200/1147
+one-site piece 400/1147
+one-site piece 600/1147
+one-site piece 800/1147
+one-site piece 1000/1147
+A00(0) = [1.000026309045377779205616676 +/- 8.68e-28]   one-site quadrature error bounds (max over pairs): [1.2433715324815404881533170307813e-24 +/- 4.25e-56]
+inversion error per entry: K=36 [1.3986349163495145746069350074763e-12 +/- 3.62e-44], K=35 [1.3853090237017638813852299182475e-12 +/- 3.02e-44]
+block bound for nu in (300, 800], largest entry: [2.7000223973538577751615198496204e-21 +/- 4.23e-55]
+sup |v_i| on the complex neighbourhoods: [1840.4454963193188826052596410104 +/- 1.99e-29]
+chunks done 8/64
+chunks done 16/64
+chunks done 24/64
+chunks done 32/64
+chunks done 40/64
+chunks done 48/64
+chunks done 56/64
+chunks done 64/64
+finite sum |F|^2            = [0.934022869682006 +/- 7.89e-16]
+finite sum 2<EF,EU>         = [1.900794856031098 +/- 6.54e-16]
+finite sum |sqrt q EF|^2    = [0.0046236088505596 +/- 5.36e-17]
+finite sum |EU/sqrt p|^2    = [0.965980954429089 +/- 5.41e-16]
+sup bound M for the combined integrand: [2739433908418551888176.5944879848 +/- 6.63e-12]   quadrature error (E4): [8.6190143750767090848239595039359e-13 +/- 4.21e-45]
+l1 norms of the columns: F 24.172137269383494 U 25.945621343022648; int q = 0.1720149714204241, int 1/p = 1.3584149885117671
+cost of replacing the densities (E1): [2.3290481738273008658666295749445e-8 +/- 3.84e-40]
+finite P(F,U) - |F|^2 = [-0.00383257693056 +/- 4.55e-15]
+CERTIFIED: P(F,U) - |F|^2 > [-0.0038326002219012935217292403210045 +/- 3.46e-35]   (k=36, prices noyoung_reopt)
+CERTIFIED: [0.93402284639066157175602927488546 +/- 2.94e-33] < |F|^2 < [0.93402289297334947809089957677335 +/- 2.45e-34]

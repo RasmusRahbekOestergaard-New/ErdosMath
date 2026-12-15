@@ -1,0 +1,10 @@
+k=36 variant=noyoung_reopt: D_1 <= 1.056380429, D_q = 1.250000000, D_p <= 20.765035090
+K constants: {'FI': 1332.5207830994486, 'UI': 457.86349800549283, 'JI': 510.8849608810937, 'FO': 867.6993278392106}
+sup of |A_H|/G: F <= 4.18087985, U <= 2.22049655
+step majorant u_r: [14, 14, 25, 24, 23, 3]
+cell integrals 0/574
+cell integrals 100/574
+cell integrals 200/574
+cell integrals 300/574
+cell integrals 400/574
+cell integrals 500/574
