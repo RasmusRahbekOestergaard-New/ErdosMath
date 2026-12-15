@@ -280,10 +280,6 @@ def solve(k, cF, cU, rho, nF, nU, verbose=False):
         G[2, 2] = q(FF[2], f, f); G[3, 3] = q(UU[2], u, u); G[2, 3] = q(FU[2], f, u)
         return G + np.triu(G, 1).T
 
-    def top(P):
-        B = Bmat(P + 1e-10 * np.eye(4) * np.trace(P))
-        e, V = sl.eigh(A, B)
-        return e[-1], V[:, -1]
     # baseline: D = F^2 (standard signed minorant with a common U)
     P0 = np.zeros((4, 4)); P0[0, 0] = 1.0
     B0 = Bmat(P0)[:nF, :nF]
@@ -292,30 +288,65 @@ def solve(k, cF, cU, rho, nF, nU, verbose=False):
     M0 = e0[-1]
     f0 = V0[:, -1]; u0 = np.linalg.solve(JUU, JFU.T @ f0)
     x = np.concatenate([f0, u0])
-    hist = []
-    val = M0
-    for it in range(200):
-        Gam = Gamma(x)
-        c, P, tau = best_P(Gam)
-        val_new = (x @ A @ x) / c
-        e, x = top(P)
-        hist.append((val_new, e, tau))
-        if verbose:
-            print(f"   it {it}: value with optimal D for current trial {val_new:.8f}; after re-solving trial {e:.8f}; tau={tau:.5f}", flush=True)
-        if it > 3 and abs(e - val) < 1e-10 * abs(e):
-            val = e
-            break
-        val = e
+    # joint optimisation over the trial x = (f, u) and tau; for each (x, tau) the optimal D is explicit:
+    # cost = sum of positive eigenvalues of K_tau Gamma(x)   (quasi-Newton + Nelder-Mead, several starts).
+    from scipy.optimize import minimize
+    Bn = Bmat(P0 + np.diag([0, 1.0, 0, 0]))
+
+    def value(xx, tau_, const_only=False):
+        Gam = Gamma(xx)
+        if const_only:                      # D a quadratic form in (F, U) only: the constant-multiplier class
+            Gam = Gam[:2, :2]; Km = K0[:2, :2]
+        else:
+            Km = K0 + tau_ * KR
+        ev = np.linalg.eigvalsh(Gam)
+        if ev[0] <= 1e-13 * ev[-1]:
+            Gam = Gam + (1e-13 * ev[-1] - min(ev[0], 0)) * np.eye(len(Gam))
+        Lc = np.linalg.cholesky(Gam)
+        e = np.linalg.eigvalsh(Lc.T @ Km @ Lc)
+        return (xx @ A @ xx) / e[e > 0].sum()
+
+    def optimise(const_only, starts):
+        bestv, bestz = -np.inf, None
+        for z0 in starts:
+            fun = lambda z: -value(z[:-1] / np.sqrt(z[:-1] @ Bn @ z[:-1]), z[-1], const_only)
+            z = z0.copy()
+            cur = -fun(z)
+            for rep in range(8):
+                res = minimize(fun, z, method='BFGS', options=dict(gtol=1e-12, maxiter=3000))
+                res2 = minimize(fun, res.x if res.fun < -cur else z, method='Nelder-Mead',
+                                options=dict(xatol=1e-11, fatol=1e-15, maxiter=40000, adaptive=True))
+                new = max(-res.fun, -res2.fun)
+                if new > cur:
+                    z = res.x if -res.fun >= -res2.fun else res2.x
+                if new < cur + 1e-11:
+                    break
+                cur = new
+            cur = -fun(z)
+            if verbose:
+                print(f"   {'const' if const_only else 'probe'} start: value {cur:.9f}", flush=True)
+            if cur > bestv:
+                bestv, bestz = cur, z
+        bestz[:-1] /= np.sqrt(bestz[:-1] @ Bn @ bestz[:-1])
+        return bestv, bestz
+    rng = np.random.default_rng(1)
+    x = x / np.sqrt(x @ Bn @ x)
+    starts = [np.concatenate([x, [0.0]])] + [np.concatenate([x + 0.05 * rng.standard_normal(n), [0.0]]) for _ in range(2)]
+    M0c, zc = optimise(True, starts)
+    starts = [np.concatenate([zc[:-1], [t0]]) for t0 in (0.0, 0.02, -0.02)] + [np.concatenate([x, [0.01]])]
+    M1v, z = optimise(False, starts)
+    x, tau = z[:-1], z[-1]
     Gam = Gamma(x)
-    c, P, tau = best_P(Gam)
-    final = (x @ A @ x) / c
+    e, V = np.linalg.eigh(Gam); Gh = V @ np.diag(np.sqrt(np.clip(e, 0, None))) @ V.T; Gih = np.linalg.pinv(Gh)
+    e2, V2 = np.linalg.eigh(Gh @ (K0 + tau * KR) @ Gh)
+    P = Gih @ (V2 @ np.diag(np.clip(e2, 0, None)) @ V2.T) @ Gih
+    final = (x @ A @ x) / np.trace(P @ Gam)
     mineig = (np.linalg.eigvalsh(P).min(), np.linalg.eigvalsh(P - K0 - tau * KR).min())
-    Gn = Gam / Gam[0, 0]
-    return dict(M0=M0, M1=final, tau=tau, P=P, Gam=Gn, mineig=mineig, iters=len(hist))
+    return dict(M0=M0, M0c=M0c, M1=final, tau=tau, P=P, Gam=Gam / Gam[0, 0], mineig=mineig, x=x)
 
 
 if __name__ == "__main__":
     k = int(sys.argv[1]); eps = float(sys.argv[2]); rho = float(sys.argv[3]); n = int(sys.argv[4])
     r = solve(k, 1 + eps, 1 - eps, rho, n, n, verbose=len(sys.argv) > 5)
-    print(f"k={k} cF={1+eps:.4f} cU={1-eps:.4f} rho={rho} n={n}: M0={r['M0']:.8f} M1={r['M1']:.8f} "
-          f"gain={1e6*(r['M1']/r['M0']-1):.1f} ppm tau={r['tau']:.5f} mineig(P,P-K)={r['mineig'][0]:.2e},{r['mineig'][1]:.2e} iters={r['iters']}")
+    print(f"k={k} cF={1+eps:.4f} cU={1-eps:.4f} rho={rho} n={n}: M0(D=F^2)={r['M0']:.8f} M0c(const V)={r['M0c']:.8f} M1(probe)={r['M1']:.8f} "
+          f"gain_vs_const={1e6*(r['M1']/r['M0c']-1):.1f} ppm  tau={r['tau']:.5f} mineig(P,P-K)={r['mineig'][0]:.1e},{r['mineig'][1]:.1e}", flush=True)

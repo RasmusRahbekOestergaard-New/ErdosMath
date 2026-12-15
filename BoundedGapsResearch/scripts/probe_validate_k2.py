@@ -1,5 +1,6 @@
 """Check of the multi-site assembly of the probe kernels on actual integers, k = 2 (positions n, n+2).
 
+n runs over n = 11 mod 30 and all d are prime to 30 (W-trick, B0 = (8/30) log x).
 S(n) = sum_{d1|n, d2|n+2} mu(d1) mu(d2) F2(t1+t2),  F2(T) = int_T^c (y-T) f(y) dy  (the Maynard lambda for a
 y-function f(t1+t2)),  f = ((c-y)/c)^m;   L_i(n) = sum_{d|n+h_i} mu(d)(1 - log d/(rho log x))_+ .
 Predictions for the RATIOS to mean[S_a S_b] (the singular-series constant cancels):
@@ -19,15 +20,18 @@ def experiment(x, N, c, rho):
     lx = np.log(float(x))
     Dmax = int(float(x) ** max(c, rho)) + 1
     mu = mobius(Dmax)
-    sq = [d for d in range(1, Dmax + 1) if mu[d] != 0]
+    from math import gcd
+    x = x - (x % 30) + 11                      # W-trick: n = x + 30 j, so that (n(n+2), 30) = 1
+    sq = [d for d in range(1, Dmax + 1) if mu[d] != 0 and gcd(d, 30) == 1]
+    def off_of(n0, q):                         # smallest j >= 0 with x + 30 j = n0 mod q
+        return ((n0 - x) * pow(30, -1, q)) % q if q > 1 else 0
     logs = {d: np.log(d) / lx for d in sq}
     S = [np.zeros(N), np.zeros(N)]; L1 = np.zeros(N); L2 = np.zeros(N)
     for d in sq:
         t = logs[d]
         if t < rho:
-            L1[(-x) % d::d] += mu[d] * (1 - t / rho)
-            L2[(-x - 2) % d::d] += mu[d] * (1 - t / rho)
-    from math import gcd
+            L1[off_of(0, d)::d] += mu[d] * (1 - t / rho)
+            L2[off_of(-2, d)::d] += mu[d] * (1 - t / rho)
     for d1 in sq:
         t1 = logs[d1]
         if t1 >= c:
@@ -41,7 +45,7 @@ def experiment(x, N, c, rho):
             # n = 0 mod d1, n = -2 mod d2
             n0 = (d1 * ((-2 * pow(d1, -1, d2)) % d2)) % (d1 * d2) if d2 > 1 else 0
             q = d1 * d2
-            off = (n0 - x) % q
+            off = off_of(n0, q)
             V = (c - T) / c
             for a, m in enumerate((1, 2)):
                 S[a][off::q] += int(mu[d1]) * int(mu[d2]) * c * c * V ** (m + 2) / ((m + 1) * (m + 2))
@@ -49,7 +53,7 @@ def experiment(x, N, c, rho):
     for a in range(2):
         for b in range(a, 2):
             base = np.mean(S[a] * S[b])
-            out[(a, b)] = (lx * lx * base, np.mean(S[a] * S[b] * L1) / base, np.mean(S[a] * S[b] * L1 * L2) / base,
+            out[(a, b)] = (lx * lx * base * (8 / 30) ** 2, np.mean(S[a] * S[b] * L1) / base, np.mean(S[a] * S[b] * L1 * L2) / base,
                            np.mean(S[a] * S[b] * L1 * L1) / base)
     return out
 
@@ -73,4 +77,4 @@ if __name__ == "__main__":
         r = experiment(x, N, c, rho)
         print(f"x={x:.1e} (1/log x = {1/np.log(float(x)):.4f})")
         for key, v in r.items():
-            print(f"  {key}: log^2x*mean={v[0]:.5e} (x1.3203/G0 = {v[0]*1.3203/g0[key]:.4f}) | {v[1]:.4f} | {v[2]:.4f} | {v[3]:.4f}", flush=True)
+            print(f"  {key}: log^2x*mean={v[0]:.5e} (/G0 = {v[0]/g0[key]:.4f}) | {v[1]:.4f} | {v[2]:.4f} | {v[3]:.4f}", flush=True)
