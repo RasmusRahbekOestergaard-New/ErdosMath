@@ -20,3 +20,4 @@ import Young.Hybrid.Reduction
 import Young.Hybrid.Delta2
 import Young.Hybrid.Lemma54
 import Young.Hybrid.Orthogonality
+import Young.Hybrid.SmoothWeight
