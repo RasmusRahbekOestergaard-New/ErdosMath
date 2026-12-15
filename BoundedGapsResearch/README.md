@@ -233,6 +233,83 @@ What we could certify ourselves: the tuple and pointwise identities (done), the 
 quadratic forms (elementary, but a 35-dimensional computation), and the price recurrence of the 158
 manuscript with rows S74–S81 removed. Not the distribution estimates.
 
+## 7. Measuring the n-dependent multiplier, and where 162 stands (15 December 2026)
+
+### 7a. The model and its validation
+
+[`notes/onehit_probe_derivation.md`](notes/onehit_probe_derivation.md) derives, in the Maynard–Tao
+limit, the integer-side integrals for a multiplier V = c + a·Σ_i L_i with one-position probes
+L_i(n) = Σ_{d | n+h_i} μ(d)(1 − log d/(ρ log R))_+. [`scripts/onehit_probe.py`](scripts/onehit_probe.py)
+evaluates them and optimises the criterion over the trial and over all admissible quadratic forms D.
+Assumptions: lengths in units of log R, R = x^{θ/2}; the primes have level θ for all moduli; F and U
+are functions of the total only, on totals ≤ 1+ε and ≤ 1−ε; each square in D has length
+1 + ε + ρ < 1/θ.
+
+Validation of the kernels:
+
+- **Positivity.** The Gram matrix of {F, U, LF, LU} is positive definite in every case tried; with the
+  same-position derivative term removed it is not.
+- **Limits.** As ρ → 0 the forms tend to the constant-multiplier ones and the gain tends to 0.
+- **Actual integers, k = 1** ([`data/probe_validate_k1.txt`](data/probe_validate_k1.txt)): at x = 10^18,
+  measured/predicted is 1.006–1.008 for one probe and 0.986–0.990 for two probes at one position.
+- **Actual integers, k = 2** ([`data/probe_validate_k2.txt`](data/probe_validate_k2.txt)): consistent,
+  but the resolution is only about 3%.
+
+So the kernels are validated to about 1–2% at one position and structurally by positivity; the
+assembly over 36 positions is checked only by positivity.
+
+### 7b. The measured gain
+
+k = 36, ρ = 0.15, five basis functions each ([`data/onehit_probe.txt`](data/onehit_probe.txt)).
+"Constant V" is the standard signed minorant (the right baseline: see the notes, §4).
+
+| ε | 0.0125 | 0.0175 | 0.02 | 0.025 | 0.03 | 0.0375 | 0.05 |
+|---|---|---|---|---|---|---|---|
+| constant V | 3.11315 | **3.11588** | 3.11532 | 3.11101 | 3.10374 | 3.08896 | 3.05626 |
+| with the probe | 3.11398 | 3.11898 | 3.12030 | **3.12109** | 3.12044 | 3.11775 | 3.10793 |
+
+Best against best, the n-dependent multiplier gains **about 1700 millionths (0.17%)**. At a fixed ε the
+apparent gain is anything from 270 to 17000 millionths, because the probe lets F reach further than is
+optimal without it; quoting a fixed-trial figure overstates the effect. At ε = 0.025 the gain is 3060,
+3240 and 3410 millionths for k = 35, 36, 37, and it falls slowly as the basis grows (4060, 3360, 3240,
+2950 for 3 to 6 functions at k = 36). A second probe length added almost nothing.
+
+This is one probe type in a restricted trial class (functions of the total; baseline 3.12 against
+3.65 for the full symmetric class), without pair probes and without the fragment cap. It shows that
+the effect is real and of order 0.2–0.3%, about a third of one step in k (0.61%). It neither confirms
+nor refutes the 9600 millionths of the 158 manuscript, which uses nine probe bands and pair probes on
+a much richer trial.
+
+### 7c. The 158 price recurrence without the Young rows
+
+[`scripts/glazer_prices.py`](scripts/glazer_prices.py) decodes Table W of the 158 manuscript and
+reruns its integer price recurrence; it reproduces all four printed checksums exactly. Removing rows
+S74–S81 (the only place the hybrid large sieve enters), with a crude re-allocation of the shares,
+raises the excess inner price 1/p − 1 by 11–24% on shells 3000–3140 and by 40–100% on shells
+3160–3175 ([`data/glazer_prices.txt`](data/glazer_prices.txt)). Converting this into a margin needs the
+shell masses of the erased short array, which we do not have. If the amount paid is about 8.5% of the
+norm, as in Liu's table, the loss is of order 10000 millionths: forty times the 158 margin and more
+than one step in k. That conversion is a heuristic.
+
+### 7d. Where 162 stands
+
+| | Without GRH | Assuming GRH for Dirichlet L-functions |
+|---|---|---|
+| Refereed inputs only | 246 | 246 (GRH gives level 1/2, no more than Bombieri–Vinogradov) |
+| 168 paper's inputs (no Young) | 168 claimed, surplus 596 millionths; k = 36 needs about 5500 more | same |
+| 158 route with Young assumed | 158 claimed (margin 245.6), 156 claimed (71.4) | 156 margin becomes 206.9, also using two lemmas of Liu's 160 paper |
+| 158 route without Young | loses of order 10000 millionths: k = 35 fails, k = 36 is not supported | same: GRH is not known to replace the hybrid large sieve |
+
+What GRH buys: Liu's character-sum bound (7.4), hence cheaper prices on the last two rows (135.5
+millionths at k = 34). It does not imply Young's large sieve, which is a mean-value bound for
+arbitrary coefficients, and it does not give the estimates B, L, T, O beyond level 1/2.
+
+A k = 36 argument for 162 would use the tuple {0, 2, 6, …, 156, 158, 162} (the 158 tuple plus 162,
+admissible, checked) and needs: the bilinear, one-smooth, direct ternary and ordinary estimates of
+the 158 manuscript; a new 36-position trial with rows P, S1–S73, C1–C5; re-optimised shares; and a
+36-dimensional numerical certificate. On present evidence its margin is more likely negative than
+positive.
+
 ## Reproducing
 
 ```
@@ -243,4 +320,8 @@ python3 scripts/admissible.py 36 40 20000   # narrow admissible tuples
 pip install python-flint
 python3 scripts/mk_sym.py 37 14 0            # certified M_37 >= 3.6498 (about 40 s)
 python3 scripts/onehit_model.py 36 10 1/40   # one-hit model (about 8 min)
+pip install scipy numpy
+python3 scripts/onehit_probe.py 36 0.025 0.15 5      # probe multiplier (about 8 min)
+python3 scripts/probe_validate.py 0.3 0.2 20000000 1e12,1e18
+python3 scripts/glazer_prices.py path/to/data.tex   # needs the 158 manuscript's data appendix
 ```

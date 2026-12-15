@@ -1,0 +1,22 @@
+# scripts/onehit_probe.py k eps rho n  and  scripts/onehit_probe_multi.py k eps n rho1,rho2,...
+# One-hit model with one-position probes; trial functions of the total only, n basis functions each for F and U.
+# M0 = standard signed minorant with D = F^2; M0c = constant-multiplier class; M1 = with probe(s). Criterion: value > 2/theta.
+# Gains must be compared best-over-eps against best-over-eps (see README section 7).
+k=36 cF=1.0000 cU=1.0000 rho=0.15 n=5: M0(D=F^2)=3.08811794 M0c(const V)=3.08811794 M1(probe)=3.08811793 gain_vs_const=-0.0 ppm  tau=-0.00000 mineig(P,P-K)=-2.7e-05,-1.4e-05
+k=36 cF=1.0125 cU=0.9875 rho=0.15 n=5: M0(D=F^2)=3.11269326 M0c(const V)=3.11314522 M1(probe)=3.11397542 gain_vs_const=266.7 ppm  tau=0.00560 mineig(P,P-K)=-4.8e-16,-1.0e-15
+k=36 cF=1.0175 cU=0.9825 rho=0.15 n=5: M0(D=F^2)=3.11405845 M0c(const V)=3.11587748 M1(probe)=3.11898162 gain_vs_const=996.2 ppm  tau=0.01038 mineig(P,P-K)=1.3e-16,2.1e-17
+k=36 cF=1.0200 cU=0.9800 rho=0.15 n=5: M0(D=F^2)=3.11325627 M0c(const V)=3.11531877 M1(probe)=3.12030038 gain_vs_const=1599.1 ppm  tau=0.01283 mineig(P,P-K)=-6.8e-16,-3.7e-16
+k=36 cF=1.0250 cU=0.9750 rho=0.1 n=5: M0(D=F^2)=3.10920011 M0c(const V)=3.11100958 M1(probe)=3.11949990 gain_vs_const=2729.1 ppm  tau=0.01591 mineig(P,P-K)=1.4e-17,-4.2e-19
+k=36 cF=1.0250 cU=0.9750 rho=0.15 n=3: M0(D=F^2)=3.06874504 M0c(const V)=3.08927122 M1(probe)=3.10182457 gain_vs_const=4063.5 ppm  tau=0.01868 mineig(P,P-K)=4.0e-16,4.2e-17
+k=36 cF=1.0250 cU=0.9750 rho=0.15 n=4: M0(D=F^2)=3.09509067 M0c(const V)=3.09763516 M1(probe)=3.10803219 gain_vs_const=3356.4 ppm  tau=0.01768 mineig(P,P-K)=-1.4e-17,2.5e-18
+k=36 cF=1.0250 cU=0.9750 rho=0.15 n=5: M0(D=F^2)=3.10920011 M0c(const V)=3.11100958 M1(probe)=3.12108598 gain_vs_const=3238.9 ppm  tau=0.01746 mineig(P,P-K)=-1.5e-16,-1.6e-16
+k=36 cF=1.0250 cU=0.9750 rho=0.15 n=6: M0(D=F^2)=3.11312426 M0c(const V)=3.11448847 M1(probe)=3.12366909 gain_vs_const=2947.7 ppm  tau=0.01669 mineig(P,P-K)=-5.0e-17,-7.4e-17
+k=36 cF=1.0250 cU=0.9750 rho=0.2 n=5: M0(D=F^2)=3.10920011 M0c(const V)=3.11100958 M1(probe)=3.12009380 gain_vs_const=2920.0 ppm  tau=0.01762 mineig(P,P-K)=5.0e-17,-3.9e-18
+k=36 cF=1.0250 cU=0.9750 rho=0.3 n=5: M0(D=F^2)=3.10920011 M0c(const V)=3.11100958 M1(probe)=3.11708900 gain_vs_const=1954.2 ppm  tau=0.01624 mineig(P,P-K)=-1.5e-16,-1.2e-17
+k=36 cF=1.0300 cU=0.9700 rho=0.15 n=5: M0(D=F^2)=3.10245146 M0c(const V)=3.10374483 M1(probe)=3.12044436 gain_vs_const=5380.4 ppm  tau=0.02164 mineig(P,P-K)=-5.7e-17,-2.2e-16
+k=36 cF=1.0300 cU=0.9700 rho=0.25 n=5: M0(D=F^2)=3.10245146 M0c(const V)=3.10374483 M1(probe)=3.11588342 gain_vs_const=3910.9 ppm  tau=0.02136 mineig(P,P-K)=-2.3e-17,-3.1e-16
+k=36 cF=1.0375 cU=0.9625 rho=0.15 n=5: M0(D=F^2)=3.08822073 M0c(const V)=3.08896369 M1(probe)=3.11774877 gain_vs_const=9318.7 ppm  tau=0.02703 mineig(P,P-K)=-6.4e-17,-1.4e-17
+k=36 cF=1.0500 cU=0.9500 rho=0.15 n=5: M0(D=F^2)=3.05489874 M0c(const V)=3.05625553 M1(probe)=3.10793184 gain_vs_const=16908.4 ppm  tau=0.03379 mineig(P,P-K)=-5.1e-17,-7.8e-18
+k=35 cF=1.0250 cU=0.9750 n=5 rhos=[0.15]: M0(D=F^2)=3.09763404 M0c(const V)=3.09954350 | +probe rho=0.15: 3.10903093 (gain 3060.9 ppm) | certificate value 3.10903093, min eig P -2.9e-16, P-K -6.3e-18, Gram min eig 5.3e-10
+k=37 cF=1.0250 cU=0.9750 n=5 rhos=[0.15]: M0(D=F^2)=3.12029773 M0c(const V)=3.12200107 | +probe rho=0.15: 3.13264776 (gain 3410.2 ppm) | certificate value 3.13264776, min eig P -2.7e-16, P-K -3.9e-18, Gram min eig 8.8e-10
+k=36 cF=1.0250 cU=0.9750 n=4 rhos=[0.1, 0.3]: M0(D=F^2)=3.09509067 M0c(const V)=3.09763516 | +probe rho=0.1: 3.10618863 (gain 2761.3 ppm) | +probe rho=0.3: 3.10695231 (gain 3007.8 ppm) | certificate value 3.10695231, min eig P -1.4e-16, P-K 4.5e-18, Gram min eig 8.5e-08
