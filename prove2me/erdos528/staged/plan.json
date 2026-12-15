@@ -1,0 +1,287 @@
+{
+ "definitions": [
+  {
+   "definition_name": "E528_Basic",
+   "module": "Erdos528.Basic",
+   "declarations": [
+    "Erdos528.IsBridge",
+    "Erdos528.IsSAW",
+    "Erdos528.IsSAW.left",
+    "Erdos528.IsSAW.right",
+    "Erdos528.Step",
+    "Erdos528.Step.rev",
+    "Erdos528.Step.vec",
+    "Erdos528.b",
+    "Erdos528.bridges",
+    "Erdos528.connectiveConstant",
+    "Erdos528.f",
+    "Erdos528.f_submul",
+    "Erdos528.instDecidablePredForallFinStepIsBridge",
+    "Erdos528.instDecidablePredForallFinStepIsSAW",
+    "Erdos528.isSAW_of_forall_true",
+    "Erdos528.left",
+    "Erdos528.left_right_inj",
+    "Erdos528.one_le_f",
+    "Erdos528.pos",
+    "Erdos528.pos_add",
+    "Erdos528.pos_left",
+    "Erdos528.pow_le_f",
+    "Erdos528.right",
+    "Erdos528.saws",
+    "Erdos528.stepVec",
+    "Erdos528.stepVec_left",
+    "Erdos528.stepVec_right",
+    "Erdos528.sum_coords_pos_of_forall_true",
+    "Erdos528.sum_coords_vec_true",
+    "Erdos528.u",
+    "Erdos528.u_subadditive"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    326,
+    53,
+    107,
+    112,
+    30,
+    38,
+    35,
+    337,
+    334,
+    265,
+    63,
+    119,
+    331,
+    57,
+    149,
+    72,
+    100,
+    240,
+    49,
+    94,
+    88,
+    156,
+    75,
+    60,
+    45,
+    78,
+    82,
+    137,
+    134,
+    243,
+    246
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos528.f_succ_succ_le",
+   "slug": "Erdos528_f_succ_succ_le",
+   "module": "Erdos528.Basic",
+   "source_lines": [
+    185,
+    211
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Each self-avoiding walk of `n + 1` steps extends in at most `2k - 1` ways. "
+   ],
+   "statement_definitions": [
+    "E528_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos528.IsSAW.no_reversal",
+    "Erdos528.Step.vec_rev",
+    "Erdos528.card_step"
+   ]
+  },
+  {
+   "theorem_name": "Erdos528.f_le_two_mul",
+   "slug": "Erdos528_f_le_two_mul",
+   "module": "Erdos528.Basic",
+   "source_lines": [
+    226,
+    236
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A crude form used for the limit: `f(n, k) ≤ 2 (2k - 1)ⁿ` when `k ≥ 1`. "
+   ],
+   "statement_definitions": [
+    "E528_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos528.f_succ_succ_le"
+   ],
+   "inlined_helpers": [
+    "Erdos528.f_one_le",
+    "Erdos528.f_succ_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos528.connectiveConstant_le_root",
+   "slug": "Erdos528_connectiveConstant_le_root",
+   "module": "Erdos528.Basic",
+   "source_lines": [
+    285,
+    289
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " `C_k` is the infimum of `f(n, k)^{1/n}`: every exact count gives a rigorous upper bound. "
+   ],
+   "statement_definitions": [
+    "E528_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos528.bddBelow_u",
+    "Erdos528.connectiveConstant_eq",
+    "Erdos528.root_eq_exp",
+    "Erdos528.tendsto_exp_lim",
+    "Erdos528.u_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "Erdos528.connectiveConstant_le",
+   "slug": "Erdos528_connectiveConstant_le",
+   "module": "Erdos528.Basic",
+   "source_lines": [
+    302,
+    320
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The trivial upper bound `C_k ≤ 2k - 1`. "
+   ],
+   "statement_definitions": [
+    "E528_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos528.f_le_two_mul"
+   ],
+   "inlined_helpers": [
+    "Erdos528.bddBelow_u",
+    "Erdos528.connectiveConstant_eq",
+    "Erdos528.root_eq_exp",
+    "Erdos528.tendsto_exp_lim",
+    "Erdos528.u_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "Erdos528.IsBridge.append",
+   "slug": "Erdos528_IsBridge_append",
+   "module": "Erdos528.Basic",
+   "source_lines": [
+    358,
+    403
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Concatenating two bridges gives a bridge. "
+   ],
+   "statement_definitions": [
+    "E528_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos528.IsBridge.le_end",
+    "Erdos528.left_append",
+    "Erdos528.pos_zero",
+    "Erdos528.right_append"
+   ]
+  },
+  {
+   "theorem_name": "Erdos528.b_supermul",
+   "slug": "Erdos528_b_supermul",
+   "module": "Erdos528.Basic",
+   "source_lines": [
+    405,
+    419
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Bridges are supermultiplicative: `b(m) b(n) ≤ b(m + n)`. "
+   ],
+   "statement_definitions": [
+    "E528_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos528.IsBridge.append"
+   ],
+   "inlined_helpers": [
+    "Erdos528.left_append",
+    "Erdos528.right_append"
+   ]
+  },
+  {
+   "theorem_name": "Erdos528.root_b_le_connectiveConstant",
+   "slug": "Erdos528_root_b_le_connectiveConstant",
+   "module": "Erdos528.Basic",
+   "source_lines": [
+    442,
+    458
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Bridge lower bound.** `b(n)^{1/n} ≤ C_k` for every `n`: every exact count of bridges gives\na rigorous lower bound on the connective constant. "
+   ],
+   "statement_definitions": [
+    "E528_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos528.b_supermul"
+   ],
+   "inlined_helpers": [
+    "Erdos528.b_le_f",
+    "Erdos528.b_pow_le",
+    "Erdos528.bddBelow_u",
+    "Erdos528.connectiveConstant_eq",
+    "Erdos528.root_eq_exp",
+    "Erdos528.tendsto_connectiveConstant",
+    "Erdos528.tendsto_exp_lim",
+    "Erdos528.u_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "Erdos528.erdos_528_known",
+   "slug": "Erdos528_erdos_528_known",
+   "module": "Erdos528.Basic",
+   "source_lines": [
+    462,
+    467
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Erdős Problem 528** (open): determine `C_k`. What is known and proved here: the limit\nexists and `k ≤ C_k ≤ 2k - 1`. "
+   ],
+   "statement_definitions": [
+    "E528_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos528.connectiveConstant_le"
+   ],
+   "inlined_helpers": [
+    "Erdos528.bddBelow_u",
+    "Erdos528.connectiveConstant_eq",
+    "Erdos528.le_connectiveConstant",
+    "Erdos528.root_eq_exp",
+    "Erdos528.tendsto_connectiveConstant",
+    "Erdos528.tendsto_exp_lim",
+    "Erdos528.u_nonneg"
+   ]
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [],
+ "published_theorems_used": [],
+ "published_decls_used": []
+}

@@ -1,0 +1,239 @@
+{
+ "tag": "erdos-111",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "E111_Bridge",
+   "definition_title": "Definitions from Bridge: Erdos111Statement, bipartiteDistance, chromaticCardinal, hG, Erdos111Statement, bipartizationNumber, chromaticCardinal, h",
+   "definition": "import Mathlib\n\nopen Filter Cardinal SimpleGraph Set\nopen scoped Cardinal\n\nuniverse u\n\nnamespace FC\n\n/-- formal-conjectures: the minimum number of edges to delete from `G` to make it bipartite. -/\nnoncomputable def bipartiteDistance {V : Type*} (G : SimpleGraph V) : ℕ :=\n  sInf {k : ℕ | ∃ H : SimpleGraph V, H ≤ G ∧ H.IsBipartite ∧\n    Set.ncard (G.edgeSet \\ H.edgeSet) = k}\n\n/-- formal-conjectures: `h_G(n)`. -/\nnoncomputable def hG {V : Type*} (G : SimpleGraph V) (n : ℕ) : ℕ :=\n  sSup {k : ℕ | ∃ S : Set V, S.ncard = n ∧ bipartiteDistance (G.induce S) = k}\n\n/-- formal-conjectures (`FormalConjecturesForMathlib`): the chromatic cardinal. -/\nnoncomputable def chromaticCardinal {V : Type u} (G : SimpleGraph V) : Cardinal :=\n  sInf {κ : Cardinal | ∃ (C : Type u) (_ : Cardinal.mk C = κ), Nonempty (G.Coloring C)}\n\n/-- The statement `erdos_111` of formal-conjectures (vertex types in `Type`). -/\ndef Erdos111Statement : Prop :=\n  ∀ (V : Type) (G : SimpleGraph V), chromaticCardinal G = ℵ_ 1 →\n    Filter.Tendsto (fun n : ℕ => (hG G n : ℝ) / n) Filter.atTop Filter.atTop\n\nend FC\n\nnamespace Plasma\n\n/-- Plasma: the least number of edges whose deletion leaves the subgraph `H` bipartite. -/\nnoncomputable def bipartizationNumber {V : Type*} {G : SimpleGraph V} (H : G.Subgraph) : ℕ :=\n  sInf {k : ℕ | ∃ D ⊆ H.edgeSet, D.ncard = k ∧ (H.deleteEdges D).coe.IsBipartite}\n\n/-- Plasma: `h G n`. -/\nnoncomputable def h {V : Type*} (G : SimpleGraph V) (n : ℕ) : ℕ :=\n  sSup {k : ℕ | ∃ H : G.Subgraph, H.verts.Finite ∧ H.verts.ncard = n ∧\n    bipartizationNumber H = k}\n\n/-- Plasma: the chromatic cardinal. -/\nnoncomputable def chromaticCardinal {V : Type u} (G : SimpleGraph V) : Cardinal.{u} :=\n  sInf {κ : Cardinal.{u} | ∃ α : Type u, Cardinal.mk α = κ ∧ Nonempty (G.Coloring α)}\n\n/-- The statement `Erdos111.erdos_111` of Plasma's `Challenge.lean`, for vertex types in\n`Type` (Plasma states it for every universe). -/\ndef Erdos111Statement : Prop :=\n  ∀ (V : Type) (G : SimpleGraph V), chromaticCardinal G = ℵ₁ →\n    Tendsto (fun n : ℕ => (h G n : ℝ) / n) atTop atTop\n\nend Plasma\n\nnamespace Erdos111Bridge\n\nopen Plasma FC\n\nvariable {V : Type*} {G : SimpleGraph V}\n\nend Erdos111Bridge\n\nnamespace Erdos111Bridge\n\nopen Plasma FC\n\nend Erdos111Bridge\n",
+   "natural_language_statement": "Definitions used in the formal proof of Erdos Problem 111: `Erdos111Statement`, `bipartiteDistance`, `chromaticCardinal`, `hG`, `Erdos111Statement`, `bipartizationNumber`, `chromaticCardinal`, `h`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean",
+   "tags": [
+    "erdos-111"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Plasma.chromaticCardinal_eq",
+   "theorem_title": "The two chromatic cardinals are the same",
+   "preamble": "import Mathlib\nimport Definitions.Def_E111_Bridge\n\nuniverse u \n\nopen Filter Cardinal SimpleGraph Set\nopen scoped Cardinal\nopen Plasma\n",
+   "formal_statement": "theorem Plasma.chromaticCardinal_eq {V : Type u} (G : SimpleGraph V) :\n    chromaticCardinal G = FC.chromaticCardinal G := by sorry",
+   "natural_language_statement": "The two chromatic cardinals are the same.\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L83-L93",
+   "tags": [
+    "erdos-111"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos111Bridge.bipartizationNumber_le",
+   "theorem_title": "Deleting edges inside H can only be cheaper than deleting edges inside the induced graph on its vertex set",
+   "preamble": "import Mathlib\nimport Definitions.Def_E111_Bridge\n\nuniverse u \n\nopen Filter Cardinal SimpleGraph Set\nopen scoped Cardinal\nopen Plasma FC\nvariable {V : Type*} {G : SimpleGraph V}\n",
+   "formal_statement": "theorem Erdos111Bridge.bipartizationNumber_le (H : G.Subgraph) (hfin : H.verts.Finite) :\n    bipartizationNumber H ≤ bipartiteDistance (G.induce H.verts) := by sorry",
+   "natural_language_statement": "Deleting edges inside `H` can only be cheaper than deleting edges inside the induced graph on its vertex set.\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L116-L140",
+   "tags": [
+    "erdos-111"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos111Bridge.bddAbove_hG_set",
+   "theorem_title": "For n ≥ 1 the set defining hG G n is bounded above (by n * n)",
+   "preamble": "import Mathlib\nimport Definitions.Def_E111_Bridge\n\nuniverse u \n\nopen Filter Cardinal SimpleGraph Set\nopen scoped Cardinal\nopen Plasma FC\nvariable {V : Type*} {G : SimpleGraph V}\n",
+   "formal_statement": "theorem Erdos111Bridge.bddAbove_hG_set (n : ℕ) (hn : 1 ≤ n) :\n    BddAbove {k : ℕ | ∃ S : Set V, S.ncard = n ∧ bipartiteDistance (G.induce S) = k} := by sorry",
+   "natural_language_statement": "For `n ≥ 1` the set defining `hG G n` is bounded above (by `n * n`).\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L142-L155",
+   "tags": [
+    "erdos-111"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos111Bridge.finite_edgeSet_induce",
+   "theorem_title": "The edges of the induced subgraph (⊤ ",
+   "preamble": "import Mathlib\nimport Definitions.Def_E111_Bridge\n\nuniverse u \n\nopen Filter Cardinal SimpleGraph Set\nopen scoped Cardinal\nopen Plasma FC\nvariable {V : Type*} {G : SimpleGraph V}\n",
+   "formal_statement": "theorem Erdos111Bridge.finite_edgeSet_induce (S : Set V) (hS : S.Finite) :\n    ((⊤ : G.Subgraph).induce S).edgeSet.Finite := by sorry",
+   "natural_language_statement": "The edges of the induced subgraph `(⊤ : G.Subgraph).induce S` with `S` finite form a finite set.\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L157-L167",
+   "tags": [
+    "erdos-111"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos111Bridge.bipartiteDistance_le",
+   "theorem_title": "Conversely, the induced graph on a finite set S costs at most what its induced subgraph costs",
+   "preamble": "import Mathlib\nimport Definitions.Def_E111_Bridge\n\nuniverse u \n\nopen Filter Cardinal SimpleGraph Set\nopen scoped Cardinal\nopen Plasma FC\nvariable {V : Type*} {G : SimpleGraph V}\n",
+   "formal_statement": "theorem Erdos111Bridge.bipartiteDistance_le (S : Set V) (hS : S.Finite) :\n    bipartiteDistance (G.induce S) ≤ bipartizationNumber ((⊤ : G.Subgraph).induce S) := by sorry",
+   "natural_language_statement": "Conversely, the induced graph on a finite set `S` costs at most what its induced subgraph costs.\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L169-L200",
+   "tags": [
+    "erdos-111"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos111Bridge.hG_le_h",
+   "theorem_title": "formal-conjectures' hG G n is at most Plasma's h G n, for n ≥ 1",
+   "preamble": "import Mathlib\nimport Definitions.Def_E111_Bridge\n\nuniverse u \n\nopen Filter Cardinal SimpleGraph Set\nopen scoped Cardinal\nopen Plasma FC\nvariable {V : Type*} {G : SimpleGraph V}\n",
+   "formal_statement": "theorem Erdos111Bridge.hG_le_h (G : SimpleGraph V) (n : ℕ) (hn : 1 ≤ n) : hG G n ≤ h G n := by sorry",
+   "natural_language_statement": "formal-conjectures' `hG G n` is at most Plasma's `h G n`, for `n ≥ 1`.\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L211-L226",
+   "tags": [
+    "erdos-111"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos111Bridge.h_le_hG",
+   "theorem_title": "Plasma's h G n is at most formal-conjectures' hG G n, for n ≥ 1",
+   "preamble": "import Mathlib\nimport Definitions.Def_E111_Bridge\n\nuniverse u \n\nopen Filter Cardinal SimpleGraph Set\nopen scoped Cardinal\nopen Plasma FC\nvariable {V : Type*} {G : SimpleGraph V}\n",
+   "formal_statement": "theorem Erdos111Bridge.h_le_hG (G : SimpleGraph V) (n : ℕ) (hn : 1 ≤ n) : h G n ≤ hG G n := by sorry",
+   "natural_language_statement": "Plasma's `h G n` is at most formal-conjectures' `hG G n`, for `n ≥ 1`.\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L228-L245",
+   "tags": [
+    "erdos-111"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos111Bridge.fc_erdos_111_of_plasma",
+   "theorem_title": "Bridge",
+   "preamble": "import Mathlib\nimport Definitions.Def_E111_Bridge\n\nuniverse u \n\nopen Filter Cardinal SimpleGraph Set\nopen scoped Cardinal\nopen Plasma FC\nvariable {V : Type*} {G : SimpleGraph V}\n",
+   "formal_statement": "theorem Erdos111Bridge.fc_erdos_111_of_plasma (hP : Plasma.Erdos111Statement) : FC.Erdos111Statement := by sorry",
+   "natural_language_statement": "**Bridge.** Plasma's `erdos_111` (the statement its Lean proof is checked against) implies the `erdos_111` of formal-conjectures.\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L247-L254",
+   "tags": [
+    "erdos-111"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos111Bridge.plasma_erdos_111_of_fc",
+   "theorem_title": "The converse bridge",
+   "preamble": "import Mathlib\nimport Definitions.Def_E111_Bridge\n\nuniverse u \n\nopen Filter Cardinal SimpleGraph Set\nopen scoped Cardinal\nopen Plasma FC\n",
+   "formal_statement": "theorem Erdos111Bridge.plasma_erdos_111_of_fc (hF : FC.Erdos111Statement) : Plasma.Erdos111Statement := by sorry",
+   "natural_language_statement": "The converse bridge: the formal-conjectures statement implies Plasma's (for `Type`). So the two Lean statements of Erdős Problem 111 are equivalent.\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L266-L273",
+   "tags": [
+    "erdos-111"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "Plasma.chromaticCardinal_eq",
+   "file": "Solutions/Sol_Plasma_chromaticCardinal_eq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L83-L93).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos111Bridge.bipartizationNumber_le",
+   "file": "Solutions/Sol_Erdos111Bridge_bipartizationNumber_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L116-L140). Helper lemmas inlined: `bot_isBipartite`, `exists_bipartiteDistance`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos111Bridge.bddAbove_hG_set",
+   "file": "Solutions/Sol_Erdos111Bridge_bddAbove_hG_set.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L142-L155). Helper lemmas inlined: `bot_isBipartite`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos111Bridge.finite_edgeSet_induce",
+   "file": "Solutions/Sol_Erdos111Bridge_finite_edgeSet_induce.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L157-L167).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos111Bridge.bipartiteDistance_le",
+   "file": "Solutions/Sol_Erdos111Bridge_bipartiteDistance_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L169-L200). The proof uses the platform theorems `Erdos111Bridge.finite_edgeSet_induce`. Helper lemmas inlined: `bot_isBipartite`.",
+   "imports_theorems": [
+    "Erdos111Bridge.finite_edgeSet_induce"
+   ]
+  },
+  {
+   "theorem_name": "Erdos111Bridge.hG_le_h",
+   "file": "Solutions/Sol_Erdos111Bridge_hG_le_h.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L211-L226). The proof uses the platform theorems `Erdos111Bridge.bddAbove_hG_set`, `Erdos111Bridge.bipartiteDistance_le`, `Erdos111Bridge.bipartizationNumber_le`. Helper lemmas inlined: `bddAbove_h_set`.",
+   "imports_theorems": [
+    "Erdos111Bridge.bddAbove_hG_set",
+    "Erdos111Bridge.bipartiteDistance_le",
+    "Erdos111Bridge.bipartizationNumber_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos111Bridge.h_le_hG",
+   "file": "Solutions/Sol_Erdos111Bridge_h_le_hG.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L228-L245). The proof uses the platform theorems `Erdos111Bridge.bddAbove_hG_set`, `Erdos111Bridge.bipartizationNumber_le`.",
+   "imports_theorems": [
+    "Erdos111Bridge.bddAbove_hG_set",
+    "Erdos111Bridge.bipartizationNumber_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos111Bridge.fc_erdos_111_of_plasma",
+   "file": "Solutions/Sol_Erdos111Bridge_fc_erdos_111_of_plasma.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L247-L254). The proof uses the platform theorems `Plasma.chromaticCardinal_eq`, `Erdos111Bridge.h_le_hG`.",
+   "imports_theorems": [
+    "Plasma.chromaticCardinal_eq",
+    "Erdos111Bridge.h_le_hG"
+   ]
+  },
+  {
+   "theorem_name": "Erdos111Bridge.plasma_erdos_111_of_fc",
+   "file": "Solutions/Sol_Erdos111Bridge_plasma_erdos_111_of_fc.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem111/Erdos111/Bridge.lean#L266-L273). The proof uses the platform theorems `Erdos111Bridge.hG_le_h`, `Erdos111Bridge.h_le_hG`, `Plasma.chromaticCardinal_eq`. Helper lemmas inlined: `h_eq_hG`.",
+   "imports_theorems": [
+    "Erdos111Bridge.hG_le_h",
+    "Erdos111Bridge.h_le_hG",
+    "Plasma.chromaticCardinal_eq"
+   ]
+  }
+ ]
+}

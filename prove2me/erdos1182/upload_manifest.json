@@ -1,0 +1,308 @@
+{
+ "tag": "erdos-1182",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "E1182_Basic",
+   "definition_title": "Definitions from Basic: F, IsTriangleGood, RamseySet, bip, cyc, graphRamsey",
+   "definition": "import Mathlib\n\nopen Finset\n\nnamespace Erdos1182\n\n/-- The two-colour graph Ramsey number, as in formal-conjectures: the least `n` such that every\ngraph `C` on `Fin n` contains `G` or has `H` in its complement. -/\nnoncomputable def graphRamsey {α β : Type*} [Fintype α] [Fintype β]\n    (G : SimpleGraph α) (H : SimpleGraph β) : ℕ :=\n  sInf { n : ℕ | ∀ (C : SimpleGraph (Fin n)), G.IsContained C ∨ H.IsContained Cᶜ }\n\n/-- `G` on `n` vertices is good (`3`-good in [BEFRS80]) if `R(K₃, G) = 2n - 1`. -/\ndef IsTriangleGood {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  graphRamsey (⊤ : SimpleGraph (Fin 3)) G = 2 * n - 1\n\n/-- `F n`: the largest `q ≤ n.choose 2` such that every connected graph on `n` vertices with at\nmost `q` edges is good. -/\nnoncomputable def F (n : ℕ) : ℕ :=\n  sSup {q : ℕ | q ≤ n.choose 2 ∧\n    ∀ G : SimpleGraph (Fin n), G.Connected → G.edgeSet.ncard ≤ q → IsTriangleGood G}\n\n/-- The set whose infimum is `R(K₃, G)`. -/\ndef RamseySet {n : ℕ} (G : SimpleGraph (Fin n)) : Set ℕ :=\n  { N : ℕ | ∀ (C : SimpleGraph (Fin N)), (⊤ : SimpleGraph (Fin 3)).IsContained C ∨\n    G.IsContained Cᶜ }\n\n/-- The complete bipartite colouring of `Fin N` with sides `{v < n - 1}` and `{v ≥ n - 1}`. -/\ndef bip (n N : ℕ) : SimpleGraph (Fin N) where\n  Adj u v := (u.val < n - 1) ≠ (v.val < n - 1)\n  symm := ⟨fun _ _ h => Ne.symm h⟩\n  loopless := ⟨fun _ h => h rfl⟩\n\nsection Tree\n\nvariable {V : Type*} {T : SimpleGraph V}\n\nend Tree\n\n/-- The cycle `C_N` on `Fin N`, written with linear arithmetic only. -/\ndef cyc (N : ℕ) : SimpleGraph (Fin N) where\n  Adj u v := u.val + 1 = v.val ∨ v.val + 1 = u.val ∨ (u.val = 0 ∧ v.val + 1 = N ∧ 1 < v.val) ∨\n    (v.val = 0 ∧ u.val + 1 = N ∧ 1 < u.val)\n  symm := ⟨fun _ _ h => by lia⟩\n  loopless := ⟨fun _ h => by lia⟩\n\nend Erdos1182\n",
+   "natural_language_statement": "Definitions used in the formal proof of Erdos Problem 1182: `F`, `IsTriangleGood`, `RamseySet`, `bip`, `cyc`, `graphRamsey`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean",
+   "tags": [
+    "erdos-1182"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos1182.greedy_isContained",
+   "theorem_title": "Greedy embedding of a graph with bounded back-degree",
+   "preamble": "import Mathlib\n\nopen Finset\nvariable {V W : Type*} [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W]\n",
+   "formal_statement": "theorem Erdos1182.greedy_isContained (G : SimpleGraph V) (H : SimpleGraph W) [DecidableRel G.Adj]\n    [DecidableRel H.Adj]\n    (rank : V → ℕ) (b d : ℕ)\n    (hrank : ∀ u v, G.Adj u v → rank u ≠ rank v)\n    (hback : ∀ v, (univ.filter (fun w => G.Adj v w ∧ rank w < rank v)).card ≤ b)\n    (hnon : ∀ x, (univ.filter (fun y => y ≠ x ∧ ¬ H.Adj x y)).card ≤ d)\n    (hcard : Fintype.card V + b * d ≤ Fintype.card W) :\n    G.IsContained H := by sorry",
+   "natural_language_statement": "Let `G` be a graph on `V` with a ranking `rank : V → ℕ` such that adjacent vertices have different ranks and every vertex has at most `b` neighbours of smaller rank, and let `H` be a graph on `W` in which every vertex is non-adjacent to at most `d` other vertices. If `|V| + b·d` does not exceed the number of vertices of `H` (exact hypothesis in the Lean statement), then `G` embeds in `H`, embedding the vertices greedily in order of rank.\n\n_Role:_ the embedding step of Chvátal's argument for Erdős Problem 1182 (erdosproblems.com/1182). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Greedy.lean#L22-L94",
+   "tags": [
+    "erdos-1182"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1182.big_nbhd",
+   "theorem_title": "If some vertex x of C has at least n neighbours, then either C has a triangle, or the neighbourhood of x is a clique of Cᶜ and every graph on n vertic",
+   "preamble": "import Mathlib\nimport Definitions.Def_E1182_Basic\n\nopen Finset\nopen Erdos1182\n",
+   "formal_statement": "theorem Erdos1182.big_nbhd {W : Type*} [Fintype W] (C : SimpleGraph W) [DecidableRel C.Adj] (x : W) {n : ℕ}\n    (hx : n ≤ (univ.filter (C.Adj x)).card) (G : SimpleGraph (Fin n)) :\n    (⊤ : SimpleGraph (Fin 3)).IsContained C ∨ G.IsContained Cᶜ := by sorry",
+   "natural_language_statement": "If some vertex `x` of `C` has at least `n` neighbours, then either `C` has a triangle, or the neighbourhood of `x` is a clique of `Cᶜ` and every graph on `n` vertices embeds in `Cᶜ`.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L65-L87",
+   "tags": [
+    "erdos-1182"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1182.dichotomy",
+   "theorem_title": "The degree dichotomy",
+   "preamble": "import Mathlib\nimport Definitions.Def_E1182_Basic\n\nopen Finset\nopen Erdos1182\n",
+   "formal_statement": "theorem Erdos1182.dichotomy {W : Type*} [Fintype W] (C : SimpleGraph W) [DecidableRel C.Adj] {n : ℕ}\n    (G : SimpleGraph (Fin n)) :\n    (⊤ : SimpleGraph (Fin 3)).IsContained C ∨ G.IsContained Cᶜ ∨\n      ∀ x, (univ.filter (C.Adj x)).card ≤ n - 1 := by sorry",
+   "natural_language_statement": "The degree dichotomy: either `C` has a triangle, or every graph on `n` vertices lies in `Cᶜ`, or every vertex of `C` has at most `n - 1` neighbours.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L99-L111",
+   "tags": [
+    "erdos-1182"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1182.not_isContained_compl_bip",
+   "theorem_title": "A connected graph on n vertices does not embed in the complement of bip n N when N ≤ 2n - 2",
+   "preamble": "import Mathlib\nimport Definitions.Def_E1182_Basic\n\nopen Finset\nopen Erdos1182\n",
+   "formal_statement": "theorem Erdos1182.not_isContained_compl_bip {n N : ℕ} (hN : N ≤ 2 * n - 2) (G : SimpleGraph (Fin n))\n    (hG : G.Connected) : ¬ G.IsContained (bip n N)ᶜ := by sorry",
+   "natural_language_statement": "A connected graph on `n` vertices does not embed in the complement of `bip n N` when `N ≤ 2n - 2`: the complement is two cliques of size at most `n - 1`.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L159-L209",
+   "tags": [
+    "erdos-1182"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1182.tree_dist_ne_of_adj",
+   "theorem_title": "In a tree, adjacent vertices have different distances from any root",
+   "preamble": "import Mathlib\nimport Definitions.Def_E1182_Basic\n\nopen Finset\nopen Erdos1182\nvariable {V : Type*} {T : SimpleGraph V}\n",
+   "formal_statement": "theorem Erdos1182.tree_dist_ne_of_adj (hT : T.IsTree) (r : V) {u v : V} (huv : T.Adj u v) :\n    T.dist r u ≠ T.dist r v := by sorry",
+   "natural_language_statement": "In a tree, adjacent vertices have different distances from any root.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L229-L243",
+   "tags": [
+    "erdos-1182"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1182.tree_eq_of_adj_dist_lt",
+   "theorem_title": "In a tree, every vertex has at most one neighbour closer to the root",
+   "preamble": "import Mathlib\nimport Definitions.Def_E1182_Basic\n\nopen Finset\nopen Erdos1182\nvariable {V : Type*} {T : SimpleGraph V}\n",
+   "formal_statement": "theorem Erdos1182.tree_eq_of_adj_dist_lt (hT : T.IsTree) (r : V) {v w₁ w₂ : V} (h₁ : T.Adj v w₁)\n    (h₂ : T.Adj v w₂) (hd₁ : T.dist r w₁ < T.dist r v) (hd₂ : T.dist r w₂ < T.dist r v) :\n    w₁ = w₂ := by sorry",
+   "natural_language_statement": "In a tree, every vertex has at most one neighbour closer to the root.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L245-L261",
+   "tags": [
+    "erdos-1182"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1182.tree_mem_ramseySet",
+   "theorem_title": "Chvátal's argument",
+   "preamble": "import Mathlib\nimport Definitions.Def_E1182_Basic\n\nopen Finset\nopen Erdos1182\n",
+   "formal_statement": "theorem Erdos1182.tree_mem_ramseySet {n : ℕ} (T : SimpleGraph (Fin n)) (hT : T.IsTree) :\n    2 * n - 1 ∈ RamseySet T := by sorry",
+   "natural_language_statement": "Chvátal's argument: every tree on `n` vertices embeds in the complement of every triangle-free graph on `2n - 1` vertices.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L265-L284",
+   "tags": [
+    "erdos-1182"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1182.F_ge_pred",
+   "theorem_title": "F n ≥ n - 1, from Chvátal's theorem",
+   "preamble": "import Mathlib\nimport Definitions.Def_E1182_Basic\n\nopen Finset\nopen Erdos1182\n",
+   "formal_statement": "theorem Erdos1182.F_ge_pred {n : ℕ} (hn : 2 ≤ n) : n - 1 ≤ F n := by sorry",
+   "natural_language_statement": "`F n ≥ n - 1`, from Chvátal's theorem.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L308-L314",
+   "tags": [
+    "erdos-1182"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos1182.not_good_of_host",
+   "theorem_title": "If a triangle-free graph H on 2n - 1 vertices has no copy of G in its complement, then G is not good",
+   "preamble": "import Mathlib\nimport Definitions.Def_E1182_Basic\n\nopen Finset\nopen Erdos1182\n",
+   "formal_statement": "theorem Erdos1182.not_good_of_host {n : ℕ} (G : SimpleGraph (Fin n))\n    (H : SimpleGraph (Fin (2 * n - 1))) (hH : ¬ (⊤ : SimpleGraph (Fin 3)).IsContained H)\n    (hG : ¬ G.IsContained Hᶜ) : ¬ IsTriangleGood G := by sorry",
+   "natural_language_statement": "If a triangle-free graph `H` on `2n - 1` vertices has no copy of `G` in its complement, then `G` is not good.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L318-L328",
+   "tags": [
+    "erdos-1182"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1182.F_lt_of_not_good",
+   "theorem_title": "A connected graph that is not good bounds F from above",
+   "preamble": "import Mathlib\nimport Definitions.Def_E1182_Basic\n\nopen Finset\nopen Erdos1182\n",
+   "formal_statement": "theorem Erdos1182.F_lt_of_not_good {n : ℕ} (hn : 2 ≤ n) (G : SimpleGraph (Fin n)) (hG : G.Connected)\n    (hbad : ¬ IsTriangleGood G) : F n < G.edgeSet.ncard := by sorry",
+   "natural_language_statement": "A connected graph that is not good bounds `F` from above.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L330-L345",
+   "tags": [
+    "erdos-1182"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1182.complete_not_isContained_compl_cyc",
+   "theorem_title": "An odd cycle C_{2n-1} has no independent set of size n, so Kₙ does not embed in its complement",
+   "preamble": "import Mathlib\nimport Definitions.Def_E1182_Basic\n\nopen Finset\nopen Erdos1182\n",
+   "formal_statement": "theorem Erdos1182.complete_not_isContained_compl_cyc {n : ℕ} (hn : 2 ≤ n) :\n    ¬ (⊤ : SimpleGraph (Fin n)).IsContained (cyc (2 * n - 1))ᶜ := by sorry",
+   "natural_language_statement": "An odd cycle `C_{2n-1}` has no independent set of size `n`, so `Kₙ` does not embed in its complement.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L364-L399",
+   "tags": [
+    "erdos-1182"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos1182.F_lt_choose",
+   "theorem_title": "F n < n.choose 2 for n ≥ 3",
+   "preamble": "import Mathlib\nimport Definitions.Def_E1182_Basic\n\nopen Finset\nopen Erdos1182\n",
+   "formal_statement": "theorem Erdos1182.F_lt_choose {n : ℕ} (hn : 3 ≤ n) : F n < n.choose 2 := by sorry",
+   "natural_language_statement": "`F n < n.choose 2` for `n ≥ 3`.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L406-L413",
+   "tags": [
+    "erdos-1182"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "Erdos1182.greedy_isContained",
+   "file": "Solutions/Sol_Erdos1182_greedy_isContained.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Greedy.lean#L22-L94).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos1182.big_nbhd",
+   "file": "Solutions/Sol_Erdos1182_big_nbhd.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L65-L87).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos1182.dichotomy",
+   "file": "Solutions/Sol_Erdos1182_dichotomy.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L99-L111). The proof uses the platform theorems `Erdos1182.big_nbhd`.",
+   "imports_theorems": [
+    "Erdos1182.big_nbhd"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1182.not_isContained_compl_bip",
+   "file": "Solutions/Sol_Erdos1182_not_isContained_compl_bip.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L159-L209).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos1182.tree_dist_ne_of_adj",
+   "file": "Solutions/Sol_Erdos1182_tree_dist_ne_of_adj.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L229-L243).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos1182.tree_eq_of_adj_dist_lt",
+   "file": "Solutions/Sol_Erdos1182_tree_eq_of_adj_dist_lt.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L245-L261).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos1182.tree_mem_ramseySet",
+   "file": "Solutions/Sol_Erdos1182_tree_mem_ramseySet.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L265-L284). The proof uses the platform theorems `Erdos1182.dichotomy`, `Erdos1182.tree_dist_ne_of_adj`, `Erdos1182.tree_eq_of_adj_dist_lt`, `Erdos1182.greedy_isContained`. Helper lemmas inlined: `compl_nonnbrs`.",
+   "imports_theorems": [
+    "Erdos1182.dichotomy",
+    "Erdos1182.tree_dist_ne_of_adj",
+    "Erdos1182.tree_eq_of_adj_dist_lt",
+    "Erdos1182.greedy_isContained"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1182.F_ge_pred",
+   "file": "Solutions/Sol_Erdos1182_F_ge_pred.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L308-L314). The proof uses the platform theorems `Erdos1182.tree_mem_ramseySet`, `Erdos1182.dichotomy`, `Erdos1182.not_isContained_compl_bip`, `Erdos1182.greedy_isContained`. Helper lemmas inlined: `bip_triangleFree`, `chvatal`, `compl_nonnbrs`, `graphRamsey_eq`, `isTree_of_ncard_le`, `le_F`, `not_mem_ramseySet`, `ramseySet_nonempty`, `ramsey_ge`, `sq_mem_ramseySet`.",
+   "imports_theorems": [
+    "Erdos1182.tree_mem_ramseySet",
+    "Erdos1182.dichotomy",
+    "Erdos1182.not_isContained_compl_bip",
+    "Erdos1182.greedy_isContained"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1182.not_good_of_host",
+   "file": "Solutions/Sol_Erdos1182_not_good_of_host.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L318-L328). The proof uses the platform theorems `Erdos1182.dichotomy`, `Erdos1182.greedy_isContained`. Helper lemmas inlined: `compl_nonnbrs`, `graphRamsey_eq`, `ramseySet_nonempty`, `sq_mem_ramseySet`.",
+   "imports_theorems": [
+    "Erdos1182.dichotomy",
+    "Erdos1182.greedy_isContained"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1182.F_lt_of_not_good",
+   "file": "Solutions/Sol_Erdos1182_F_lt_of_not_good.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L330-L345).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos1182.complete_not_isContained_compl_cyc",
+   "file": "Solutions/Sol_Erdos1182_complete_not_isContained_compl_cyc.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L364-L399).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos1182.F_lt_choose",
+   "file": "Solutions/Sol_Erdos1182_F_lt_choose.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem1182/Erdos1182/Basic.lean#L406-L413). The proof uses the platform theorems `Erdos1182.F_lt_of_not_good`, `Erdos1182.complete_not_isContained_compl_cyc`, `Erdos1182.not_good_of_host`. Helper lemmas inlined: `complete_not_good`, `cyc_triangleFree`.",
+   "imports_theorems": [
+    "Erdos1182.F_lt_of_not_good",
+    "Erdos1182.complete_not_isContained_compl_cyc",
+    "Erdos1182.not_good_of_host"
+   ]
+  }
+ ]
+}

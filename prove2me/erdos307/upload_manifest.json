@@ -1,0 +1,161 @@
+{
+ "tag": "erdos-307",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "E307_Basic",
+   "definition_title": "Definitions from Basic: num",
+   "definition": "import Mathlib\n\nnamespace Erdos307\n\nopen Finset\n\n/-- The numerator of `∑_{s∈S} 1/s` over the denominator `∏ S`. -/\ndef num (S : Finset ℕ) : ℕ := ∑ s ∈ S, ∏ t ∈ S.erase s, t\n\nend Erdos307\n",
+   "natural_language_statement": "Definitions used in the formal proof of Erdos Problem 307: `num`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem307/Erdos307/Basic.lean",
+   "tags": [
+    "erdos-307"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos307.prod_pos_of",
+   "theorem_title": "A product of positive integers is positive",
+   "preamble": "import Mathlib\nimport Definitions.Def_E307_Basic\n\nopen Erdos307\nopen Finset\n",
+   "formal_statement": "theorem Erdos307.prod_pos_of {S : Finset ℕ} (hS : ∀ s ∈ S, 0 < s) : 0 < ∏ t ∈ S, t := by sorry",
+   "natural_language_statement": "If every element of a finite set `S ⊆ ℕ` is positive, then `∏_{t ∈ S} t > 0`.\n\n_Role:_ a basic lemma in the reductions for Erdős Problem 307 (erdosproblems.com/307). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem307/Erdos307/Basic.lean#L56-L57",
+   "tags": [
+    "erdos-307"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos307.structure_thm",
+   "theorem_title": "Structure theorem",
+   "preamble": "import Mathlib\nimport Definitions.Def_E307_Basic\n\nopen Erdos307\nopen Finset\n",
+   "formal_statement": "theorem Erdos307.structure_thm {P Q : Finset ℕ}\n    (hP : (P : Set ℕ).Pairwise Nat.Coprime) (hQ : (Q : Set ℕ).Pairwise Nat.Coprime)\n    (hP0 : ∀ p ∈ P, 0 < p) (hQ0 : ∀ q ∈ Q, 0 < q)\n    (h : (∑ p ∈ P, (1 : ℚ) / p) * (∑ q ∈ Q, (1 : ℚ) / q) = 1) :\n    num P = ∏ t ∈ Q, t ∧ num Q = ∏ t ∈ P, t ∧ Nat.Coprime (∏ t ∈ P, t) (∏ t ∈ Q, t) := by sorry",
+   "natural_language_statement": "**Structure theorem.** If `P` and `Q` are sets of pairwise coprime positive integers with `(∑_P 1/p)(∑_Q 1/q) = 1`, then `num P = ∏ Q`, `num Q = ∏ P` and `∏ P`, `∏ Q` are coprime.\n\n_Role:_ part of the known reductions for Erdős Problem 307 (erdosproblems.com/307, open): finite sets of primes P, Q with (Σ_P 1/p)(Σ_Q 1/q) = 1. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem307/Erdos307/Basic.lean#L71-L115",
+   "tags": [
+    "erdos-307"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos307.num_insert_two",
+   "theorem_title": "Adding one element r to R",
+   "preamble": "import Mathlib\nimport Definitions.Def_E307_Basic\n\nopen Erdos307\nopen Finset\n",
+   "formal_statement": "theorem Erdos307.num_insert_two {r : ℕ} {R : Finset ℕ} (hr : r ∉ R) :\n    ((num (insert r R) : ℤ) + 2 * ∏ t ∈ insert r R, (t : ℤ) =\n        r * ((num R : ℤ) + 2 * ∏ t ∈ R, (t : ℤ)) + ∏ t ∈ R, (t : ℤ)) ∧\n    ((num (insert r R) : ℤ) - 2 * ∏ t ∈ insert r R, (t : ℤ) =\n        r * ((num R : ℤ) - 2 * ∏ t ∈ R, (t : ℤ)) + ∏ t ∈ R, (t : ℤ)) := by sorry",
+   "natural_language_statement": "Adding one element `r` to `R`: the two quantities of the square test.\n\n_Role:_ part of the known reductions for Erdős Problem 307 (erdosproblems.com/307, open): finite sets of primes P, Q with (Σ_P 1/p)(Σ_Q 1/q) = 1. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem307/Erdos307/Sixty.lean#L22-L30",
+   "tags": [
+    "erdos-307"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos307.kill_prime",
+   "theorem_title": "If a prime ℓ divides α and M' is not a square mod ℓ, then r α + M' is never a square",
+   "preamble": "import Mathlib\nimport Definitions.Def_E307_Basic\n\nopen Erdos307\nopen Finset\n",
+   "formal_statement": "theorem Erdos307.kill_prime {ℓ : ℕ} [Fact ℓ.Prime] {α M' : ℤ} (hdvd : (ℓ : ℤ) ∣ α)\n    (hM : ¬ IsSquare (M' : ZMod ℓ)) (r : ℤ) : ¬ IsSquare (r * α + M') := by sorry",
+   "natural_language_statement": "If a prime `ℓ` divides `α` and `M'` is not a square mod `ℓ`, then `r α + M'` is never a square.\n\n_Role:_ part of the known reductions for Erdős Problem 307 (erdosproblems.com/307, open): finite sets of primes P, Q with (Σ_P 1/p)(Σ_Q 1/q) = 1. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem307/Erdos307/Sixty.lean#L32-L43",
+   "tags": [
+    "erdos-307"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos307.kill_jacobi",
+   "theorem_title": "Jacobi-symbol version",
+   "preamble": "import Mathlib\nimport Definitions.Def_E307_Basic\n\nopen Erdos307\nopen Finset\n",
+   "formal_statement": "theorem Erdos307.kill_jacobi {d : ℕ} {α M' : ℤ} (hdvd : (d : ℤ) ∣ α) (hJ : jacobiSym M' d = -1)\n    (r : ℤ) : ¬ IsSquare (r * α + M') := by sorry",
+   "natural_language_statement": "Jacobi-symbol version: no factorisation of `d` is needed.\n\n_Role:_ part of the known reductions for Erdős Problem 307 (erdosproblems.com/307, open): finite sets of primes P, Q with (Σ_P 1/p)(Σ_Q 1/q) = 1. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem307/Erdos307/Sixty.lean#L45-L52",
+   "tags": [
+    "erdos-307"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos307.tail_bound",
+   "theorem_title": "Tail bound",
+   "preamble": "import Mathlib\nimport Definitions.Def_E307_Basic\n\nopen Erdos307\nopen Finset\n",
+   "formal_statement": "theorem Erdos307.tail_bound {P Q : Finset ℕ}\n    (hP : (P : Set ℕ).Pairwise Nat.Coprime) (hQ : (Q : Set ℕ).Pairwise Nat.Coprime)\n    (hP0 : ∀ p ∈ P, 0 < p) (hQ0 : ∀ q ∈ Q, 0 < q)\n    (h : (∑ p ∈ P, (1 : ℚ) / p) * (∑ q ∈ Q, (1 : ℚ) / q) = 1) {r : ℕ} (hr : r ∈ Q) :\n    r * ∏ t ∈ Q.erase r, t = num P ∧ r ≤ num P := by sorry",
+   "natural_language_statement": "**Tail bound.** In a solution with `r ∈ Q` (primes, or pairwise coprime positive integers), `r * ∏ Q' = num P` where `Q' = Q.erase r`; in particular `r ≤ num P`.\n\n_Role:_ part of the known reductions for Erdős Problem 307 (erdosproblems.com/307, open): finite sets of primes P, Q with (Σ_P 1/p)(Σ_Q 1/q) = 1. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem307/Erdos307/Sixty.lean#L54-L65",
+   "tags": [
+    "erdos-307"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "Erdos307.prod_pos_of",
+   "file": "Solutions/Sol_Erdos307_prod_pos_of.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem307/Erdos307/Basic.lean#L56-L57).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos307.structure_thm",
+   "file": "Solutions/Sol_Erdos307_structure_thm.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem307/Erdos307/Basic.lean#L71-L115). Helper lemmas inlined: `num_cast`, `num_coprime_mem`, `num_coprime_prod`, `num_empty`, `num_insert`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos307.num_insert_two",
+   "file": "Solutions/Sol_Erdos307_num_insert_two.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem307/Erdos307/Sixty.lean#L22-L30). Helper lemmas inlined: `num_insert`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos307.kill_prime",
+   "file": "Solutions/Sol_Erdos307_kill_prime.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem307/Erdos307/Sixty.lean#L32-L43).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos307.kill_jacobi",
+   "file": "Solutions/Sol_Erdos307_kill_jacobi.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem307/Erdos307/Sixty.lean#L45-L52). The proof uses the platform theorems `Erdos307.kill_prime`.",
+   "imports_theorems": [
+    "Erdos307.kill_prime"
+   ]
+  },
+  {
+   "theorem_name": "Erdos307.tail_bound",
+   "file": "Solutions/Sol_Erdos307_tail_bound.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem307/Erdos307/Sixty.lean#L54-L65). The proof uses the platform theorems `Erdos307.structure_thm`.",
+   "imports_theorems": [
+    "Erdos307.structure_thm"
+   ]
+  }
+ ]
+}

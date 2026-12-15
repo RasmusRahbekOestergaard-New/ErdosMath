@@ -1,0 +1,386 @@
+{
+ "tag": "augmented-rank",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "AR_Basic",
+   "definition_title": "Definitions from Basic: Halving, IsCover, PowMem, add, sum, SymbMem, half, ind, powMem_zero",
+   "definition": "import Mathlib\n\nopen Finset\n\nnamespace AugmentedRank\n\nvariable {n : ℕ}\n\n/-- The exponent vector of the square-free monomial `∏_{i ∈ e} xᵢ`. -/\ndef ind (e : Finset (Fin n)) : Fin n → ℕ := fun i => if i ∈ e then 1 else 0\n\n/-- The coordinatewise ceiling of half, `H(v)ᵢ = ⌈vᵢ / 2⌉`. -/\ndef half (v : Fin n → ℕ) : Fin n → ℕ := fun i => (v i + 1) / 2\n\nvariable (E : Finset (Finset (Fin n)))\n\n/-- `x^a ∈ I^t`: some product of `t` generators of `I` (repetitions allowed) divides `x^a`. -/\ndef PowMem (t : ℕ) (a : Fin n → ℕ) : Prop :=\n  ∃ P : Multiset (Finset (Fin n)), (∀ e ∈ P, e ∈ E) ∧ Multiset.card P = t ∧ (P.map ind).sum ≤ a\n\n/-- `C` is a vertex cover (transversal) of the family `E`. -/\ndef IsCover (C : Finset (Fin n)) : Prop := ∀ e ∈ E, ∃ i ∈ e, i ∈ C\n\n/-- `x^a ∈ I^(t)`: every vertex cover has `a`-weight at least `t`. -/\ndef SymbMem (t : ℕ) (a : Fin n → ℕ) : Prop :=\n  ∀ C, IsCover E C → t ≤ ∑ i ∈ C, a i\n\nvariable {E}\n\nlemma powMem_zero (a : Fin n → ℕ) : PowMem E 0 a :=\n  ⟨0, by simp, by simp, by simp⟩\n\nlemma PowMem.add {s t : ℕ} {a b : Fin n → ℕ} (h₁ : PowMem E s a) (h₂ : PowMem E t b) :\n    PowMem E (s + t) (a + b) := by\n  obtain ⟨P, hP, hc, hs⟩ := h₁\n  obtain ⟨Q, hQ, hc', hs'⟩ := h₂\n  refine ⟨P + Q, fun e he => ?_, by simp [hc, hc'], ?_⟩\n  · rcases Multiset.mem_add.1 he with h | h\n    exacts [hP e h, hQ e h]\n  · simpa using add_le_add hs hs'\n\nlemma PowMem.sum {ι : Type*} (S : Finset ι) (t : ι → ℕ) (b : ι → Fin n → ℕ)\n    (h : ∀ i ∈ S, PowMem E (t i) (b i)) : PowMem E (∑ i ∈ S, t i) (∑ i ∈ S, b i) := by\n  classical\n  induction S using Finset.induction_on with\n  | empty => simpa using powMem_zero (E := E) 0\n  | insert j S hj ih =>\n    rw [sum_insert hj, sum_insert hj]\n    exact (h j (mem_insert_self _ _)).add (ih fun i hi => h i (mem_insert_of_mem hi))\n\n/-- Halving property: `x^{2b} ∈ I^{2q+1} ⇒ x^b ∈ I^{q+1}`. -/\ndef Halving (E : Finset (Finset (Fin n))) : Prop :=\n  ∀ (q : ℕ) (b : Fin n → ℕ), PowMem E (2 * q + 1) (2 • b) → PowMem E (q + 1) b\n\nend AugmentedRank\n",
+   "natural_language_statement": "Definitions used in the formal proof of Augmented rank criterion: `Halving`, `IsCover`, `PowMem`, `add`, `sum`, `SymbMem`, `half`, `ind`, `powMem_zero`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Basic.lean",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  },
+  {
+   "definition_name": "AR_Rounding",
+   "definition_title": "Definitions from Rounding: augCol, augMatrix, augRank, bound",
+   "definition": "import Mathlib\nimport Definitions.Def_AR_Basic\n\nopen Finset\n\nnamespace AugmentedRank\n\nvariable {n : ℕ}\n\n/-- The column `(aⱼ mod 2, 1) ∈ 𝔽₂^{n+1}` of a square-free generator with support `e`; the extra\ncoordinate `none` is the appended row of ones. -/\ndef augCol (e : Finset (Fin n)) : Option (Fin n) → ZMod 2\n  | none => 1\n  | some i => if i ∈ e then 1 else 0\n\nvariable (E : Finset (Finset (Fin n)))\n\n/-- The augmented matrix `Ã`: the exponent matrix of the generators reduced mod 2, with a row of\nones appended (rows indexed by `Option (Fin n)`, the extra row being `none`). -/\ndef augMatrix : Matrix (Option (Fin n)) E (ZMod 2) := fun r e => augCol e.1 r\n\n/-- `r(I) = rank_{𝔽₂} Ã`. -/\nnoncomputable def augRank : ℕ := (augMatrix E).rank\n\n/-- `N(I) = ⌈r(I)/2⌉`. -/\nnoncomputable def bound : ℕ := (augRank E + 1) / 2\n\nvariable {E}\n\nend AugmentedRank\n",
+   "natural_language_statement": "Definitions used in the formal proof of Augmented rank criterion: `augCol`, `augMatrix`, `augRank`, `bound`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Rounding.lean",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "AR_Basic"
+   ]
+  },
+  {
+   "definition_name": "AR_Ideal",
+   "definition_title": "Definitions from Ideal: indF, killVars, prodExps, sqfreeIdeal, symbolicPow, varIdeal",
+   "definition": "import Mathlib\nimport Definitions.Def_AR_Rounding\n\nopen Finset MvPolynomial Pointwise\n\nnamespace AugmentedRank\n\nvariable {n : ℕ} {K : Type*} [Field K]\n\n/-- The symbolic power `I^(t) = ⋂_{p ∈ Min(I)} p^t`. -/\ndef symbolicPow {R : Type*} [CommRing R] (I : Ideal R) (t : ℕ) : Ideal R :=\n  ⨅ p ∈ I.minimalPrimes, p ^ t\n\n/-- Exponent vector of `∏_{i ∈ e} xᵢ` as a finitely supported function. -/\nnoncomputable def indF (e : Finset (Fin n)) : Fin n →₀ ℕ := Finsupp.equivFunOnFinite.symm (ind e)\n\nvariable (K) in\n/-- The square-free monomial ideal generated by `∏_{i ∈ e} xᵢ` for `e ∈ E`. -/\nnoncomputable def sqfreeIdeal (E : Finset (Finset (Fin n))) : Ideal (MvPolynomial (Fin n) K) :=\n  Ideal.span ((fun s => monomial s (1 : K)) '' (indF '' (E : Set (Finset (Fin n)))))\n\n/-- Exponents of the products of `t` generators. -/\ndef prodExps (E : Finset (Finset (Fin n))) (t : ℕ) : Set (Fin n →₀ ℕ) :=\n  {g | ∃ P : Multiset (Finset (Fin n)), (∀ e ∈ P, e ∈ E) ∧ Multiset.card P = t ∧\n    ⇑g = (P.map ind).sum}\n\n/-- The prime `p_C = (xᵢ : i ∈ C)`, as the square-free ideal of the singletons of `C`. -/\nnoncomputable def varIdeal (K : Type*) [Field K] (C : Finset (Fin n)) :\n    Ideal (MvPolynomial (Fin n) K) := sqfreeIdeal K (C.image ({·}))\n\n/-- The evaluation killing the variables in `C`. -/\nnoncomputable def killVars (K : Type*) [Field K] (C : Finset (Fin n)) :\n    MvPolynomial (Fin n) K →ₐ[K] MvPolynomial (Fin n) K :=\n  aeval fun i => if i ∈ C then 0 else X i\n\nend AugmentedRank\n",
+   "natural_language_statement": "Definitions used in the formal proof of Augmented rank criterion: `indF`, `killVars`, `prodExps`, `sqfreeIdeal`, `symbolicPow`, `varIdeal`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Ideal.lean",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "AR_Rounding"
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "AugmentedRank.ind_le_one",
+   "theorem_title": "Indicator vectors are 0/1",
+   "preamble": "import Mathlib\nimport Definitions.Def_AR_Basic\n\nopen Finset\nopen AugmentedRank\nvariable {n : ℕ}\n",
+   "formal_statement": "theorem AugmentedRank.ind_le_one (e : Finset (Fin n)) (i : Fin n) : ind e i ≤ 1 := by sorry",
+   "natural_language_statement": "For a finite set `e ⊆ {0, …, n−1}` and an index `i`, the indicator `ind e i` is at most 1.\n\n_Role:_ a basic lemma in the formalisation of Nasernejad and Toledo's augmented-rank criterion (arXiv:2612.01060). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Basic.lean#L25-L26",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "AugmentedRank.PowMem.symbMem",
+   "theorem_title": "The easy inclusion I^t ⊆ I^(t)",
+   "preamble": "import Mathlib\nimport Definitions.Def_AR_Basic\n\nopen Finset\nopen AugmentedRank\nvariable {n : ℕ}\nvariable (E : Finset (Finset (Fin n)))\nvariable {E}\n",
+   "formal_statement": "theorem AugmentedRank.PowMem.symbMem {t : ℕ} {a : Fin n → ℕ} (h : PowMem E t a) : SymbMem E t a := by sorry",
+   "natural_language_statement": "The easy inclusion `I^t ⊆ I^(t)`.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Basic.lean#L103-L120",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "AugmentedRank.Halving.homogeneous",
+   "theorem_title": "Halving gives that the \"order\" function is homogeneous",
+   "preamble": "import Mathlib\nimport Definitions.Def_AR_Basic\n\nopen Finset\nopen AugmentedRank\nvariable {n : ℕ}\nvariable (E : Finset (Finset (Fin n)))\nvariable {E}\n",
+   "formal_statement": "theorem AugmentedRank.Halving.homogeneous (hH : Halving E) {a : Fin n → ℕ} {m N : ℕ} (_hN : 0 < N)\n    (h₁ : PowMem E m a) (h₂ : PowMem E (N * m + 1) (N • a)) : PowMem E (m + 1) a := by sorry",
+   "natural_language_statement": "Halving gives that the \"order\" function is homogeneous: if `x^a ∈ I^m` and `x^{Na} ∈ I^{Nm+1}`, then `x^a ∈ I^{m+1}`. (This is reducedness of `gr_I R` on monomials.)\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Basic.lean#L131-L151",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "AugmentedRank.symbMem_imp_powMem_of_homogeneous",
+   "theorem_title": "Mengerian lemma",
+   "preamble": "import Mathlib\nimport Definitions.Def_AR_Basic\n\nopen Finset\nopen AugmentedRank\nvariable {n : ℕ}\nvariable (E : Finset (Finset (Fin n)))\nvariable {E}\n",
+   "formal_statement": "theorem AugmentedRank.symbMem_imp_powMem_of_homogeneous\n    (hom : ∀ (a : Fin n → ℕ) (m N : ℕ), 0 < N → PowMem E m a → PowMem E (N * m + 1) (N • a) →\n      PowMem E (m + 1) a) :\n    ∀ (a : Fin n → ℕ) (k : ℕ), SymbMem E k a → PowMem E k a := by sorry",
+   "natural_language_statement": "**Mengerian lemma.** If the order function is homogeneous, then `I^(t) = I^t` for all `t`. Proof: strong induction on `∑ aᵢ`. Let `j < k` be maximal with `x^a ∈ I^j`. If removing one unit of some coordinate drops `x^a` out of `I^j`, induction gives a light cover. Otherwise, adding up packings of `j` edges in each `a - eᵢ` (over the support `S` of `a`) and one edge inside `S` gives `|S| j + 1` edges in `|S| a`, contradicting homogeneity.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Basic.lean#L153-L241",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "AugmentedRank.exists_even_subfamily",
+   "theorem_title": "More than r(I) columns of Ã (repetitions allowed) are linearly dependent over 𝔽₂, so a nonempty subfamily sums to zero",
+   "preamble": "import Mathlib\nimport Definitions.Def_AR_Rounding\n\nopen Finset\nopen AugmentedRank\nvariable {n : ℕ}\nvariable (E : Finset (Finset (Fin n)))\nvariable {E}\n",
+   "formal_statement": "theorem AugmentedRank.exists_even_subfamily {ι : Type*} (f : ι → Finset (Fin n)) (hf : ∀ j, f j ∈ E)\n    (T : Finset ι) (hT : augRank E < T.card) :\n    ∃ S ⊆ T, S.Nonempty ∧ Even S.card ∧ ∀ i, Even (∑ j ∈ S, ind (f j) i) := by sorry",
+   "natural_language_statement": "More than `r(I)` columns of `Ã` (repetitions allowed) are linearly dependent over `𝔽₂`, so a nonempty subfamily sums to zero: it has even size and its exponent vectors sum to an even vector.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Rounding.lean#L42-L80",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "AugmentedRank.rounding",
+   "theorem_title": "Lemma 2.1 (rounding lemma)",
+   "preamble": "import Mathlib\nimport Definitions.Def_AR_Rounding\n\nopen Finset\nopen AugmentedRank\nvariable {n : ℕ}\nvariable (E : Finset (Finset (Fin n)))\nvariable {E}\n",
+   "formal_statement": "theorem AugmentedRank.rounding (hyp : ∀ t, 1 ≤ t → t ≤ bound E → ∀ a, SymbMem E t a → PowMem E t a)\n    {ι : Type*} (f : ι → Finset (Fin n)) (hf : ∀ j, f j ∈ E) (T : Finset ι) :\n    PowMem E ((T.card + 1) / 2) (half (∑ j ∈ T, ind (f j))) := by sorry",
+   "natural_language_statement": "**Lemma 2.1 (rounding lemma).** Assume `I^t = I^(t)` for `1 ≤ t ≤ N(I)`. For any list of `q` generators (given as `f` on a finite index set `T`, repetitions allowed) with exponent sum `v`, `x^{H(v)} ∈ I^{⌈q/2⌉}`.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Rounding.lean#L82-L146",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "AugmentedRank.halving_of_hyp",
+   "theorem_title": "Corollary 2.2",
+   "preamble": "import Mathlib\nimport Definitions.Def_AR_Rounding\n\nopen Finset\nopen AugmentedRank\nvariable {n : ℕ}\nvariable (E : Finset (Finset (Fin n)))\nvariable {E}\n",
+   "formal_statement": "theorem AugmentedRank.halving_of_hyp (hyp : ∀ t, 1 ≤ t → t ≤ bound E → ∀ a, SymbMem E t a → PowMem E t a) :\n    Halving E := by sorry",
+   "natural_language_statement": "**Corollary 2.2.** Under the hypothesis of Lemma 2.1, `x^{2a} ∈ I^{2q+1} ⇒ x^a ∈ I^{q+1}`.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Rounding.lean#L148-L162",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "AugmentedRank.indF_singleton",
+   "theorem_title": "Exponent vector of a single variable",
+   "preamble": "import Mathlib\nimport Definitions.Def_AR_Ideal\n\nopen Finset MvPolynomial Pointwise\nopen AugmentedRank\nvariable {n : ℕ} {K : Type*} [Field K]\n",
+   "formal_statement": "theorem AugmentedRank.indF_singleton (i : Fin n) : indF {i} = Finsupp.single i 1 := by sorry",
+   "natural_language_statement": "For a single index `i`, the exponent vector `indF {i}` is `Finsupp.single i 1`, i.e. the monomial `x_i`.\n\n_Role:_ a basic lemma in the formalisation of Nasernejad and Toledo's augmented-rank criterion (arXiv:2612.01060). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Ideal.lean#L27-L28",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "AugmentedRank.mem_sqfreeIdeal_pow_iff",
+   "theorem_title": "I^t is the monomial ideal of the exponent vectors described by PowMem",
+   "preamble": "import Mathlib\nimport Definitions.Def_AR_Ideal\n\nopen Finset MvPolynomial Pointwise\nopen AugmentedRank\nvariable {n : ℕ} {K : Type*} [Field K]\n",
+   "formal_statement": "theorem AugmentedRank.mem_sqfreeIdeal_pow_iff {E : Finset (Finset (Fin n))} {t : ℕ}\n    {f : MvPolynomial (Fin n) K} :\n    f ∈ sqfreeIdeal K E ^ t ↔ ∀ s ∈ f.support, PowMem E t s := by sorry",
+   "natural_language_statement": "`I^t` is the monomial ideal of the exponent vectors described by `PowMem`.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Ideal.lean#L91-L101",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "AugmentedRank.eq_varIdeal_of_mem_minimalPrimes",
+   "theorem_title": "Every minimal prime of I is generated by the variables of a vertex cover",
+   "preamble": "import Mathlib\nimport Definitions.Def_AR_Ideal\n\nopen Finset MvPolynomial Pointwise\nopen AugmentedRank\nvariable {n : ℕ} {K : Type*} [Field K]\n",
+   "formal_statement": "theorem AugmentedRank.eq_varIdeal_of_mem_minimalPrimes {E : Finset (Finset (Fin n))}\n    {p : Ideal (MvPolynomial (Fin n) K)} (hp : p ∈ (sqfreeIdeal K E).minimalPrimes) :\n    ∃ C, IsCover E C ∧ p = varIdeal K C := by sorry",
+   "natural_language_statement": "Every minimal prime of `I` is generated by the variables of a vertex cover.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Ideal.lean#L232-L245",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "AugmentedRank.mem_symbolicPow_iff",
+   "theorem_title": "I^(t) is the monomial ideal of the exponent vectors described by SymbMem",
+   "preamble": "import Mathlib\nimport Definitions.Def_AR_Ideal\n\nopen Finset MvPolynomial Pointwise\nopen AugmentedRank\nvariable {n : ℕ} {K : Type*} [Field K]\n",
+   "formal_statement": "theorem AugmentedRank.mem_symbolicPow_iff {E : Finset (Finset (Fin n))} {t : ℕ} {f : MvPolynomial (Fin n) K} :\n    f ∈ symbolicPow (sqfreeIdeal K E) t ↔ ∀ s ∈ f.support, SymbMem E t s := by sorry",
+   "natural_language_statement": "`I^(t)` is the monomial ideal of the exponent vectors described by `SymbMem`.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Ideal.lean#L247-L260",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "AugmentedRank.pow_eq_symbolicPow_iff",
+   "theorem_title": "I^t = I^(t) iff every exponent vector in I^(t) is in I^t",
+   "preamble": "import Mathlib\nimport Definitions.Def_AR_Ideal\n\nopen Finset MvPolynomial Pointwise\nopen AugmentedRank\nvariable {n : ℕ} {K : Type*} [Field K]\n",
+   "formal_statement": "theorem AugmentedRank.pow_eq_symbolicPow_iff {E : Finset (Finset (Fin n))} {t : ℕ} :\n    sqfreeIdeal K E ^ t = symbolicPow (sqfreeIdeal K E) t ↔\n      ∀ a : Fin n → ℕ, SymbMem E t a → PowMem E t a := by sorry",
+   "natural_language_statement": "`I^t = I^(t)` iff every exponent vector in `I^(t)` is in `I^t`.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Ideal.lean#L262-L276",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "AugmentedRank.pow_eq_symbolicPow_of_le_dim",
+   "theorem_title": "Corollary 3.1",
+   "preamble": "import Mathlib\nimport Definitions.Def_AR_Ideal\n\nopen Finset MvPolynomial Pointwise\nopen AugmentedRank\nvariable {n : ℕ} {K : Type*} [Field K]\n",
+   "formal_statement": "theorem AugmentedRank.pow_eq_symbolicPow_of_le_dim (E : Finset (Finset (Fin n)))\n    (h : ∀ t, 1 ≤ t → t ≤ (n + 2) / 2 → sqfreeIdeal K E ^ t = symbolicPow (sqfreeIdeal K E) t)\n    (t : ℕ) : sqfreeIdeal K E ^ t = symbolicPow (sqfreeIdeal K E) t := by sorry",
+   "natural_language_statement": "**Corollary 3.1.** It suffices to check `t ≤ ⌈(n+1)/2⌉`.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Ideal.lean#L287-L292",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "AugmentedRank.pow_eq_symbolicPow_of_le_card",
+   "theorem_title": "Remark 3.2 / Montaño–Núñez-Betancourt, Theorem 4.8",
+   "preamble": "import Mathlib\nimport Definitions.Def_AR_Ideal\n\nopen Finset MvPolynomial Pointwise\nopen AugmentedRank\nvariable {n : ℕ} {K : Type*} [Field K]\n",
+   "formal_statement": "theorem AugmentedRank.pow_eq_symbolicPow_of_le_card (E : Finset (Finset (Fin n)))\n    (h : ∀ t, 1 ≤ t → t ≤ (E.card + 1) / 2 →\n      sqfreeIdeal K E ^ t = symbolicPow (sqfreeIdeal K E) t)\n    (t : ℕ) : sqfreeIdeal K E ^ t = symbolicPow (sqfreeIdeal K E) t := by sorry",
+   "natural_language_statement": "**Remark 3.2 / Montaño–Núñez-Betancourt, Theorem 4.8.** It suffices to check `t ≤ ⌈μ(I)/2⌉`, where `μ(I) = |E|` is the number of generators.\n\n_Role:_ part of a Lean formalisation of the main theorem of M. Nasernejad and J. T. Toledo, An augmented-rank criterion for normally torsion-freeness of square-free monomial ideals, arXiv:2612.01060: for a square-free monomial ideal I, if I^t = I^(t) for t up to ⌈r/2⌉ (r the mod-2 augmented rank), then I^t = I^(t) for all t. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Ideal.lean#L294-L301",
+   "tags": [
+    "augmented-rank"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "AugmentedRank.ind_le_one",
+   "file": "Solutions/Sol_AugmentedRank_ind_le_one.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Basic.lean#L25-L26).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "AugmentedRank.PowMem.symbMem",
+   "file": "Solutions/Sol_AugmentedRank_PowMem_symbMem.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Basic.lean#L103-L120).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "AugmentedRank.Halving.homogeneous",
+   "file": "Solutions/Sol_AugmentedRank_Halving_homogeneous.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Basic.lean#L131-L151). Helper lemmas inlined: `nsmul`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "AugmentedRank.symbMem_imp_powMem_of_homogeneous",
+   "file": "Solutions/Sol_AugmentedRank_symbMem_imp_powMem_of_homogeneous.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Basic.lean#L153-L241). Helper lemmas inlined: `mono`, `of_le`, `powMem_one`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "AugmentedRank.exists_even_subfamily",
+   "file": "Solutions/Sol_AugmentedRank_exists_even_subfamily.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Rounding.lean#L42-L80). Helper lemmas inlined: `zmod2_cases`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "AugmentedRank.rounding",
+   "file": "Solutions/Sol_AugmentedRank_rounding.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Rounding.lean#L82-L146). The proof uses the platform theorems `AugmentedRank.exists_even_subfamily`. Helper lemmas inlined: `mono`, `half_mono`, `one_le_sum_ind`.",
+   "imports_theorems": [
+    "AugmentedRank.exists_even_subfamily"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.halving_of_hyp",
+   "file": "Solutions/Sol_AugmentedRank_halving_of_hyp.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Rounding.lean#L148-L162). The proof uses the platform theorems `AugmentedRank.rounding`. Helper lemmas inlined: `mono`.",
+   "imports_theorems": [
+    "AugmentedRank.rounding"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.indF_singleton",
+   "file": "Solutions/Sol_AugmentedRank_indF_singleton.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Ideal.lean#L27-L28). Helper lemmas inlined: `coe_indF`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "AugmentedRank.mem_sqfreeIdeal_pow_iff",
+   "file": "Solutions/Sol_AugmentedRank_mem_sqfreeIdeal_pow_iff.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Ideal.lean#L91-L101). Helper lemmas inlined: `coe_indF`, `image_monomial_mul`, `mem_span_image_monomial_iff`, `prodExps_succ`, `sqfreeIdeal_pow`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "AugmentedRank.eq_varIdeal_of_mem_minimalPrimes",
+   "file": "Solutions/Sol_AugmentedRank_eq_varIdeal_of_mem_minimalPrimes.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Ideal.lean#L232-L245). The proof uses the platform theorems `AugmentedRank.PowMem.symbMem`, `AugmentedRank.mem_sqfreeIdeal_pow_iff`. Helper lemmas inlined: `mono`, `nsmul`, `of_le`, `of_succ`, `X_mem_varIdeal_iff`, `coe_indF`, `coeff_killVars`, `killVars_monomial`, `mem_varIdeal_iff`, `mem_varIdeal_pow_iff`, `monomial_indF_eq_prod`, `powMem_one`, `powMem_singletons_iff`, `sqfreeIdeal_le_iff`, `sqfreeIdeal_le_varIdeal`, `varIdeal_eq_ker`, `varIdeal_isPrime`, `varIdeal_le_iff`.",
+   "imports_theorems": [
+    "AugmentedRank.PowMem.symbMem",
+    "AugmentedRank.mem_sqfreeIdeal_pow_iff"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.mem_symbolicPow_iff",
+   "file": "Solutions/Sol_AugmentedRank_mem_symbolicPow_iff.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Ideal.lean#L247-L260). The proof uses the platform theorems `AugmentedRank.PowMem.symbMem`, `AugmentedRank.mem_sqfreeIdeal_pow_iff`, `AugmentedRank.eq_varIdeal_of_mem_minimalPrimes`. Helper lemmas inlined: `mono`, `nsmul`, `of_le`, `of_succ`, `X_mem_varIdeal_iff`, `coe_indF`, `coeff_killVars`, `killVars_monomial`, `mem_varIdeal_iff`, `mem_varIdeal_pow_iff`, `monomial_indF_eq_prod`, `powMem_one`, `powMem_singletons_iff`, `sqfreeIdeal_le_iff`, `sqfreeIdeal_le_varIdeal`, `varIdeal_eq_ker`, `varIdeal_isPrime`.",
+   "imports_theorems": [
+    "AugmentedRank.PowMem.symbMem",
+    "AugmentedRank.mem_sqfreeIdeal_pow_iff",
+    "AugmentedRank.eq_varIdeal_of_mem_minimalPrimes"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.pow_eq_symbolicPow_iff",
+   "file": "Solutions/Sol_AugmentedRank_pow_eq_symbolicPow_iff.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Ideal.lean#L262-L276). The proof uses the platform theorems `AugmentedRank.PowMem.symbMem`, `AugmentedRank.mem_symbolicPow_iff`, `AugmentedRank.mem_sqfreeIdeal_pow_iff`. Helper lemmas inlined: `mem_iff_monomial_mem`.",
+   "imports_theorems": [
+    "AugmentedRank.PowMem.symbMem",
+    "AugmentedRank.mem_symbolicPow_iff",
+    "AugmentedRank.mem_sqfreeIdeal_pow_iff"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.pow_eq_symbolicPow_of_le_dim",
+   "file": "Solutions/Sol_AugmentedRank_pow_eq_symbolicPow_of_le_dim.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Ideal.lean#L287-L292). The proof uses the platform theorems `AugmentedRank.halving_of_hyp`, `AugmentedRank.symbMem_imp_powMem_of_homogeneous`, `AugmentedRank.pow_eq_symbolicPow_iff`, `AugmentedRank.Halving.homogeneous`. Helper lemmas inlined: `symbMem_imp_powMem`, `augRank_le_succ`, `main`, `pow_eq_symbolicPow_of_le_bound`.",
+   "imports_theorems": [
+    "AugmentedRank.halving_of_hyp",
+    "AugmentedRank.symbMem_imp_powMem_of_homogeneous",
+    "AugmentedRank.pow_eq_symbolicPow_iff",
+    "AugmentedRank.Halving.homogeneous"
+   ]
+  },
+  {
+   "theorem_name": "AugmentedRank.pow_eq_symbolicPow_of_le_card",
+   "file": "Solutions/Sol_AugmentedRank_pow_eq_symbolicPow_of_le_card.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/AugmentedRank/AugmentedRank/Ideal.lean#L294-L301). The proof uses the platform theorems `AugmentedRank.halving_of_hyp`, `AugmentedRank.symbMem_imp_powMem_of_homogeneous`, `AugmentedRank.pow_eq_symbolicPow_iff`, `AugmentedRank.Halving.homogeneous`. Helper lemmas inlined: `symbMem_imp_powMem`, `augRank_le_card`, `main`, `pow_eq_symbolicPow_of_le_bound`.",
+   "imports_theorems": [
+    "AugmentedRank.halving_of_hyp",
+    "AugmentedRank.symbMem_imp_powMem_of_homogeneous",
+    "AugmentedRank.pow_eq_symbolicPow_iff",
+    "AugmentedRank.Halving.homogeneous"
+   ]
+  }
+ ]
+}

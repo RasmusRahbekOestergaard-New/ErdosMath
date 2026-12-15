@@ -1,0 +1,372 @@
+{
+ "tag": "erdos-488",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "E488_Smooth",
+   "definition_title": "Definitions from Smooth: Psi, S",
+   "definition": "import Mathlib\n\nopen Finset Filter Topology\n\nopen scoped Classical\n\nnamespace Erdos488\n\n/-- The 61-smooth numbers. -/\nabbrev S : Set ℕ := Nat.smoothNumbers 62\n\n/-- `Psi x` is the number of 61-smooth integers in `[1, x]`. -/\nnoncomputable def Psi (x : ℕ) : ℕ := #{u ∈ Icc 1 x | u ∈ S}\n\nend Erdos488\n",
+   "natural_language_statement": "Definitions used in the formal proof of Erdos Problem 488: `Psi`, `S`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Smooth.lean",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  },
+  {
+   "definition_name": "E488_Counting",
+   "definition_title": "Definitions from Counting: Aset, Bset, Pr, Su, W, mval",
+   "definition": "import Mathlib\nimport Definitions.Def_E488_Smooth\n\nopen Finset\n\nopen scoped Classical\n\nnamespace Erdos488\n\n/-- The product of the 18 primes below 62. -/\ndef Pr : ℕ := ∏ p ∈ Nat.primesBelow 62, p\n\n/-- `W = ∏_{p ≤ 61} (1 - 1/p)`. -/\nnoncomputable def W : ℝ := ∏ p ∈ Nat.primesBelow 62, (1 - 1 / (p : ℝ))\n\n/-- `Su u c = {u·j : 1 ≤ j ≤ P·c, gcd(j, P) = 1}`: the integers up to `u·P·c` whose 61-smooth\npart is exactly `u`. -/\nnoncomputable def Su (u c : ℕ) : Finset ℕ := ({j ∈ Ico 1 (1 + Pr * c) | Pr.Coprime j}).image (u * ·)\n\nsection window\n\nvariable (T : ℕ)\n\n/-- The set `A`: smooth numbers in `(T, 67T - 1]`. -/\nnoncomputable def Aset : Finset ℕ := {u ∈ Ioc T (67 * T - 1) | u ∈ S}\n\n/-- The multiples set `B` exactly as in the statement of the problem. -/\ndef Bset (A : Finset ℕ) : Set ℕ := {n ≥ 1 | ∃ a ∈ A, a ∣ n}\n\n/-- The modulus `m = (n + 1)·P·∏_{u ∈ U} u`. -/\ndef mval (U : Finset ℕ) : ℕ := (67 * T - 1 + 1) * Pr * ∏ u ∈ U, u\n\nend window\n\nend Erdos488\n",
+   "natural_language_statement": "Definitions used in the formal proof of Erdos Problem 488: `Aset`, `Bset`, `Pr`, `Su`, `W`, `mval`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Counting.lean",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "E488_Smooth"
+   ]
+  },
+  {
+   "definition_name": "E488_Analytic",
+   "definition_title": "Definitions from Analytic: F",
+   "definition": "import Mathlib\nimport Definitions.Def_E488_Counting\n\nopen Finset Real\n\nopen scoped Classical\n\nnamespace Erdos488\n\n/-- `F T Z = Σ_{u smooth, T < u ≤ Z} 1/u`. -/\nnoncomputable def F (T Z : ℕ) : ℝ := ∑ u ∈ Ioc T Z with u ∈ S, (1 / (u : ℝ))\n\nend Erdos488\n",
+   "natural_language_statement": "Definitions used in the formal proof of Erdos Problem 488: `F`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Analytic.lean",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "E488_Counting"
+   ]
+  },
+  {
+   "definition_name": "E488_Main",
+   "definition_title": "Definitions from Main: Statement",
+   "definition": "import Mathlib\nimport Definitions.Def_E488_Analytic\n\nopen Finset\n\nopen scoped Classical\n\nnamespace Erdos488\n\n/-- Erdős Problem 488, exactly as `erdos_488` in formal-conjectures. -/\ndef Statement : Prop := ∀ (A : Finset ℕ), A.Nonempty →\n    0 ∉ A → 1 ∉ A →\n    letI B := {n ≥ 1 | ∃ a ∈ A, a ∣ n}\n    ∀ᵉ (n : ℕ) (m > n), A.max ≤ n →\n      ((Finset.Icc 1 m).filter (· ∈ B)).card / (m : ℚ) <\n        2 * ((Finset.Icc 1 n).filter (· ∈ B)).card / n\n\nend Erdos488\n",
+   "natural_language_statement": "Definitions used in the formal proof of Erdos Problem 488: `Statement`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Main.lean",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "E488_Analytic"
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos488.le_Psi_two_pow",
+   "theorem_title": "Lower bound from the powers of two",
+   "preamble": "import Mathlib\nimport Definitions.Def_E488_Smooth\n\nopen Finset Filter Topology\nopen scoped Classical\nopen Erdos488\n",
+   "formal_statement": "theorem Erdos488.le_Psi_two_pow (L : ℕ) : L + 1 ≤ Psi (2 ^ L) := by sorry",
+   "natural_language_statement": "Lower bound from the powers of two.\n\n_Role:_ part of a proof that Erdős Problem 488 (erdosproblems.com/488) has a negative answer, via a counterexample built from 61-smooth numbers; `Statement` is the formal-conjectures statement `erdos_488`. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Smooth.lean#L56-L67",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos488.Psi_two_pow_le",
+   "theorem_title": "Upper bound",
+   "preamble": "import Mathlib\nimport Definitions.Def_E488_Smooth\n\nopen Finset Filter Topology\nopen scoped Classical\nopen Erdos488\n",
+   "formal_statement": "theorem Erdos488.Psi_two_pow_le (L : ℕ) : Psi (2 ^ L) ≤ (L + 1) ^ (Nat.primesBelow 62).card := by sorry",
+   "natural_language_statement": "Upper bound: a smooth number up to `2^L` is determined by its exponents at the primes below 62, each of which is at most `L`.\n\n_Role:_ part of a proof that Erdős Problem 488 (erdosproblems.com/488) has a negative answer, via a counterexample built from 61-smooth numbers; `Statement` is the formal-conjectures statement `erdos_488`. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Smooth.lean#L69-L103",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos488.exists_ratio_small",
+   "theorem_title": "Along powers of 67, Ψ cannot grow by a factor 1.01 at every step from some point on",
+   "preamble": "import Mathlib\nimport Definitions.Def_E488_Smooth\n\nopen Finset Filter Topology\nopen scoped Classical\nopen Erdos488\n",
+   "formal_statement": "theorem Erdos488.exists_ratio_small (j₀ : ℕ) :\n    ∃ j ≥ j₀, (Psi (67 ^ (j + 1)) : ℝ) ≤ 1.01 * Psi (67 ^ j) := by sorry",
+   "natural_language_statement": "Along powers of 67, `Ψ` cannot grow by a factor `1.01` at every step from some point on: it would grow exponentially, while `Ψ (67^j)` is at most polynomial in `j`.\n\n_Role:_ part of a proof that Erdős Problem 488 (erdosproblems.com/488) has a negative answer, via a counterexample built from 61-smooth numbers; `Statement` is the formal-conjectures statement `erdos_488`. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Smooth.lean#L113-L148",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos488.totient_Pr",
+   "theorem_title": "φ(P) = P·W",
+   "preamble": "import Mathlib\nimport Definitions.Def_E488_Counting\n\nopen Finset\nopen scoped Classical\nopen Erdos488\n",
+   "formal_statement": "theorem Erdos488.totient_Pr : (Nat.totient Pr : ℝ) = Pr * W := by sorry",
+   "natural_language_statement": "`φ(P) = P·W`.\n\n_Role:_ part of a proof that Erdős Problem 488 (erdosproblems.com/488) has a negative answer, via a counterexample built from 61-smooth numbers; `Statement` is the formal-conjectures statement `erdos_488`. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Counting.lean#L45-L69",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos488.exists_dvd_window",
+   "theorem_title": "Step 2",
+   "preamble": "import Mathlib\nimport Definitions.Def_E488_Counting\n\nopen Finset\nopen scoped Classical\nopen Erdos488\n",
+   "formal_statement": "theorem Erdos488.exists_dvd_window {u T : ℕ} (hu : u ∈ S) (hT : 1 ≤ T) (hTu : T < u) :\n    ∃ d, d ∣ u ∧ T < d ∧ d ≤ 61 * T := by sorry",
+   "natural_language_statement": "**Step 2.** A smooth `u > T` has a divisor in `(T, 61T]`.\n\n_Role:_ part of a proof that Erdős Problem 488 (erdosproblems.com/488) has a negative answer, via a counterexample built from 61-smooth numbers; `Statement` is the formal-conjectures statement `erdos_488`. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Counting.lean#L108-L134",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos488.mem_window_of_dvd",
+   "theorem_title": "Step 1",
+   "preamble": "import Mathlib\nimport Definitions.Def_E488_Counting\n\nopen Finset\nopen scoped Classical\nopen Erdos488\n",
+   "formal_statement": "theorem Erdos488.mem_window_of_dvd {T a k : ℕ} (ha : a ∈ S) (hTa : T < a) (hk : 1 ≤ k)\n    (hkn : k ≤ 67 * T - 1) (hak : a ∣ k) : k ∈ S ∧ T < k := by sorry",
+   "natural_language_statement": "**Step 1.** A multiple `k ≤ 67T - 1` of a smooth `a > T` is itself smooth and above `T`.\n\n_Role:_ part of a proof that Erdős Problem 488 (erdosproblems.com/488) has a negative answer, via a counterexample built from 61-smooth numbers; `Statement` is the formal-conjectures statement `erdos_488`. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Counting.lean#L136-L147",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos488.card_B_le_n",
+   "theorem_title": "Step 1",
+   "preamble": "import Mathlib\nimport Definitions.Def_E488_Counting\n\nopen Finset\nopen scoped Classical\nopen Erdos488\nvariable (T : ℕ)\n",
+   "formal_statement": "theorem Erdos488.card_B_le_n (hT : 1 ≤ T) :\n    #{k ∈ Icc 1 (67 * T - 1) | k ∈ Bset (Aset T)} = #(Aset T) := by sorry",
+   "natural_language_statement": "**Step 1.** `|B ∩ [1, n]| = |A|`.\n\n_Role:_ part of a proof that Erdős Problem 488 (erdosproblems.com/488) has a negative answer, via a counterexample built from 61-smooth numbers; `Statement` is the formal-conjectures statement `erdos_488`. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Counting.lean#L159-L171",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos488.card_B_le_m_ge",
+   "theorem_title": "Step 3 (lower bound)",
+   "preamble": "import Mathlib\nimport Definitions.Def_E488_Counting\n\nopen Finset\nopen scoped Classical\nopen Erdos488\nvariable (T : ℕ)\n",
+   "formal_statement": "theorem Erdos488.card_B_le_m_ge (hT : 1 ≤ T) {U : Finset ℕ} (hU : ∀ u ∈ U, u ∈ S ∧ T < u) :\n    (mval T U : ℝ) * W * ∑ u ∈ U, (1 / (u : ℝ)) ≤\n      #{k ∈ Icc 1 (mval T U) | k ∈ Bset (Aset T)} := by sorry",
+   "natural_language_statement": "**Step 3 (lower bound).** For every finite set `U` of smooth numbers above `T`, `|B ∩ [1, m]| ≥ m·W·Σ_{u ∈ U} 1/u`.\n\n_Role:_ part of a proof that Erdős Problem 488 (erdosproblems.com/488) has a negative answer, via a counterexample built from 61-smooth numbers; `Statement` is the formal-conjectures statement `erdos_488`. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Counting.lean#L182-L223",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos488.sum_inv_Ico_le_log",
+   "theorem_title": "Telescoping",
+   "preamble": "import Mathlib\nimport Definitions.Def_E488_Analytic\n\nopen Finset Real\nopen scoped Classical\nopen Erdos488\n",
+   "formal_statement": "theorem Erdos488.sum_inv_Ico_le_log {a b : ℕ} (ha : 2 ≤ a) (hab : a ≤ b) :\n    ∑ T ∈ Ico a b, (1 / (T : ℝ)) ≤ log ((b : ℝ) - 1) - log ((a : ℝ) - 1) := by sorry",
+   "natural_language_statement": "Telescoping: `Σ_{a ≤ T < b} 1/T ≤ log (b - 1) - log (a - 1)` for `2 ≤ a ≤ b`.\n\n_Role:_ part of a proof that Erdős Problem 488 (erdosproblems.com/488) has a negative answer, via a counterexample built from 61-smooth numbers; `Statement` is the formal-conjectures statement `erdos_488`. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Analytic.lean#L30-L46",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos488.inner_le",
+   "theorem_title": "For u ≥ 66001, the weights 1/T over T < u ≤ 67T - 1 sum to less than 4.25",
+   "preamble": "import Mathlib\nimport Definitions.Def_E488_Analytic\n\nopen Finset Real\nopen scoped Classical\nopen Erdos488\n",
+   "formal_statement": "theorem Erdos488.inner_le {u : ℕ} (hu : 66001 ≤ u) (s : Finset ℕ) :\n    ∑ T ∈ s, (if T < u ∧ u + 1 ≤ 67 * T then 1 / (T : ℝ) else 0) ≤ 4.25 := by sorry",
+   "natural_language_statement": "For `u ≥ 66001`, the weights `1/T` over `T < u ≤ 67T - 1` sum to less than `4.25`.\n\n_Role:_ part of a proof that Erdős Problem 488 (erdosproblems.com/488) has a negative answer, via a counterexample built from 61-smooth numbers; `Statement` is the formal-conjectures statement `erdos_488`. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Analytic.lean#L58-L87",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos488.averaging",
+   "theorem_title": "Averaging inequality, assuming the key inequality fails for every T ≥ 1",
+   "preamble": "import Mathlib\nimport Definitions.Def_E488_Analytic\n\nopen Finset Real\nopen scoped Classical\nopen Erdos488\n",
+   "formal_statement": "theorem Erdos488.averaging (H : ∀ T Z : ℕ, 1 ≤ T → W * (67 * T - 1) * F T Z < 2 * #(Aset T))\n    (Y : ℕ) :\n    W * (67 - 1 / 66000) * (99 / 100) * #{u ∈ Ioc 6600000 Y | u ∈ S} ≤\n      2 * 4.25 * #{u ∈ Ioc 66000 (67 * Y) | u ∈ S} := by sorry",
+   "natural_language_statement": "Averaging inequality, assuming the key inequality fails for every `T ≥ 1`.\n\n_Role:_ part of a proof that Erdős Problem 488 (erdosproblems.com/488) has a negative answer, via a counterexample built from 61-smooth numbers; `Statement` is the formal-conjectures statement `erdos_488`. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Analytic.lean#L89-L176",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos488.exists_good_T",
+   "theorem_title": "Step 4",
+   "preamble": "import Mathlib\nimport Definitions.Def_E488_Analytic\n\nopen Finset Real\nopen scoped Classical\nopen Erdos488\n",
+   "formal_statement": "theorem Erdos488.exists_good_T : ∃ T Z : ℕ, 1 ≤ T ∧ 2 * (#(Aset T) : ℝ) ≤ W * (67 * T - 1) * F T Z := by sorry",
+   "natural_language_statement": "**Step 4.** Some `T ≥ 1` and `Z` satisfy `2·|A_T| ≤ W·(67T - 1)·F(T, Z)`.\n\n_Role:_ part of a proof that Erdős Problem 488 (erdosproblems.com/488) has a negative answer, via a counterexample built from 61-smooth numbers; `Statement` is the formal-conjectures statement `erdos_488`. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Analytic.lean#L196-L231",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos488.not_statement",
+   "theorem_title": "Erdős Problem 488 has a negative answer",
+   "preamble": "import Mathlib\nimport Definitions.Def_E488_Main\n\nopen Finset\nopen scoped Classical\nopen Erdos488\n",
+   "formal_statement": "theorem Erdos488.not_statement : ¬ Statement := by sorry",
+   "natural_language_statement": "For a finite set $A$ of positive integers let $B$ be the set of positive integers divisible by some element of $A$, and $b(x) = |B \\cap [1, x]|$. Erdős asked whether $b(m)/m < 2\\, b(n)/n$ for all $m > n \\ge \\max A$. The answer is **no**: `Statement` (the formal-conjectures statement `erdos_488`) is false. The counterexample takes $A$ to be the 61-smooth numbers in a window $(T, 67T)$ for a suitable $T$.\n\n_Role:_ the main theorem for Erdős Problem 488 (erdosproblems.com/488). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Main.lean#L30-L78",
+   "tags": [
+    "erdos-488"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "Erdos488.le_Psi_two_pow",
+   "file": "Solutions/Sol_Erdos488_le_Psi_two_pow.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Smooth.lean#L56-L67). Helper lemmas inlined: `two_pow_mem_S`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos488.Psi_two_pow_le",
+   "file": "Solutions/Sol_Erdos488_Psi_two_pow_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Smooth.lean#L69-L103). Helper lemmas inlined: `prime_lt_of_mem_S`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos488.exists_ratio_small",
+   "file": "Solutions/Sol_Erdos488_exists_ratio_small.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Smooth.lean#L113-L148). The proof uses the platform theorems `Erdos488.Psi_two_pow_le`. Helper lemmas inlined: `Psi_67_pow_le`, `Psi_mono`, `one_le_Psi`, `one_mem_S`, `two_pow_mem_S`.",
+   "imports_theorems": [
+    "Erdos488.Psi_two_pow_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos488.totient_Pr",
+   "file": "Solutions/Sol_Erdos488_totient_Pr.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Counting.lean#L45-L69). Helper lemmas inlined: `Pr_pos`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos488.exists_dvd_window",
+   "file": "Solutions/Sol_Erdos488_exists_dvd_window.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Counting.lean#L108-L134). Helper lemmas inlined: `pos_of_mem_S`, `prime_lt_of_mem_S`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos488.mem_window_of_dvd",
+   "file": "Solutions/Sol_Erdos488_mem_window_of_dvd.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Counting.lean#L136-L147). Helper lemmas inlined: `mem_S_of_lt_67`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos488.card_B_le_n",
+   "file": "Solutions/Sol_Erdos488_card_B_le_n.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Counting.lean#L159-L171). The proof uses the platform theorems `Erdos488.mem_window_of_dvd`.",
+   "imports_theorems": [
+    "Erdos488.mem_window_of_dvd"
+   ]
+  },
+  {
+   "theorem_name": "Erdos488.card_B_le_m_ge",
+   "file": "Solutions/Sol_Erdos488_card_B_le_m_ge.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Counting.lean#L182-L223). The proof uses the platform theorems `Erdos488.totient_Pr`, `Erdos488.exists_dvd_window`. Helper lemmas inlined: `Pr_pos`, `card_Su`, `card_coprime_Ico`, `coprime_of_mem_S`, `disjoint_Su`, `pos_of_mem_S`, `prime_lt_of_mem_S`.",
+   "imports_theorems": [
+    "Erdos488.totient_Pr",
+    "Erdos488.exists_dvd_window"
+   ]
+  },
+  {
+   "theorem_name": "Erdos488.sum_inv_Ico_le_log",
+   "file": "Solutions/Sol_Erdos488_sum_inv_Ico_le_log.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Analytic.lean#L30-L46).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos488.inner_le",
+   "file": "Solutions/Sol_Erdos488_inner_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Analytic.lean#L58-L87). The proof uses the platform theorems `Erdos488.sum_inv_Ico_le_log`. Helper lemmas inlined: `log_68_lt`.",
+   "imports_theorems": [
+    "Erdos488.sum_inv_Ico_le_log"
+   ]
+  },
+  {
+   "theorem_name": "Erdos488.averaging",
+   "file": "Solutions/Sol_Erdos488_averaging.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Analytic.lean#L89-L176). The proof uses the platform theorems `Erdos488.inner_le`. Helper lemmas inlined: `W_eq`, `W_pos`, `primesBelow_62`.",
+   "imports_theorems": [
+    "Erdos488.inner_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos488.exists_good_T",
+   "file": "Solutions/Sol_Erdos488_exists_good_T.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Analytic.lean#L196-L231). The proof uses the platform theorems `Erdos488.exists_ratio_small`, `Erdos488.averaging`, `Erdos488.le_Psi_two_pow`. Helper lemmas inlined: `Psi_le_add`, `Psi_mono`, `W_eq`, `W_le_one`, `W_lower`, `W_pos`, `card_le_Psi`, `le_Psi_67_pow`, `one_le_Psi`, `one_mem_S`, `primesBelow_62`, `two_pow_mem_S`.",
+   "imports_theorems": [
+    "Erdos488.exists_ratio_small",
+    "Erdos488.averaging",
+    "Erdos488.le_Psi_two_pow"
+   ]
+  },
+  {
+   "theorem_name": "Erdos488.not_statement",
+   "file": "Solutions/Sol_Erdos488_not_statement.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem488/Erdos488/Main.lean#L30-L78). The proof uses the platform theorems `Erdos488.card_B_le_m_ge`, `Erdos488.card_B_le_n`, `Erdos488.exists_good_T`. Helper lemmas inlined: `Pr_pos`, `lt_mval`, `pos_of_mem_S`, `two_pow_mem_S`.",
+   "imports_theorems": [
+    "Erdos488.card_B_le_m_ge",
+    "Erdos488.card_B_le_n",
+    "Erdos488.exists_good_T"
+   ]
+  }
+ ]
+}

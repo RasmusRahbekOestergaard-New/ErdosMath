@@ -1,0 +1,893 @@
+{
+ "tag": "wasserman-faust",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "WF_Census",
+   "definition_title": "Definitions from Census: dyadAsym, dyadMutual, dyadNull",
+   "definition": "import Mathlib\nimport Definitions.Def_HL_Census\n\nopen Finset MeasureTheory ProbabilityTheory\n\nnamespace HollandLeinhardt\n\nvariable {g : ℕ}\n\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n\n/-- The mutual dyad `i ⇄ j`. -/\ndef dyadMutual : IsoClass 2 := ⟦fun _ _ => true⟧\n/-- The asymmetric dyad `i → j`. -/\ndef dyadAsym : IsoClass 2 := ⟦fun a b => decide (a < b)⟧\n/-- The null dyad. -/\ndef dyadNull : IsoClass 2 := ⟦fun _ _ => false⟧\n\nvariable [IsProbabilityMeasure μ] {X : Ω → Fin g → Fin g → Bool}\n  (hX : ∀ i j, Measurable fun ω => X ω i j)\ninclude hX\n\nend HollandLeinhardt\n",
+   "natural_language_statement": "Definitions used in the formal proof of Theorems from Wasserman and Faust, Social Network Analysis: `dyadAsym`, `dyadMutual`, `dyadNull`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/HollandLeinhardt/Census.lean",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "HL_Census"
+   ]
+  },
+  {
+   "definition_name": "WF_Balance",
+   "definition_title": "Definitions from Balance: SignedDigraph, IsBalanced, SignsAgree, toSignedGraph, SignedGraph, IsBalanced, IsClusterable, IsClusterableFin, IsClustering, IsPositive, negCount, sgn",
+   "definition": "import Mathlib\n\nopen SimpleGraph\n\nnamespace WassermanFaust\n\n/-- A signed graph: a simple graph whose lines are labelled positive or negative. -/\nstructure SignedGraph (V : Type*) where\n  /-- The underlying (undirected) graph. -/\n  graph : SimpleGraph V\n  /-- `negative e` is `true` when the line `e` is negative. Only lines of `graph` matter. -/\n  negative : Sym2 V → Bool\n\nnamespace SignedGraph\n\nvariable {V : Type*} (S : SignedGraph V)\n\n/-- The number of negative lines on a walk, counted with multiplicity. -/\ndef negCount {u v : V} (p : S.graph.Walk u v) : ℕ := p.edges.countP S.negative\n\n/-- A closed walk is positive when it has an even number of negative lines. -/\ndef IsPositive {u : V} (c : S.graph.Walk u u) : Prop := Even (S.negCount c)\n\n/-- **Balance** (Cartwright and Harary): every cycle of the signed graph is positive. -/\ndef IsBalanced : Prop := ∀ (u : V) (c : S.graph.Walk u u), c.IsCycle → S.IsPositive c\n\n/-- **Clusterability** (Davis): there is a partition of the nodes into clusters (the classes of\na setoid) such that each positive line joins two nodes of the same cluster and each negative line\njoins nodes of different clusters. -/\ndef IsClusterable : Prop :=\n  ∃ r : Setoid V, ∀ u v, S.graph.Adj u v → (S.negative s(u, v) = true ↔ ¬ r u v)\n\nvariable {S}\n\n/-- The sign of a single line as an element of `ZMod 2` (`1` for negative). -/\ndef sgn (e : Sym2 V) : ZMod 2 := if S.negative e then 1 else 0\n\n/-- A setoid whose classes are the clusters of a clustering. -/\ndef IsClustering (r : Setoid V) : Prop :=\n  ∀ u v, S.graph.Adj u v → (S.negative s(u, v) = true ↔ ¬ r u v)\n\n/-- **Definition 6.3** in the book's form: the nodes can be partitioned into a finite number of\nsubsets (labelled by `Fin n`) such that each positive line joins two nodes in the same subset and\neach negative line joins two nodes in different subsets. For a finite node set this is\n`IsClusterable`. -/\ndef IsClusterableFin : Prop :=\n  ∃ (n : ℕ) (c : V → Fin n), ∀ u v, S.graph.Adj u v → (S.negative s(u, v) = true ↔ c u ≠ c v)\n\nend SignedGraph\n\n/-- A signed digraph: a directed graph whose arcs are labelled positive or negative. -/\nstructure SignedDigraph (V : Type*) where\n  /-- `arc u v` holds when there is an arc from `u` to `v` (loops are ignored). -/\n  arc : V → V → Prop\n  /-- `negative u v` is `true` when the arc from `u` to `v` is negative. -/\n  negative : V → V → Bool\n\nnamespace SignedDigraph\n\nvariable {V : Type*} (D : SignedDigraph V)\n\nopen Classical in\n/-- The signed graph of semipaths: two distinct nodes are joined when an arc goes between them in\neither direction, and the line is negative when such an arc is negative. When reciprocated arcs\ncarry the same sign (`SignsAgree`), each line has the sign of the arcs it comes from. -/\nnoncomputable def toSignedGraph : SignedGraph V where\n  graph :=\n    { Adj := fun u v => u ≠ v ∧ (D.arc u v ∨ D.arc v u)\n      symm := ⟨fun _ _ ⟨h, h'⟩ => ⟨h.symm, h'.symm⟩⟩\n      loopless := ⟨fun _ h => h.1 rfl⟩ }\n  negative := Sym2.lift ⟨fun u v => (decide (D.arc u v) && D.negative u v) ||\n    (decide (D.arc v u) && D.negative v u), fun _ _ => Bool.or_comm _ _⟩\n\n/-- Reciprocated arcs `u → v` and `v → u` carry the same sign. -/\ndef SignsAgree : Prop := ∀ u v, D.arc u v → D.arc v u → D.negative u v = D.negative v u\n\n/-- **Definition 6.2** (Wasserman–Faust). A signed digraph is balanced if and only if all its\nsemicycles have positive signs. A semicycle ignores the directions of the arcs: it is a cycle of\n`toSignedGraph`, and its sign is the product of the signs of its arcs. -/\ndef IsBalanced : Prop := D.toSignedGraph.IsBalanced\n\nvariable {D}\n\nend SignedDigraph\n\nend WassermanFaust\n",
+   "natural_language_statement": "Definitions used in the formal proof of Theorems from Wasserman and Faust, Social Network Analysis: `SignedDigraph`, `IsBalanced`, `SignsAgree`, `toSignedGraph`, `SignedGraph`, `IsBalanced`, `IsClusterable`, `IsClusterableFin`, `IsClustering`, `IsPositive`, `negCount`, `sgn`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  },
+  {
+   "definition_name": "WF_Bernoulli",
+   "definition_title": "Definitions from Bernoulli: IsBernoulli, arcs, dyadOf, dyadProb",
+   "definition": "import Mathlib\nimport Definitions.Def_WF_Census\n\nopen Finset MeasureTheory ProbabilityTheory HollandLeinhardt\n\nnamespace WassermanFaust\n\nsection Homogeneous\n\nvariable {V : Type*} [Fintype V] [DecidableEq V]\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\nvariable {ι : Type*} (k : ℕ) (cls : Ω → Finset V → ι)\n\nend Homogeneous\n\n/-- The type of a dyad from its two arc indicators `i → j` and `j → i`. -/\ndef dyadOf (x y : Bool) : IsoClass 2 :=\n  if x && y then dyadMutual else if x || y then dyadAsym else dyadNull\n\nvariable {g : ℕ}\n\nvariable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]\n\n/-- The arc indicators, indexed by ordered pairs of distinct nodes. -/\ndef arcs (X : Ω → Fin g → Fin g → Bool) : {x : Fin g × Fin g // x.1 ≠ x.2} → Ω → Bool :=\n  fun x ω => X ω x.1.1 x.1.2\n\n/-- The **Bernoulli random digraph**: the arcs `i → j` (`i ≠ j`) are independent, and each is\npresent with probability `p`. -/\nstructure IsBernoulli (μ : Measure Ω) (X : Ω → Fin g → Fin g → Bool) (p : ℝ) : Prop where\n  measurable : ∀ i j, Measurable fun ω => X ω i j\n  indep : iIndepFun (arcs X) μ\n  prob : ∀ i j, i ≠ j → μ.real {ω | X ω i j = true} = p\n\n/-- Probability of a dyad type when each arc is present with probability `p`. -/\nnoncomputable def dyadProb (p : ℝ) (u : IsoClass 2) : ℝ :=\n  ∑ x ∈ ({x | dyadOf x.1 x.2 = u} : Finset (Bool × Bool)),\n    (if x.1 then p else 1 - p) * (if x.2 then p else 1 - p)\n\nvariable {X : Ω → Fin g → Fin g → Bool} {p : ℝ}\n\nend WassermanFaust\n",
+   "natural_language_statement": "Definitions used in the formal proof of Theorems from Wasserman and Faust, Social Network Analysis: `IsBernoulli`, `arcs`, `dyadOf`, `dyadProb`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "WF_Census"
+   ]
+  },
+  {
+   "definition_name": "WF_Centralization",
+   "definition_title": "Definitions from Centralization: degreeCentralization, degreeSpread",
+   "definition": "import Mathlib\n\nopen Finset SimpleGraph\n\nnamespace WassermanFaust\n\nvariable {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]\n\n/-- The numerator of Freeman's index: `∑ᵢ [d(n*) - d(nᵢ)]`. -/\ndef degreeSpread (G : SimpleGraph V) [DecidableRel G.Adj] : ℕ :=\n  ∑ v, (G.maxDegree - G.degree v)\n\n/-- Freeman's group degree centralization index `C_D`. -/\nnoncomputable def degreeCentralization (G : SimpleGraph V) [DecidableRel G.Adj] : ℝ :=\n  degreeSpread G / ((Fintype.card V - 1 : ℕ) * (Fintype.card V - 2 : ℕ) : ℝ)\n\nvariable (G : SimpleGraph V) [DecidableRel G.Adj]\n\nend WassermanFaust\n",
+   "natural_language_statement": "Definitions used in the formal proof of Theorems from Wasserman and Faust, Social Network Analysis: `degreeCentralization`, `degreeSpread`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Centralization.lean",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "HollandLeinhardt.integral_H_mul_H",
+   "theorem_title": "Second moment of subgraph counts",
+   "preamble": "import Mathlib\nimport Definitions.Def_HL_Theorem\n\nopen Finset MeasureTheory ProbabilityTheory\nopen HollandLeinhardt\nvariable {V : Type*} [Fintype V] [DecidableEq V]\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\nvariable {ι : Type*} (k : ℕ) (cls : Ω → Finset V → ι)\nvariable {μ k cls}\nvariable (hcls : ∀ K u, MeasurableSet {ω | cls ω K = u})\ninclude hcls\n",
+   "formal_statement": "theorem HollandLeinhardt.integral_H_mul_H [IsProbabilityMeasure μ] (u v : ι) :\n    μ[H k cls u * H k cls v] =\n      ∑ p ∈ subsets V k ×ˢ subsets V k, P2 μ cls p.1 p.2 u v := by sorry",
+   "natural_language_statement": "For subgraph counts `H k cls u` and `H k cls v` (the number of `k`-subsets whose induced subgraph is in class `u`, resp. `v`) under a probability measure `μ`, the expectation of the product is the sum, over ordered pairs `(K, L)` of `k`-subsets, of the joint probabilities `P2 μ cls K L u v` that `K` is in class `u` and `L` in class `v`.\n\n_Role:_ a step towards the variance formulas for homogeneous independent subgraphs (Wasserman and Faust, *Social Network Analysis*, 1994). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/HollandLeinhardt/HollandLeinhardt/Theorem.lean#L89-L101",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.sgn_add_self",
+   "theorem_title": "Signs add to zero in characteristic two",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Balance\n\nopen SimpleGraph\nopen WassermanFaust\nopen WassermanFaust.SignedGraph\nvariable {V : Type*} (S : SignedGraph V)\nvariable {S}\n",
+   "formal_statement": "theorem WassermanFaust.SignedGraph.sgn_add_self (e : Sym2 V) : S.sgn e + S.sgn e = 0 := by sorry",
+   "natural_language_statement": "For a signed graph `S` and any line `e`, `S.sgn e + S.sgn e = 0` (signs take values in `ZMod 2`).\n\n_Role:_ a basic lemma for the balance theorems of Wasserman and Faust, *Social Network Analysis* (1994), Chapter 6. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L95-L96",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.cast_negCount_bypass",
+   "theorem_title": "If every cycle is positive, removing the closed detours of a walk (Walk.bypass) does not change the parity of its number of negative lines",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Balance\n\nopen SimpleGraph\nopen WassermanFaust\nopen WassermanFaust.SignedGraph\nvariable {V : Type*} (S : SignedGraph V)\nvariable {S}\n",
+   "formal_statement": "theorem WassermanFaust.SignedGraph.cast_negCount_bypass (hS : S.IsBalanced) [DecidableEq V] {u v : V}\n    (p : S.graph.Walk u v) : (S.negCount p.bypass : ZMod 2) = S.negCount p := by sorry",
+   "natural_language_statement": "If every cycle is positive, removing the closed detours of a walk (`Walk.bypass`) does not change the parity of its number of negative lines.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L111-L142",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.isBalanced_iff_forall_closedWalk",
+   "theorem_title": "Balance via closed walks",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Balance\n\nopen SimpleGraph\nopen WassermanFaust\nopen WassermanFaust.SignedGraph\nvariable {V : Type*} (S : SignedGraph V)\nvariable {S}\n",
+   "formal_statement": "theorem WassermanFaust.SignedGraph.isBalanced_iff_forall_closedWalk :\n    S.IsBalanced ↔ ∀ (u : V) (c : S.graph.Walk u u), S.IsPositive c := by sorry",
+   "natural_language_statement": "**Balance via closed walks.** A signed graph is balanced (every cycle positive) if and only if every closed walk is positive.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L144-L154",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.cast_negCount_of_bipartition",
+   "theorem_title": "Along any walk, the parity of the number of negative lines is the change of side, when positive lines stay inside A or its complement and negative lin",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Balance\n\nopen SimpleGraph\nopen WassermanFaust\nopen WassermanFaust.SignedGraph\nvariable {V : Type*} (S : SignedGraph V)\nvariable {S}\n",
+   "formal_statement": "theorem WassermanFaust.SignedGraph.cast_negCount_of_bipartition {A : Set V} [DecidablePred (· ∈ A)]\n    (hA : ∀ u v, S.graph.Adj u v → (S.negative s(u, v) = true ↔ (u ∈ A ↔ v ∉ A)))\n    {u v : V} (p : S.graph.Walk u v) :\n    (S.negCount p : ZMod 2) = (if u ∈ A then 1 else 0) + (if v ∈ A then 1 else 0) := by sorry",
+   "natural_language_statement": "Along any walk, the parity of the number of negative lines is the change of side, when positive lines stay inside `A` or its complement and negative lines cross.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L158-L170",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.isBalanced_iff_exists_bipartition",
+   "theorem_title": "The structure theorem",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Balance\n\nopen SimpleGraph\nopen WassermanFaust\nopen WassermanFaust.SignedGraph\nvariable {V : Type*} (S : SignedGraph V)\nvariable {S}\n",
+   "formal_statement": "theorem WassermanFaust.SignedGraph.isBalanced_iff_exists_bipartition :\n    S.IsBalanced ↔ ∃ A : Set V,\n      ∀ u v, S.graph.Adj u v → (S.negative s(u, v) = true ↔ (u ∈ A ↔ v ∉ A)) := by sorry",
+   "natural_language_statement": "**The structure theorem** (Cartwright and Harary 1956; Wasserman–Faust, Chapter 6). A signed graph is balanced if and only if its nodes can be partitioned into two subsets, `A` and its complement (either may be empty), such that every positive line joins two nodes of the same subset and every negative line joins nodes of different subsets.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L172-L202",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.cluster_of_negCount",
+   "theorem_title": "In a clusterable signed graph, a walk with no negative line stays inside one cluster, and a walk with exactly one negative line ends in a different cl",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Balance\n\nopen SimpleGraph\nopen WassermanFaust\nopen WassermanFaust.SignedGraph\nvariable {V : Type*} (S : SignedGraph V)\nvariable {S}\n",
+   "formal_statement": "theorem WassermanFaust.SignedGraph.cluster_of_negCount {r : Setoid V}\n    (hr : ∀ u v, S.graph.Adj u v → (S.negative s(u, v) = true ↔ ¬ r u v))\n    {u v : V} (p : S.graph.Walk u v) :\n    (S.negCount p = 0 → r u v) ∧ (S.negCount p = 1 → ¬ r u v) := by sorry",
+   "natural_language_statement": "In a clusterable signed graph, a walk with no negative line stays inside one cluster, and a walk with exactly one negative line ends in a different cluster from where it started.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L206-L224",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.isClusterable_iff",
+   "theorem_title": "Davis's clusterability theorem",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Balance\n\nopen SimpleGraph\nopen WassermanFaust\nopen WassermanFaust.SignedGraph\nvariable {V : Type*} (S : SignedGraph V)\nvariable {S}\n",
+   "formal_statement": "theorem WassermanFaust.SignedGraph.isClusterable_iff :\n    S.IsClusterable ↔ ∀ (u : V) (c : S.graph.Walk u u), c.IsCycle → S.negCount c ≠ 1 := by sorry",
+   "natural_language_statement": "**Davis's clusterability theorem** (Davis 1967; Wasserman–Faust Theorem 6.1). A signed graph is clusterable if and only if it has no cycle containing exactly one negative line.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L226-L253",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.IsBalanced.isClusterable",
+   "theorem_title": "A balanced signed graph is clusterable (with at most two clusters)",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Balance\n\nopen SimpleGraph\nopen WassermanFaust\nopen WassermanFaust.SignedGraph\nvariable {V : Type*} (S : SignedGraph V)\nvariable {S}\n",
+   "formal_statement": "theorem WassermanFaust.SignedGraph.IsBalanced.isClusterable (hS : S.IsBalanced) : S.IsClusterable := by sorry",
+   "natural_language_statement": "A balanced signed graph is clusterable (with at most two clusters).\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L255-L262",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.theorem_6_1",
+   "theorem_title": "Theorem 6.1",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Balance\n\nopen SimpleGraph\nopen WassermanFaust\nopen WassermanFaust.SignedGraph\nvariable {V : Type*} (S : SignedGraph V)\nvariable {S}\n",
+   "formal_statement": "theorem WassermanFaust.SignedGraph.theorem_6_1 [Finite V] :\n    S.IsClusterableFin ↔ ∀ (u : V) (c : S.graph.Walk u u), c.IsCycle → S.negCount c ≠ 1 := by sorry",
+   "natural_language_statement": "**Theorem 6.1** (Davis 1967), in the book's form with finitely many clusters: a signed graph on a finite node set has a clustering if and only if it contains no cycle with exactly one negative line.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L288-L293",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.triangle",
+   "theorem_title": "In a complete signed graph, u → v → w → u is a cycle of length 3",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Balance\n\nopen SimpleGraph\nopen WassermanFaust\nopen WassermanFaust.SignedGraph\nvariable {V : Type*} (S : SignedGraph V)\nvariable {S}\n",
+   "formal_statement": "theorem WassermanFaust.SignedGraph.triangle {u v w : V} (huv : u ≠ v) (hvw : v ≠ w) (huw : u ≠ w)\n    (hS : S.graph = ⊤) :\n    ∃ c : S.graph.Walk u u, c.IsCycle ∧ c.length = 3 ∧\n      (S.negCount c : ZMod 2) = S.sgn s(u, v) + S.sgn s(v, w) + S.sgn s(w, u) ∧\n      S.negCount c = (if S.negative s(u, v) then 1 else 0) +\n        (if S.negative s(v, w) then 1 else 0) + (if S.negative s(w, u) then 1 else 0) := by sorry",
+   "natural_language_statement": "In a complete signed graph, `u → v → w → u` is a cycle of length 3.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L297-L314",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.theorem_6_2",
+   "theorem_title": "Theorem 6.2",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Balance\n\nopen SimpleGraph\nopen WassermanFaust\nopen WassermanFaust.SignedGraph\nvariable {V : Type*} (S : SignedGraph V)\nvariable {S}\n",
+   "formal_statement": "theorem WassermanFaust.SignedGraph.theorem_6_2 (hS : S.graph = ⊤) :\n    List.TFAE [S.IsClusterable, ∃! r : Setoid V, S.IsClustering r,\n      ∀ (u : V) (c : S.graph.Walk u u), c.IsCycle → S.negCount c ≠ 1,\n      ∀ (u : V) (c : S.graph.Walk u u), c.IsCycle → c.length = 3 → S.negCount c ≠ 1] := by sorry",
+   "natural_language_statement": "**Theorem 6.2** (Davis 1967). For a complete signed graph the following four statements are equivalent: 1. the graph is clusterable; 2. the graph has a unique clustering; 3. the graph has no cycle (of any length) with exactly one negative line; 4. the graph has no cycle of length 3 with exactly one negative line.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L325-L371",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.isBalanced_iff_triangles",
+   "theorem_title": "Flament's theorem",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Balance\n\nopen SimpleGraph\nopen WassermanFaust\nopen WassermanFaust.SignedGraph\nvariable {V : Type*} (S : SignedGraph V)\nvariable {S}\n",
+   "formal_statement": "theorem WassermanFaust.SignedGraph.isBalanced_iff_triangles (hS : S.graph = ⊤) :\n    S.IsBalanced ↔ ∀ (u : V) (c : S.graph.Walk u u), c.IsCycle → c.length = 3 →\n      S.IsPositive c := by sorry",
+   "natural_language_statement": "**Flament's theorem** (1963; Wasserman–Faust p. 237). A complete signed graph is balanced if and only if every cycle of length 3 is positive.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L378-L416",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedDigraph.isBalanced_iff_exists_bipartition",
+   "theorem_title": "The structure theorem for signed digraphs",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Balance\n\nopen SimpleGraph\nopen WassermanFaust\nopen WassermanFaust.SignedDigraph\nvariable {V : Type*} (D : SignedDigraph V)\nvariable {D}\n",
+   "formal_statement": "theorem WassermanFaust.SignedDigraph.isBalanced_iff_exists_bipartition (hD : D.SignsAgree) :\n    D.IsBalanced ↔ ∃ A : Set V,\n      ∀ u v, u ≠ v → D.arc u v → (D.negative u v = true ↔ (u ∈ A ↔ v ∉ A)) := by sorry",
+   "natural_language_statement": "**The structure theorem for signed digraphs** (Cartwright and Harary). If reciprocated arcs carry the same sign, a signed digraph is balanced if and only if its nodes split into two subsets with every positive arc inside a subset and every negative arc between the subsets.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L463-L480",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.sum_pairs_of_indep",
+   "theorem_title": "Splitting the pair sum for independent subgraphs",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Bernoulli\n\nopen Finset MeasureTheory ProbabilityTheory\nopen WassermanFaust\nopen HollandLeinhardt\nvariable {V : Type*} [Fintype V] [DecidableEq V]\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\nvariable {ι : Type*} (k : ℕ) (cls : Ω → Finset V → ι)\nomit [IsProbabilityMeasure μ] in\n",
+   "formal_statement": "theorem WassermanFaust.sum_pairs_of_indep (q : ι → ℝ)\n    (hP₂ : ∀ K ∈ subsets V k, ∀ L ∈ subsets V k, K ≠ L → ∀ u v,\n      P2 μ cls K L u v = q u * q v) (u v : ι) :\n    ∑ p ∈ subsets V k ×ˢ subsets V k, P2 μ cls p.1 p.2 u v =\n      ∑ K ∈ subsets V k, P2 μ cls K K u v +\n        (Fintype.card V).choose k * (((Fintype.card V).choose k - 1 : ℕ) * (q u * q v)) := by sorry",
+   "natural_language_statement": "If the classes of distinct `k`-subsets `K ≠ L` are independent with `P2 μ cls K L u v = q u · q v`, then the sum of `P2 μ cls K L u v` over all ordered pairs of `k`-subsets equals the diagonal sum over `K = L` plus `C(g, k)·(C(g, k) − 1)·q(u)·q(v)`, where `g` is the number of nodes.\n\n_Role:_ a step towards the variance formulas for homogeneous independent subgraphs (Wasserman and Faust, *Social Network Analysis*, 1994). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L39-L52",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "WassermanFaust.variance_H_of_indep",
+   "theorem_title": "Homogeneous, independent subgraphs: variance",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Bernoulli\n\nopen Finset MeasureTheory ProbabilityTheory\nopen WassermanFaust\nopen HollandLeinhardt\nvariable {V : Type*} [Fintype V] [DecidableEq V]\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\nvariable {ι : Type*} (k : ℕ) (cls : Ω → Finset V → ι)\n",
+   "formal_statement": "theorem WassermanFaust.variance_H_of_indep (hcls : ∀ K u, MeasurableSet {ω | cls ω K = u}) (q : ι → ℝ)\n    (hP : ∀ K ∈ subsets V k, ∀ u, P μ cls K u = q u)\n    (hP₂ : ∀ K ∈ subsets V k, ∀ L ∈ subsets V k, K ≠ L → ∀ u v,\n      P2 μ cls K L u v = q u * q v) (u : ι) :\n    Var[H k cls u; μ] = (Fintype.card V).choose k * (q u * (1 - q u)) := by sorry",
+   "natural_language_statement": "**Homogeneous, independent subgraphs: variance.** If every `k`-subgraph is in class `u` with probability `q u`, and the classes of distinct subgraphs are independent, then `Var(H_u) = C(g,k) q(u)(1 - q(u))`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L54-L71",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "WassermanFaust.covariance_H_of_indep",
+   "theorem_title": "Homogeneous, independent subgraphs: covariance",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Bernoulli\n\nopen Finset MeasureTheory ProbabilityTheory\nopen WassermanFaust\nopen HollandLeinhardt\nvariable {V : Type*} [Fintype V] [DecidableEq V]\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\nvariable {ι : Type*} (k : ℕ) (cls : Ω → Finset V → ι)\n",
+   "formal_statement": "theorem WassermanFaust.covariance_H_of_indep (hcls : ∀ K u, MeasurableSet {ω | cls ω K = u}) (q : ι → ℝ)\n    (hP : ∀ K ∈ subsets V k, ∀ u, P μ cls K u = q u)\n    (hP₂ : ∀ K ∈ subsets V k, ∀ L ∈ subsets V k, K ≠ L → ∀ u v,\n      P2 μ cls K L u v = q u * q v) {u v : ι} (huv : u ≠ v) :\n    cov[H k cls u, H k cls v; μ] = -((Fintype.card V).choose k * (q u * q v)) := by sorry",
+   "natural_language_statement": "**Homogeneous, independent subgraphs: covariance.** Under the same hypotheses, `Cov(H_u, H_v) = -C(g,k) q(u) q(v)` for different classes `u ≠ v`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L73-L92",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "WassermanFaust.subgraphClass_pair",
+   "theorem_title": "The dyad on {a, b} has the type given by the arcs a → b and b → a",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Bernoulli\n\nopen Finset MeasureTheory ProbabilityTheory\nopen WassermanFaust\nopen HollandLeinhardt\nvariable {g : ℕ}\n",
+   "formal_statement": "theorem WassermanFaust.subgraphClass_pair {Ω : Type*} (X : Ω → Fin g → Fin g → Bool) (ω : Ω) {a b : Fin g}\n    (hab : a ≠ b) : subgraphClass 2 X ω {a, b} = dyadOf (X ω a b) (X ω b a) := by sorry",
+   "natural_language_statement": "The dyad on `{a, b}` has the type given by the arcs `a → b` and `b → a`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L110-L125",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.prob_dyad",
+   "theorem_title": "Each dyad has type u with probability dyadProb p u",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Bernoulli\n\nopen Finset MeasureTheory ProbabilityTheory\nopen WassermanFaust\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]\nvariable {X : Ω → Fin g → Fin g → Bool} {p : ℝ}\n",
+   "formal_statement": "theorem WassermanFaust.IsBernoulli.prob_dyad (hX : IsBernoulli μ X p) {a b : Fin g} (hab : a ≠ b)\n    (u : IsoClass 2) :\n    μ.real {ω | dyadOf (X ω a b) (X ω b a) = u} = dyadProb p u := by sorry",
+   "natural_language_statement": "Each dyad has type `u` with probability `dyadProb p u`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L177-L195",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.P2_eq",
+   "theorem_title": "Distinct dyads use disjoint sets of arcs, so they are independent",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Bernoulli\n\nopen Finset MeasureTheory ProbabilityTheory\nopen WassermanFaust\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]\nvariable {X : Ω → Fin g → Fin g → Bool} {p : ℝ}\n",
+   "formal_statement": "theorem WassermanFaust.IsBernoulli.P2_eq (hX : IsBernoulli μ X p) {K L : Finset (Fin g)}\n    (hK : K ∈ subsets (Fin g) 2) (hL : L ∈ subsets (Fin g) 2) (hKL : K ≠ L) (u v : IsoClass 2) :\n    P2 μ (subgraphClass 2 X) K L u v = dyadProb p u * dyadProb p v := by sorry",
+   "natural_language_statement": "Distinct dyads use disjoint sets of arcs, so they are independent.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L208-L242",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.mean_mutual",
+   "theorem_title": "Mutual dyads",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Bernoulli\n\nopen Finset MeasureTheory ProbabilityTheory\nopen WassermanFaust\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]\nvariable {X : Ω → Fin g → Fin g → Bool} {p : ℝ}\n",
+   "formal_statement": "theorem WassermanFaust.IsBernoulli.mean_mutual (hX : IsBernoulli μ X p) :\n    μ[H 2 (subgraphClass 2 X) dyadMutual] = g.choose 2 * p ^ 2 := by sorry",
+   "natural_language_statement": "Mutual dyads: `E(M) = C(g,2) p²`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L270-L273",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.variance_mutual",
+   "theorem_title": "Mutual dyads",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Bernoulli\n\nopen Finset MeasureTheory ProbabilityTheory\nopen WassermanFaust\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]\nvariable {X : Ω → Fin g → Fin g → Bool} {p : ℝ}\n",
+   "formal_statement": "theorem WassermanFaust.IsBernoulli.variance_mutual (hX : IsBernoulli μ X p) :\n    Var[H 2 (subgraphClass 2 X) dyadMutual; μ] = g.choose 2 * (p ^ 2 * (1 - p ^ 2)) := by sorry",
+   "natural_language_statement": "Mutual dyads: `Var(M) = C(g,2) p²(1 - p²)`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L275-L278",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.mean_asym",
+   "theorem_title": "Asymmetric dyads",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Bernoulli\n\nopen Finset MeasureTheory ProbabilityTheory\nopen WassermanFaust\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]\nvariable {X : Ω → Fin g → Fin g → Bool} {p : ℝ}\n",
+   "formal_statement": "theorem WassermanFaust.IsBernoulli.mean_asym (hX : IsBernoulli μ X p) :\n    μ[H 2 (subgraphClass 2 X) dyadAsym] = g.choose 2 * (2 * p * (1 - p)) := by sorry",
+   "natural_language_statement": "Asymmetric dyads: `E(A) = C(g,2) 2p(1-p)`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L280-L283",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.variance_asym",
+   "theorem_title": "Asymmetric dyads",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Bernoulli\n\nopen Finset MeasureTheory ProbabilityTheory\nopen WassermanFaust\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]\nvariable {X : Ω → Fin g → Fin g → Bool} {p : ℝ}\n",
+   "formal_statement": "theorem WassermanFaust.IsBernoulli.variance_asym (hX : IsBernoulli μ X p) :\n    Var[H 2 (subgraphClass 2 X) dyadAsym; μ] =\n      g.choose 2 * (2 * p * (1 - p) * (1 - 2 * p * (1 - p))) := by sorry",
+   "natural_language_statement": "Asymmetric dyads: `Var(A) = C(g,2) 2p(1-p)(1 - 2p(1-p))`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L285-L289",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.mean_null",
+   "theorem_title": "Null dyads",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Bernoulli\n\nopen Finset MeasureTheory ProbabilityTheory\nopen WassermanFaust\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]\nvariable {X : Ω → Fin g → Fin g → Bool} {p : ℝ}\n",
+   "formal_statement": "theorem WassermanFaust.IsBernoulli.mean_null (hX : IsBernoulli μ X p) :\n    μ[H 2 (subgraphClass 2 X) dyadNull] = g.choose 2 * (1 - p) ^ 2 := by sorry",
+   "natural_language_statement": "Null dyads: `E(N) = C(g,2) (1-p)²`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L291-L294",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.variance_null",
+   "theorem_title": "Null dyads",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Bernoulli\n\nopen Finset MeasureTheory ProbabilityTheory\nopen WassermanFaust\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]\nvariable {X : Ω → Fin g → Fin g → Bool} {p : ℝ}\n",
+   "formal_statement": "theorem WassermanFaust.IsBernoulli.variance_null (hX : IsBernoulli μ X p) :\n    Var[H 2 (subgraphClass 2 X) dyadNull; μ] = g.choose 2 * ((1 - p) ^ 2 * (1 - (1 - p) ^ 2)) := by sorry",
+   "natural_language_statement": "Null dyads: `Var(N) = C(g,2) (1-p)²(1 - (1-p)²)`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L296-L299",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.covariance_mutual_asym",
+   "theorem_title": "Cov(M, A) = -C(g,2) p² · 2p(1-p)",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Bernoulli\n\nopen Finset MeasureTheory ProbabilityTheory\nopen WassermanFaust\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]\nvariable {X : Ω → Fin g → Fin g → Bool} {p : ℝ}\n",
+   "formal_statement": "theorem WassermanFaust.IsBernoulli.covariance_mutual_asym (hX : IsBernoulli μ X p) :\n    cov[H 2 (subgraphClass 2 X) dyadMutual, H 2 (subgraphClass 2 X) dyadAsym; μ] =\n      -(g.choose 2 * (p ^ 2 * (2 * p * (1 - p)))) := by sorry",
+   "natural_language_statement": "`Cov(M, A) = -C(g,2) p² · 2p(1-p)`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L301-L305",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.covariance_mutual_null",
+   "theorem_title": "Cov(M, N) = -C(g,2) p² (1-p)²",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Bernoulli\n\nopen Finset MeasureTheory ProbabilityTheory\nopen WassermanFaust\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]\nvariable {X : Ω → Fin g → Fin g → Bool} {p : ℝ}\n",
+   "formal_statement": "theorem WassermanFaust.IsBernoulli.covariance_mutual_null (hX : IsBernoulli μ X p) :\n    cov[H 2 (subgraphClass 2 X) dyadMutual, H 2 (subgraphClass 2 X) dyadNull; μ] =\n      -(g.choose 2 * (p ^ 2 * (1 - p) ^ 2)) := by sorry",
+   "natural_language_statement": "`Cov(M, N) = -C(g,2) p² (1-p)²`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L307-L311",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.covariance_asym_null",
+   "theorem_title": "Cov(A, N) = -C(g,2) 2p(1-p) (1-p)²",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Bernoulli\n\nopen Finset MeasureTheory ProbabilityTheory\nopen WassermanFaust\nopen HollandLeinhardt\nvariable {g : ℕ}\nvariable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]\nvariable {X : Ω → Fin g → Fin g → Bool} {p : ℝ}\n",
+   "formal_statement": "theorem WassermanFaust.IsBernoulli.covariance_asym_null (hX : IsBernoulli μ X p) :\n    cov[H 2 (subgraphClass 2 X) dyadAsym, H 2 (subgraphClass 2 X) dyadNull; μ] =\n      -(g.choose 2 * (2 * p * (1 - p) * (1 - p) ^ 2)) := by sorry",
+   "natural_language_statement": "`Cov(A, N) = -C(g,2) 2p(1-p) (1-p)²`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L313-L317",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.sum_maxDegree_sub_degree_le",
+   "theorem_title": "Freeman's bound",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Centralization\n\nopen Finset SimpleGraph\nopen WassermanFaust\nvariable {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]\nvariable (G : SimpleGraph V) [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem WassermanFaust.sum_maxDegree_sub_degree_le :\n    degreeSpread G ≤ (Fintype.card V - 1) * (Fintype.card V - 2) := by sorry",
+   "natural_language_statement": "**Freeman's bound**: `∑ᵢ [d(n*) - d(nᵢ)] ≤ (g - 1)(g - 2)`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Centralization.lean#L51-L63",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "WassermanFaust.eq_starGraph_of_sum_eq",
+   "theorem_title": "Only the star attains Freeman's bound",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Centralization\n\nopen Finset SimpleGraph\nopen WassermanFaust\nvariable {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]\nvariable (G : SimpleGraph V) [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem WassermanFaust.eq_starGraph_of_sum_eq (hg : 3 ≤ Fintype.card V)\n    (h : degreeSpread G = (Fintype.card V - 1) * (Fintype.card V - 2)) :\n    ∃ r, G = starGraph r := by sorry",
+   "natural_language_statement": "**Only the star attains Freeman's bound** (for `g ≥ 3`).\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Centralization.lean#L90-L121",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "WassermanFaust.degreeCentralization_le_one",
+   "theorem_title": "C_D ≤ 1",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Centralization\n\nopen Finset SimpleGraph\nopen WassermanFaust\nvariable {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]\nvariable (G : SimpleGraph V) [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem WassermanFaust.degreeCentralization_le_one : degreeCentralization G ≤ 1 := by sorry",
+   "natural_language_statement": "`C_D ≤ 1`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Centralization.lean#L123-L130",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.degreeCentralization_nonneg",
+   "theorem_title": "0 ≤ C_D",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Centralization\n\nopen Finset SimpleGraph\nopen WassermanFaust\nvariable {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]\nvariable (G : SimpleGraph V) [DecidableRel G.Adj]\nomit [DecidableEq V] [Nonempty V] in\n",
+   "formal_statement": "theorem WassermanFaust.degreeCentralization_nonneg : 0 ≤ degreeCentralization G := by sorry",
+   "natural_language_statement": "`0 ≤ C_D`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Centralization.lean#L133-L135",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WassermanFaust.degreeCentralization_eq_one_iff",
+   "theorem_title": "C_D = 1 exactly for the star",
+   "preamble": "import Mathlib\nimport Definitions.Def_WF_Centralization\n\nopen Finset SimpleGraph\nopen WassermanFaust\nvariable {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]\nvariable (G : SimpleGraph V) [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem WassermanFaust.degreeCentralization_eq_one_iff (hg : 3 ≤ Fintype.card V) :\n    degreeCentralization G = 1 ↔ ∃ r, G = starGraph r := by sorry",
+   "natural_language_statement": "**`C_D = 1` exactly for the star** (for `g ≥ 3`).\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Centralization.lean#L147-L161",
+   "tags": [
+    "wasserman-faust"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "HollandLeinhardt.integral_H_mul_H",
+   "file": "Solutions/Sol_HollandLeinhardt_integral_H_mul_H.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/HollandLeinhardt/HollandLeinhardt/Theorem.lean#L89-L101). Helper lemmas inlined: `H_eq_sum`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.sgn_add_self",
+   "file": "Solutions/Sol_WassermanFaust_SignedGraph_sgn_add_self.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L95-L96).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.cast_negCount_bypass",
+   "file": "Solutions/Sol_WassermanFaust_SignedGraph_cast_negCount_bypass.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L111-L142). Helper lemmas inlined: `cast_negCount_cons`, `negCount_append`, `negCount_cons`, `negCount_nil`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.isBalanced_iff_forall_closedWalk",
+   "file": "Solutions/Sol_WassermanFaust_SignedGraph_isBalanced_iff_forall_closedWalk.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L144-L154). The proof uses the platform theorems `WassermanFaust.SignedGraph.cast_negCount_bypass`. Helper lemmas inlined: `length_eq_zero`, `negCount_nil`.",
+   "imports_theorems": [
+    "WassermanFaust.SignedGraph.cast_negCount_bypass"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.cast_negCount_of_bipartition",
+   "file": "Solutions/Sol_WassermanFaust_SignedGraph_cast_negCount_of_bipartition.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L158-L170). Helper lemmas inlined: `cast_negCount_cons`, `negCount_cons`, `negCount_nil`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.isBalanced_iff_exists_bipartition",
+   "file": "Solutions/Sol_WassermanFaust_SignedGraph_isBalanced_iff_exists_bipartition.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L172-L202). The proof uses the platform theorems `WassermanFaust.SignedGraph.cast_negCount_of_bipartition`, `WassermanFaust.SignedGraph.isBalanced_iff_forall_closedWalk`. Helper lemmas inlined: `cast_negCount_cons`, `negCount_append`, `negCount_cons`, `negCount_copy`, `negCount_reverse`.",
+   "imports_theorems": [
+    "WassermanFaust.SignedGraph.cast_negCount_of_bipartition",
+    "WassermanFaust.SignedGraph.isBalanced_iff_forall_closedWalk"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.cluster_of_negCount",
+   "file": "Solutions/Sol_WassermanFaust_SignedGraph_cluster_of_negCount.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L206-L224). Helper lemmas inlined: `negCount_cons`, `negCount_nil`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.isClusterable_iff",
+   "file": "Solutions/Sol_WassermanFaust_SignedGraph_isClusterable_iff.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L226-L253). The proof uses the platform theorems `WassermanFaust.SignedGraph.cluster_of_negCount`. Helper lemmas inlined: `negCount_cons`.",
+   "imports_theorems": [
+    "WassermanFaust.SignedGraph.cluster_of_negCount"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.IsBalanced.isClusterable",
+   "file": "Solutions/Sol_WassermanFaust_SignedGraph_IsBalanced_isClusterable.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L255-L262). The proof uses the platform theorems `WassermanFaust.SignedGraph.isBalanced_iff_exists_bipartition`.",
+   "imports_theorems": [
+    "WassermanFaust.SignedGraph.isBalanced_iff_exists_bipartition"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.theorem_6_1",
+   "file": "Solutions/Sol_WassermanFaust_SignedGraph_theorem_6_1.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L288-L293). The proof uses the platform theorems `WassermanFaust.SignedGraph.isClusterable_iff`. Helper lemmas inlined: `isClusterableFin_iff`.",
+   "imports_theorems": [
+    "WassermanFaust.SignedGraph.isClusterable_iff"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.triangle",
+   "file": "Solutions/Sol_WassermanFaust_SignedGraph_triangle.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L297-L314). Helper lemmas inlined: `cast_negCount_cons`, `negCount_cons`, `negCount_nil`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.theorem_6_2",
+   "file": "Solutions/Sol_WassermanFaust_SignedGraph_theorem_6_2.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L325-L371). The proof uses the platform theorems `WassermanFaust.SignedGraph.triangle`, `WassermanFaust.SignedGraph.isClusterable_iff`. Helper lemmas inlined: `clustering_complete`.",
+   "imports_theorems": [
+    "WassermanFaust.SignedGraph.triangle",
+    "WassermanFaust.SignedGraph.isClusterable_iff"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.isBalanced_iff_triangles",
+   "file": "Solutions/Sol_WassermanFaust_SignedGraph_isBalanced_iff_triangles.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L378-L416). The proof uses the platform theorems `WassermanFaust.SignedGraph.triangle`, `WassermanFaust.SignedGraph.isBalanced_iff_exists_bipartition`. Helper lemmas inlined: `iff_of_sgn_eq`.",
+   "imports_theorems": [
+    "WassermanFaust.SignedGraph.triangle",
+    "WassermanFaust.SignedGraph.isBalanced_iff_exists_bipartition"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedDigraph.isBalanced_iff_exists_bipartition",
+   "file": "Solutions/Sol_WassermanFaust_SignedDigraph_isBalanced_iff_exists_bipartition.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Balance.lean#L463-L480). The proof uses the platform theorems `WassermanFaust.SignedGraph.isBalanced_iff_exists_bipartition`. Helper lemmas inlined: `negative_toSignedGraph`.",
+   "imports_theorems": [
+    "WassermanFaust.SignedGraph.isBalanced_iff_exists_bipartition"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.sum_pairs_of_indep",
+   "file": "Solutions/Sol_WassermanFaust_sum_pairs_of_indep.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L39-L52).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "WassermanFaust.variance_H_of_indep",
+   "file": "Solutions/Sol_WassermanFaust_variance_H_of_indep.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L54-L71). The proof uses the platform theorems `WassermanFaust.sum_pairs_of_indep`, `HollandLeinhardt.integral_H_mul_H`. Helper lemmas inlined: `H_eq_sum`, `integral_H`, `memLp_H`.",
+   "imports_theorems": [
+    "WassermanFaust.sum_pairs_of_indep",
+    "HollandLeinhardt.integral_H_mul_H"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.covariance_H_of_indep",
+   "file": "Solutions/Sol_WassermanFaust_covariance_H_of_indep.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L73-L92). The proof uses the platform theorems `WassermanFaust.sum_pairs_of_indep`, `HollandLeinhardt.integral_H_mul_H`. Helper lemmas inlined: `H_eq_sum`, `integral_H`, `memLp_H`.",
+   "imports_theorems": [
+    "WassermanFaust.sum_pairs_of_indep",
+    "HollandLeinhardt.integral_H_mul_H"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.subgraphClass_pair",
+   "file": "Solutions/Sol_WassermanFaust_subgraphClass_pair.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L110-L125). Helper lemmas inlined: `dyadOf_comm`, `mk_eq_dyadOf`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.prob_dyad",
+   "file": "Solutions/Sol_WassermanFaust_IsBernoulli_prob_dyad.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L177-L195). Helper lemmas inlined: `prob_eq`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.P2_eq",
+   "file": "Solutions/Sol_WassermanFaust_IsBernoulli_P2_eq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L208-L242). The proof uses the platform theorems `WassermanFaust.IsBernoulli.prob_dyad`, `WassermanFaust.subgraphClass_pair`. Helper lemmas inlined: `P_eq`, `measurable_arcs`, `exists_pair`.",
+   "imports_theorems": [
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.mean_mutual",
+   "file": "Solutions/Sol_WassermanFaust_IsBernoulli_mean_mutual.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L270-L273). The proof uses the platform theorems `HollandLeinhardt.measurableSet_subgraphClass`, `WassermanFaust.IsBernoulli.prob_dyad`, `WassermanFaust.subgraphClass_pair`. Helper lemmas inlined: `H_eq_sum`, `integral_H`, `P_eq`, `mean`, `measurableSet`, `dyadProb_mutual`, `exists_pair`.",
+   "imports_theorems": [
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.variance_mutual",
+   "file": "Solutions/Sol_WassermanFaust_IsBernoulli_variance_mutual.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L275-L278). The proof uses the platform theorems `HollandLeinhardt.measurableSet_subgraphClass`, `WassermanFaust.variance_H_of_indep`, `WassermanFaust.IsBernoulli.P2_eq`, `WassermanFaust.IsBernoulli.prob_dyad`, `WassermanFaust.subgraphClass_pair`. Helper lemmas inlined: `P_eq`, `measurableSet`, `variance`, `dyadProb_mutual`, `exists_pair`.",
+   "imports_theorems": [
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.variance_H_of_indep",
+    "WassermanFaust.IsBernoulli.P2_eq",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.mean_asym",
+   "file": "Solutions/Sol_WassermanFaust_IsBernoulli_mean_asym.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L280-L283). The proof uses the platform theorems `HollandLeinhardt.measurableSet_subgraphClass`, `WassermanFaust.IsBernoulli.prob_dyad`, `WassermanFaust.subgraphClass_pair`. Helper lemmas inlined: `H_eq_sum`, `integral_H`, `P_eq`, `mean`, `measurableSet`, `dyadProb_asym`, `exists_pair`.",
+   "imports_theorems": [
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.variance_asym",
+   "file": "Solutions/Sol_WassermanFaust_IsBernoulli_variance_asym.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L285-L289). The proof uses the platform theorems `HollandLeinhardt.measurableSet_subgraphClass`, `WassermanFaust.variance_H_of_indep`, `WassermanFaust.IsBernoulli.P2_eq`, `WassermanFaust.IsBernoulli.prob_dyad`, `WassermanFaust.subgraphClass_pair`. Helper lemmas inlined: `P_eq`, `measurableSet`, `variance`, `dyadProb_asym`, `exists_pair`.",
+   "imports_theorems": [
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.variance_H_of_indep",
+    "WassermanFaust.IsBernoulli.P2_eq",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.mean_null",
+   "file": "Solutions/Sol_WassermanFaust_IsBernoulli_mean_null.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L291-L294). The proof uses the platform theorems `HollandLeinhardt.measurableSet_subgraphClass`, `WassermanFaust.IsBernoulli.prob_dyad`, `WassermanFaust.subgraphClass_pair`. Helper lemmas inlined: `H_eq_sum`, `integral_H`, `P_eq`, `mean`, `measurableSet`, `dyadProb_null`, `exists_pair`.",
+   "imports_theorems": [
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.variance_null",
+   "file": "Solutions/Sol_WassermanFaust_IsBernoulli_variance_null.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L296-L299). The proof uses the platform theorems `HollandLeinhardt.measurableSet_subgraphClass`, `WassermanFaust.variance_H_of_indep`, `WassermanFaust.IsBernoulli.P2_eq`, `WassermanFaust.IsBernoulli.prob_dyad`, `WassermanFaust.subgraphClass_pair`. Helper lemmas inlined: `P_eq`, `measurableSet`, `variance`, `dyadProb_null`, `exists_pair`.",
+   "imports_theorems": [
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.variance_H_of_indep",
+    "WassermanFaust.IsBernoulli.P2_eq",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.covariance_mutual_asym",
+   "file": "Solutions/Sol_WassermanFaust_IsBernoulli_covariance_mutual_asym.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L301-L305). The proof uses the platform theorems `WassermanFaust.IsBernoulli.P2_eq`, `WassermanFaust.covariance_H_of_indep`, `HollandLeinhardt.measurableSet_subgraphClass`, `WassermanFaust.IsBernoulli.prob_dyad`, `WassermanFaust.subgraphClass_pair`. Helper lemmas inlined: `dyadMutual_ne_dyadAsym`, `P_eq`, `covariance`, `measurableSet`, `dyadProb_asym`, `dyadProb_mutual`, `exists_pair`.",
+   "imports_theorems": [
+    "WassermanFaust.IsBernoulli.P2_eq",
+    "WassermanFaust.covariance_H_of_indep",
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.covariance_mutual_null",
+   "file": "Solutions/Sol_WassermanFaust_IsBernoulli_covariance_mutual_null.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L307-L311). The proof uses the platform theorems `WassermanFaust.IsBernoulli.P2_eq`, `WassermanFaust.covariance_H_of_indep`, `HollandLeinhardt.measurableSet_subgraphClass`, `WassermanFaust.IsBernoulli.prob_dyad`, `WassermanFaust.subgraphClass_pair`. Helper lemmas inlined: `dyadMutual_ne_dyadNull`, `P_eq`, `covariance`, `measurableSet`, `dyadProb_mutual`, `dyadProb_null`, `exists_pair`.",
+   "imports_theorems": [
+    "WassermanFaust.IsBernoulli.P2_eq",
+    "WassermanFaust.covariance_H_of_indep",
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.covariance_asym_null",
+   "file": "Solutions/Sol_WassermanFaust_IsBernoulli_covariance_asym_null.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Bernoulli.lean#L313-L317). The proof uses the platform theorems `WassermanFaust.IsBernoulli.P2_eq`, `WassermanFaust.covariance_H_of_indep`, `HollandLeinhardt.measurableSet_subgraphClass`, `WassermanFaust.IsBernoulli.prob_dyad`, `WassermanFaust.subgraphClass_pair`. Helper lemmas inlined: `dyadAsym_ne_dyadNull`, `P_eq`, `covariance`, `measurableSet`, `dyadProb_asym`, `dyadProb_null`, `exists_pair`.",
+   "imports_theorems": [
+    "WassermanFaust.IsBernoulli.P2_eq",
+    "WassermanFaust.covariance_H_of_indep",
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.sum_maxDegree_sub_degree_le",
+   "file": "Solutions/Sol_WassermanFaust_sum_maxDegree_sub_degree_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Centralization.lean#L51-L63). Helper lemmas inlined: `degreeSpread_add_two_mul_card_edges`, `maxDegree_le_card_edges`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "WassermanFaust.eq_starGraph_of_sum_eq",
+   "file": "Solutions/Sol_WassermanFaust_eq_starGraph_of_sum_eq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Centralization.lean#L90-L121). Helper lemmas inlined: `card_edges_starGraph`, `degreeSpread_add_two_mul_card_edges`, `maxDegree_le_card_edges`, `maxDegree_starGraph`, `sum_maxDegree_sub_degree_starGraph`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "WassermanFaust.degreeCentralization_le_one",
+   "file": "Solutions/Sol_WassermanFaust_degreeCentralization_le_one.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Centralization.lean#L123-L130). The proof uses the platform theorems `WassermanFaust.sum_maxDegree_sub_degree_le`.",
+   "imports_theorems": [
+    "WassermanFaust.sum_maxDegree_sub_degree_le"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.degreeCentralization_nonneg",
+   "file": "Solutions/Sol_WassermanFaust_degreeCentralization_nonneg.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Centralization.lean#L133-L135).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "WassermanFaust.degreeCentralization_eq_one_iff",
+   "file": "Solutions/Sol_WassermanFaust_degreeCentralization_eq_one_iff.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/WassermanFaust/WassermanFaust/Centralization.lean#L147-L161). The proof uses the platform theorems `WassermanFaust.eq_starGraph_of_sum_eq`. Helper lemmas inlined: `degreeCentralization_starGraph`, `maxDegree_starGraph`, `sum_maxDegree_sub_degree_starGraph`.",
+   "imports_theorems": [
+    "WassermanFaust.eq_starGraph_of_sum_eq"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1519 @@
+{
+ "definitions": [
+  {
+   "definition_name": "EH_Basic",
+   "module": "ElliottHalberstam.Basic",
+   "declarations": [
+    "ElliottHalberstam.FriedlanderGranvilleStatement"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    83
+   ]
+  },
+  {
+   "definition_name": "EH_ThetaForm",
+   "module": "ElliottHalberstam.ThetaForm",
+   "declarations": [
+    "ElliottHalberstam.ElliottHalberstamConjectureTheta"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    42
+   ]
+  },
+  {
+   "definition_name": "EH_PrimitiveCancellation",
+   "module": "ElliottHalberstam.PrimitiveCancellation",
+   "declarations": [
+    "ElliottHalberstam.EPrimitive",
+    "ElliottHalberstam.PrimitiveCancellation",
+    "ElliottHalberstam.primitiveWave"
+   ],
+   "imports_definitions": [
+    "EH_Conductor",
+    "EH_PartialSummation"
+   ],
+   "lines": [
+    24,
+    123,
+    18
+   ]
+  },
+  {
+   "definition_name": "EH_LargeConductor",
+   "module": "ElliottHalberstam.LargeConductor",
+   "declarations": [
+    "ElliottHalberstam.ELarge",
+    "ElliottHalberstam.LargeConductorBound",
+    "ElliottHalberstam.LargeConductorTail",
+    "ElliottHalberstam.largeConductorWave",
+    "ElliottHalberstam.smallConductorMass",
+    "ElliottHalberstam.smallConductorWave"
+   ],
+   "imports_definitions": [
+    "EH_SiegelTheorem",
+    "EH_PrimitiveCancellation"
+   ],
+   "lines": [
+    37,
+    163,
+    242,
+    17,
+    43,
+    23
+   ]
+  },
+  {
+   "definition_name": "EH_CharacterDiagonal",
+   "module": "ElliottHalberstam.CharacterDiagonal",
+   "declarations": [
+    "ElliottHalberstam.characterDiagonal",
+    "ElliottHalberstam.diagonalRoot",
+    "ElliottHalberstam.primitiveEnergy"
+   ],
+   "imports_definitions": [
+    "EH_LargeConductor"
+   ],
+   "lines": [
+    23,
+    36,
+    16
+   ]
+  },
+  {
+   "definition_name": "EH_CharacterOffDiagonal",
+   "module": "ElliottHalberstam.CharacterOffDiagonal",
+   "declarations": [
+    "ElliottHalberstam.EOff",
+    "ElliottHalberstam.OffDiagonalTail",
+    "ElliottHalberstam.characterCross",
+    "ElliottHalberstam.crossTerms"
+   ],
+   "imports_definitions": [
+    "EH_CharacterDiagonal"
+   ],
+   "lines": [
+    44,
+    74,
+    33,
+    17
+   ]
+  },
+  {
+   "definition_name": "EH_Endpoint",
+   "module": "ElliottHalberstam.Endpoint",
+   "declarations": [
+    "ElliottHalberstam.FriedlanderGranvilleStrongStatement"
+   ],
+   "imports_definitions": [
+    "EH_Basic"
+   ],
+   "lines": [
+    162
+   ]
+  },
+  {
+   "definition_name": "EH_ExceptionalModuli",
+   "module": "ElliottHalberstam.ExceptionalModuli",
+   "declarations": [
+    "ElliottHalberstam.ExceptionalWeightBound",
+    "ElliottHalberstam.PrimeWindowBound",
+    "ElliottHalberstam.exceptionalModuli",
+    "ElliottHalberstam.exceptionalWeight",
+    "ElliottHalberstam.primeWindow"
+   ],
+   "imports_definitions": [
+    "EH_SiegelTheorem"
+   ],
+   "lines": [
+    127,
+    20,
+    55,
+    61,
+    17
+   ]
+  },
+  {
+   "definition_name": "EH_PrimeFourthMoment",
+   "module": "ElliottHalberstam.PrimeFourthMoment",
+   "declarations": [
+    "ElliottHalberstam.exceptionalFourth"
+   ],
+   "imports_definitions": [
+    "EH_ExceptionalModuli"
+   ],
+   "lines": [
+    16
+   ]
+  },
+  {
+   "definition_name": "EH_Level05005",
+   "module": "ElliottHalberstam.Level05005",
+   "declarations": [
+    "ElliottHalberstam.referenceLevel"
+   ],
+   "imports_definitions": [
+    "EH_PrimeFourthMoment"
+   ],
+   "lines": [
+    87
+   ]
+  },
+  {
+   "definition_name": "EH_PrimeGapsBridge",
+   "module": "ElliottHalberstam.PrimeGapsBridge",
+   "declarations": [
+    "PrimeGapsChallenge.BombieriVinogradov",
+    "PrimeGapsChallenge.Real.primeCountingZMod",
+    "PrimeGapsChallenge.pi"
+   ],
+   "imports_definitions": [
+    "EH_SiegelTheorem"
+   ],
+   "lines": [
+    40,
+    28,
+    32
+   ]
+  },
+  {
+   "definition_name": "EH_ResidueMeanSquare",
+   "module": "ElliottHalberstam.ResidueMeanSquare",
+   "declarations": [
+    "ElliottHalberstam.exceptionalResidues",
+    "ElliottHalberstam.residueRMS",
+    "ElliottHalberstam.trimmedError"
+   ],
+   "imports_definitions": [
+    "EH_CharacterDiagonal"
+   ],
+   "lines": [
+    170,
+    64,
+    204
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff",
+   "slug": "ElliottHalberstam_elliottHalberstamConjecture_iff",
+   "module": "ElliottHalberstam.Basic",
+   "source_lines": [
+    91,
+    97
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Unfolded, the conjecture has exactly the shape of\n`ElliottHalberstamConjecture.elliott_halberstam` in formal-conjectures. "
+   ],
+   "statement_definitions": [
+    "EH_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.ehLevel_of_nonpos",
+   "slug": "ElliottHalberstam_ehLevel_of_nonpos",
+   "module": "ElliottHalberstam.Basic",
+   "source_lines": [
+    122,
+    135
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " For `θ ≤ 0`, only `q = 1` is summed, and `E(x; 1) = 0`, so `EH(θ)` holds trivially. "
+   ],
+   "statement_definitions": [
+    "EH_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.E_one"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.psiMod_eq_sum_characters",
+   "slug": "ElliottHalberstam_psiMod_eq_sum_characters",
+   "module": "ElliottHalberstam.CharacterExpansion",
+   "source_lines": [
+    42,
+    48
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " `ψ(x; q, a) = (1/φ(q)) ∑_χ χ̄(a) ψ(x, χ)` for `a` coprime to `q`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_CharacterExpansion"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.totient_mul_psiMod"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.E_le_trivial",
+   "slug": "ElliottHalberstam_E_le_trivial",
+   "module": "ElliottHalberstam.Equivalence",
+   "source_lines": [
+    91,
+    117
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "EH_Basic"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.card_class_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.card_class_le_real",
+    "ElliottHalberstam.primeCountingMod_eq",
+    "ElliottHalberstam.primeCounting_eq"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff_theta",
+   "slug": "ElliottHalberstam_elliottHalberstamConjecture_iff_theta",
+   "module": "ElliottHalberstam.Equivalence",
+   "source_lines": [
+    454,
+    467
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The `π` form of the Elliott–Halberstam conjecture is equivalent to the `ϑ` form.** "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ThetaForm"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.ehLevel_of_ehLevelTheta",
+    "ElliottHalberstam.ehLevelTheta_of_ehLevel"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.EHLevel.mono",
+    "ElliottHalberstam.EHLevelPsi.mono",
+    "ElliottHalberstam.EHLevelTheta.mono",
+    "ElliottHalberstam.EPsi_nonneg",
+    "ElliottHalberstam.ETheta_nonneg",
+    "ElliottHalberstam.E_nonneg",
+    "ElliottHalberstam.sum_EPsi_mono",
+    "ElliottHalberstam.sum_E_mono"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.vaughan_identity_apply",
+   "slug": "ElliottHalberstam_vaughan_identity_apply",
+   "module": "ElliottHalberstam.Vaughan",
+   "source_lines": [
+    57,
+    72
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Vaughan's identity at `n > V`: the term `Λ_{≤V}` drops out. "
+   ],
+   "statement_definitions": [
+    "EH_Vaughan"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.vaughan_identity"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primitiveWave_error",
+   "slug": "ElliottHalberstam_primitiveWave_error",
+   "module": "ElliottHalberstam.PrimitiveCancellation",
+   "source_lines": [
+    31,
+    78
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The principal term and each induction error cost at most the same sum T.\nThere are exactly φ(q) such terms, cancelling the normalisation. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_PrimitiveCancellation"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.norm_psiChar_one_sub_le",
+    "ElliottHalberstam.totient_mul_psiMod",
+    "ElliottHalberstam.sum_vonMangoldt_not_coprime_le_card",
+    "ElliottHalberstam.norm_psiChar_sub_primitive_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.abs_EPsi_sub_EPrimitive_le",
+   "slug": "ElliottHalberstam_abs_EPsi_sub_EPrimitive_le",
+   "module": "ElliottHalberstam.PrimitiveCancellation",
+   "source_lines": [
+    80,
+    99
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The two maxima differ by at most the cost of induction, even when\ntheir maximising residues differ. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_PrimitiveCancellation"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.primitiveWave_error"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_abs_EPsi_sub_EPrimitive_le",
+   "slug": "ElliottHalberstam_sum_abs_EPsi_sub_EPrimitive_le",
+   "module": "ElliottHalberstam.PrimitiveCancellation",
+   "source_lines": [
+    101,
+    121
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Linear dependence on Q, up to logarithms, instead of Q² log x. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_PrimitiveCancellation"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.abs_EPsi_sub_EPrimitive_le",
+    "ElliottHalberstam.natLog_add_one_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation",
+   "slug": "ElliottHalberstam_ehLevelPsi_iff_primitiveCancellation",
+   "module": "ElliottHalberstam.PrimitiveCancellation",
+   "source_lines": [
+    128,
+    160
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Both directions preserve the level, including at and above 1/2. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_PrimitiveCancellation"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.absorb",
+    "ElliottHalberstam.sum_abs_EPsi_sub_EPrimitive_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff_primitiveCancellation",
+   "slug": "ElliottHalberstam_elliottHalberstamConjecture_iff_primitiveCancellation",
+   "module": "ElliottHalberstam.PrimitiveCancellation",
+   "source_lines": [
+    162,
+    167
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " The full conjecture is equivalent to the primitive cancellation estimates. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_PrimitiveCancellation"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta",
+    "ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation",
+    "ElliottHalberstam.elliottHalberstamConjecture_iff_theta"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.elliottHalberstamConjecturePsi_iff_theta",
+    "ElliottHalberstam.elliottHalberstamConjecture_iff_psi"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.smallConductorWave_le",
+   "slug": "ElliottHalberstam_smallConductorWave_le",
+   "module": "ElliottHalberstam.LargeConductor",
+   "source_lines": [
+    48,
+    69
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Each inducing primitive character occurs at most once at modulus q. "
+   ],
+   "statement_definitions": [
+    "EH_LargeConductor"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_ne_one_le_sum_divisors"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.abs_EPrimitive_sub_ELarge_le",
+   "slug": "ElliottHalberstam_abs_EPrimitive_sub_ELarge_le",
+   "module": "ElliottHalberstam.LargeConductor",
+   "source_lines": [
+    71,
+    91
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Comparing the maxima does not require the maximising residues to agree. "
+   ],
+   "statement_definitions": [
+    "EH_LargeConductor",
+    "EH_PrimitiveCancellation"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.smallConductorWave_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.primitiveWave_split"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_smallConductorMass_le",
+   "slug": "ElliottHalberstam_sum_smallConductorMass_le",
+   "module": "ElliottHalberstam.LargeConductor",
+   "source_lines": [
+    93,
+    116
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A finite estimate for arbitrary Q and D, including D = 0 and D > Q. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_LargeConductor"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_divisors_weight_le",
+    "ElliottHalberstam.primSum_small_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.primSum_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.smallConductorMass_saving",
+   "slug": "ElliottHalberstam_smallConductorMass_saving",
+   "module": "ElliottHalberstam.LargeConductor",
+   "source_lines": [
+    118,
+    149
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The dropped mass saves any fixed power of log x, uniformly in Q ≤ x\nand D ≤ (log x)^B. The Siegel–Walfisz exponent pays for D² and the sum of\nreciprocal totients. "
+   ],
+   "statement_definitions": [
+    "EH_LargeConductor"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.siegelWalfisz",
+    "ElliottHalberstam.sum_smallConductorMass_le",
+    "ElliottHalberstam.sum_inv_totient_le_sq"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.EPsi_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_abs_EPrimitive_sub_ELarge_saving",
+   "slug": "ElliottHalberstam_sum_abs_EPrimitive_sub_ELarge_saving",
+   "module": "ElliottHalberstam.LargeConductor",
+   "source_lines": [
+    151,
+    161
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Even the sum of absolute changes in the maxima is negligible. "
+   ],
+   "statement_definitions": [
+    "EH_LargeConductor",
+    "EH_PrimitiveCancellation"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.smallConductorMass_saving",
+    "ElliottHalberstam.abs_EPrimitive_sub_ELarge_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primitiveBound_iff_largeConductorBound",
+   "slug": "ElliottHalberstam_primitiveBound_iff_largeConductorBound",
+   "module": "ElliottHalberstam.LargeConductor",
+   "source_lines": [
+    168,
+    194
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The transfer preserves both θ and A. In particular B may depend on both. "
+   ],
+   "statement_definitions": [
+    "EH_LargeConductor",
+    "EH_PrimitiveCancellation"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_abs_EPrimitive_sub_ELarge_saving"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff_largeConductor",
+   "slug": "ElliottHalberstam_elliottHalberstamConjecture_iff_largeConductor",
+   "module": "ElliottHalberstam.LargeConductor",
+   "source_lines": [
+    209,
+    231
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Stage 7.** It suffices to prove a large-conductor estimate for each\nlevel strictly between 1/2 and 1 and each A > 0. The cutoff exponent B > 0\nmay depend on θ and A, but must be fixed before x is chosen. The endpoint\nθ = 1/2 follows by monotonicity from any larger level. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_LargeConductor"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta",
+    "ElliottHalberstam.bombieriVinogradovPsi",
+    "ElliottHalberstam.elliottHalberstamConjecture_iff_theta",
+    "ElliottHalberstam.primitiveBound_iff_largeConductorBound",
+    "ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.EHLevelPsi.mono",
+    "ElliottHalberstam.EPsi_nonneg",
+    "ElliottHalberstam.ehLevelPsi_iff_largeConductor",
+    "ElliottHalberstam.elliottHalberstamConjecturePsi_iff_theta",
+    "ElliottHalberstam.elliottHalberstamConjecture_iff_psi",
+    "ElliottHalberstam.sum_EPsi_mono"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.largeConductorBound_iff_tail",
+   "slug": "ElliottHalberstam_largeConductorBound_iff_tail",
+   "module": "ElliottHalberstam.LargeConductor",
+   "source_lines": [
+    248,
+    275
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Bombieri–Vinogradov pays for all moduli up to x^σ, with the same\nconductor cutoff as in the target. "
+   ],
+   "statement_definitions": [
+    "EH_LargeConductor"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.primitiveBound_iff_largeConductorBound",
+    "ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation",
+    "ElliottHalberstam.bombieriVinogradovPsi"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.ELarge_nonneg",
+    "ElliottHalberstam.ehLevelPsi_iff_largeConductor",
+    "ElliottHalberstam.largeConductor_below_half"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff_largeConductorTail",
+   "slug": "ElliottHalberstam_elliottHalberstamConjecture_iff_largeConductorTail",
+   "module": "ElliottHalberstam.LargeConductor",
+   "source_lines": [
+    277,
+    290
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Final target for any chosen σ < 1/2. Neither small moduli nor\ncharacters of polylogarithmic conductor need to be estimated again. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_LargeConductor"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.largeConductorBound_iff_tail",
+    "ElliottHalberstam.elliottHalberstamConjecture_iff_largeConductor"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primitiveEnergy_sieve",
+   "slug": "ElliottHalberstam_primitiveEnergy_sieve",
+   "module": "ElliottHalberstam.CharacterDiagonal",
+   "source_lines": [
+    43,
+    73
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The large sieve applied to the von Mangoldt coefficients. "
+   ],
+   "statement_definitions": [
+    "EH_CharacterDiagonal"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.largeSieve_characters"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.sum_range_succ_eq_sum_Ioc"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primitiveEnergy_block",
+   "slug": "ElliottHalberstam_primitiveEnergy_block",
+   "module": "ElliottHalberstam.CharacterDiagonal",
+   "source_lines": [
+    75,
+    106
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " On a dyadic block trade the sieve weight d/φ(d) for 1/φ(d). "
+   ],
+   "statement_definitions": [
+    "EH_CharacterDiagonal"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.primitiveEnergy_sieve"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.primitiveEnergy_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primitiveEnergy_tail",
+   "slug": "ElliottHalberstam_primitiveEnergy_tail",
+   "module": "ElliottHalberstam.CharacterDiagonal",
+   "source_lines": [
+    108,
+    141
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A finite estimate for the weighted primitive tail. "
+   ],
+   "statement_definitions": [
+    "EH_CharacterDiagonal"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.primitiveEnergy_block"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.primitiveEnergy_nonneg",
+    "ElliottHalberstam.sum_dyadic"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_characterDiagonal_le",
+   "slug": "ElliottHalberstam_sum_characterDiagonal_le",
+   "module": "ElliottHalberstam.CharacterDiagonal",
+   "source_lines": [
+    143,
+    177
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Count each primitive inducer once at each multiple of its conductor. "
+   ],
+   "statement_definitions": [
+    "EH_CharacterDiagonal"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_ne_one_le_sum_divisors",
+    "ElliottHalberstam.sum_divisors_weight_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.primitiveEnergy_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_diagonalRoot_sq_le",
+   "slug": "ElliottHalberstam_sum_diagonalRoot_sq_le",
+   "module": "ElliottHalberstam.CharacterDiagonal",
+   "source_lines": [
+    179,
+    205
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Cauchy–Schwarz with reciprocal totients, followed by the large sieve. "
+   ],
+   "statement_definitions": [
+    "EH_CharacterDiagonal"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_characterDiagonal_le",
+    "ElliottHalberstam.sum_inv_totient_le_sq",
+    "ElliottHalberstam.natLog_add_one_le",
+    "ElliottHalberstam.primitiveEnergy_tail"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.characterDiagonal_nonneg",
+    "ElliottHalberstam.diagonalRoot_nonneg",
+    "ElliottHalberstam.primitiveEnergy_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.diagonalRoot_saving",
+   "slug": "ElliottHalberstam_diagonalRoot_saving",
+   "module": "ElliottHalberstam.CharacterDiagonal",
+   "source_lines": [
+    207,
+    248
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The diagonal is negligible at every fixed level below one. The choice\nB = 2A + 7 accounts for the square root and all logarithmic losses. "
+   ],
+   "statement_definitions": [
+    "EH_CharacterDiagonal"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.absorb",
+    "ElliottHalberstam.sum_diagonalRoot_sq_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.offDiagonal_sandwich",
+   "slug": "ElliottHalberstam_offDiagonal_sandwich",
+   "module": "ElliottHalberstam.CharacterOffDiagonal",
+   "source_lines": [
+    51,
+    72
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The off-diagonal captures the large wave to within one diagonal root. "
+   ],
+   "statement_definitions": [
+    "EH_CharacterDiagonal",
+    "EH_CharacterOffDiagonal",
+    "EH_LargeConductor"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.characterDiagonal_nonneg",
+    "ElliottHalberstam.largeConductorWave_sq",
+    "ElliottHalberstam.norm_sum_sq_split"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff_offDiagonalTail",
+   "slug": "ElliottHalberstam_elliottHalberstamConjecture_iff_offDiagonalTail",
+   "module": "ElliottHalberstam.CharacterOffDiagonal",
+   "source_lines": [
+    121,
+    135
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Stage 8.** All remaining cancellation is between distinct characters. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_CharacterOffDiagonal"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta",
+    "ElliottHalberstam.bombieriVinogradovPsi",
+    "ElliottHalberstam.elliottHalberstamConjecture_iff_theta",
+    "ElliottHalberstam.offDiagonal_sandwich",
+    "ElliottHalberstam.largeConductorBound_iff_tail",
+    "ElliottHalberstam.diagonalRoot_saving",
+    "ElliottHalberstam.primitiveBound_iff_largeConductorBound",
+    "ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.EHLevelPsi.mono",
+    "ElliottHalberstam.EPsi_nonneg",
+    "ElliottHalberstam.diagonalRoot_nonneg",
+    "ElliottHalberstam.ehLevelPsi_iff_offDiagonalTail",
+    "ElliottHalberstam.elliottHalberstamConjecturePsi_iff_theta",
+    "ElliottHalberstam.elliottHalberstamConjecture_iff_psi",
+    "ElliottHalberstam.largeConductorTail_iff_offDiagonalTail",
+    "ElliottHalberstam.sum_EPsi_mono"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.half_le_E",
+   "slug": "ElliottHalberstam_half_le_E",
+   "module": "ElliottHalberstam.Endpoint",
+   "source_lines": [
+    26,
+    62
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If `q` is an odd prime with `π(x) + 1 < q` and `2 ≤ x`, then `E(x; q) ≥ 1/2`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_E_Icc_ge",
+   "slug": "ElliottHalberstam_sum_E_Icc_ge",
+   "module": "ElliottHalberstam.Endpoint",
+   "source_lines": [
+    64,
+    99
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{q ≤ x} E(x; q) ≥ π(x)/4 - 1` for `x ≥ 2`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.half_le_E"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.E_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primeCounting_ge",
+   "slug": "ElliottHalberstam_primeCounting_ge",
+   "module": "ElliottHalberstam.Endpoint",
+   "source_lines": [
+    101,
+    119
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Chebyshev's lower bound in a convenient form: `π(n) ≥ n / (2 log n)` for `n ≥ 18`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.friedlanderGranvilleStatement",
+   "slug": "ElliottHalberstam_friedlanderGranvilleStatement",
+   "module": "ElliottHalberstam.Endpoint",
+   "source_lines": [
+    121,
+    160
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **The Elliott–Halberstam bound fails with the sum over all `q ≤ x`.** This is the statement\nrecorded as `FriedlanderGranvilleStatement`; in this form it is elementary. "
+   ],
+   "statement_definitions": [
+    "EH_Basic"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_E_Icc_ge",
+    "ElliottHalberstam.primeCounting_ge"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.FriedlanderGranvilleStrongStatement.weak",
+   "slug": "ElliottHalberstam_FriedlanderGranvilleStrongStatement_weak",
+   "module": "ElliottHalberstam.Endpoint",
+   "source_lines": [
+    169,
+    183
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " The strong form implies the weak one (the sum over more moduli is larger). "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_Endpoint"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.E_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.totient_mul_E_le_four",
+   "slug": "ElliottHalberstam_totient_mul_E_le_four",
+   "module": "ElliottHalberstam.ExceptionalModuli",
+   "source_lines": [
+    75,
+    87
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Elementary upper bound on the full maximum. "
+   ],
+   "statement_definitions": [
+    "EH_Basic"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.E_le_trivial"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.ordinaryModuli_saving",
+   "slug": "ElliottHalberstam_ordinaryModuli_saving",
+   "module": "ElliottHalberstam.ExceptionalModuli",
+   "source_lines": [
+    89,
+    113
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Every nonexceptional modulus is accounted for, uniformly up to θ = 1. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ExceptionalModuli"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.sum_inv_totient_le_sq"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.primeCut_le",
+    "ElliottHalberstam.primeWindow_mem",
+    "ElliottHalberstam.primeWindow_subset"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primeWindow_of_exceptional",
+   "slug": "ElliottHalberstam_primeWindow_of_exceptional",
+   "module": "ElliottHalberstam.ExceptionalModuli",
+   "source_lines": [
+    115,
+    125
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The window estimate follows from control on the exceptional moduli only. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ExceptionalModuli"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.ordinaryModuli_saving"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.ehLevel_iff_exceptionalWeight",
+   "slug": "ElliottHalberstam_ehLevel_iff_exceptionalWeight",
+   "module": "ElliottHalberstam.ExceptionalModuli",
+   "source_lines": [
+    132,
+    171
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ExceptionalModuli"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.totient_mul_E_le_four",
+    "ElliottHalberstam.bombieriVinogradov",
+    "ElliottHalberstam.primeWindow_of_exceptional"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.E_nonneg",
+    "ElliottHalberstam.ElliottHalberstamConjecture.bombieriVinogradov",
+    "ElliottHalberstam.ElliottHalberstamConjecturePsi.bombieriVinogradov",
+    "ElliottHalberstam.ehLevel_iff_primeWindow",
+    "ElliottHalberstam.primeCut_le",
+    "ElliottHalberstam.primeWindow_mem",
+    "ElliottHalberstam.primeWindow_subset"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primeWindow_E_le",
+   "slug": "ElliottHalberstam_primeWindow_E_le",
+   "module": "ElliottHalberstam.Level05005",
+   "source_lines": [
+    15,
+    39
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " On the window above x^σ, the maximum discrepancy is at most\n12 log x times x^(1-σ). "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ExceptionalModuli"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.totient_mul_E_le_four",
+    "ElliottHalberstam.le_totient_mul",
+    "ElliottHalberstam.natLog_add_one_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.E_nonneg",
+    "ElliottHalberstam.primeCut_le",
+    "ElliottHalberstam.primeWindow_mem",
+    "ElliottHalberstam.primeWindow_subset"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exceptionalFourth_baseline",
+   "slug": "ElliottHalberstam_exceptionalFourth_baseline",
+   "module": "ElliottHalberstam.Level05005",
+   "source_lines": [
+    41,
+    81
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " An explicit baseline for the exceptional fourth moment. It uses no\ndistribution hypothesis. Its exponent falls short for θ ≥ 1/2 when σ < 1/2. "
+   ],
+   "statement_definitions": [
+    "EH_PrimeFourthMoment"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.totient_mul_E_le_four",
+    "ElliottHalberstam.primeWindow_E_le",
+    "ElliottHalberstam.sum_inv_totient_le_sq"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.E_nonneg",
+    "ElliottHalberstam.primeCut_le",
+    "ElliottHalberstam.primeWindow_mem",
+    "ElliottHalberstam.primeWindow_subset"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.baseline_meets_test_iff",
+   "slug": "ElliottHalberstam_baseline_meets_test_iff",
+   "module": "ElliottHalberstam.Level05005",
+   "source_lines": [
+    83,
+    85
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " This particular baseline can only meet the strict power test when θ < σ. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.referenceLevel_EH",
+   "slug": "ElliottHalberstam_referenceLevel_EH",
+   "module": "ElliottHalberstam.Level05005",
+   "source_lines": [
+    90,
+    91
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_Level05005"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.bombieriVinogradov"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.ElliottHalberstamConjecture.bombieriVinogradov",
+    "ElliottHalberstam.ElliottHalberstamConjecturePsi.bombieriVinogradov"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.level05005_iff_weight",
+   "slug": "ElliottHalberstam_level05005_iff_weight",
+   "module": "ElliottHalberstam.Level05005",
+   "source_lines": [
+    93,
+    95
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ExceptionalModuli",
+    "EH_Level05005"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.ehLevel_iff_exceptionalWeight"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.level05001_iff_weight",
+   "slug": "ElliottHalberstam_level05001_iff_weight",
+   "module": "ElliottHalberstam.Level05005",
+   "source_lines": [
+    97,
+    99
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ExceptionalModuli",
+    "EH_Level05005"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.ehLevel_iff_exceptionalWeight"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.level05001_of_level05005",
+   "slug": "ElliottHalberstam_level05001_of_level05005",
+   "module": "ElliottHalberstam.Level05005",
+   "source_lines": [
+    113,
+    114
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "EH_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.EHLevel.mono",
+    "ElliottHalberstam.E_nonneg",
+    "ElliottHalberstam.sum_E_mono"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exceptionalWeight_mul_le_card",
+   "slug": "ElliottHalberstam_exceptionalWeight_mul_le_card",
+   "module": "ElliottHalberstam.Level05005",
+   "source_lines": [
+    116,
+    135
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A cardinality test for the exceptional weight. Every exceptional\nmodulus exceeds x^σ, so its reciprocal totient is at most 3 log x / x^σ. "
+   ],
+   "statement_definitions": [
+    "EH_ExceptionalModuli"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.le_totient_mul",
+    "ElliottHalberstam.natLog_add_one_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.primeCut_le",
+    "ElliottHalberstam.primeWindow_mem",
+    "ElliottHalberstam.primeWindow_subset"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.many_exceptional_of_not_ehLevel",
+   "slug": "ElliottHalberstam_many_exceptional_of_not_ehLevel",
+   "module": "ElliottHalberstam.Level05005",
+   "source_lines": [
+    137,
+    166
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Failure forces arbitrarily large clusters of exceptional moduli.\nThe exponent A is fixed before the size threshold N and multiplier K. "
+   ],
+   "statement_definitions": [
+    "EH_Basic",
+    "EH_ExceptionalModuli"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.ehLevel_iff_exceptionalWeight",
+    "ElliottHalberstam.exceptionalWeight_mul_le_card"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.E_le_succ",
+   "slug": "ElliottHalberstam_E_le_succ",
+   "module": "ElliottHalberstam.PrimeGapsBridge",
+   "source_lines": [
+    62,
+    83
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The trivial bound `E(n; q) ≤ n + 1`. "
+   ],
+   "statement_definitions": [
+    "EH_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primeGapsBombieriVinogradov",
+   "slug": "ElliottHalberstam_primeGapsBombieriVinogradov",
+   "module": "ElliottHalberstam.PrimeGapsBridge",
+   "source_lines": [
+    85,
+    175
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **The Bombieri–Vinogradov hypothesis of PrimeGapsLib holds.** "
+   ],
+   "statement_definitions": [
+    "EH_PrimeGapsBridge"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.bombieriVinogradov",
+    "ElliottHalberstam.E_le_succ"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.E_nonneg",
+    "ElliottHalberstam.ElliottHalberstamConjecture.bombieriVinogradov",
+    "ElliottHalberstam.ElliottHalberstamConjecturePsi.bombieriVinogradov",
+    "PrimeGapsChallenge.primeCountingZMod_eq",
+    "PrimeGapsChallenge.summand_eq"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.character_wave_parseval",
+   "slug": "ElliottHalberstam_character_wave_parseval",
+   "module": "ElliottHalberstam.ResidueMeanSquare",
+   "source_lines": [
+    33,
+    56
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Parseval for an arbitrary subset of characters, including the empty set. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "ElliottHalberstam.unit_character_inner"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.residueRMS_le",
+   "slug": "ElliottHalberstam_residueRMS_le",
+   "module": "ElliottHalberstam.ResidueMeanSquare",
+   "source_lines": [
+    92,
+    128
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Transfer to the original residues with a uniform error in each class. "
+   ],
+   "statement_definitions": [
+    "EH_CharacterDiagonal",
+    "EH_LargeConductor",
+    "EH_ResidueMeanSquare"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.smallConductorWave_le",
+    "ElliottHalberstam.character_wave_parseval",
+    "ElliottHalberstam.primitiveWave_error",
+    "ElliottHalberstam.natLog_add_one_le"
+   ],
+   "inlined_helpers": [
+    "ElliottHalberstam.characterDiagonal_nonneg",
+    "ElliottHalberstam.diagonalRoot_nonneg",
+    "ElliottHalberstam.induction_cost_le",
+    "ElliottHalberstam.largeConductor_parseval",
+    "ElliottHalberstam.primSum_nonneg",
+    "ElliottHalberstam.primitiveWave_split",
+    "ElliottHalberstam.smallConductorMass_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.residueRMS_saving",
+   "slug": "ElliottHalberstam_residueRMS_saving",
+   "module": "ElliottHalberstam.ResidueMeanSquare",
+   "source_lines": [
+    130,
+    166
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Unconditional RMS analogue of the ψ statement at every fixed level below 1. "
+   ],
+   "statement_definitions": [
+    "EH_ResidueMeanSquare"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.smallConductorMass_saving",
+    "ElliottHalberstam.diagonalRoot_saving",
+    "ElliottHalberstam.absorb",
+    "ElliottHalberstam.residueRMS_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exceptionalResidues_card",
+   "slug": "ElliottHalberstam_exceptionalResidues_card",
+   "module": "ElliottHalberstam.ResidueMeanSquare",
+   "source_lines": [
+    175,
+    202
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " At each modulus at most a fraction (log x)^(-2B) is discarded. "
+   ],
+   "statement_definitions": [
+    "EH_ResidueMeanSquare"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.trimmedError_saving",
+   "slug": "ElliottHalberstam_trimmedError_saving",
+   "module": "ElliottHalberstam.ResidueMeanSquare",
+   "source_lines": [
+    211,
+    236
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Unconditional maximum after removing the stated exceptional fraction.\nThe removed classes may depend on both x and q. "
+   ],
+   "statement_definitions": [
+    "EH_ResidueMeanSquare"
+   ],
+   "proof_imports_theorems": [
+    "ElliottHalberstam.residueRMS_saving"
+   ],
+   "inlined_helpers": []
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [
+  "EH_Basic",
+  "EH_CharacterExpansion",
+  "EH_Conductor",
+  "EH_LargeModuli",
+  "EH_SiegelWalfisz",
+  "EH_ThetaForm",
+  "EH_Vaughan"
+ ],
+ "published_theorems_used": [
+  "ElliottHalberstam.absorb",
+  "ElliottHalberstam.bombieriVinogradov",
+  "ElliottHalberstam.bombieriVinogradovPsi",
+  "ElliottHalberstam.card_class_le",
+  "ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta",
+  "ElliottHalberstam.ehLevelTheta_of_ehLevel",
+  "ElliottHalberstam.ehLevel_of_ehLevelTheta",
+  "ElliottHalberstam.largeSieve_characters",
+  "ElliottHalberstam.le_totient_mul",
+  "ElliottHalberstam.natLog_add_one_le",
+  "ElliottHalberstam.norm_psiChar_one_sub_le",
+  "ElliottHalberstam.norm_psiChar_sub_primitive_le",
+  "ElliottHalberstam.primSum_small_le",
+  "ElliottHalberstam.siegelWalfisz",
+  "ElliottHalberstam.sum_divisors_weight_le",
+  "ElliottHalberstam.sum_inv_totient_le_sq",
+  "ElliottHalberstam.sum_ne_one_le_sum_divisors",
+  "ElliottHalberstam.sum_vonMangoldt_not_coprime_le_card",
+  "ElliottHalberstam.totient_mul_psiMod",
+  "ElliottHalberstam.vaughan_identity"
+ ],
+ "published_decls_used": [
+  "ElliottHalberstam.BombieriVinogradovStatement",
+  "ElliottHalberstam.BombieriVinogradovStatementPsi",
+  "ElliottHalberstam.CharPair",
+  "ElliottHalberstam.E",
+  "ElliottHalberstam.EHLevel",
+  "ElliottHalberstam.EHLevelPsi",
+  "ElliottHalberstam.EHLevelTheta",
+  "ElliottHalberstam.EPsi",
+  "ElliottHalberstam.ETheta",
+  "ElliottHalberstam.ElliottHalberstamConjecture",
+  "ElliottHalberstam.ElliottHalberstamConjecturePsi",
+  "ElliottHalberstam.SiegelWalfiszStatement",
+  "ElliottHalberstam.high",
+  "ElliottHalberstam.high_apply",
+  "ElliottHalberstam.low",
+  "ElliottHalberstam.low_apply",
+  "ElliottHalberstam.primSum",
+  "ElliottHalberstam.primeCountingMod",
+  "ElliottHalberstam.primitivePair",
+  "ElliottHalberstam.psiChar",
+  "ElliottHalberstam.psiMod",
+  "ElliottHalberstam.thetaMod"
+ ]
+}

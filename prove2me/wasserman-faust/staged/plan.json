@@ -1,0 +1,998 @@
+{
+ "definitions": [
+  {
+   "definition_name": "WF_Census",
+   "module": "HollandLeinhardt.Census",
+   "declarations": [
+    "HollandLeinhardt.dyadAsym",
+    "HollandLeinhardt.dyadMutual",
+    "HollandLeinhardt.dyadNull"
+   ],
+   "imports_definitions": [
+    "HL_Census"
+   ],
+   "lines": [
+    87,
+    85,
+    89
+   ]
+  },
+  {
+   "definition_name": "WF_Balance",
+   "module": "WassermanFaust.Balance",
+   "declarations": [
+    "WassermanFaust.SignedDigraph",
+    "WassermanFaust.SignedDigraph.IsBalanced",
+    "WassermanFaust.SignedDigraph.SignsAgree",
+    "WassermanFaust.SignedDigraph.toSignedGraph",
+    "WassermanFaust.SignedGraph",
+    "WassermanFaust.SignedGraph.IsBalanced",
+    "WassermanFaust.SignedGraph.IsClusterable",
+    "WassermanFaust.SignedGraph.IsClusterableFin",
+    "WassermanFaust.SignedGraph.IsClustering",
+    "WassermanFaust.SignedGraph.IsPositive",
+    "WassermanFaust.SignedGraph.negCount",
+    "WassermanFaust.SignedGraph.sgn"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    422,
+    448,
+    445,
+    434,
+    40,
+    57,
+    60,
+    270,
+    266,
+    54,
+    51,
+    70
+   ]
+  },
+  {
+   "definition_name": "WF_Bernoulli",
+   "module": "WassermanFaust.Bernoulli",
+   "declarations": [
+    "WassermanFaust.IsBernoulli",
+    "WassermanFaust.arcs",
+    "WassermanFaust.dyadOf",
+    "WassermanFaust.dyadProb"
+   ],
+   "imports_definitions": [
+    "WF_Census"
+   ],
+   "lines": [
+    135,
+    131,
+    98,
+    142
+   ]
+  },
+  {
+   "definition_name": "WF_Centralization",
+   "module": "WassermanFaust.Centralization",
+   "declarations": [
+    "WassermanFaust.degreeCentralization",
+    "WassermanFaust.degreeSpread"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    31,
+    27
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "HollandLeinhardt.integral_H_mul_H",
+   "slug": "HollandLeinhardt_integral_H_mul_H",
+   "module": "HollandLeinhardt.Theorem",
+   "source_lines": [
+    89,
+    101
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "HL_Counting",
+    "HL_Theorem"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "HollandLeinhardt.H_eq_sum"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.sgn_add_self",
+   "slug": "WassermanFaust_SignedGraph_sgn_add_self",
+   "module": "WassermanFaust.Balance",
+   "source_lines": [
+    95,
+    96
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "WF_Balance"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.cast_negCount_bypass",
+   "slug": "WassermanFaust_SignedGraph_cast_negCount_bypass",
+   "module": "WassermanFaust.Balance",
+   "source_lines": [
+    111,
+    142
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If every cycle is positive, removing the closed detours of a walk (`Walk.bypass`) does not\nchange the parity of its number of negative lines. "
+   ],
+   "statement_definitions": [
+    "WF_Balance"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "WassermanFaust.SignedGraph.cast_negCount_cons",
+    "WassermanFaust.SignedGraph.negCount_append",
+    "WassermanFaust.SignedGraph.negCount_cons",
+    "WassermanFaust.SignedGraph.negCount_nil"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.isBalanced_iff_forall_closedWalk",
+   "slug": "WassermanFaust_SignedGraph_isBalanced_iff_forall_closedWalk",
+   "module": "WassermanFaust.Balance",
+   "source_lines": [
+    144,
+    154
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Balance via closed walks.** A signed graph is balanced (every cycle positive) if and only if\nevery closed walk is positive. "
+   ],
+   "statement_definitions": [
+    "WF_Balance"
+   ],
+   "proof_imports_theorems": [
+    "WassermanFaust.SignedGraph.cast_negCount_bypass"
+   ],
+   "inlined_helpers": [
+    "WassermanFaust.SignedGraph.Walk.IsPath.length_eq_zero",
+    "WassermanFaust.SignedGraph.negCount_nil"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.cast_negCount_of_bipartition",
+   "slug": "WassermanFaust_SignedGraph_cast_negCount_of_bipartition",
+   "module": "WassermanFaust.Balance",
+   "source_lines": [
+    158,
+    170
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Along any walk, the parity of the number of negative lines is the change of side, when\npositive lines stay inside `A` or its complement and negative lines cross. "
+   ],
+   "statement_definitions": [
+    "WF_Balance"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "WassermanFaust.SignedGraph.cast_negCount_cons",
+    "WassermanFaust.SignedGraph.negCount_cons",
+    "WassermanFaust.SignedGraph.negCount_nil"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.isBalanced_iff_exists_bipartition",
+   "slug": "WassermanFaust_SignedGraph_isBalanced_iff_exists_bipartition",
+   "module": "WassermanFaust.Balance",
+   "source_lines": [
+    172,
+    202
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The structure theorem** (Cartwright and Harary 1956; Wasserman–Faust, Chapter 6). A signed graph\nis balanced if and only if its nodes can be partitioned into two subsets, `A` and its complement\n(either may be empty), such that every positive line joins two nodes of the same subset and every\nnegative line joins nodes of different subsets. "
+   ],
+   "statement_definitions": [
+    "WF_Balance"
+   ],
+   "proof_imports_theorems": [
+    "WassermanFaust.SignedGraph.cast_negCount_of_bipartition",
+    "WassermanFaust.SignedGraph.isBalanced_iff_forall_closedWalk"
+   ],
+   "inlined_helpers": [
+    "WassermanFaust.SignedGraph.cast_negCount_cons",
+    "WassermanFaust.SignedGraph.negCount_append",
+    "WassermanFaust.SignedGraph.negCount_cons",
+    "WassermanFaust.SignedGraph.negCount_copy",
+    "WassermanFaust.SignedGraph.negCount_reverse"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.cluster_of_negCount",
+   "slug": "WassermanFaust_SignedGraph_cluster_of_negCount",
+   "module": "WassermanFaust.Balance",
+   "source_lines": [
+    206,
+    224
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " In a clusterable signed graph, a walk with no negative line stays inside one cluster, and a\nwalk with exactly one negative line ends in a different cluster from where it started. "
+   ],
+   "statement_definitions": [
+    "WF_Balance"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "WassermanFaust.SignedGraph.negCount_cons",
+    "WassermanFaust.SignedGraph.negCount_nil"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.isClusterable_iff",
+   "slug": "WassermanFaust_SignedGraph_isClusterable_iff",
+   "module": "WassermanFaust.Balance",
+   "source_lines": [
+    226,
+    253
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Davis's clusterability theorem** (Davis 1967; Wasserman–Faust Theorem 6.1). A signed graph is\nclusterable if and only if it has no cycle containing exactly one negative line. "
+   ],
+   "statement_definitions": [
+    "WF_Balance"
+   ],
+   "proof_imports_theorems": [
+    "WassermanFaust.SignedGraph.cluster_of_negCount"
+   ],
+   "inlined_helpers": [
+    "WassermanFaust.SignedGraph.negCount_cons"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.IsBalanced.isClusterable",
+   "slug": "WassermanFaust_SignedGraph_IsBalanced_isClusterable",
+   "module": "WassermanFaust.Balance",
+   "source_lines": [
+    255,
+    262
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " A balanced signed graph is clusterable (with at most two clusters). "
+   ],
+   "statement_definitions": [
+    "WF_Balance"
+   ],
+   "proof_imports_theorems": [
+    "WassermanFaust.SignedGraph.isBalanced_iff_exists_bipartition"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.theorem_6_1",
+   "slug": "WassermanFaust_SignedGraph_theorem_6_1",
+   "module": "WassermanFaust.Balance",
+   "source_lines": [
+    288,
+    293
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Theorem 6.1** (Davis 1967), in the book's form with finitely many clusters: a signed graph\non a finite node set has a clustering if and only if it contains no cycle with exactly one\nnegative line. "
+   ],
+   "statement_definitions": [
+    "WF_Balance"
+   ],
+   "proof_imports_theorems": [
+    "WassermanFaust.SignedGraph.isClusterable_iff"
+   ],
+   "inlined_helpers": [
+    "WassermanFaust.SignedGraph.isClusterableFin_iff"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.triangle",
+   "slug": "WassermanFaust_SignedGraph_triangle",
+   "module": "WassermanFaust.Balance",
+   "source_lines": [
+    297,
+    314
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " In a complete signed graph, `u → v → w → u` is a cycle of length 3. "
+   ],
+   "statement_definitions": [
+    "WF_Balance"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "WassermanFaust.SignedGraph.cast_negCount_cons",
+    "WassermanFaust.SignedGraph.negCount_cons",
+    "WassermanFaust.SignedGraph.negCount_nil"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.theorem_6_2",
+   "slug": "WassermanFaust_SignedGraph_theorem_6_2",
+   "module": "WassermanFaust.Balance",
+   "source_lines": [
+    325,
+    371
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Theorem 6.2** (Davis 1967). For a complete signed graph the following four statements are\nequivalent:\n1. the graph is clusterable;\n2. the graph has a unique clustering;\n3. the graph has no cycle (of any length) with exactly one negative line;\n4. the graph has no cycle of length 3 with exactly one negative line. "
+   ],
+   "statement_definitions": [
+    "WF_Balance"
+   ],
+   "proof_imports_theorems": [
+    "WassermanFaust.SignedGraph.triangle",
+    "WassermanFaust.SignedGraph.isClusterable_iff"
+   ],
+   "inlined_helpers": [
+    "WassermanFaust.SignedGraph.clustering_complete"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedGraph.isBalanced_iff_triangles",
+   "slug": "WassermanFaust_SignedGraph_isBalanced_iff_triangles",
+   "module": "WassermanFaust.Balance",
+   "source_lines": [
+    378,
+    416
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Flament's theorem** (1963; Wasserman–Faust p. 237). A complete signed graph is balanced if\nand only if every cycle of length 3 is positive. "
+   ],
+   "statement_definitions": [
+    "WF_Balance"
+   ],
+   "proof_imports_theorems": [
+    "WassermanFaust.SignedGraph.triangle",
+    "WassermanFaust.SignedGraph.isBalanced_iff_exists_bipartition"
+   ],
+   "inlined_helpers": [
+    "WassermanFaust.SignedGraph.iff_of_sgn_eq"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.SignedDigraph.isBalanced_iff_exists_bipartition",
+   "slug": "WassermanFaust_SignedDigraph_isBalanced_iff_exists_bipartition",
+   "module": "WassermanFaust.Balance",
+   "source_lines": [
+    463,
+    480
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **The structure theorem for signed digraphs** (Cartwright and Harary). If reciprocated arcs\ncarry the same sign, a signed digraph is balanced if and only if its nodes split into two subsets\nwith every positive arc inside a subset and every negative arc between the subsets. "
+   ],
+   "statement_definitions": [
+    "WF_Balance"
+   ],
+   "proof_imports_theorems": [
+    "WassermanFaust.SignedGraph.isBalanced_iff_exists_bipartition"
+   ],
+   "inlined_helpers": [
+    "WassermanFaust.SignedDigraph.negative_toSignedGraph"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.sum_pairs_of_indep",
+   "slug": "WassermanFaust_sum_pairs_of_indep",
+   "module": "WassermanFaust.Bernoulli",
+   "source_lines": [
+    39,
+    52
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "HL_Counting",
+    "HL_Theorem"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "WassermanFaust.variance_H_of_indep",
+   "slug": "WassermanFaust_variance_H_of_indep",
+   "module": "WassermanFaust.Bernoulli",
+   "source_lines": [
+    54,
+    71
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Homogeneous, independent subgraphs: variance.** If every `k`-subgraph is in class `u` with\nprobability `q u`, and the classes of distinct subgraphs are independent, then\n`Var(H_u) = C(g,k) q(u)(1 - q(u))`. "
+   ],
+   "statement_definitions": [
+    "HL_Counting",
+    "HL_Theorem"
+   ],
+   "proof_imports_theorems": [
+    "WassermanFaust.sum_pairs_of_indep",
+    "HollandLeinhardt.integral_H_mul_H"
+   ],
+   "inlined_helpers": [
+    "HollandLeinhardt.H_eq_sum",
+    "HollandLeinhardt.integral_H",
+    "HollandLeinhardt.memLp_H"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.covariance_H_of_indep",
+   "slug": "WassermanFaust_covariance_H_of_indep",
+   "module": "WassermanFaust.Bernoulli",
+   "source_lines": [
+    73,
+    92
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Homogeneous, independent subgraphs: covariance.** Under the same hypotheses,\n`Cov(H_u, H_v) = -C(g,k) q(u) q(v)` for different classes `u ≠ v`. "
+   ],
+   "statement_definitions": [
+    "HL_Counting",
+    "HL_Theorem"
+   ],
+   "proof_imports_theorems": [
+    "WassermanFaust.sum_pairs_of_indep",
+    "HollandLeinhardt.integral_H_mul_H"
+   ],
+   "inlined_helpers": [
+    "HollandLeinhardt.H_eq_sum",
+    "HollandLeinhardt.integral_H",
+    "HollandLeinhardt.memLp_H"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.subgraphClass_pair",
+   "slug": "WassermanFaust_subgraphClass_pair",
+   "module": "WassermanFaust.Bernoulli",
+   "source_lines": [
+    110,
+    125
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The dyad on `{a, b}` has the type given by the arcs `a → b` and `b → a`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "WF_Bernoulli"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "WassermanFaust.dyadOf_comm",
+    "WassermanFaust.mk_eq_dyadOf"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.prob_dyad",
+   "slug": "WassermanFaust_IsBernoulli_prob_dyad",
+   "module": "WassermanFaust.Bernoulli",
+   "source_lines": [
+    177,
+    195
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Each dyad has type `u` with probability `dyadProb p u`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "WF_Bernoulli"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "WassermanFaust.IsBernoulli.prob_eq"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.P2_eq",
+   "slug": "WassermanFaust_IsBernoulli_P2_eq",
+   "module": "WassermanFaust.Bernoulli",
+   "source_lines": [
+    208,
+    242
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Distinct dyads use disjoint sets of arcs, so they are independent. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "HL_Counting",
+    "HL_Theorem",
+    "WF_Bernoulli"
+   ],
+   "proof_imports_theorems": [
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ],
+   "inlined_helpers": [
+    "WassermanFaust.IsBernoulli.P_eq",
+    "WassermanFaust.IsBernoulli.measurable_arcs",
+    "WassermanFaust.exists_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.mean_mutual",
+   "slug": "WassermanFaust_IsBernoulli_mean_mutual",
+   "module": "WassermanFaust.Bernoulli",
+   "source_lines": [
+    270,
+    273
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Mutual dyads: `E(M) = C(g,2) p²`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "HL_Theorem",
+    "WF_Bernoulli",
+    "WF_Census"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ],
+   "inlined_helpers": [
+    "HollandLeinhardt.H_eq_sum",
+    "HollandLeinhardt.integral_H",
+    "WassermanFaust.IsBernoulli.P_eq",
+    "WassermanFaust.IsBernoulli.mean",
+    "WassermanFaust.IsBernoulli.measurableSet",
+    "WassermanFaust.dyadProb_mutual",
+    "WassermanFaust.exists_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.variance_mutual",
+   "slug": "WassermanFaust_IsBernoulli_variance_mutual",
+   "module": "WassermanFaust.Bernoulli",
+   "source_lines": [
+    275,
+    278
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Mutual dyads: `Var(M) = C(g,2) p²(1 - p²)`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "HL_Theorem",
+    "WF_Bernoulli",
+    "WF_Census"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.variance_H_of_indep",
+    "WassermanFaust.IsBernoulli.P2_eq",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ],
+   "inlined_helpers": [
+    "WassermanFaust.IsBernoulli.P_eq",
+    "WassermanFaust.IsBernoulli.measurableSet",
+    "WassermanFaust.IsBernoulli.variance",
+    "WassermanFaust.dyadProb_mutual",
+    "WassermanFaust.exists_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.mean_asym",
+   "slug": "WassermanFaust_IsBernoulli_mean_asym",
+   "module": "WassermanFaust.Bernoulli",
+   "source_lines": [
+    280,
+    283
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Asymmetric dyads: `E(A) = C(g,2) 2p(1-p)`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "HL_Theorem",
+    "WF_Bernoulli",
+    "WF_Census"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ],
+   "inlined_helpers": [
+    "HollandLeinhardt.H_eq_sum",
+    "HollandLeinhardt.integral_H",
+    "WassermanFaust.IsBernoulli.P_eq",
+    "WassermanFaust.IsBernoulli.mean",
+    "WassermanFaust.IsBernoulli.measurableSet",
+    "WassermanFaust.dyadProb_asym",
+    "WassermanFaust.exists_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.variance_asym",
+   "slug": "WassermanFaust_IsBernoulli_variance_asym",
+   "module": "WassermanFaust.Bernoulli",
+   "source_lines": [
+    285,
+    289
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Asymmetric dyads: `Var(A) = C(g,2) 2p(1-p)(1 - 2p(1-p))`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "HL_Theorem",
+    "WF_Bernoulli",
+    "WF_Census"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.variance_H_of_indep",
+    "WassermanFaust.IsBernoulli.P2_eq",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ],
+   "inlined_helpers": [
+    "WassermanFaust.IsBernoulli.P_eq",
+    "WassermanFaust.IsBernoulli.measurableSet",
+    "WassermanFaust.IsBernoulli.variance",
+    "WassermanFaust.dyadProb_asym",
+    "WassermanFaust.exists_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.mean_null",
+   "slug": "WassermanFaust_IsBernoulli_mean_null",
+   "module": "WassermanFaust.Bernoulli",
+   "source_lines": [
+    291,
+    294
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Null dyads: `E(N) = C(g,2) (1-p)²`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "HL_Theorem",
+    "WF_Bernoulli",
+    "WF_Census"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ],
+   "inlined_helpers": [
+    "HollandLeinhardt.H_eq_sum",
+    "HollandLeinhardt.integral_H",
+    "WassermanFaust.IsBernoulli.P_eq",
+    "WassermanFaust.IsBernoulli.mean",
+    "WassermanFaust.IsBernoulli.measurableSet",
+    "WassermanFaust.dyadProb_null",
+    "WassermanFaust.exists_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.variance_null",
+   "slug": "WassermanFaust_IsBernoulli_variance_null",
+   "module": "WassermanFaust.Bernoulli",
+   "source_lines": [
+    296,
+    299
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Null dyads: `Var(N) = C(g,2) (1-p)²(1 - (1-p)²)`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "HL_Theorem",
+    "WF_Bernoulli",
+    "WF_Census"
+   ],
+   "proof_imports_theorems": [
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.variance_H_of_indep",
+    "WassermanFaust.IsBernoulli.P2_eq",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ],
+   "inlined_helpers": [
+    "WassermanFaust.IsBernoulli.P_eq",
+    "WassermanFaust.IsBernoulli.measurableSet",
+    "WassermanFaust.IsBernoulli.variance",
+    "WassermanFaust.dyadProb_null",
+    "WassermanFaust.exists_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.covariance_mutual_asym",
+   "slug": "WassermanFaust_IsBernoulli_covariance_mutual_asym",
+   "module": "WassermanFaust.Bernoulli",
+   "source_lines": [
+    301,
+    305
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " `Cov(M, A) = -C(g,2) p² · 2p(1-p)`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "HL_Theorem",
+    "WF_Bernoulli",
+    "WF_Census"
+   ],
+   "proof_imports_theorems": [
+    "WassermanFaust.IsBernoulli.P2_eq",
+    "WassermanFaust.covariance_H_of_indep",
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ],
+   "inlined_helpers": [
+    "HollandLeinhardt.dyadMutual_ne_dyadAsym",
+    "WassermanFaust.IsBernoulli.P_eq",
+    "WassermanFaust.IsBernoulli.covariance",
+    "WassermanFaust.IsBernoulli.measurableSet",
+    "WassermanFaust.dyadProb_asym",
+    "WassermanFaust.dyadProb_mutual",
+    "WassermanFaust.exists_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.covariance_mutual_null",
+   "slug": "WassermanFaust_IsBernoulli_covariance_mutual_null",
+   "module": "WassermanFaust.Bernoulli",
+   "source_lines": [
+    307,
+    311
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " `Cov(M, N) = -C(g,2) p² (1-p)²`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "HL_Theorem",
+    "WF_Bernoulli",
+    "WF_Census"
+   ],
+   "proof_imports_theorems": [
+    "WassermanFaust.IsBernoulli.P2_eq",
+    "WassermanFaust.covariance_H_of_indep",
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ],
+   "inlined_helpers": [
+    "HollandLeinhardt.dyadMutual_ne_dyadNull",
+    "WassermanFaust.IsBernoulli.P_eq",
+    "WassermanFaust.IsBernoulli.covariance",
+    "WassermanFaust.IsBernoulli.measurableSet",
+    "WassermanFaust.dyadProb_mutual",
+    "WassermanFaust.dyadProb_null",
+    "WassermanFaust.exists_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.IsBernoulli.covariance_asym_null",
+   "slug": "WassermanFaust_IsBernoulli_covariance_asym_null",
+   "module": "WassermanFaust.Bernoulli",
+   "source_lines": [
+    313,
+    317
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " `Cov(A, N) = -C(g,2) 2p(1-p) (1-p)²`. "
+   ],
+   "statement_definitions": [
+    "HL_Census",
+    "HL_Theorem",
+    "WF_Bernoulli",
+    "WF_Census"
+   ],
+   "proof_imports_theorems": [
+    "WassermanFaust.IsBernoulli.P2_eq",
+    "WassermanFaust.covariance_H_of_indep",
+    "HollandLeinhardt.measurableSet_subgraphClass",
+    "WassermanFaust.IsBernoulli.prob_dyad",
+    "WassermanFaust.subgraphClass_pair"
+   ],
+   "inlined_helpers": [
+    "HollandLeinhardt.dyadAsym_ne_dyadNull",
+    "WassermanFaust.IsBernoulli.P_eq",
+    "WassermanFaust.IsBernoulli.covariance",
+    "WassermanFaust.IsBernoulli.measurableSet",
+    "WassermanFaust.dyadProb_asym",
+    "WassermanFaust.dyadProb_null",
+    "WassermanFaust.exists_pair"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.sum_maxDegree_sub_degree_le",
+   "slug": "WassermanFaust_sum_maxDegree_sub_degree_le",
+   "module": "WassermanFaust.Centralization",
+   "source_lines": [
+    51,
+    63
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Freeman's bound**: `∑ᵢ [d(n*) - d(nᵢ)] ≤ (g - 1)(g - 2)`. "
+   ],
+   "statement_definitions": [
+    "WF_Centralization"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "WassermanFaust.degreeSpread_add_two_mul_card_edges",
+    "WassermanFaust.maxDegree_le_card_edges"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.eq_starGraph_of_sum_eq",
+   "slug": "WassermanFaust_eq_starGraph_of_sum_eq",
+   "module": "WassermanFaust.Centralization",
+   "source_lines": [
+    90,
+    121
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Only the star attains Freeman's bound** (for `g ≥ 3`). "
+   ],
+   "statement_definitions": [
+    "WF_Centralization"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "WassermanFaust.card_edges_starGraph",
+    "WassermanFaust.degreeSpread_add_two_mul_card_edges",
+    "WassermanFaust.maxDegree_le_card_edges",
+    "WassermanFaust.maxDegree_starGraph",
+    "WassermanFaust.sum_maxDegree_sub_degree_starGraph"
+   ]
+  },
+  {
+   "theorem_name": "WassermanFaust.degreeCentralization_le_one",
+   "slug": "WassermanFaust_degreeCentralization_le_one",
+   "module": "WassermanFaust.Centralization",
+   "source_lines": [
+    123,
+    130
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " `C_D ≤ 1`. "
+   ],
+   "statement_definitions": [
+    "WF_Centralization"
+   ],
+   "proof_imports_theorems": [
+    "WassermanFaust.sum_maxDegree_sub_degree_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "WassermanFaust.degreeCentralization_nonneg",
+   "slug": "WassermanFaust_degreeCentralization_nonneg",
+   "module": "WassermanFaust.Centralization",
+   "source_lines": [
+    133,
+    135
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " `0 ≤ C_D`. "
+   ],
+   "statement_definitions": [
+    "WF_Centralization"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "WassermanFaust.degreeCentralization_eq_one_iff",
+   "slug": "WassermanFaust_degreeCentralization_eq_one_iff",
+   "module": "WassermanFaust.Centralization",
+   "source_lines": [
+    147,
+    161
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **`C_D = 1` exactly for the star** (for `g ≥ 3`). "
+   ],
+   "statement_definitions": [
+    "WF_Centralization"
+   ],
+   "proof_imports_theorems": [
+    "WassermanFaust.eq_starGraph_of_sum_eq"
+   ],
+   "inlined_helpers": [
+    "WassermanFaust.degreeCentralization_starGraph",
+    "WassermanFaust.maxDegree_starGraph",
+    "WassermanFaust.sum_maxDegree_sub_degree_starGraph"
+   ]
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [
+  "HL_Census",
+  "HL_Counting",
+  "HL_Theorem"
+ ],
+ "published_theorems_used": [
+  "HollandLeinhardt.measurableSet_subgraphClass"
+ ],
+ "published_decls_used": [
+  "HollandLeinhardt.Digraph",
+  "HollandLeinhardt.H",
+  "HollandLeinhardt.IsoClass",
+  "HollandLeinhardt.P",
+  "HollandLeinhardt.P2",
+  "HollandLeinhardt.induced",
+  "HollandLeinhardt.instDecidableRelDigraphEquiv",
+  "HollandLeinhardt.isoSetoid",
+  "HollandLeinhardt.subgraphClass",
+  "HollandLeinhardt.subsets"
+ ]
+}

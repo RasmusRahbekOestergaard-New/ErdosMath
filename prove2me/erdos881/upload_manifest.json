@@ -1,0 +1,115 @@
+{
+ "tag": "erdos-881",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "E881_Basic",
+   "definition_title": "Definitions from Basic: IsAsymptoticAddBasisOfOrder, IsMinimalAsymptoticAddBasisOfOrder, IsSumOf, Statement",
+   "definition": "import Mathlib\n\nopen Filter\n\nnamespace Erdos881\n\n/-- `n` is a sum of exactly `k` elements of `A` (repetitions allowed). -/\ndef IsSumOf (A : Set ℕ) (k n : ℕ) : Prop :=\n  ∃ f : Fin k → ℕ, (∀ i, f i ∈ A) ∧ ∑ i, f i = n\n\n/-- `A` is an asymptotic additive basis of order `k`: all but finitely many natural numbers are\nsums of exactly `k` elements of `A`. -/\ndef IsAsymptoticAddBasisOfOrder (A : Set ℕ) (k : ℕ) : Prop :=\n  ∀ᶠ n in cofinite, IsSumOf A k n\n\n/-- The minimality notion of Problem 881, as in `formal-conjectures`. -/\ndef IsMinimalAsymptoticAddBasisOfOrder (k : ℕ) (A : Set ℕ) : Prop :=\n  IsAsymptoticAddBasisOfOrder A k ∧\n    ∀ ⦃B : Set ℕ⦄, B ⊆ A → B.Infinite → ¬ IsAsymptoticAddBasisOfOrder (A \\ B) k\n\n/-- The statement of Problem 881, as `erdos_881` in `formal-conjectures` (there it is negated). -/\ndef Statement : Prop :=\n  ∀ (k : ℕ) (A : Set ℕ), IsMinimalAsymptoticAddBasisOfOrder k A →\n    ∃ (B : Set ℕ), B ⊆ A ∧ B.Infinite ∧ IsAsymptoticAddBasisOfOrder (A \\ B) (k + 1)\n\nend Erdos881\n",
+   "natural_language_statement": "Definitions used in the formal proof of Erdos Problem 881: `IsAsymptoticAddBasisOfOrder`, `IsMinimalAsymptoticAddBasisOfOrder`, `IsSumOf`, `Statement`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem881/Erdos881/Basic.lean",
+   "tags": [
+    "erdos-881"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos881.IsAsymptoticAddBasisOfOrder.mono",
+   "theorem_title": "Supersets of an asymptotic basis are asymptotic bases",
+   "preamble": "import Mathlib\nimport Definitions.Def_E881_Basic\n\nopen Filter\nopen Erdos881\n",
+   "formal_statement": "theorem Erdos881.IsAsymptoticAddBasisOfOrder.mono {A A' : Set ℕ} {k : ℕ} (h : A ⊆ A')\n    (hA : IsAsymptoticAddBasisOfOrder A k) : IsAsymptoticAddBasisOfOrder A' k := by sorry",
+   "natural_language_statement": "If `A ⊆ A'` and `A` is an asymptotic additive basis of order `k` (every sufficiently large integer is a sum of `k` elements of `A`), then so is `A'`.\n\n_Role:_ a basic lemma for Erdős Problem 881 (erdosproblems.com/881). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem881/Erdos881/Basic.lean#L57-L59",
+   "tags": [
+    "erdos-881"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos881.private_target_criterion",
+   "theorem_title": "Private-target criterion",
+   "preamble": "import Mathlib\nimport Definitions.Def_E881_Basic\n\nopen Filter\nopen Erdos881\n",
+   "formal_statement": "theorem Erdos881.private_target_criterion {A : Set ℕ} {k : ℕ} (hA : IsAsymptoticAddBasisOfOrder A k)\n    (hpriv : ∀ a ∈ A, {n | ¬ IsSumOf (A \\ {a}) (k + 1) n}.Infinite) :\n    IsMinimalAsymptoticAddBasisOfOrder k A ∧\n      ¬ ∃ B : Set ℕ, B ⊆ A ∧ B.Infinite ∧ IsAsymptoticAddBasisOfOrder (A \\ B) (k + 1) := by sorry",
+   "natural_language_statement": "**Private-target criterion.** Let `A` be a basis of order `k` in which every element `a` has infinitely many private targets, integers that are not sums of `k + 1` elements of `A \\ {a}`. Then `A` is minimal in the sense of Problem 881, and no infinite deletion leaves a basis of order `k + 1`. This is the mechanism of the known counterexamples for `k ≥ 3`.\n\n_Role:_ a step towards Erdős Problem 881 (erdosproblems.com/881), which others settled in December 2026 (yes for k ≤ 2, no for k ≥ 3); this formalises the k = 1 case and the private-target reduction. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem881/Erdos881/Basic.lean#L106-L119",
+   "tags": [
+    "erdos-881"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos881.not_statement_of_private_targets",
+   "theorem_title": "So, to answer Problem 881 negatively, it suffices to build one set with private targets",
+   "preamble": "import Mathlib\nimport Definitions.Def_E881_Basic\n\nopen Filter\nopen Erdos881\n",
+   "formal_statement": "theorem Erdos881.not_statement_of_private_targets\n    (h : ∃ (k : ℕ) (A : Set ℕ), IsAsymptoticAddBasisOfOrder A k ∧\n      ∀ a ∈ A, {n | ¬ IsSumOf (A \\ {a}) (k + 1) n}.Infinite) :\n    ¬ Statement := by sorry",
+   "natural_language_statement": "So, to answer Problem 881 negatively, it suffices to build one set with private targets.\n\n_Role:_ a step towards Erdős Problem 881 (erdosproblems.com/881), which others settled in December 2026 (yes for k ≤ 2, no for k ≥ 3); this formalises the k = 1 case and the private-target reduction. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem881/Erdos881/Basic.lean#L121-L129",
+   "tags": [
+    "erdos-881"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos881.order_one",
+   "theorem_title": "The answer is yes for k = 1",
+   "preamble": "import Mathlib\nimport Definitions.Def_E881_Basic\n\nopen Filter\nopen Erdos881\n",
+   "formal_statement": "theorem Erdos881.order_one (A : Set ℕ) (hA : IsAsymptoticAddBasisOfOrder A 1) :\n    ∃ B : Set ℕ, B ⊆ A ∧ B.Infinite ∧ IsAsymptoticAddBasisOfOrder (A \\ B) 2 := by sorry",
+   "natural_language_statement": "**The answer is yes for `k = 1`**, even without minimality. A basis of order `1` contains every `n ≥ N`; delete the multiples of `4` above `N`. Every large `n` is `x + y` with `x ∈ {M, M + 1}`, `M = 4N + 1`, and `y = n - x` chosen not divisible by `4`.\n\n_Role:_ a step towards Erdős Problem 881 (erdosproblems.com/881), which others settled in December 2026 (yes for k ≤ 2, no for k ≥ 3); this formalises the k = 1 case and the private-target reduction. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem881/Erdos881/Basic.lean#L133-L160",
+   "tags": [
+    "erdos-881"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "Erdos881.IsAsymptoticAddBasisOfOrder.mono",
+   "file": "Solutions/Sol_Erdos881_IsAsymptoticAddBasisOfOrder_mono.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem881/Erdos881/Basic.lean#L57-L59). Helper lemmas inlined: `mono`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos881.private_target_criterion",
+   "file": "Solutions/Sol_Erdos881_private_target_criterion.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem881/Erdos881/Basic.lean#L106-L119). Helper lemmas inlined: `nonempty`, `succ`, `add`, `mono`, `isAsymptoticAddBasisOfOrder_iff`, `not_basis_of_private`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos881.not_statement_of_private_targets",
+   "file": "Solutions/Sol_Erdos881_not_statement_of_private_targets.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem881/Erdos881/Basic.lean#L121-L129). The proof uses the platform theorems `Erdos881.private_target_criterion`.",
+   "imports_theorems": [
+    "Erdos881.private_target_criterion"
+   ]
+  },
+  {
+   "theorem_name": "Erdos881.order_one",
+   "file": "Solutions/Sol_Erdos881_order_one.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/Problem881/Erdos881/Basic.lean#L133-L160). Helper lemmas inlined: `isAsymptoticAddBasisOfOrder_iff`.",
+   "imports_theorems": []
+  }
+ ]
+}

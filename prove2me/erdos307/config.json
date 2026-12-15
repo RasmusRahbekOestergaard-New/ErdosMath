@@ -1,0 +1,25 @@
+{
+ "project_dir": "../../Problem307",
+ "prefix": "Erdos307",
+ "roots": [
+  "Erdos307.kill_jacobi",
+  "Erdos307.num_insert_two",
+  "Erdos307.prod_pos_of",
+  "Erdos307.tail_bound"
+ ],
+ "def_prefix": "E307",
+ "bundle_full_module": false,
+ "source_rel": "Problem307",
+ "tag": "erdos-307",
+ "auto_ascii": true,
+ "project_title": "Erdos Problem 307",
+ "graph": "graph.jsonl",
+ "out_dir": "staged",
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "source_sha": "5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ }
+}
