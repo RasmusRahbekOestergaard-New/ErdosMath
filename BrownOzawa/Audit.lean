@@ -31,3 +31,6 @@ import BrownOzawa
 #print axioms BrownOzawa.isNuclear_continuousMap
 #print axioms BrownOzawa.cstarMatrix_clm_nonneg_iff
 #print axioms BrownOzawa.arveson_extension
+#print axioms BrownOzawa.IsNuclear.of_starAlgEquiv
+#print axioms BrownOzawa.isNuclear_of_comm
+#print axioms BrownOzawa.IsNuclear.prod
