@@ -1,0 +1,14 @@
+name = "Young"
+defaultTargets = ["Young"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "d88814353fcbcc0461c55b2a4585d3f44d903df1"
+
+[[lean_lib]]
+name = "Young"
