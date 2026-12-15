@@ -92,4 +92,41 @@ def Theorem16 : Prop :=
       DeltaPrimeBarBound ε (N / (k * Q * T)) k T N D →
         YoungBound Q k T N (C * (Q * k * T * N) ^ ε * (Q ^ 2 * k * T + Q ^ 2 * k * T / N * D))
 
+/-- Theorem 1.5 in the range `Q²kT ≤ N`, which is all the bootstrap uses (`theorem15'_of_theorem15`). -/
+def Theorem15' : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N →
+    Q ^ 2 * k * T ≤ N → ∀ D : ℝ, 0 ≤ D →
+      DeltaPrimeBarBound ε Q k T (Q ^ 4 * k ^ 2 * T ^ 2 / N) D →
+        YoungBound Q k T N (C * (Q * k * T * N) ^ ε * (N + N / (Q ^ 2 * k * T) * D))
+
+/-- Theorem 1.6 in the range `N ≤ Q²kT`, which is all the bootstrap uses (`theorem16'_of_theorem16`).
+Young's Section 5.5 works under `Q²kT ≫ N^{1-ε}`, which this range satisfies. -/
+def Theorem16' : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N →
+    N ≤ Q ^ 2 * k * T → ∀ D : ℝ, 0 ≤ D →
+      DeltaPrimeBarBound ε (N / (k * Q * T)) k T N D →
+        YoungBound Q k T N (C * (Q * k * T * N) ^ ε * (Q ^ 2 * k * T + Q ^ 2 * k * T / N * D))
+
+theorem rpow_neg_le_one {Q T : ℝ} {k : ℕ} (hQ : 1 ≤ Q) (hk : 1 ≤ k) (hT : 1 ≤ T) {ε : ℝ}
+    (hε : 0 < ε) : (Q * k * T) ^ (-ε) ≤ 1 := by
+  have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have h1 : 1 ≤ Q * k * T :=
+    one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le hQ hk') hT
+  exact Real.rpow_le_one_of_one_le_of_nonpos h1 (by linarith)
+
+theorem theorem15'_of_theorem15 (h : Theorem15) : Theorem15' := by
+  intro ε hε
+  obtain ⟨C, hC, hb⟩ := h ε hε
+  refine ⟨C, hC, fun Q T N k hQ hk hT hN hAN ↦ hb Q T N k hQ hk hT hN ?_⟩
+  have := rpow_neg_le_one hQ hk hT hε
+  have hA : 0 ≤ Q ^ 2 * k * T := by positivity
+  nlinarith
+
+theorem theorem16'_of_theorem16 (h : Theorem16) : Theorem16' := by
+  intro ε hε
+  obtain ⟨C, hC, hb⟩ := h ε hε
+  refine ⟨C, hC, fun Q T N k hQ hk hT hN hNA ↦ hb Q T N k hQ hk hT hN ?_⟩
+  have := rpow_neg_le_one hQ hk hT hε
+  nlinarith
+
 end Young.Hybrid

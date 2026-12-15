@@ -46,7 +46,7 @@ theorem rpow_two_sub {x e : ℝ} (hx : 0 < x) : x ^ (2 - 1 / e) = x ^ 2 / x ^ (1
 /-! ### Proposition 2.6 -/
 
 /-- The main case of Proposition 2.6: `N² ≤ Q²kT N^{1/e}`, i.e. `N^{2-1/e} ≤ Q²kT`. -/
-theorem h1_caseI (T16 : Theorem16) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H2 e) :
+theorem h1_caseI (T16 : Theorem16') {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H2 e) :
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N →
       N ^ 2 ≤ Q ^ 2 * k * T * N ^ (1 / e) →
         YoungBound Q k T N (C * (Q * k * T * N) ^ ε * (Q ^ 2 * k * T)) := by
@@ -73,10 +73,7 @@ theorem h1_caseI (T16 : Theorem16) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h 
       _ = N := Real.rpow_one N
   have hNA : N ≤ A := by nlinarith [Real.rpow_nonneg (show (0 : ℝ) ≤ N by linarith) (1 / e)]
   -- the hypothesis of Theorem 1.6
-  have hcond : N * (Q * k * T) ^ (-η) ≤ A := by
-    have h1 : (Q * k * T) ^ (-η) ≤ 1 :=
-      Real.rpow_le_one_of_one_le_of_nonpos (by nlinarith) (by linarith)
-    nlinarith
+  have hcond : N ≤ A := hNA
   set Qs := N / (k * Q * T) with hQs
   have hQs0 : 0 ≤ Qs := by positivity
   set W := (Qs ^ 2 * k * T * N) ^ η with hW
@@ -183,7 +180,7 @@ theorem rpow_pow_eq {x : ℝ} (hx : 0 ≤ x) (a : ℝ) (n : ℕ) : (x ^ a) ^ n =
   rw [← Real.rpow_natCast, ← Real.rpow_mul hx, mul_comm]
 
 /-- **Young's Proposition 2.6**: Theorem 1.6 and `H2(e)` give `H1(2 - 1/e)`. -/
-theorem h1_of_h2 (T16 : Theorem16) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H2 e) :
+theorem h1_of_h2 (T16 : Theorem16') {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H2 e) :
     H1 (2 - 1 / e) := by
   intro ε hε
   set ε1 := ε / 8 with hε1
@@ -294,7 +291,7 @@ theorem A_le_X_sq {Q T N : ℝ} {k : ℕ} (hQ : 1 ≤ Q) (hk : 1 ≤ k) (hT : 1 
     _ = (Q * k * T * N) ^ 2 := by ring
 
 /-- The main case of Proposition 2.5: `(Q²kT)² ≤ N (Q²kT)^{1/e}`, i.e. `(Q²kT)^{2-1/e} ≤ N`. -/
-theorem h2_caseI (T15 : Theorem15) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H1 e) :
+theorem h2_caseI (T15 : Theorem15') {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H1 e) :
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N →
       (Q ^ 2 * k * T) ^ 2 ≤ N * (Q ^ 2 * k * T) ^ (1 / e) →
         YoungBound Q k T N (C * (Q * k * T * N) ^ ε * N) := by
@@ -321,10 +318,7 @@ theorem h2_caseI (T15 : Theorem15) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h 
           Real.rpow_le_rpow_of_exponent_le hA (by rw [div_le_one he0]; exact he1)
       _ = A := Real.rpow_one A
   have hAN : A ≤ N := by nlinarith [Real.rpow_nonneg (show (0 : ℝ) ≤ A by linarith) (1 / e)]
-  have hcond : A * (Q * k * T) ^ (-η) ≤ N := by
-    have h1 : (Q * k * T) ^ (-η) ≤ 1 :=
-      Real.rpow_le_one_of_one_le_of_nonpos (by nlinarith) (by linarith)
-    nlinarith
+  have hcond : A ≤ N := hAN
   set Ns := Q ^ 4 * k ^ 2 * T ^ 2 / N with hNs
   have hNsA : Ns = A ^ 2 / N := by rw [hNs, hAdef]; ring
   have hNs0 : 0 ≤ Ns := by positivity
@@ -426,7 +420,7 @@ theorem h2_caseI (T15 : Theorem15) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h 
     _ ≤ C15 * (1 + 2 * C1) * X ^ ε * N := by gcongr
 
 /-- **Young's Proposition 2.5**: Theorem 1.5 and `H1(e)` give `H2(2 - 1/e)`. -/
-theorem h2_of_h1 (T15 : Theorem15) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H1 e) :
+theorem h2_of_h1 (T15 : Theorem15') {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H1 e) :
     H2 (2 - 1 / e) := by
   intro ε hε
   set ε1 := ε / 12 with hε1
@@ -525,9 +519,13 @@ theorem h2_of_h1 (T15 : Theorem15) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h 
         · exact le_add_of_nonneg_left hCI0
         · linarith
 
-/-- **Young's Theorem 1.1 from Theorems 1.5 and 1.6** (the bootstrap of Section 2). -/
-theorem theorem11_of_theorem15_theorem16 (T15 : Theorem15) (T16 : Theorem16) : Theorem11 :=
+/-- **Young's Theorem 1.1 from Theorems 1.5 and 1.6 in the ranges `Q²kT ≤ N` and `N ≤ Q²kT`.** -/
+theorem theorem11_of_theorem15'_theorem16' (T15 : Theorem15') (T16 : Theorem16') : Theorem11 :=
   theorem11_of_props (fun _ he1 he2 h ↦ h2_of_h1 T15 he1 he2 h)
     (fun _ he1 he2 h ↦ h1_of_h2 T16 he1 he2 h)
+
+/-- **Young's Theorem 1.1 from Theorems 1.5 and 1.6** (the bootstrap of Section 2). -/
+theorem theorem11_of_theorem15_theorem16 (T15 : Theorem15) (T16 : Theorem16) : Theorem11 :=
+  theorem11_of_theorem15'_theorem16' (theorem15'_of_theorem15 T15) (theorem16'_of_theorem16 T16)
 
 end Young.Hybrid
