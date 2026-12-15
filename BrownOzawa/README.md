@@ -170,12 +170,32 @@ than ε/2 and take a subordinate partition of unity (ρⱼ). Then φ(f) = diag(f
 \*-homomorphism, ψ(T) = ∑ⱼ Tⱼⱼ ρⱼ is completely positive because its Choi matrix diag(ρⱼ) is
 positive (Proposition 1.5.12), and ψ(φ(f)) = ∑ⱼ f(xⱼ)ρⱼ is uniformly within ε/2 of f.
 
+## Arveson's extension theorem (Theorem 1.6.1)
+
+[`BrownOzawa/BlockOperator.lean`](BrownOzawa/BlockOperator.lean),
+[`BrownOzawa/Arveson.lean`](BrownOzawa/Arveson.lean).
+
+| Name | Statement |
+|---|---|
+| `cstarMatrix_clm_nonneg_iff` | T ∈ Mₙ(𝔹(H)) is positive iff ∑ₚ,q ⟪ξₚ, Tₚq ξq⟫ ≥ 0 for all ξ ∈ Hⁿ |
+| `arveson_extension` | a contractive c.p. map φ : E → 𝔹(H) on an operator system E ⊆ A extends to a contractive c.p. map A → 𝔹(H) |
+
+`IsCompletelyPositiveOnB φ` says each amplification Mₙ(E) → Mₙ(𝔹(H)) is positive, with
+positivity of Mₙ(E) taken in Mₙ(A). The first result comes from the injective \*-homomorphism
+Mₙ(𝔹(H)) → 𝔹(Hⁿ) (`blockHom`), since injective \*-homomorphisms are order embeddings.
+
+The proof of 1.6.1 follows the book. For a finite S ⊆ H with orthonormal basis (bᵢ) of span S, the
+compression φ_S(x) = [⟪bᵢ, φ(x) bⱼ⟫] : E → Mₖ(ℂ) is c.p., so it extends to A by Corollary 1.5.16;
+T ↦ ∑ Tᵢⱼ |bᵢ⟩⟨bⱼ| puts the extension back on H as a c.p. map Φ_S with ‖Φ_S‖ = ‖Φ_S(1)‖ ≤ 1. Instead
+of taking a point-ultraweak cluster point in 𝔹(H), the formalisation takes the limit of the scalars
+⟪ξ, Φ_S(a) η⟫ along an ultrafilter finer than the net of finite sets S, and rebuilds Φ(a) from the
+resulting bounded sesquilinear form by the Riesz representation theorem. Complete positivity of Φ is
+then a closed condition on these scalars by `cstarMatrix_clm_nonneg_iff`.
+
 ## Not formalised (yet)
 
 - Tomiyama's theorem (1.5.10): the proof passes to double duals and uses that von Neumann algebras
   are spanned by projections, none of which is in Mathlib.
-- Arveson's extension theorem (1.6.1) for 𝔹(H): Corollary 1.5.16 gives the finite-rank
-  compressions; the remaining step is a point-ultraweak compactness argument.
 - Prop 1.5.7 for a general codomain B: needs a faithful representation B ⊆ 𝔹(H)
   (Gelfand–Naimark), which Mathlib lacks.
 
