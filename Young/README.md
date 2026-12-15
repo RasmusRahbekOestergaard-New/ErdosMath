@@ -113,6 +113,8 @@ and primitive-character forms) is the starting point. Stages:
    - [`Hybrid/ShiftT.lean`](Young/Hybrid/ShiftT.lean): Lemma T. Translating t moves into the
      coefficients, so Δ(Q, k, T, N) ≤ 4(T/T′) Δ(Q, k, T′, N) for 0 < T′ ≤ T
      (`youngBound_shift_T`).
+   - [`Hybrid/Lemma54Two.lean`](Young/Hybrid/Lemma54Two.lean): Lemma 5.4 with sides of different
+     sizes M₁, M₂ (`lemma54_two`), as the blueprint needs for a₁′b₁′ and a₂′b₂′.
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
