@@ -129,18 +129,23 @@ theorem le_prod_facts {Q T N : ℝ} {k : ℕ} (hQ : 1 ≤ Q) (hk : 1 ≤ k) (hT 
   · nlinarith
   · nlinarith
 
-/-- **Pushing `Q` up** by a factor `Y ≤ X = QkTN`, at the cost of a constant and of a window
-of size `K X^η`. -/
+/-- **Pushing `Q` up** by a factor `Y ≤ X⁴`, `X = QkTN`, at the cost of a constant and of a
+window of size `K (X⁴)^η`. -/
 theorem youngBound_push_Q {η : ℝ} (hη : 0 < η) : ∃ K C₀ : ℝ, 0 < K ∧ 0 < C₀ ∧
     ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N → ∀ Y : ℝ, 1 ≤ Y →
-      Y ≤ Q * k * T * N → ∀ D : ℝ, 0 ≤ D →
-        (∀ Q', Q * Y ≤ Q' → Q' ≤ Q * Y * (K * (Q * k * T * N) ^ η) → YoungBound Q' k T N D) →
+      Y ≤ (Q * k * T * N) ^ 4 → ∀ D : ℝ, 0 ≤ D →
+        (∀ Q', Q * Y ≤ Q' → Q' ≤ Q * Y * (K * ((Q * k * T * N) ^ 4) ^ η) → YoungBound Q' k T N D) →
           YoungBound Q k T N (C₀ * D) := by
   obtain ⟨P0, hP0, M0, hch⟩ := choose_P hη
   refine ⟨8 ^ M0 * P0, 4 ^ M0, by positivity, by positivity, ?_⟩
   intro Q T N k hQ hk hT hN Y hY hYX D hD h
   obtain ⟨hX1, hQX, hkX, -, hNX⟩ := le_prod_facts hQ hk hT hN
-  set X := Q * k * T * N
+  have hX4 : Q * k * T * N ≤ (Q * k * T * N) ^ 4 := le_self_pow₀ hX1 (by norm_num)
+  have hQX := hQX.trans hX4
+  have hkX := hkX.trans hX4
+  have hNX := hNX.trans hX4
+  have hX1 : 1 ≤ (Q * k * T * N) ^ 4 := one_le_pow₀ hX1
+  set X := (Q * k * T * N) ^ 4
   obtain ⟨m, hmM, hYP, hPY, hcard⟩ := hch X Y hX1 hY hYX
   have hXη : 1 ≤ X ^ η := Real.one_le_rpow hX1 hη.le
   set P := P0 * X ^ η
@@ -164,17 +169,22 @@ theorem youngBound_push_Q {η : ℝ} (hη : 0 < η) : ∃ K C₀ : ℝ, 0 < K �
           mul_le_mul_of_nonneg_left this (by linarith)
       _ = Q * Y * (8 ^ M0 * P0 * X ^ η) := by ring
 
-/-- **Pushing `N` up** by a factor `Y ≤ X = QkTN`. -/
+/-- **Pushing `N` up** by a factor `Y ≤ X⁴`, `X = QkTN`. -/
 theorem youngBound_push_N {η : ℝ} (hη : 0 < η) : ∃ K C₀ : ℝ, 0 < K ∧ 0 < C₀ ∧
     ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N → ∀ Y : ℝ, 1 ≤ Y →
-      Y ≤ Q * k * T * N → ∀ D : ℝ, 0 ≤ D →
-        (∀ N', N * Y ≤ N' → N' ≤ N * Y * (K * (Q * k * T * N) ^ η) → YoungBound Q k T N' D) →
+      Y ≤ (Q * k * T * N) ^ 4 → ∀ D : ℝ, 0 ≤ D →
+        (∀ N', N * Y ≤ N' → N' ≤ N * Y * (K * ((Q * k * T * N) ^ 4) ^ η) → YoungBound Q k T N' D) →
           YoungBound Q k T N (C₀ * D) := by
   obtain ⟨P0, hP0, M0, hch⟩ := choose_P hη
   refine ⟨8 ^ M0 * P0, 4 ^ M0, by positivity, by positivity, ?_⟩
   intro Q T N k hQ hk hT hN Y hY hYX D hD h
   obtain ⟨hX1, hQX, hkX, -, hNX⟩ := le_prod_facts hQ hk hT hN
-  set X := Q * k * T * N
+  have hX4 : Q * k * T * N ≤ (Q * k * T * N) ^ 4 := le_self_pow₀ hX1 (by norm_num)
+  have hQX := hQX.trans hX4
+  have hkX := hkX.trans hX4
+  have hNX := hNX.trans hX4
+  have hX1 : 1 ≤ (Q * k * T * N) ^ 4 := one_le_pow₀ hX1
+  set X := (Q * k * T * N) ^ 4
   obtain ⟨m, hmM, hYP, hPY, hcard⟩ := hch X Y hX1 hY hYX
   have hXη : 1 ≤ X ^ η := Real.one_le_rpow hX1 hη.le
   set P := P0 * X ^ η
