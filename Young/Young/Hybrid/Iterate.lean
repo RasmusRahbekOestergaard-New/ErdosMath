@@ -18,6 +18,8 @@ open Finset
 
 namespace Young.Hybrid
 
+variable {Θ : ThetaSel}
+
 theorem primeBlock_facts {P : ℝ} (hP : 2 ^ 20 ≤ P) {k : ℕ} (hk : 1 ≤ k) {L : ℝ}
     (hL : 2 * L + 1 ≤ (P - Real.log k) / 2) (hL0 : 0 ≤ L) :
     (primeBlock P k).Nonempty ∧ 2 * L ≤ (primeBlock P k).card * Real.log P := by
@@ -37,8 +39,8 @@ theorem youngBound_iterate_N {Q T P D : ℝ} {k : ℕ} (hQ : 1 ≤ Q) (hk : 1 �
     (hP : 2 ^ 20 ≤ P) (hD : 0 ≤ D) (m : ℕ) :
     ∀ N : ℝ, 1 ≤ N →
       2 * (Real.log Q + 2 * Real.log (N * (8 * P) ^ m)) + 1 ≤ (P - Real.log k) / 2 →
-      (∀ N', N * P ^ m ≤ N' → N' ≤ N * (8 * P) ^ m → YoungBound Q k T N' D) →
-      YoungBound Q k T N (4 ^ m * D) := by
+      (∀ N', N * P ^ m ≤ N' → N' ≤ N * (8 * P) ^ m → YoungBound Θ Q k T N' D) →
+      YoungBound Θ Q k T N (4 ^ m * D) := by
   have hP0 : 0 < P := by linarith
   have hP1 : 1 < P := by linarith
   induction m with
@@ -84,8 +86,8 @@ theorem youngBound_iterate_Q {T N P D : ℝ} {k : ℕ} (hk : 1 ≤ k) (hT : 1 �
     (hP : 2 ^ 20 ≤ P) (hD : 0 ≤ D) (m : ℕ) :
     ∀ Q : ℝ, 1 ≤ Q →
       2 * (Real.log N + 2 * Real.log (Q * (8 * P) ^ m)) + 1 ≤ (P - Real.log k) / 2 →
-      (∀ Q', Q * P ^ m ≤ Q' → Q' ≤ Q * (8 * P) ^ m → YoungBound Q' k T N D) →
-      YoungBound Q k T N (4 ^ m * D) := by
+      (∀ Q', Q * P ^ m ≤ Q' → Q' ≤ Q * (8 * P) ^ m → YoungBound Θ Q' k T N D) →
+      YoungBound Θ Q k T N (4 ^ m * D) := by
   have hP0 : 0 < P := by linarith
   have hP2 : 2 < P := by linarith
   induction m with

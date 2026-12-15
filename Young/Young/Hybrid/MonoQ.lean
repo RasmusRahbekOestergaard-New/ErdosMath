@@ -23,7 +23,7 @@ open Finset MeasureTheory
 
 namespace Young.Hybrid
 
-variable {k : ℕ}
+variable {k : ℕ} {Θ : ThetaSel}
 
 /-! ### Generalities on the family -/
 
@@ -98,13 +98,13 @@ theorem sum_sum_pairs_dvd_le {N P : ℝ} (hP : 1 < P) (Ps : Finset ℕ) (hprime 
 /-! ### Twisting by `ψ` mod `p` -/
 
 /-- The twisted kernel `λ_{(χψ)θ,t}`. -/
-noncomputable def lamPsi {p : ℕ} (ψ : DirichletCharacter ℂ p) : Kern k :=
-  fun _ χ θ t x ↦ lam (prodChar χ ψ) θ t x
+noncomputable def lamPsi (Θ : ThetaSel) {p : ℕ} (ψ : DirichletCharacter ℂ p) : Kern k :=
+  fun _ χ θ t x ↦ lamΘ Θ (prodChar χ ψ) θ t x
 
-theorem continuous_lamPsi {p : ℕ} (ψ : DirichletCharacter ℂ p) (q : ℕ)
+theorem continuous_lamPsi (Θ : ThetaSel) {p : ℕ} (ψ : DirichletCharacter ℂ p) (q : ℕ)
     (χ : DirichletCharacter ℂ q) (θ : DirichletCharacter ℂ k) (x : ℕ × ℕ) :
-    Continuous fun t ↦ lamPsi (k := k) ψ q χ θ t x := by
-  unfold lamPsi lam; fun_prop
+    Continuous fun t ↦ lamPsi (k := k) Θ ψ q χ θ t x :=
+  continuous_lamΘ Θ _ θ x
 
 theorem lam_prodChar {q p : ℕ} (χ : DirichletCharacter ℂ q) (ψ : DirichletCharacter ℂ p)
     (θ : DirichletCharacter ℂ k) (t : ℝ) (x : ℕ × ℕ) :
@@ -114,10 +114,19 @@ theorem lam_prodChar {q p : ℕ} (χ : DirichletCharacter ℂ q) (ψ : Dirichlet
   simp only [map_mul]
   ring
 
-theorem dualVec_lamPsi {p : ℕ} (ψ : DirichletCharacter ℂ p) (Qs : Finset ℕ) (T : ℝ)
+theorem lamΘ_prodChar (Θ : ThetaSel) {q p : ℕ} (χ : DirichletCharacter ℂ q)
+    (ψ : DirichletCharacter ℂ p) (θ : DirichletCharacter ℂ k) (t : ℝ) (x : ℕ × ℕ) :
+    lamΘ Θ (prodChar χ ψ) θ t x = (ψ x.1 * (starRingEnd ℂ) (ψ x.2)) * lamΘ Θ χ θ t x := by
+  classical
+  unfold lamΘ
+  split_ifs
+  · exact lam_prodChar χ ψ θ t x
+  · simp
+
+theorem dualVec_lamPsi (Θ : ThetaSel) {p : ℕ} (ψ : DirichletCharacter ℂ p) (Qs : Finset ℕ) (T : ℝ)
     (β : Coef k) (x : ℕ × ℕ) :
-    dualVec Qs k T (lamPsi ψ) β x =
-      (ψ x.1 * (starRingEnd ℂ) (ψ x.2)) * dualVec Qs k T (lamK k) β x := by
+    dualVec Qs k T (lamPsi Θ ψ) β x =
+      (ψ x.1 * (starRingEnd ℂ) (ψ x.2)) * dualVec Qs k T (lamK Θ k) β x := by
   unfold dualVec
   rw [mul_fam]
   unfold fam
@@ -125,7 +134,7 @@ theorem dualVec_lamPsi {p : ℕ} (ψ : DirichletCharacter ℂ p) (Qs : Finset �
   beta_reduce
   rw [← integral_const_mul]
   refine integral_congr_ae (Filter.Eventually.of_forall fun t ↦ ?_)
-  simp only [lamPsi, lamK, lam_prodChar]
+  simp only [lamPsi, lamK, lamΘ_prodChar]
   ring
 
 theorem mem_moduli_mul {Q : ℝ} {p q : ℕ} (hp : p.Prime) (hpk : ¬ p ∣ k) (hq : q ∈ moduli Q k) :
@@ -143,26 +152,26 @@ theorem mem_moduli_mul {Q : ℝ} {p q : ℕ} (hp : p.Prime) (hpk : ¬ p ∣ k) (
 
 /-- The twisted family at level `Q` sits inside the family at level `Qp`. -/
 theorem genBound_lamPsi {Q T N D : ℝ} {p : ℕ} (hp : p.Prime) (hpk : ¬ p ∣ k)
-    {ψ : DirichletCharacter ℂ p} (hψ : ψ.IsPrimitive) (h : YoungBound (Q * p) k T N D) :
-    GenBound ((moduli Q k).filter (fun q ↦ ¬ p ∣ q)) k T N (lamPsi ψ) D := by
+    {ψ : DirichletCharacter ℂ p} (hψ : ψ.IsPrimitive) (h : YoungBound Θ (Q * p) k T N D) :
+    GenBound ((moduli Q k).filter (fun q ↦ ¬ p ∣ q)) k T N (lamPsi Θ ψ) D := by
   classical
   intro α
   refine le_trans ?_ (youngBound_iff.1 h α)
   have : NeZero p := ⟨hp.ne_zero⟩
   set g : (q : ℕ) → DirichletCharacter ℂ q → DirichletCharacter ℂ k → ℝ :=
-    fun q χ θ ↦ ∫ t in dyadic T, ‖primalSum N α (lamK k) q χ θ t‖ ^ 2 with hg
+    fun q χ θ ↦ ∫ t in dyadic T, ‖primalSum N α (lamK Θ k) q χ θ t‖ ^ 2 with hg
   have hg0 : ∀ q χ θ, 0 ≤ g q χ θ := fun _ _ _ ↦ setIntegral_nonneg_of_ae_restrict
     (Filter.Eventually.of_forall fun _ ↦ sq_nonneg _)
   set G : ℕ → ℝ := fun q ↦ ∑ χ : DirichletCharacter ℂ q with χ.IsPrimitive,
     ∑ θ : DirichletCharacter ℂ k, g q χ θ with hG
   have hG0 : ∀ q, 0 ≤ G q := fun q ↦ sum_nonneg fun χ _ ↦ sum_nonneg fun θ _ ↦ hg0 q χ θ
-  have e : genSum (moduli (Q * p) k) k T N (lamK k) α = ∑ q ∈ moduli (Q * p) k, G q := rfl
+  have e : genSum (moduli (Q * p) k) k T N (lamK Θ k) α = ∑ q ∈ moduli (Q * p) k, G q := rfl
   rw [e]
   unfold genSum fam
   set S := (moduli Q k).filter (fun q ↦ ¬ p ∣ q)
   have step1 : ∀ q ∈ S, ∑ χ : DirichletCharacter ℂ q with χ.IsPrimitive,
       ∑ θ : DirichletCharacter ℂ k,
-        ∫ t in dyadic T, ‖primalSum N α (lamPsi ψ) q χ θ t‖ ^ 2 ≤ G (q * p) := by
+        ∫ t in dyadic T, ‖primalSum N α (lamPsi Θ ψ) q χ θ t‖ ^ 2 ≤ G (q * p) := by
     intro q hq
     rw [mem_filter] at hq
     have hq1 := (mem_moduli hq.1).1
@@ -172,7 +181,7 @@ theorem genBound_lamPsi {Q T N D : ℝ} {p : ℕ} (hp : p.Prime) (hpk : ¬ p ∣
         ((univ.filter (·.IsPrimitive) : Finset (DirichletCharacter ℂ q)) : Set _) :=
       fun χ _ χ' _ h ↦ prodChar_injective_left hqp ψ h
     calc ∑ χ : DirichletCharacter ℂ q with χ.IsPrimitive, ∑ θ : DirichletCharacter ℂ k,
-          ∫ t in dyadic T, ‖primalSum N α (lamPsi ψ) q χ θ t‖ ^ 2
+          ∫ t in dyadic T, ‖primalSum N α (lamPsi Θ ψ) q χ θ t‖ ^ 2
         = ∑ χ' ∈ (univ.filter (·.IsPrimitive) : Finset (DirichletCharacter ℂ q)).image
             (fun χ ↦ prodChar χ ψ), ∑ θ : DirichletCharacter ℂ k, g (q * p) χ' θ := by
           rw [sum_image hinj]; rfl
@@ -196,29 +205,29 @@ theorem genBound_lamPsi {Q T N D : ℝ} {p : ℕ} (hp : p.Prime) (hpk : ¬ p ∣
 /-- The dual inequality behind Lemma 2.2, for one prime `p`. -/
 theorem sum_not_dvd_le {Q T N D Δ₀ : ℝ} {p : ℕ} (hp : p.Prime) (hpk : ¬ p ∣ k)
     {ψ : DirichletCharacter ℂ p} (hψ : ψ.IsPrimitive) (hD : 0 ≤ D) (hΔ0 : 0 ≤ Δ₀)
-    (hb : YoungBound (Q * p) k T N D) (hΔ : YoungBound Q k T N Δ₀) (β : Coef k)
+    (hb : YoungBound Θ (Q * p) k T N D) (hΔ : YoungBound Θ Q k T N Δ₀) (β : Coef k)
     (hβ : ∀ q χ θ, Continuous (β q χ θ)) :
-    ∑ x ∈ (pairs N).filter (fun x ↦ ¬ p ∣ x.1 * x.2), ‖dualVec (moduli Q k) k T (lamK k) β x‖ ^ 2 ≤
+    ∑ x ∈ (pairs N).filter (fun x ↦ ¬ p ∣ x.1 * x.2), ‖dualVec (moduli Q k) k T (lamK Θ k) β x‖ ^ 2 ≤
       2 * D * betaNormSq (moduli Q k) k T β +
         2 * Δ₀ * betaNormSq ((moduli Q k).filter (fun q ↦ p ∣ q)) k T β := by
   set Snot := (moduli Q k).filter (fun q ↦ ¬ p ∣ q)
   set Sdvd := (moduli Q k).filter (fun q ↦ p ∣ q)
-  have hsplit : ∀ x, dualVec (moduli Q k) k T (lamK k) β x =
-      dualVec Sdvd k T (lamK k) β x + dualVec Snot k T (lamK k) β x := fun x ↦
+  have hsplit : ∀ x, dualVec (moduli Q k) k T (lamK Θ k) β x =
+      dualVec Sdvd k T (lamK Θ k) β x + dualVec Snot k T (lamK Θ k) β x := fun x ↦
     (fam_filter_add (moduli Q k) (fun q ↦ p ∣ q) _).symm
-  have d1 : DualBound Snot k T N (lamPsi ψ) D :=
-    dualBound_of_genBound (continuous_lamPsi ψ) hD (genBound_lamPsi hp hpk hψ hb)
-  have d2 : DualBound Sdvd k T N (lamK k) Δ₀ :=
-    dualBound_of_genBound (continuous_lamK k) hΔ0
+  have d1 : DualBound Snot k T N (lamPsi Θ ψ) D :=
+    dualBound_of_genBound (continuous_lamPsi Θ ψ) hD (genBound_lamPsi hp hpk hψ hb)
+  have d2 : DualBound Sdvd k T N (lamK Θ k) Δ₀ :=
+    dualBound_of_genBound (continuous_lamK Θ k) hΔ0
       (genBound_mono_set (filter_subset _ _) (youngBound_iff.1 hΔ))
   have hpt : ∀ x ∈ (pairs N).filter (fun x ↦ ¬ p ∣ x.1 * x.2),
-      ‖dualVec (moduli Q k) k T (lamK k) β x‖ ^ 2 ≤
-        2 * ‖dualVec Snot k T (lamPsi ψ) β x‖ ^ 2 + 2 * ‖dualVec Sdvd k T (lamK k) β x‖ ^ 2 := by
+      ‖dualVec (moduli Q k) k T (lamK Θ k) β x‖ ^ 2 ≤
+        2 * ‖dualVec Snot k T (lamPsi Θ ψ) β x‖ ^ 2 + 2 * ‖dualVec Sdvd k T (lamK Θ k) β x‖ ^ 2 := by
     intro x hx
     rw [mem_filter] at hx
     have ha : ¬ p ∣ x.1 := fun h ↦ hx.2 (Dvd.dvd.mul_right h _)
     have hb' : ¬ p ∣ x.2 := fun h ↦ hx.2 (Dvd.dvd.mul_left h _)
-    have hn : ‖dualVec Snot k T (lamPsi ψ) β x‖ = ‖dualVec Snot k T (lamK k) β x‖ := by
+    have hn : ‖dualVec Snot k T (lamPsi Θ ψ) β x‖ = ‖dualVec Snot k T (lamK Θ k) β x‖ := by
       rw [dualVec_lamPsi, norm_mul, norm_mul, Complex.norm_conj,
         norm_char_eq_one ψ ((Nat.Prime.coprime_iff_not_dvd hp).2 ha).symm,
         norm_char_eq_one ψ ((Nat.Prime.coprime_iff_not_dvd hp).2 hb').symm]
@@ -239,9 +248,9 @@ theorem youngBound_of_mul_prime_Q {Q T N P D : ℝ} (hQ : 1 ≤ Q) (hk : 1 ≤ k
     (hN : 1 ≤ N) (hP : 2 < P) (Ps : Finset ℕ) (hne : Ps.Nonempty) (hprime : ∀ p ∈ Ps, p.Prime)
     (hpk : ∀ p ∈ Ps, ¬ p ∣ k) (hpP : ∀ p ∈ Ps, P ≤ p)
     (hcard : 2 * (Real.log N + 2 * Real.log Q) ≤ Ps.card * Real.log P) (hD : 0 ≤ D)
-    (hb : ∀ p ∈ Ps, YoungBound (Q * p) k T N D) : YoungBound Q k T N (4 * D) := by
-  have h0 := exists_youngBound hQ hk hT hN
-  set Δ₀ := youngNorm Q k T N with hΔ₀
+    (hb : ∀ p ∈ Ps, YoungBound Θ (Q * p) k T N D) : YoungBound Θ Q k T N (4 * D) := by
+  have h0 := exists_youngBound (Θ := Θ) hQ hk hT hN
+  set Δ₀ := youngNorm Θ Q k T N with hΔ₀
   have hΔ0 : 0 ≤ Δ₀ := youngNorm_nonneg h0
   have hΔ := youngBound_youngNorm h0
   have hP1 : 1 < P := by linarith
@@ -261,12 +270,12 @@ theorem youngBound_of_mul_prime_Q {Q T N P D : ℝ} (hQ : 1 ≤ Q) (hk : 1 ≤ k
         (·.IsPrimitive)).card := by linarith
     obtain ⟨ψ, hψ⟩ := card_pos.1 (by exact_mod_cast hpos)
     exact ⟨ψ, (mem_filter.1 hψ).2⟩
-  have hdual0 : DualBound (moduli Q k) k T N (lamK k) Δ₀ :=
-    dualBound_of_genBound (continuous_lamK k) hΔ0 (youngBound_iff.1 hΔ)
-  have key : YoungBound Q k T N (Δ₀ / 2 + 2 * D) := by
-    refine youngBound_iff.2 (genBound_of_dualBound (continuous_lamK k) (by positivity) ?_)
+  have hdual0 : DualBound (moduli Q k) k T N (lamK Θ k) Δ₀ :=
+    dualBound_of_genBound (continuous_lamK Θ k) hΔ0 (youngBound_iff.1 hΔ)
+  have key : YoungBound Θ Q k T N (Δ₀ / 2 + 2 * D) := by
+    refine youngBound_iff.2 (genBound_of_dualBound (continuous_lamK Θ k) (by positivity) ?_)
     intro β hβ
-    set B := dualVec (moduli Q k) k T (lamK k) β
+    set B := dualVec (moduli Q k) k T (lamK Θ k) β
     set A := betaNormSq (moduli Q k) k T β
     have hA0 : 0 ≤ A := betaNormSq_nonneg _ _ _
     set T0 := ∑ x ∈ pairs N, ‖B x‖ ^ 2

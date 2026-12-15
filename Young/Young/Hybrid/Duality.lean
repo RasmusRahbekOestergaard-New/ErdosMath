@@ -102,11 +102,11 @@ abbrev Kern (k : ℕ) := (q : ℕ) → DirichletCharacter ℂ q → DirichletCha
 abbrev Coef (k : ℕ) := (q : ℕ) → DirichletCharacter ℂ q → DirichletCharacter ℂ k → ℝ → ℂ
 
 /-- Young's kernel `λ_{χθ,t}(x)`. -/
-noncomputable def lamK (k : ℕ) : Kern k := fun _ χ θ t x ↦ lam χ θ t x
+noncomputable def lamK (Θ : ThetaSel) (k : ℕ) : Kern k := fun _ χ θ t x ↦ lamΘ Θ χ θ t x
 
-theorem continuous_lamK (k : ℕ) (q : ℕ) (χ : DirichletCharacter ℂ q) (θ : DirichletCharacter ℂ k)
-    (x : ℕ × ℕ) : Continuous fun t ↦ lamK k q χ θ t x := by
-  unfold lamK lam; fun_prop
+theorem continuous_lamK (Θ : ThetaSel) (k : ℕ) (q : ℕ) (χ : DirichletCharacter ℂ q)
+    (θ : DirichletCharacter ℂ k) (x : ℕ × ℕ) : Continuous fun t ↦ lamK Θ k q χ θ t x :=
+  continuous_lamΘ Θ χ θ x
 
 variable {k : ℕ}
 
@@ -134,18 +134,18 @@ theorem genSum_nonneg (Qs : Finset ℕ) (T N : ℝ) (Λ : Kern k) (α : ℕ × �
   fam_nonneg fun _ _ _ ↦ setIntegral_nonneg_of_ae_restrict
     (Filter.Eventually.of_forall fun _ ↦ sq_nonneg _)
 
-theorem youngSum_eq_genSum (Q : ℝ) (k : ℕ) (T N : ℝ) (α : ℕ × ℕ → ℂ) :
-    youngSum Q k T N α = genSum (moduli Q k) k T N (lamK k) α := by
+theorem youngSum_eq_genSum (Θ : ThetaSel) (Q : ℝ) (k : ℕ) (T N : ℝ) (α : ℕ × ℕ → ℂ) :
+    youngSum Θ Q k T N α = genSum (moduli Q k) k T N (lamK Θ k) α := by
   unfold genSum
   rw [← integral_fam (μ := volume.restrict (dyadic T))
-    (fun q χ θ t ↦ ‖primalSum N α (lamK k) q χ θ t‖ ^ 2)
+    (fun q χ θ t ↦ ‖primalSum N α (lamK Θ k) q χ θ t‖ ^ 2)
     fun q χ θ ↦ integrableOn_dyadic'
-      (show Continuous fun t ↦ ‖primalSum N α (lamK k) q χ θ t‖ ^ 2 from
-        (continuous_primalSum N α (continuous_lamK k) q χ θ).norm.pow 2) T]
+      (show Continuous fun t ↦ ‖primalSum N α (lamK Θ k) q χ θ t‖ ^ 2 from
+        (continuous_primalSum N α (continuous_lamK Θ k) q χ θ).norm.pow 2) T]
   rfl
 
-theorem youngBound_iff {Q : ℝ} {T N D : ℝ} :
-    YoungBound Q k T N D ↔ GenBound (moduli Q k) k T N (lamK k) D := by
+theorem youngBound_iff {Θ : ThetaSel} {Q : ℝ} {T N D : ℝ} :
+    YoungBound Θ Q k T N D ↔ GenBound (moduli Q k) k T N (lamK Θ k) D := by
   unfold YoungBound GenBound
   simp only [youngSum_eq_genSum]
 

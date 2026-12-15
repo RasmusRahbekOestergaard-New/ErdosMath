@@ -18,6 +18,8 @@ open Finset Real
 
 namespace Young.Hybrid
 
+variable {Θ : ThetaSel}
+
 theorem pow_rpow_comm' {x : ℝ} (hx : 0 ≤ x) (n : ℕ) (η : ℝ) : (x ^ n) ^ η = (x ^ η) ^ n := by
   rw [← Real.rpow_natCast, ← Real.rpow_natCast, ← Real.rpow_mul hx, ← Real.rpow_mul hx,
     mul_comm]
@@ -46,10 +48,10 @@ theorem rpow_two_sub {x e : ℝ} (hx : 0 < x) : x ^ (2 - 1 / e) = x ^ 2 / x ^ (1
 /-! ### Proposition 2.6 -/
 
 /-- The main case of Proposition 2.6: `N² ≤ Q²kT N^{1/e}`, i.e. `N^{2-1/e} ≤ Q²kT`. -/
-theorem h1_caseI (T16 : Theorem16') {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H2 e) :
+theorem h1_caseI (T16 : Theorem16' Θ) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H2 allΘ e) :
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N →
       N ^ 2 ≤ Q ^ 2 * k * T * N ^ (1 / e) →
-        YoungBound Q k T N (C * (Q * k * T * N) ^ ε * (Q ^ 2 * k * T)) := by
+        YoungBound Θ Q k T N (C * (Q * k * T * N) ^ ε * (Q ^ 2 * k * T)) := by
   intro ε hε
   set η := min (ε / 27) (1 / 30) with hηdef
   have hη : 0 < η := lt_min (by positivity) (by norm_num)
@@ -180,8 +182,8 @@ theorem rpow_pow_eq {x : ℝ} (hx : 0 ≤ x) (a : ℝ) (n : ℕ) : (x ^ a) ^ n =
   rw [← Real.rpow_natCast, ← Real.rpow_mul hx, mul_comm]
 
 /-- **Young's Proposition 2.6**: Theorem 1.6 and `H2(e)` give `H1(2 - 1/e)`. -/
-theorem h1_of_h2 (T16 : Theorem16') {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H2 e) :
-    H1 (2 - 1 / e) := by
+theorem h1_of_h2 (T16 : Theorem16' Θ) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H2 allΘ e) :
+    H1 Θ (2 - 1 / e) := by
   intro ε hε
   set ε1 := ε / 8 with hε1
   obtain ⟨CI, hCI0, hCI⟩ := h1_caseI T16 he1 he2 h ε1 (by positivity)
@@ -291,10 +293,10 @@ theorem A_le_X_sq {Q T N : ℝ} {k : ℕ} (hQ : 1 ≤ Q) (hk : 1 ≤ k) (hT : 1 
     _ = (Q * k * T * N) ^ 2 := by ring
 
 /-- The main case of Proposition 2.5: `(Q²kT)² ≤ N (Q²kT)^{1/e}`, i.e. `(Q²kT)^{2-1/e} ≤ N`. -/
-theorem h2_caseI (T15 : Theorem15') {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H1 e) :
+theorem h2_caseI (T15 : Theorem15' Θ) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H1 allΘ e) :
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N →
       (Q ^ 2 * k * T) ^ 2 ≤ N * (Q ^ 2 * k * T) ^ (1 / e) →
-        YoungBound Q k T N (C * (Q * k * T * N) ^ ε * N) := by
+        YoungBound Θ Q k T N (C * (Q * k * T * N) ^ ε * N) := by
   intro ε hε
   set η := min (ε / 30) (1 / 60) with hηdef
   have hη : 0 < η := lt_min (by positivity) (by norm_num)
@@ -420,8 +422,8 @@ theorem h2_caseI (T15 : Theorem15') {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h
     _ ≤ C15 * (1 + 2 * C1) * X ^ ε * N := by gcongr
 
 /-- **Young's Proposition 2.5**: Theorem 1.5 and `H1(e)` give `H2(2 - 1/e)`. -/
-theorem h2_of_h1 (T15 : Theorem15') {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H1 e) :
-    H2 (2 - 1 / e) := by
+theorem h2_of_h1 (T15 : Theorem15' Θ) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H1 allΘ e) :
+    H2 Θ (2 - 1 / e) := by
   intro ε hε
   set ε1 := ε / 12 with hε1
   obtain ⟨CI, hCI0, hCI⟩ := h2_caseI T15 he1 he2 h ε1 (by positivity)
@@ -519,8 +521,24 @@ theorem h2_of_h1 (T15 : Theorem15') {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h
         · exact le_add_of_nonneg_left hCI0
         · linarith
 
+/-- **The bootstrap for a sub-family `Θ`.** If Theorems 1.5 and 1.6 hold for `Δ_Θ` (with the
+full `\bar{Δ'}` on the right, as in Young's Section 5) and every bound `H1`, `H2` for `Δ_Θ`
+transfers to `Δ`, then Theorem 1.1 holds. For `Θ = primΘ` the transfer is
+`Δ ≤ ∑_{j ∣ k} Δ_prim(Q, j, T, N)` together with the divisor bound. -/
+theorem theorem11_of_theta (T15 : Theorem15' Θ) (T16 : Theorem16' Θ)
+    (tr1 : ∀ e : ℝ, 1 ≤ e → e ≤ 2 → H1 Θ e → H1 allΘ e)
+    (tr2 : ∀ e : ℝ, 1 ≤ e → e ≤ 2 → H2 Θ e → H2 allΘ e) : Theorem11 := by
+  have hr : ∀ e : ℝ, 1 ≤ e → e ≤ 2 → 1 ≤ 2 - 1 / e ∧ 2 - 1 / e ≤ 2 := fun e he1 _ ↦ by
+    have h0 : 0 < 1 / e := by positivity
+    have h1 : 1 / e ≤ 1 := by rw [div_le_one (by linarith)]; exact he1
+    constructor <;> linarith
+  exact theorem11_of_props
+    (fun e he1 he2 h ↦ tr2 _ (hr e he1 he2).1 (hr e he1 he2).2 (h2_of_h1 T15 he1 he2 h))
+    (fun e he1 he2 h ↦ tr1 _ (hr e he1 he2).1 (hr e he1 he2).2 (h1_of_h2 T16 he1 he2 h))
+
 /-- **Young's Theorem 1.1 from Theorems 1.5 and 1.6 in the ranges `Q²kT ≤ N` and `N ≤ Q²kT`.** -/
-theorem theorem11_of_theorem15'_theorem16' (T15 : Theorem15') (T16 : Theorem16') : Theorem11 :=
+theorem theorem11_of_theorem15'_theorem16' (T15 : Theorem15' allΘ) (T16 : Theorem16' allΘ) :
+    Theorem11 :=
   theorem11_of_props (fun _ he1 he2 h ↦ h2_of_h1 T15 he1 he2 h)
     (fun _ he1 he2 h ↦ h1_of_h2 T16 he1 he2 h)
 

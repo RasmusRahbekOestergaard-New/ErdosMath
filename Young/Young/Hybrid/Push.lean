@@ -15,6 +15,8 @@ open Finset Real
 
 namespace Young.Hybrid
 
+variable {Θ : ThetaSel}
+
 theorem log_le_two_sqrt {y : ℝ} (hy : 0 < y) : log y ≤ 2 * √y := by
   have h := Real.log_le_sub_one_of_pos (Real.sqrt_pos.2 hy)
   have e : log y = 2 * log √y := by
@@ -134,8 +136,8 @@ window of size `K (X⁴)^η`. -/
 theorem youngBound_push_Q {η : ℝ} (hη : 0 < η) : ∃ K C₀ : ℝ, 0 < K ∧ 0 < C₀ ∧
     ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N → ∀ Y : ℝ, 1 ≤ Y →
       Y ≤ (Q * k * T * N) ^ 4 → ∀ D : ℝ, 0 ≤ D →
-        (∀ Q', Q * Y ≤ Q' → Q' ≤ Q * Y * (K * ((Q * k * T * N) ^ 4) ^ η) → YoungBound Q' k T N D) →
-          YoungBound Q k T N (C₀ * D) := by
+        (∀ Q', Q * Y ≤ Q' → Q' ≤ Q * Y * (K * ((Q * k * T * N) ^ 4) ^ η) → YoungBound Θ Q' k T N D) →
+          YoungBound Θ Q k T N (C₀ * D) := by
   obtain ⟨P0, hP0, M0, hch⟩ := choose_P hη
   refine ⟨8 ^ M0 * P0, 4 ^ M0, by positivity, by positivity, ?_⟩
   intro Q T N k hQ hk hT hN Y hY hYX D hD h
@@ -173,8 +175,8 @@ theorem youngBound_push_Q {η : ℝ} (hη : 0 < η) : ∃ K C₀ : ℝ, 0 < K �
 theorem youngBound_push_N {η : ℝ} (hη : 0 < η) : ∃ K C₀ : ℝ, 0 < K ∧ 0 < C₀ ∧
     ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N → ∀ Y : ℝ, 1 ≤ Y →
       Y ≤ (Q * k * T * N) ^ 4 → ∀ D : ℝ, 0 ≤ D →
-        (∀ N', N * Y ≤ N' → N' ≤ N * Y * (K * ((Q * k * T * N) ^ 4) ^ η) → YoungBound Q k T N' D) →
-          YoungBound Q k T N (C₀ * D) := by
+        (∀ N', N * Y ≤ N' → N' ≤ N * Y * (K * ((Q * k * T * N) ^ 4) ^ η) → YoungBound Θ Q k T N' D) →
+          YoungBound Θ Q k T N (C₀ * D) := by
   obtain ⟨P0, hP0, M0, hch⟩ := choose_P hη
   refine ⟨8 ^ M0 * P0, 4 ^ M0, by positivity, by positivity, ?_⟩
   intro Q T N k hQ hk hT hN Y hY hYX D hD h

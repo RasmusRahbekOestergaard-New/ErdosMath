@@ -12,3 +12,4 @@ import Young
 #print axioms Young.Hybrid.youngBound_of_mul_prime_Q
 #print axioms Young.Hybrid.theorem11_of_theorem15_theorem16
 #print axioms Young.Hybrid.theorem11_of_theorem15'_theorem16'
+#print axioms Young.Hybrid.theorem11_of_theta
