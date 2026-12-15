@@ -76,6 +76,14 @@ and primitive-character forms) is the starting point. Stages:
    - [`Hybrid/Bootstrap.lean`](Young/Hybrid/Bootstrap.lean): H1(e), H2(e), Lemmas 2.3 and 2.4,
      H2(2) from the trivial bound, and the iteration e ↦ 2 − 1/e down to Theorem 1.1.
    - [`Hybrid/Props.lean`](Young/Hybrid/Props.lean): Propositions 2.5 and 2.6.
+   - Every file above is stated for a selection Θ of the characters θ mod k (`allΘ`: Young's
+     (1.3); `primΘ`: primitive θ only, his (5.7)). `theorem11_of_theta` runs the bootstrap on
+     Δ_Θ.
+   - [`Hybrid/Divisor.lean`](Young/Hybrid/Divisor.lean): the divisor bound τ(n) ≪_ε n^ε (not in
+     Mathlib).
+   - [`Hybrid/Reduction.lean`](Young/Hybrid/Reduction.lean): Δ(Q, k, T, N) ≤ ∑_{j ∣ k}
+     Δ_prim(Q, j, T, N), so H1/H2 bounds for Δ_prim transfer to Δ, and Theorems 1.5 and 1.6 for
+     primitive θ (the form Section 5 proves) give Theorem 1.1 (`theorem11_of_prim`).
 3. **Theorem 1.6** (family-average side, Section 5): character orthogonality, divisor switching,
    Mellin inversion and a contour shift.
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet

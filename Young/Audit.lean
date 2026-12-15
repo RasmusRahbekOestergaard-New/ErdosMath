@@ -13,3 +13,6 @@ import Young
 #print axioms Young.Hybrid.theorem11_of_theorem15_theorem16
 #print axioms Young.Hybrid.theorem11_of_theorem15'_theorem16'
 #print axioms Young.Hybrid.theorem11_of_theta
+#print axioms Young.Hybrid.card_divisors_le_rpow
+#print axioms Young.Hybrid.youngBound_all_of_prim
+#print axioms Young.Hybrid.theorem11_of_prim
