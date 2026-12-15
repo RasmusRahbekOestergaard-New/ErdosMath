@@ -26,7 +26,7 @@ For `1 ≤ p, q, r ≤ ∞` with `1/p + 1/q = 1/r + 1`,
 (only `propext`, `Classical.choice`, `Quot.sound`). This folder pins the same Lean and Mathlib as
 the Carleson project (Lean v4.36.0-rc1), newer than the other folders here.
 
-## 2. Matthew Young's hybrid large sieve (in progress: stage 1 done)
+## 2. Matthew Young's hybrid large sieve (in progress: stages 1 and 2 done)
 
 M. P. Young, *The large sieve for self-dual Eisenstein series of varying levels*, Acta Arith.
 (2024), doi 10.4064/aa230213-1-1, arXiv 2208.03358. Its Theorem 1.1 is the hybrid bound used by
@@ -56,10 +56,26 @@ and primitive-character forms) is the starting point. Stages:
      the t-range of (1.3) two ways; we use T/2 ≤ |t| ≤ T.
    - [`Hybrid/Trivial.lean`](Young/Hybrid/Trivial.lean): the trivial bound (1.5),
      Δ ≤ 6200 (1 + log N)(1 + log T)(Q²kT√N + N) (`trivial_bound`).
-2. **The bootstrap (Section 2).** The prime monotonicity lemmas 2.1 and 2.2, Lemmas 2.3–2.4,
-   Propositions 2.5–2.6 and the iteration e ↦ 2 − 1/e. Output: a Lean proof that Theorems 1.5 and
-   1.6 imply Theorem 1.1, with no other hypotheses. This pins down exactly what the analytic
-   sections must supply.
+2. **The bootstrap (Section 2) (done).** `theorem11_of_theorem15_theorem16`: Theorems 1.5 and 1.6
+   imply Theorem 1.1, with no other hypotheses.
+   - [`Hybrid/Norm.lean`](Young/Hybrid/Norm.lean): Δ as an infimum and the absorption step
+     Δ ≤ Δ/2 + E ⇒ Δ ≤ 2E.
+   - [`Hybrid/MonoN.lean`](Young/Hybrid/MonoN.lean): Lemma 2.1, monotonicity in N
+     (`youngBound_of_mul_prime`).
+   - [`Hybrid/Characters.lean`](Young/Hybrid/Characters.lean): χψ is primitive mod qp for χ, ψ
+     primitive to coprime moduli, and determines χ (not in Mathlib).
+   - [`Hybrid/Duality.lean`](Young/Hybrid/Duality.lean): the primal form (1.3) and the dual
+     form (1.4) have the same norm.
+   - [`Hybrid/MonoQ.lean`](Young/Hybrid/MonoQ.lean): Lemma 2.2, monotonicity in Q
+     (`youngBound_of_mul_prime_Q`), by Young's dual argument. One primitive ψ mod p per prime
+     is enough.
+   - [`Hybrid/PrimeBlock.lean`](Young/Hybrid/PrimeBlock.lean),
+     [`Hybrid/Iterate.lean`](Young/Hybrid/Iterate.lean), [`Hybrid/Push.lean`](Young/Hybrid/Push.lean):
+     primes in (P, 8P] from Mathlib's Chebyshev bounds; iterating Lemmas 2.1 and 2.2 to push N
+     or Q up by a factor Y ≤ X⁴ at the cost of a constant and a window K X^{4η}.
+   - [`Hybrid/Bootstrap.lean`](Young/Hybrid/Bootstrap.lean): H1(e), H2(e), Lemmas 2.3 and 2.4,
+     H2(2) from the trivial bound, and the iteration e ↦ 2 − 1/e down to Theorem 1.1.
+   - [`Hybrid/Props.lean`](Young/Hybrid/Props.lean): Propositions 2.5 and 2.6.
 3. **Theorem 1.6** (family-average side, Section 5): character orthogonality, divisor switching,
    Mellin inversion and a contour shift.
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet

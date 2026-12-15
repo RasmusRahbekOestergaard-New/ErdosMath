@@ -61,7 +61,7 @@ def YoungBound (Q : ℝ) (k : ℕ) (T N D : ℝ) : Prop :=
 
 /-- **Young's Theorem 1.1**: `Δ(Q, k, T, N) ≪_ε (QkTN)^ε (Q²kT + N)`. -/
 def Theorem11 : Prop :=
-  ∀ ε > 0, ∃ C : ℝ, ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N →
+  ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N →
     YoungBound Q k T N (C * (Q * k * T * N) ^ ε * (Q ^ 2 * k * T + N))
 
 /-- `Δ'(Q, k, T, N) ≤ D` (1.8): `X Δ(R, ℓ, U, N/C) ≤ D` whenever `X, R, U, C ≥ 1`, `ℓ ≥ 1`,
@@ -79,7 +79,7 @@ def DeltaPrimeBarBound (ε Q : ℝ) (k : ℕ) (T N D : ℝ) : Prop :=
 /-- **Young's Theorem 1.5** (functional-equation side): if `N ≥ Q²kT (QkT)^{−ε}` then
 `Δ(Q, k, T, N) ≪ (QkTN)^ε [N + (N/(Q²kT)) \bar{Δ'}(Q, k, T, Q⁴k²T²/N)]`. -/
 def Theorem15 : Prop :=
-  ∀ ε > 0, ∃ C : ℝ, 0 < C ∧ ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N →
+  ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N →
     Q ^ 2 * k * T * (Q * k * T) ^ (-ε) ≤ N → ∀ D : ℝ, 0 ≤ D →
       DeltaPrimeBarBound ε Q k T (Q ^ 4 * k ^ 2 * T ^ 2 / N) D →
         YoungBound Q k T N (C * (Q * k * T * N) ^ ε * (N + N / (Q ^ 2 * k * T) * D))
@@ -87,7 +87,7 @@ def Theorem15 : Prop :=
 /-- **Young's Theorem 1.6** (family-average side): if `Q²kT ≥ N (QkT)^{−ε}` then
 `Δ(Q, k, T, N) ≪ (QkTN)^ε [Q²kT + (Q²kT/N) \bar{Δ'}(N/(kQT), k, T, N)]`. -/
 def Theorem16 : Prop :=
-  ∀ ε > 0, ∃ C : ℝ, 0 < C ∧ ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N →
+  ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N →
     N * (Q * k * T) ^ (-ε) ≤ Q ^ 2 * k * T → ∀ D : ℝ, 0 ≤ D →
       DeltaPrimeBarBound ε (N / (k * Q * T)) k T N D →
         YoungBound Q k T N (C * (Q * k * T * N) ^ ε * (Q ^ 2 * k * T + Q ^ 2 * k * T / N * D))

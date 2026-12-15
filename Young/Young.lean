@@ -7,3 +7,11 @@ import Young.Hybrid.Statement
 import Young.Hybrid.Trivial
 import Young.Hybrid.Norm
 import Young.Hybrid.MonoN
+import Young.Hybrid.Characters
+import Young.Hybrid.Duality
+import Young.Hybrid.MonoQ
+import Young.Hybrid.PrimeBlock
+import Young.Hybrid.Iterate
+import Young.Hybrid.Push
+import Young.Hybrid.Bootstrap
+import Young.Hybrid.Props
