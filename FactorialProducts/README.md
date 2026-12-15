@@ -18,3 +18,7 @@ Files: `sfhf.c` (OpenMP search: `sfhf mode lo hi report`, mode 1 super, 2 hyper)
 `ref.py` (independent Python check; agrees on all primes < 3000 and every term),
 `go.sh` (the runs), `data/` (all primes reaching the report threshold),
 `OEIS_SUBMISSION.md` (submission drafts and instructions).
+
+`WilsonFactorials/` is a Lean proof (Lean v4.33.1, Mathlib `0df444a`) of the Wilson-type
+congruences for these factorials from Aebi and Cairns (arXiv:1302.3676): sf(p−1) ≡ (p−1)!!
+and H(p−1) ≡ ±(p−1)!! (mod p), and that an odd composite n > 9 divides (n−1)!!.
