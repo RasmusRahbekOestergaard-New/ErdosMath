@@ -1,0 +1,467 @@
+{
+ "tag": "brown-ozawa",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "BrownOzawa_BrownOzawa268",
+   "definition_title": "Følner condition, positive definite functions and overlap functions",
+   "definition": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.Tactic.Linarith\n\nnoncomputable section\nnamespace BrownOzawa268\nopen scoped ComplexOrder Matrix Classical\nopen Finset Filter Topology\nvariable {G : Type*} [Group G]\n\ndef tr (g : G) (F : Finset G) := F.map (Equiv.mulLeft g).toEmbedding\n\n/-- One-sided Følner condition. For equal-size sets each side contributes\nhalf the cardinality of the symmetric difference. -/\ndef Folner (G : Type*) [Group G] : Prop :=\n  ∀ E : Finset G, ∀ ε : ℝ, 0 < ε → ∃ F : Finset G, F.Nonempty ∧\n    ∀ g ∈ E, ((F \\ tr g F).card : ℝ) < ε * F.card\n\ndef PositiveDefinite (u : G → ℂ) : Prop :=\n  ∀ (n : ℕ) (g : Fin n → G), (Matrix.of fun i j => u ((g i)⁻¹ * g j)).PosSemidef\n\ndef overlap (F : Finset G) (g : G) : ℂ :=\n  ↑(((F ∩ tr g F).card : ℝ) / (F.card : ℝ))\n\nend BrownOzawa268\n\n",
+   "natural_language_statement": "Let $G$ be a group (no topology; a discrete group). `tr g F` is the translate $gF$ of a finite set $F$. $G$ satisfies the (one-sided) Følner condition `Folner G`: for every finite $E \\subseteq G$ and $\\varepsilon > 0$ there is a nonempty finite $F \\subseteq G$ with $|F \\setminus gF| < \\varepsilon |F|$ for all $g \\in E$. `PositiveDefinite u` means that for every $n$ and $g_1, \\dots, g_n \\in G$ the matrix $\\bigl(u(g_i^{-1} g_j)\\bigr)_{i,j}$ is positive semidefinite. `overlap F g` is $|F \\cap gF| / |F|$.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 2.6.8 (Følner condition implies approximation by positive definite functions). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 2.6.8",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  },
+  {
+   "definition_name": "BrownOzawa_BrownOzawa337",
+   "definition_title": "Maximal tensor product completion",
+   "definition": "import Mathlib.Analysis.CStarAlgebra.Spectrum\nimport Mathlib.RingTheory.TensorProduct.Maps\nimport Mathlib.Topology.UniformSpace.UniformEmbedding\n\nnoncomputable section\nnamespace BrownOzawa337\nopen scoped TensorProduct CStarAlgebra\nopen Topology\nuniverse u\n\nvariable {A B D C : Type u} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]\n  [NonUnitalCStarAlgebra D] [NonUnitalCStarAlgebra C]\n\ndef values (x : A ⊗[ℂ] B) : Set ℝ :=\n  {r | ∃ (E : Type u) (_ : NonUnitalCStarAlgebra E)\n    (ρ : A ⊗[ℂ] B →⋆ₙₐ[ℂ] E), r = ‖ρ x‖}\n\nstructure IsMaxCompletion (j : A ⊗[ℂ] B →⋆ₙₐ[ℂ] D) : Prop where\n  dense : DenseRange j\n  norm_lub : ∀ x, IsLUB (values x) ‖j x‖\n\nvariable {j : A ⊗[ℂ] B →⋆ₙₐ[ℂ] D} (h : IsMaxCompletion j)\ninclude h\n\nend BrownOzawa337\n",
+   "natural_language_statement": "Let $A, B, C, D$ be (possibly non-unital) C\\*-algebras in one universe, and let $j : A \\odot B \\to D$ be a \\*-homomorphism from the algebraic tensor product. `values x` is the set of norms $\\|\\rho(x)\\|$ over all \\*-homomorphisms $\\rho$ from $A \\odot B$ into C\\*-algebras. `IsMaxCompletion j` means: $j$ has dense range, and for every $x \\in A \\odot B$, $\\|j(x)\\|$ is the least upper bound of $\\{\\|\\rho(x)\\|\\}$ over all \\*-homomorphisms $\\rho$ from $A \\odot B$ into C\\*-algebras (of the same universe), i.e. $\\|j(x)\\|$ is the maximal C\\*-norm $\\|x\\|_{\\max}$ and $D$ is $A \\otimes_{\\max} B$.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 3.3.7 (universal property of the maximal tensor product). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 3.3.7",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  },
+  {
+   "definition_name": "BrownOzawa_BrownOzawa41",
+   "definition_title": "Skew group ring adjoint, expectation and Fourier models",
+   "definition": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\n\nnoncomputable section\nnamespace BrownOzawa41\nopen SkewMonoidAlgebra\nvariable {G A : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n\ndef adj (x : SkewMonoidAlgebra A G) : SkewMonoidAlgebra A G :=\n  x.sum fun g a => single g⁻¹ (g⁻¹ • star a)\n\ndef expect (x : SkewMonoidAlgebra A G) : A := x.coeff 1\n\n@[simp] theorem adj_coeff (x : SkewMonoidAlgebra A G) (g : G) :\n    (adj x).coeff g = g • star (x.coeff g⁻¹) := by\n  classical\n  rw [adj, coeff_sum, sum_def', Finset.sum_eq_single g⁻¹]\n  · simp\n  · intro b _ hb\n    have ne : b⁻¹ ≠ g := fun he => hb (by rw [← he, inv_inv])\n    simp [ne]\n  · intro h\n    simp [show x.coeff g⁻¹ = 0 by simpa [mem_support_iff] using h]\n\n@[simp] theorem adj_add (x y : SkewMonoidAlgebra A G) : adj (x+y) = adj x + adj y := by\n  ext g\n  simp [adj_coeff]\n\n@[simp] theorem adj_single (g : G) (a : A) :\n    adj (single g a) = single g⁻¹ (g⁻¹ • star a) := by\n  rw [adj, sum_single_index (by simp)]\n\nsection Order\nvariable [PartialOrder A] [StarOrderedRing A]\n\nend Order\nsection Completion\nvariable {B : Type*} [CStarAlgebra B]\n\n/-- Fourier data for a completion. No positivity or faithfulness of the\nidentity coefficient is assumed. -/\nstructure FourierModel (G A B : Type*) [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n    [CStarAlgebra B] where\n  j : SkewMonoidAlgebra A G →+* B\n  dense : DenseRange j\n  adjoint : ∀ x, j (adj x) = star (j x)\n  c : G → B →L[ℂ] A\n  coeff : ∀ g x, c g (j x) = x.coeff g\n\nnamespace FourierModel\nvariable (M : FourierModel G A B)\n\ndef E := M.c 1\n\n@[simp] theorem eval (x : SkewMonoidAlgebra A G) : M.E (M.j x) = expect x := M.coeff 1 x\n\n@[simp] theorem retract (a : A) : M.E (M.j (single 1 a)) = a := by\n  simp [expect]\n\nvariable [PartialOrder A] [StarOrderedRing A]\n\nvariable [PartialOrder B] [StarOrderedRing B]\n\nend FourierModel\nend Completion\nend BrownOzawa41\n",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms (`MulSemiringAction`), and let $A[G]$ be the skew group ring (`SkewMonoidAlgebra A G`), i.e. the finite sums $\\sum_g a_g u_g$ with $u_g a = (g \\cdot a) u_g$. Here $x^\\dagger$ (`adj x`) is $\\sum_g g \\cdot a_{g^{-1}}^* \\, u_g$, and $E(x)$ (`expect x`) is the coefficient $a_1$ of $x$ at the identity. `M : FourierModel G A B` is an abstract completion of $A[G]$: a C\\*-algebra $B$, a dense-range ring homomorphism $j : A[G] \\to B$ with $j(x^\\dagger) = j(x)^*$, and continuous linear maps $c_g : B \\to A$ (Fourier coefficients) with $c_g(j(x)) = a_g$, the $g$-th coefficient of $x$. Then $E := c_1 : B \\to A$. Nothing is assumed about positivity or faithfulness of $E$. The bundle also contains the simp lemmas `adj_coeff`, `adj_add`, `adj_single`, `FourierModel.eval` and `FourierModel.retract`.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1 (the canonical conditional expectation on a discrete crossed product). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "BrownOzawa268.positive",
+   "theorem_title": "The overlap function of a finite set is positive definite",
+   "preamble": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.Tactic.Linarith\nimport Definitions.Def_BrownOzawa_BrownOzawa268\n\nopen BrownOzawa268\nopen scoped ComplexOrder Matrix Classical\nopen Finset Filter Topology\nvariable {G : Type*} [Group G]\n",
+   "formal_statement": "theorem BrownOzawa268.positive (F : Finset G) : PositiveDefinite (overlap F) := by sorry",
+   "natural_language_statement": "Let $G$ be a group (no topology; a discrete group). For a finite $F \\subseteq G$ let $\\varphi_F(g) = |F \\cap gF| / |F|$ (`overlap F`). Then $\\varphi_F$ is positive definite. `PositiveDefinite u` means that for every $n$ and $g_1, \\dots, g_n \\in G$ the matrix $\\bigl(u(g_i^{-1} g_j)\\bigr)_{i,j}$ is positive semidefinite.\n\n_Role:_ the positive definite functions in Theorem 2.6.8 (Følner condition implies approximation by positive definite functions).\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 2.6.8. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 2.6.8",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa268.approximate",
+   "theorem_title": "Følner sets give finitely supported positive definite approximations",
+   "preamble": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.Tactic.Linarith\nimport Definitions.Def_BrownOzawa_BrownOzawa268\n\nopen BrownOzawa268\nopen scoped ComplexOrder Matrix Classical\nopen Finset Filter Topology\nvariable {G : Type*} [Group G]\n",
+   "formal_statement": "theorem BrownOzawa268.approximate (h : Folner G) (E : Finset G) {ε : ℝ} (he : 0 < ε) :\n    ∃ u : G → ℂ, u 1 = 1 ∧ (Function.support u).Finite ∧ PositiveDefinite u ∧\n      ∀ g ∈ E, dist (u g) 1 < ε := by sorry",
+   "natural_language_statement": "Let $G$ be a group (no topology; a discrete group). Assume $G$ satisfies the (one-sided) Følner condition `Folner G`: for every finite $E \\subseteq G$ and $\\varepsilon > 0$ there is a nonempty finite $F \\subseteq G$ with $|F \\setminus gF| < \\varepsilon |F|$ for all $g \\in E$. Then for every finite $E \\subseteq G$ and $\\varepsilon > 0$ there is $u : G \\to \\mathbb{C}$ with $u(1) = 1$, finite support, $u$ positive definite, and $|u(g) - 1| < \\varepsilon$ for all $g \\in E$. `PositiveDefinite u` means that for every $n$ and $g_1, \\dots, g_n \\in G$ the matrix $\\bigl(u(g_i^{-1} g_j)\\bigr)_{i,j}$ is positive semidefinite.\n\n_Role:_ the quantitative form of Theorem 2.6.8 (Følner condition implies approximation by positive definite functions).\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 2.6.8. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 2.6.8",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa268.folner_to_positive_definite",
+   "theorem_title": "Følner implies a sequence of positive definite functions tending to 1 (countable groups)",
+   "preamble": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.Tactic.Linarith\nimport Definitions.Def_BrownOzawa_BrownOzawa268\n\nopen BrownOzawa268\nopen scoped ComplexOrder Matrix Classical\nopen Finset Filter Topology\nvariable {G : Type*} [Group G]\n",
+   "formal_statement": "theorem BrownOzawa268.folner_to_positive_definite [Countable G] (h : Folner G) :\n    ∃ u : ℕ → G → ℂ, (∀ n, u n 1 = 1 ∧ (Function.support (u n)).Finite ∧\n      PositiveDefinite (u n)) ∧ ∀ g, Tendsto (fun n => u n g) atTop (𝓝 1) := by sorry",
+   "natural_language_statement": "Let $G$ be a countable group satisfying the Følner condition. $G$ satisfies the (one-sided) Følner condition `Folner G`: for every finite $E \\subseteq G$ and $\\varepsilon > 0$ there is a nonempty finite $F \\subseteq G$ with $|F \\setminus gF| < \\varepsilon |F|$ for all $g \\in E$. Then there are $u_n : G \\to \\mathbb{C}$ ($n \\in \\mathbb{N}$), each with $u_n(1) = 1$, finite support and positive definite, such that $u_n(g) \\to 1$ for every $g \\in G$. `PositiveDefinite u` means that for every $n$ and $g_1, \\dots, g_n \\in G$ the matrix $\\bigl(u(g_i^{-1} g_j)\\bigr)_{i,j}$ is positive semidefinite.\n\n_Role:_ Theorem 2.6.8 (Følner condition implies approximation by positive definite functions), sequence form.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 2.6.8. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 2.6.8",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa268.folner_to_net",
+   "theorem_title": "Følner implies a net of positive definite functions tending to 1",
+   "preamble": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.Tactic.Linarith\nimport Definitions.Def_BrownOzawa_BrownOzawa268\n\nopen BrownOzawa268\nopen scoped ComplexOrder Matrix Classical\nopen Finset Filter Topology\nvariable {G : Type*} [Group G]\n",
+   "formal_statement": "theorem BrownOzawa268.folner_to_net (h : Folner G) :\n    ∃ u : (Finset G × ℕ) → G → ℂ,\n      (∀ i, u i 1 = 1 ∧ (Function.support (u i)).Finite ∧ PositiveDefinite (u i)) ∧\n      ∀ g, Tendsto (fun i => u i g) atTop (𝓝 1) := by sorry",
+   "natural_language_statement": "Let $G$ be a group (no topology; a discrete group). Assume $G$ satisfies the (one-sided) Følner condition `Folner G`: for every finite $E \\subseteq G$ and $\\varepsilon > 0$ there is a nonempty finite $F \\subseteq G$ with $|F \\setminus gF| < \\varepsilon |F|$ for all $g \\in E$. Then there is a net $(u_i)$, indexed by pairs (finite subset of $G$, $n \\in \\mathbb{N}$) ordered coordinatewise, with each $u_i(1) = 1$, $u_i$ finitely supported and positive definite, and $u_i(g) \\to 1$ for every $g \\in G$. `PositiveDefinite u` means that for every $n$ and $g_1, \\dots, g_n \\in G$ the matrix $\\bigl(u(g_i^{-1} g_j)\\bigr)_{i,j}$ is positive semidefinite.\n\n_Role:_ Theorem 2.6.8 (Følner condition implies approximation by positive definite functions), for arbitrary discrete groups.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 2.6.8. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 2.6.8",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa337.universal",
+   "theorem_title": "Universal property of the maximal tensor product",
+   "preamble": "import Mathlib.Analysis.CStarAlgebra.Spectrum\nimport Mathlib.RingTheory.TensorProduct.Maps\nimport Mathlib.Topology.UniformSpace.UniformEmbedding\nimport Definitions.Def_BrownOzawa_BrownOzawa337\n\nopen BrownOzawa337\nopen scoped TensorProduct CStarAlgebra\nopen Topology\nuniverse u\nvariable {A B D C : Type u} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]\n  [NonUnitalCStarAlgebra D] [NonUnitalCStarAlgebra C]\nvariable {j : A ⊗[ℂ] B →⋆ₙₐ[ℂ] D} (h : IsMaxCompletion j)\ninclude h\n",
+   "formal_statement": "theorem BrownOzawa337.universal (π : A ⊗[ℂ] B →⋆ₙₐ[ℂ] C) :\n    ∃! ψ : D →⋆ₙₐ[ℂ] C, ∀ x, ψ (j x) = π x := by sorry",
+   "natural_language_statement": "Let $A, B, C, D$ be (possibly non-unital) C\\*-algebras in one universe, and let $j : A \\odot B \\to D$ be a \\*-homomorphism from the algebraic tensor product. Assume `IsMaxCompletion j`. Here `IsMaxCompletion j` means: $j$ has dense range, and for every $x \\in A \\odot B$, $\\|j(x)\\|$ is the least upper bound of $\\{\\|\\rho(x)\\|\\}$ over all \\*-homomorphisms $\\rho$ from $A \\odot B$ into C\\*-algebras (of the same universe), i.e. $\\|j(x)\\|$ is the maximal C\\*-norm $\\|x\\|_{\\max}$ and $D$ is $A \\otimes_{\\max} B$. Then every \\*-homomorphism $\\pi : A \\odot B \\to C$ extends uniquely: there is exactly one \\*-homomorphism $\\psi : D \\to C$ with $\\psi \\circ j = \\pi$.\n\n_Role:_ Proposition 3.3.7 (universal property of the maximal tensor product).\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 3.3.7. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 3.3.7",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa337.characterization",
+   "theorem_title": "The extension property characterises the maximal completion",
+   "preamble": "import Mathlib.Analysis.CStarAlgebra.Spectrum\nimport Mathlib.RingTheory.TensorProduct.Maps\nimport Mathlib.Topology.UniformSpace.UniformEmbedding\nimport Definitions.Def_BrownOzawa_BrownOzawa337\n\nopen BrownOzawa337\nopen scoped TensorProduct CStarAlgebra\nopen Topology\nuniverse u\nvariable {A B D C : Type u} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]\n  [NonUnitalCStarAlgebra D] [NonUnitalCStarAlgebra C]\nvariable {j : A ⊗[ℂ] B →⋆ₙₐ[ℂ] D} (h : IsMaxCompletion j)\ninclude h\nomit h in\n",
+   "formal_statement": "theorem BrownOzawa337.characterization (hd : DenseRange j) :\n    IsMaxCompletion j ↔ ∀ (E : Type u) [NonUnitalCStarAlgebra E]\n      (π : A ⊗[ℂ] B →⋆ₙₐ[ℂ] E), ∃! ψ : D →⋆ₙₐ[ℂ] E, ∀ x, ψ (j x) = π x := by sorry",
+   "natural_language_statement": "Let $A, B, C, D$ be (possibly non-unital) C\\*-algebras in one universe, and let $j : A \\odot B \\to D$ be a \\*-homomorphism from the algebraic tensor product. Assume $j$ has dense range. Then `IsMaxCompletion j` holds if and only if every \\*-homomorphism $\\pi$ from $A \\odot B$ into a C\\*-algebra $E$ (same universe) has exactly one \\*-homomorphic extension $\\psi : D \\to E$ with $\\psi \\circ j = \\pi$. `IsMaxCompletion j` means: $j$ has dense range, and for every $x \\in A \\odot B$, $\\|j(x)\\|$ is the least upper bound of $\\{\\|\\rho(x)\\|\\}$ over all \\*-homomorphisms $\\rho$ from $A \\odot B$ into C\\*-algebras (of the same universe), i.e. $\\|j(x)\\|$ is the maximal C\\*-norm $\\|x\\|_{\\max}$ and $D$ is $A \\otimes_{\\max} B$.\n\n_Role:_ converse of Proposition 3.3.7 (universal property of the maximal tensor product).\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 3.3.7. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 3.3.7",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa337.commuting",
+   "theorem_title": "Commuting *-homomorphisms extend to the maximal tensor product",
+   "preamble": "import Mathlib.Analysis.CStarAlgebra.Spectrum\nimport Mathlib.RingTheory.TensorProduct.Maps\nimport Mathlib.Topology.UniformSpace.UniformEmbedding\nimport Definitions.Def_BrownOzawa_BrownOzawa337\n\nopen BrownOzawa337\nopen scoped TensorProduct CStarAlgebra\nopen Topology\nuniverse u\nvariable {A B D C : Type u} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]\n  [NonUnitalCStarAlgebra D] [NonUnitalCStarAlgebra C]\nvariable {j : A ⊗[ℂ] B →⋆ₙₐ[ℂ] D} (h : IsMaxCompletion j)\ninclude h\n",
+   "formal_statement": "theorem BrownOzawa337.commuting (α : A →⋆ₙₐ[ℂ] C) (β : B →⋆ₙₐ[ℂ] C)\n    (hc : ∀ a b, Commute (α a) (β b)) :\n    ∃! ψ : D →⋆ₙₐ[ℂ] C, ∀ a b, ψ (j (a ⊗ₜ[ℂ] b)) = α a * β b := by sorry",
+   "natural_language_statement": "Let $A, B, C, D$ be (possibly non-unital) C\\*-algebras in one universe, and let $j : A \\odot B \\to D$ be a \\*-homomorphism from the algebraic tensor product. Assume `IsMaxCompletion j`. Here `IsMaxCompletion j` means: $j$ has dense range, and for every $x \\in A \\odot B$, $\\|j(x)\\|$ is the least upper bound of $\\{\\|\\rho(x)\\|\\}$ over all \\*-homomorphisms $\\rho$ from $A \\odot B$ into C\\*-algebras (of the same universe), i.e. $\\|j(x)\\|$ is the maximal C\\*-norm $\\|x\\|_{\\max}$ and $D$ is $A \\otimes_{\\max} B$. Let $\\alpha : A \\to C$ and $\\beta : B \\to C$ be \\*-homomorphisms with commuting ranges. Then there is exactly one \\*-homomorphism $\\psi : D \\to C$ with $\\psi(j(a \\otimes b)) = \\alpha(a)\\beta(b)$ for all $a, b$.\n\n_Role:_ Proposition 3.3.7 (universal property of the maximal tensor product), in the form for pairs of commuting maps.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 3.3.7. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 3.3.7",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.involution",
+   "theorem_title": "The crossed-product adjoint is an involution",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Definitions.Def_BrownOzawa_BrownOzawa41\n\nopen BrownOzawa41\nopen SkewMonoidAlgebra\nvariable {G A : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n",
+   "formal_statement": "theorem BrownOzawa41.involution (hs : ∀ (g : G) (a : A), star (g • a) = g • star a)\n    (x : SkewMonoidAlgebra A G) : adj (adj x) = x := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms (`MulSemiringAction`), and let $A[G]$ be the skew group ring (`SkewMonoidAlgebra A G`), i.e. the finite sums $\\sum_g a_g u_g$ with $u_g a = (g \\cdot a) u_g$. Here $x^\\dagger$ (`adj x`) is $\\sum_g g \\cdot a_{g^{-1}}^* \\, u_g$, and $E(x)$ (`expect x`) is the coefficient $a_1$ of $x$ at the identity. Assume the action commutes with the star: $(g \\cdot a)^* = g \\cdot a^*$ for all $g, a$. Then $(x^\\dagger)^\\dagger = x$ for every $x \\in A[G]$.\n\n_Role:_ part of the \\*-algebra structure in Section 4.1 (the canonical conditional expectation on a discrete crossed product).\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.reverse_mul",
+   "theorem_title": "The crossed-product adjoint reverses products",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Definitions.Def_BrownOzawa_BrownOzawa41\n\nopen BrownOzawa41\nopen SkewMonoidAlgebra\nvariable {G A : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n",
+   "formal_statement": "theorem BrownOzawa41.reverse_mul (hs : ∀ (g : G) (a : A), star (g • a) = g • star a)\n    (x y : SkewMonoidAlgebra A G) : adj (x * y) = adj y * adj x := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms (`MulSemiringAction`), and let $A[G]$ be the skew group ring (`SkewMonoidAlgebra A G`), i.e. the finite sums $\\sum_g a_g u_g$ with $u_g a = (g \\cdot a) u_g$. Here $x^\\dagger$ (`adj x`) is $\\sum_g g \\cdot a_{g^{-1}}^* \\, u_g$, and $E(x)$ (`expect x`) is the coefficient $a_1$ of $x$ at the identity. Assume the action commutes with the star: $(g \\cdot a)^* = g \\cdot a^*$ for all $g, a$. Then $(xy)^\\dagger = y^\\dagger x^\\dagger$ for all $x, y \\in A[G]$.\n\n_Role:_ part of the \\*-algebra structure in Section 4.1 (the canonical conditional expectation on a discrete crossed product).\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.bimodule",
+   "theorem_title": "The expectation is A-bimodular on the skew group ring",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Definitions.Def_BrownOzawa_BrownOzawa41\n\nopen BrownOzawa41\nopen SkewMonoidAlgebra\nvariable {G A : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n",
+   "formal_statement": "theorem BrownOzawa41.bimodule (x : SkewMonoidAlgebra A G) (a b : A) :\n    expect (single 1 a * x * single 1 b) = a * expect x * b := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms (`MulSemiringAction`), and let $A[G]$ be the skew group ring (`SkewMonoidAlgebra A G`), i.e. the finite sums $\\sum_g a_g u_g$ with $u_g a = (g \\cdot a) u_g$. Here $x^\\dagger$ (`adj x`) is $\\sum_g g \\cdot a_{g^{-1}}^* \\, u_g$, and $E(x)$ (`expect x`) is the coefficient $a_1$ of $x$ at the identity. For $x \\in A[G]$ and $a, b \\in A$: $E(a u_1 \\cdot x \\cdot b u_1) = a\\, E(x)\\, b$.\n\n_Role:_ Section 4.1 (the canonical conditional expectation on a discrete crossed product).\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.recover",
+   "theorem_title": "Fourier coefficients from the expectation",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Definitions.Def_BrownOzawa_BrownOzawa41\n\nopen BrownOzawa41\nopen SkewMonoidAlgebra\nvariable {G A : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n",
+   "formal_statement": "theorem BrownOzawa41.recover (x : SkewMonoidAlgebra A G) (g : G) :\n    expect (x * single g⁻¹ 1) = x.coeff g := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms (`MulSemiringAction`), and let $A[G]$ be the skew group ring (`SkewMonoidAlgebra A G`), i.e. the finite sums $\\sum_g a_g u_g$ with $u_g a = (g \\cdot a) u_g$. Here $x^\\dagger$ (`adj x`) is $\\sum_g g \\cdot a_{g^{-1}}^* \\, u_g$, and $E(x)$ (`expect x`) is the coefficient $a_1$ of $x$ at the identity. For $x \\in A[G]$ and $g \\in G$: $E(x \\cdot u_{g^{-1}}) = a_g$, the $g$-th coefficient of $x$.\n\n_Role:_ Section 4.1 (the canonical conditional expectation on a discrete crossed product).\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.parseval",
+   "theorem_title": "Parseval formula for the expectation",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Definitions.Def_BrownOzawa_BrownOzawa41\n\nopen BrownOzawa41\nopen SkewMonoidAlgebra\nvariable {G A : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n",
+   "formal_statement": "theorem BrownOzawa41.parseval (x y : SkewMonoidAlgebra A G) :\n    expect (x * adj y) = ∑ g ∈ x.support, x.coeff g * star (y.coeff g) := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms (`MulSemiringAction`), and let $A[G]$ be the skew group ring (`SkewMonoidAlgebra A G`), i.e. the finite sums $\\sum_g a_g u_g$ with $u_g a = (g \\cdot a) u_g$. Here $x^\\dagger$ (`adj x`) is $\\sum_g g \\cdot a_{g^{-1}}^* \\, u_g$, and $E(x)$ (`expect x`) is the coefficient $a_1$ of $x$ at the identity. For $x = \\sum a_g u_g$ and $y = \\sum b_g u_g$ in $A[G]$: $E(x y^\\dagger) = \\sum_{g} a_g b_g^*$ (sum over the support of $x$).\n\n_Role:_ Section 4.1 (the canonical conditional expectation on a discrete crossed product).\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.faithful",
+   "theorem_title": "The expectation is faithful on the skew group ring",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Definitions.Def_BrownOzawa_BrownOzawa41\n\nopen BrownOzawa41\nopen SkewMonoidAlgebra\nvariable {G A : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\nvariable [PartialOrder A] [StarOrderedRing A]\n",
+   "formal_statement": "theorem BrownOzawa41.faithful (x : SkewMonoidAlgebra A G) : expect (x * adj x) = 0 ↔ x = 0 := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms (`MulSemiringAction`), and let $A[G]$ be the skew group ring (`SkewMonoidAlgebra A G`), i.e. the finite sums $\\sum_g a_g u_g$ with $u_g a = (g \\cdot a) u_g$. Here $x^\\dagger$ (`adj x`) is $\\sum_g g \\cdot a_{g^{-1}}^* \\, u_g$, and $E(x)$ (`expect x`) is the coefficient $a_1$ of $x$ at the identity. $A$ carries its C\\*-algebra order (`StarOrderedRing`). For $x \\in A[G]$: $E(x x^\\dagger) = 0$ if and only if $x = 0$.\n\n_Role:_ Section 4.1 (the canonical conditional expectation on a discrete crossed product).\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.FourierModel.bimodular",
+   "theorem_title": "The expectation on a completion is A-bimodular",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Definitions.Def_BrownOzawa_BrownOzawa41\n\nopen BrownOzawa41\nopen SkewMonoidAlgebra\nvariable {G A : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\nvariable {B : Type*} [CStarAlgebra B]\nopen BrownOzawa41.FourierModel\nvariable (M : FourierModel G A B)\n",
+   "formal_statement": "theorem BrownOzawa41.FourierModel.bimodular (x : B) (a b : A) :\n    M.E (M.j (single 1 a) * x * M.j (single 1 b)) = a * M.E x * b := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms (`MulSemiringAction`), and let $A[G]$ be the skew group ring (`SkewMonoidAlgebra A G`), i.e. the finite sums $\\sum_g a_g u_g$ with $u_g a = (g \\cdot a) u_g$. Here $x^\\dagger$ (`adj x`) is $\\sum_g g \\cdot a_{g^{-1}}^* \\, u_g$, and $E(x)$ (`expect x`) is the coefficient $a_1$ of $x$ at the identity. `M : FourierModel G A B` is an abstract completion of $A[G]$: a C\\*-algebra $B$, a dense-range ring homomorphism $j : A[G] \\to B$ with $j(x^\\dagger) = j(x)^*$, and continuous linear maps $c_g : B \\to A$ (Fourier coefficients) with $c_g(j(x)) = a_g$, the $g$-th coefficient of $x$. Then $E := c_1 : B \\to A$. Nothing is assumed about positivity or faithfulness of $E$. For $x \\in B$ and $a, b \\in A$: $E(j(a u_1)\\, x\\, j(b u_1)) = a\\, E(x)\\, b$.\n\n_Role:_ Section 4.1 (the canonical conditional expectation on a discrete crossed product).\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.FourierModel.faithful_iff",
+   "theorem_title": "Faithful expectation iff Fourier coefficients determine elements",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Definitions.Def_BrownOzawa_BrownOzawa41\n\nopen BrownOzawa41\nopen SkewMonoidAlgebra\nvariable {G A : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\nvariable {B : Type*} [CStarAlgebra B]\nopen BrownOzawa41.FourierModel\nvariable (M : FourierModel G A B)\nvariable [PartialOrder A] [StarOrderedRing A]\n",
+   "formal_statement": "theorem BrownOzawa41.FourierModel.faithful_iff :\n    (∀ x : B, M.E (star x * x) = 0 → x = 0) ↔\n    (∀ x : B, (∀ g, M.c g x = 0) → x = 0) := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms (`MulSemiringAction`), and let $A[G]$ be the skew group ring (`SkewMonoidAlgebra A G`), i.e. the finite sums $\\sum_g a_g u_g$ with $u_g a = (g \\cdot a) u_g$. Here $x^\\dagger$ (`adj x`) is $\\sum_g g \\cdot a_{g^{-1}}^* \\, u_g$, and $E(x)$ (`expect x`) is the coefficient $a_1$ of $x$ at the identity. `M : FourierModel G A B` is an abstract completion of $A[G]$: a C\\*-algebra $B$, a dense-range ring homomorphism $j : A[G] \\to B$ with $j(x^\\dagger) = j(x)^*$, and continuous linear maps $c_g : B \\to A$ (Fourier coefficients) with $c_g(j(x)) = a_g$, the $g$-th coefficient of $x$. Then $E := c_1 : B \\to A$. Nothing is assumed about positivity or faithfulness of $E$. $A$ carries its C\\*-algebra order (`StarOrderedRing`). Then $E$ is faithful ($E(x^* x) = 0 \\Rightarrow x = 0$ for $x \\in B$) if and only if an element $x \\in B$ with $c_g(x) = 0$ for all $g$ is $0$.\n\n_Role:_ Section 4.1 (the canonical conditional expectation on a discrete crossed product).\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.FourierModel.positive",
+   "theorem_title": "The expectation on a completion is positive",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Definitions.Def_BrownOzawa_BrownOzawa41\n\nopen BrownOzawa41\nopen SkewMonoidAlgebra\nvariable {G A : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\nvariable {B : Type*} [CStarAlgebra B]\nopen BrownOzawa41.FourierModel\nvariable (M : FourierModel G A B)\nvariable [PartialOrder A] [StarOrderedRing A]\nvariable [PartialOrder B] [StarOrderedRing B]\n",
+   "formal_statement": "theorem BrownOzawa41.FourierModel.positive {x : B} (hx : 0 ≤ x) : 0 ≤ M.E x := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms (`MulSemiringAction`), and let $A[G]$ be the skew group ring (`SkewMonoidAlgebra A G`), i.e. the finite sums $\\sum_g a_g u_g$ with $u_g a = (g \\cdot a) u_g$. Here $x^\\dagger$ (`adj x`) is $\\sum_g g \\cdot a_{g^{-1}}^* \\, u_g$, and $E(x)$ (`expect x`) is the coefficient $a_1$ of $x$ at the identity. `M : FourierModel G A B` is an abstract completion of $A[G]$: a C\\*-algebra $B$, a dense-range ring homomorphism $j : A[G] \\to B$ with $j(x^\\dagger) = j(x)^*$, and continuous linear maps $c_g : B \\to A$ (Fourier coefficients) with $c_g(j(x)) = a_g$, the $g$-th coefficient of $x$. Then $E := c_1 : B \\to A$. Nothing is assumed about positivity or faithfulness of $E$. Give $A$ and $B$ their C\\*-algebra orders. If $x \\in B$ and $x \\ge 0$, then $E(x) \\ge 0$.\n\n_Role:_ Section 4.1 (the canonical conditional expectation on a discrete crossed product).\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.FourierModel.unital",
+   "theorem_title": "The expectation on a completion is unital",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Definitions.Def_BrownOzawa_BrownOzawa41\n\nopen BrownOzawa41\nopen SkewMonoidAlgebra\nvariable {G A : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\nvariable {B : Type*} [CStarAlgebra B]\nopen BrownOzawa41.FourierModel\nvariable (M : FourierModel G A B)\nvariable [PartialOrder A] [StarOrderedRing A]\nvariable [PartialOrder B] [StarOrderedRing B]\nomit [PartialOrder A] [StarOrderedRing A] [PartialOrder B] [StarOrderedRing B] in\n",
+   "formal_statement": "theorem BrownOzawa41.FourierModel.unital : M.E 1 = 1 := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms (`MulSemiringAction`), and let $A[G]$ be the skew group ring (`SkewMonoidAlgebra A G`), i.e. the finite sums $\\sum_g a_g u_g$ with $u_g a = (g \\cdot a) u_g$. Here $x^\\dagger$ (`adj x`) is $\\sum_g g \\cdot a_{g^{-1}}^* \\, u_g$, and $E(x)$ (`expect x`) is the coefficient $a_1$ of $x$ at the identity. `M : FourierModel G A B` is an abstract completion of $A[G]$: a C\\*-algebra $B$, a dense-range ring homomorphism $j : A[G] \\to B$ with $j(x^\\dagger) = j(x)^*$, and continuous linear maps $c_g : B \\to A$ (Fourier coefficients) with $c_g(j(x)) = a_g$, the $g$-th coefficient of $x$. Then $E := c_1 : B \\to A$. Nothing is assumed about positivity or faithfulness of $E$. Then $E(1) = 1$.\n\n_Role:_ Section 4.1 (the canonical conditional expectation on a discrete crossed product).\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.FourierModel.norm_coeff_le",
+   "theorem_title": "Fourier coefficients are contractive",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Definitions.Def_BrownOzawa_BrownOzawa41\n\nopen BrownOzawa41\nopen SkewMonoidAlgebra\nvariable {G A : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\nvariable {B : Type*} [CStarAlgebra B]\nopen BrownOzawa41.FourierModel\nvariable (M : FourierModel G A B)\nvariable [PartialOrder A] [StarOrderedRing A]\nvariable [PartialOrder B] [StarOrderedRing B]\n",
+   "formal_statement": "theorem BrownOzawa41.FourierModel.norm_coeff_le (x : B) (g : G) : ‖M.c g x‖ ≤ ‖x‖ := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms (`MulSemiringAction`), and let $A[G]$ be the skew group ring (`SkewMonoidAlgebra A G`), i.e. the finite sums $\\sum_g a_g u_g$ with $u_g a = (g \\cdot a) u_g$. Here $x^\\dagger$ (`adj x`) is $\\sum_g g \\cdot a_{g^{-1}}^* \\, u_g$, and $E(x)$ (`expect x`) is the coefficient $a_1$ of $x$ at the identity. `M : FourierModel G A B` is an abstract completion of $A[G]$: a C\\*-algebra $B$, a dense-range ring homomorphism $j : A[G] \\to B$ with $j(x^\\dagger) = j(x)^*$, and continuous linear maps $c_g : B \\to A$ (Fourier coefficients) with $c_g(j(x)) = a_g$, the $g$-th coefficient of $x$. Then $E := c_1 : B \\to A$. Nothing is assumed about positivity or faithfulness of $E$. Give $A$ and $B$ their C\\*-algebra orders. Then $\\|c_g(x)\\| \\le \\|x\\|$ for every $x \\in B$ and $g \\in G$; in particular $E$ is contractive.\n\n_Role:_ Section 4.1 (the canonical conditional expectation on a discrete crossed product).\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1. Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Section 4.1",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "BrownOzawa268.positive",
+   "file": "Solutions/Sol_BrownOzawa268_positive.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa268.lean by Rasmus Østergaard (written with assistance from ChatGPT). Helper lemmas inlined: `mem_tr`, `translate_card`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "BrownOzawa268.approximate",
+   "file": "Solutions/Sol_BrownOzawa268_approximate.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa268.lean by Rasmus Østergaard (written with assistance from ChatGPT). The proof uses the platform theorems `BrownOzawa268.positive`. Helper lemmas inlined: `error_formula`, `finite_support`, `mem_tr`, `normalized`.",
+   "imports_theorems": [
+    "BrownOzawa268.positive"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa268.folner_to_positive_definite",
+   "file": "Solutions/Sol_BrownOzawa268_folner_to_positive_definite.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa268.lean by Rasmus Østergaard (written with assistance from ChatGPT). The proof uses the platform theorems `BrownOzawa268.approximate`.",
+   "imports_theorems": [
+    "BrownOzawa268.approximate"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa268.folner_to_net",
+   "file": "Solutions/Sol_BrownOzawa268_folner_to_net.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa268.lean by Rasmus Østergaard (written with assistance from ChatGPT). The proof uses the platform theorems `BrownOzawa268.approximate`.",
+   "imports_theorems": [
+    "BrownOzawa268.approximate"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa337.universal",
+   "file": "Solutions/Sol_BrownOzawa337_universal.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa337.lean by Rasmus Østergaard (written with assistance from ChatGPT). Helper lemmas inlined: `contractive`, `extend_fn`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "BrownOzawa337.characterization",
+   "file": "Solutions/Sol_BrownOzawa337_characterization.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa337.lean by Rasmus Østergaard (written with assistance from ChatGPT). The proof uses the platform theorems `BrownOzawa337.universal`.",
+   "imports_theorems": [
+    "BrownOzawa337.universal"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa337.commuting",
+   "file": "Solutions/Sol_BrownOzawa337_commuting.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa337.lean by Rasmus Østergaard (written with assistance from ChatGPT). The proof uses the platform theorems `BrownOzawa337.universal`. Helper lemmas inlined: `productMap`.",
+   "imports_theorems": [
+    "BrownOzawa337.universal"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa41.involution",
+   "file": "Solutions/Sol_BrownOzawa41_involution.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa41.lean by Rasmus Østergaard (written with assistance from ChatGPT).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.reverse_mul",
+   "file": "Solutions/Sol_BrownOzawa41_reverse_mul.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa41.lean by Rasmus Østergaard (written with assistance from ChatGPT).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.bimodule",
+   "file": "Solutions/Sol_BrownOzawa41_bimodule.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa41.lean by Rasmus Østergaard (written with assistance from ChatGPT).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.recover",
+   "file": "Solutions/Sol_BrownOzawa41_recover.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa41.lean by Rasmus Østergaard (written with assistance from ChatGPT).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.parseval",
+   "file": "Solutions/Sol_BrownOzawa41_parseval.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa41.lean by Rasmus Østergaard (written with assistance from ChatGPT).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.faithful",
+   "file": "Solutions/Sol_BrownOzawa41_faithful.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa41.lean by Rasmus Østergaard (written with assistance from ChatGPT). The proof uses the platform theorems `BrownOzawa41.parseval`. Helper lemmas inlined: `coefficient_bound`.",
+   "imports_theorems": [
+    "BrownOzawa41.parseval"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa41.FourierModel.bimodular",
+   "file": "Solutions/Sol_BrownOzawa41_FourierModel_bimodular.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa41.lean by Rasmus Østergaard (written with assistance from ChatGPT). The proof uses the platform theorems `BrownOzawa41.bimodule`.",
+   "imports_theorems": [
+    "BrownOzawa41.bimodule"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa41.FourierModel.faithful_iff",
+   "file": "Solutions/Sol_BrownOzawa41_FourierModel_faithful_iff.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa41.lean by Rasmus Østergaard (written with assistance from ChatGPT). The proof uses the platform theorems `BrownOzawa41.parseval`. Helper lemmas inlined: `bound`, `coefficient_bound`.",
+   "imports_theorems": [
+    "BrownOzawa41.parseval"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa41.FourierModel.positive",
+   "file": "Solutions/Sol_BrownOzawa41_FourierModel_positive.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa41.lean by Rasmus Østergaard (written with assistance from ChatGPT). The proof uses the platform theorems `BrownOzawa41.parseval`. Helper lemmas inlined: `bound`, `coefficient_bound`.",
+   "imports_theorems": [
+    "BrownOzawa41.parseval"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa41.FourierModel.unital",
+   "file": "Solutions/Sol_BrownOzawa41_FourierModel_unital.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa41.lean by Rasmus Østergaard (written with assistance from ChatGPT).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.FourierModel.norm_coeff_le",
+   "file": "Solutions/Sol_BrownOzawa41_FourierModel_norm_coeff_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa41.lean by Rasmus Østergaard (written with assistance from ChatGPT). The proof uses the platform theorems `BrownOzawa41.parseval`, `BrownOzawa41.FourierModel.unital`, `BrownOzawa41.FourierModel.positive`. Helper lemmas inlined: `bound`, `coefficient_bound`.",
+   "imports_theorems": [
+    "BrownOzawa41.parseval",
+    "BrownOzawa41.FourierModel.unital",
+    "BrownOzawa41.FourierModel.positive"
+   ]
+  }
+ ]
+}
