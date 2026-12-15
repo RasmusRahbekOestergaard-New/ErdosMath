@@ -26,7 +26,7 @@ For `1 ≤ p, q, r ≤ ∞` with `1/p + 1/q = 1/r + 1`,
 (only `propext`, `Classical.choice`, `Quot.sound`). This folder pins the same Lean and Mathlib as
 the Carleson project (Lean v4.36.0-rc1), newer than the other folders here.
 
-## 2. Matthew Young's hybrid large sieve (planned)
+## 2. Matthew Young's hybrid large sieve (in progress: stage 1 done)
 
 M. P. Young, *The large sieve for self-dual Eisenstein series of varying levels*, Acta Arith.
 (2024), doi 10.4064/aa230213-1-1, arXiv 2208.03358. Its Theorem 1.1 is the hybrid bound used by
@@ -39,9 +39,23 @@ the 158/156 bounded gap manuscripts (see [Bounded gaps research](../BoundedGapsR
 the [Elliott–Halberstam](../ElliottHalberstam) toolchain, whose classical large sieve (additive
 and primitive-character forms) is the starting point. Stages:
 
-1. **Statement and trivial bound.** Define the norm Δ(Q, k, T, N) and state Theorem 1.1 and the
-   two recursive estimates (Theorems 1.5 and 1.6) as Lean propositions. Prove the trivial bound
-   (1.5), Δ ≪ Q²kT√N + N log N, from Gallagher's hybrid large sieve, which needs proving first.
+1. **Statement and trivial bound (done).**
+   - [`Hybrid/Discrete.lean`](Young/Hybrid/Discrete.lean): the large sieve for the family χθ
+     (χ primitive mod q ≤ Q with (q, k) = 1, θ any character mod k), with Q²k rather than (Qk)²:
+     `largeSieve_family`, ≤ (4N + 5Q²k + 4)‖a‖². Built on the classical large sieve of
+     [Elliott–Halberstam](../ElliottHalberstam), which this folder now imports.
+   - [`Hybrid/Gaussian.lean`](Young/Hybrid/Gaussian.lean): a Gaussian form of Gallagher's lemma,
+     ∫ e^{−πt²/T²}|∑ d_n e^{itλ_n}|² dt = (T²/π) ∫ |∑ d_n e^{−a(x−λ_n)²}|² dx (`kernel_identity`),
+     which avoids Plancherel for step functions.
+   - [`Hybrid/HybridSieve.lean`](Young/Hybrid/HybridSieve.lean): the hybrid large sieve for the
+     family, ∫_{−T}^{T} ∑ |∑_{n ≤ N} c_n χθ(n) n^{it}|² dt ≤ 3100 (1 + log T)(Q²kT + N)‖c‖²
+     (`hybridLargeSieve`).
+   - [`Hybrid/Statement.lean`](Young/Hybrid/Statement.lean): Young's norm (1.3) and the
+     statements of Theorems 1.1, 1.5 and 1.6 (`Theorem11`, `Theorem15`, `Theorem16`). The maxima
+     Δ' and Δ̄ are phrased as hypotheses `Δ' ≤ D`, so no suprema are needed. The arXiv text prints
+     the t-range of (1.3) two ways; we use T/2 ≤ |t| ≤ T.
+   - [`Hybrid/Trivial.lean`](Young/Hybrid/Trivial.lean): the trivial bound (1.5),
+     Δ ≤ 6200 (1 + log N)(1 + log T)(Q²kT√N + N) (`trivial_bound`).
 2. **The bootstrap (Section 2).** The prime monotonicity lemmas 2.1 and 2.2, Lemmas 2.3–2.4,
    Propositions 2.5–2.6 and the iteration e ↦ 2 − 1/e. Output: a Lean proof that Theorems 1.5 and
    1.6 imply Theorem 1.1, with no other hypotheses. This pins down exactly what the analytic
