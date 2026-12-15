@@ -1,7 +1,7 @@
 # Packages for Prove2Me
 
 This folder holds results from this repository, cut into the form that
-[Prove2Me](https://prove2.me) accepts. All eight packages below have been uploaded, and every
+[Prove2Me](https://prove2.me) accepts. All ten packages below have been uploaded, and every
 theorem in them shows as Proved on the site.
 
 Prove2Me stores a project as three kinds of item:
@@ -30,6 +30,8 @@ never by retyping them.
 | [`erdos1056/`](erdos1056) | A k = 15 witness for Erdős Problem 1056 (p = 34614961, from [`Problem1056/`](../Problem1056)), written directly rather than cut from a project; see its README | `witness_k15`, `erdos_1056_k15`, `noll_simmons_k16` | 1 definition bundle, 49 theorems (43 are pieces of one kernel computation) |
 | [`wilson-factorials/`](wilson-factorials) | Wilson-type congruences for double, super- and hyperfactorials (Aebi–Cairns, Theorems 2, 5, 6), from [`FactorialProducts/WilsonFactorials/`](../FactorialProducts/WilsonFactorials), written directly; see its README | `composite_double`, `super_wilson`, `hyper_wilson` | 1 definition bundle, 6 theorems |
 | [`brown-ozawa-extra/`](brown-ozawa-extra) | Brown–Ozawa Theorem 2.6.8 (Følner direction), Proposition 3.3.7 and Section 4.1, from [`BrownOzawaExtra/`](../BrownOzawaExtra) | `folner_to_net`, `universal`, `commuting`, `faithful`, `FourierModel.faithful_iff`, ... | 3 definition bundles, 18 theorems |
+| [`brown-ozawa-419/`](brown-ozawa-419) | Brown–Ozawa Proposition 4.1.9, the canonical expectation on the reduced crossed product, from [`BrownOzawaExtra/`](../BrownOzawaExtra) | `Regular.proposition419` | 1 definition bundle, 7 theorems (reuses `brown-ozawa-extra`) |
+| [`brown-ozawa-517/`](brown-ozawa-517) | Brown–Ozawa Theorem 5.1.7, amenable-action conditions, from [`BrownOzawaExtra/`](../BrownOzawaExtra) | `compact_iff_beta`, `compact_iff_approx` | 1 definition bundle, 6 theorems |
 
 A package can reuse items that an earlier package already uploaded: `"published"` in
 `config.json` lists those packages. Their definition bundles and theorem statements are imported

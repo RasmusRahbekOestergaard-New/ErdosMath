@@ -1,0 +1,159 @@
+{
+ "definitions": [
+  {
+   "definition_name": "BrownOzawa_BrownOzawa517",
+   "module": "BrownOzawa517",
+   "declarations": [
+    "BrownOzawa517.AmenableAction",
+    "BrownOzawa517.CompactRangeApprox",
+    "BrownOzawa517.HasCompactAmenableAction",
+    "BrownOzawa517.L1",
+    "BrownOzawa517.Prob",
+    "BrownOzawa517.betaAction",
+    "BrownOzawa517.continuous_left",
+    "BrownOzawa517.instMetricSpaceProb",
+    "BrownOzawa517.left",
+    "BrownOzawa517.left_unit",
+    "BrownOzawa517.translate"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    43,
+    120,
+    107,
+    19,
+    21,
+    68,
+    66,
+    24,
+    59,
+    63,
+    27
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "BrownOzawa517.pullback",
+   "slug": "BrownOzawa517_pullback",
+   "module": "BrownOzawa517",
+   "source_lines": [
+    48,
+    55
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa517"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "BrownOzawa517.orbit_extension",
+   "slug": "BrownOzawa517_orbit_extension",
+   "module": "BrownOzawa517",
+   "source_lines": [
+    85,
+    99
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Every orbit extends uniquely to a continuous equivariant map from βG. "
+   ],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa517"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "BrownOzawa517.amenable_beta_of_compact",
+   "slug": "BrownOzawa517_amenable_beta_of_compact",
+   "module": "BrownOzawa517",
+   "source_lines": [
+    102,
+    105
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa517"
+   ],
+   "proof_imports_theorems": [
+    "BrownOzawa517.orbit_extension",
+    "BrownOzawa517.pullback"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "BrownOzawa517.compact_iff_beta",
+   "slug": "BrownOzawa517_compact_iff_beta",
+   "module": "BrownOzawa517",
+   "source_lines": [
+    111,
+    118
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa517"
+   ],
+   "proof_imports_theorems": [
+    "BrownOzawa517.amenable_beta_of_compact"
+   ],
+   "inlined_helpers": [
+    "BrownOzawa517.betaContinuous"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa517.beta_iff_approx",
+   "slug": "BrownOzawa517_beta_iff_approx",
+   "module": "BrownOzawa517",
+   "source_lines": [
+    127,
+    153
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa517"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "BrownOzawa517.translate_isometry"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa517.compact_iff_approx",
+   "slug": "BrownOzawa517_compact_iff_approx",
+   "module": "BrownOzawa517",
+   "source_lines": [
+    155,
+    160
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Equivalent criterion with no compactification in the statement. "
+   ],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa517"
+   ],
+   "proof_imports_theorems": [
+    "BrownOzawa517.compact_iff_beta",
+    "BrownOzawa517.beta_iff_approx"
+   ],
+   "inlined_helpers": []
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [],
+ "published_theorems_used": [],
+ "published_decls_used": []
+}

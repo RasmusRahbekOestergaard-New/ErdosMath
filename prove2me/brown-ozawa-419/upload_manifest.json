@@ -1,0 +1,194 @@
+{
+ "tag": "brown-ozawa",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "BrownOzawa_BrownOzawa419",
+   "definition_title": "The reduced crossed product in the regular representation",
+   "definition": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Algebra.SkewMonoidAlgebra.Lift\nimport Mathlib.Analysis.CStarAlgebra.Classes\nimport Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap\nimport Mathlib.Analysis.CStarAlgebra.Hom\nimport Mathlib.Analysis.CStarAlgebra.PositiveLinearMap\nimport Mathlib.Analysis.InnerProductSpace.Adjoint\nimport Mathlib.Analysis.InnerProductSpace.l2Space\nimport Mathlib.Analysis.Normed.Lp.lpHolder\nimport Definitions.Def_BrownOzawa_BrownOzawa41\n\nnoncomputable section\nnamespace BrownOzawa41.MatrixTest\nopen scoped CStarAlgebra\nopen CStarMatrix\n\nvariable {A B : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]\n  [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]\n  {n : Type*} [Fintype n] [DecidableEq n]\n\nend BrownOzawa41.MatrixTest\nend\n\nnoncomputable section\nnamespace BrownOzawa41.Regular\nopen scoped Classical InnerProductSpace CStarAlgebra\nopen SkewMonoidAlgebra ContinuousLinearMap\nvariable {G A H : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n  [SMulCommClass G ℂ A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n\n/-- Compatibility of the given action with the involution. -/\nclass StarAction (G A : Type*) [Group G] [CStarAlgebra A] [MulSemiringAction G A] : Prop where\n  compatible : ∀ (g : G) (a : A), star (g • a) = g • star a\n\nvariable [StarAction G A]\nabbrev K (G H : Type*) [NormedAddCommGroup H] := ↥(lp (fun _ : G => H) 2)\nabbrev Op (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] := H →L[ℂ] H\n\ndef act (g : G) : A →⋆ₙₐ[ℂ] A where\n  toFun a := g • a\n  map_zero' := smul_zero g\n  map_add' := smul_add g\n  map_smul' c a := smul_comm g c a\n  map_mul' := smul_mul' g\n  map_star' := fun a => (StarAction.compatible g a).symm\n\ndef shift : G →* Op (K G H) where\n  toFun g := LinearMap.mkContinuous\n    { toFun := fun x => ⟨fun i => x (g⁻¹ * i), by\n        have hp : 0 < (2 : ENNReal).toReal := by norm_num\n        exact (memℓp_gen_iff hp).mpr ((Equiv.mulLeft g⁻¹).summable_iff.mpr\n          ((memℓp_gen_iff hp).mp (lp.memℓp x)))⟩\n      map_add' := by intros; rfl\n      map_smul' := by intros; rfl }\n    1 (fun x => by\n      have hp : 0 < (2 : ENNReal).toReal := by norm_num\n      rw [one_mul, lp.norm_eq_tsum_rpow hp, lp.norm_eq_tsum_rpow hp x]\n      exact le_of_eq (congrArg (fun r : ℝ => r ^ (1 / (2 : ENNReal).toReal))\n        ((Equiv.mulLeft g⁻¹).tsum_eq (fun i => ‖x i‖ ^ (2 : ENNReal).toReal))))\n  map_one' := by\n    ext x i\n    change x ((1 : G)⁻¹ * i) = x i\n    simp\n  map_mul' := by\n    intro g h\n    ext x i\n    change x ((g*h)⁻¹ * i) = x (h⁻¹ * (g⁻¹ * i))\n    rw [mul_inv_rev, mul_assoc]\n\nvariable (ρ : A →⋆ₐ[ℂ] Op H)\n\ndef diagonal : A →ₐ[ℂ] Op (K G H) where\n  toFun a := lp.mapCLM (E := fun _ : G => H) (F := fun _ => H) 2\n    (fun i => ρ (i⁻¹ • a)) (norm_nonneg a)\n    (fun i => (NonUnitalStarAlgHom.norm_apply_le ρ.toNonUnitalStarAlgHom (i⁻¹ • a)).trans\n      (NonUnitalStarAlgHom.norm_apply_le (act i⁻¹) a))\n  map_zero' := by\n    ext x i\n    change ρ (i⁻¹ • (0 : A)) (x i) = 0\n    simp\n  map_one' := by\n    ext x i\n    change ρ (i⁻¹ • (1 : A)) (x i) = x i\n    simp\n  map_add' := by\n    intro a b\n    ext x i\n    change ρ (i⁻¹ • (a+b)) (x i) = ρ (i⁻¹ • a) (x i) + ρ (i⁻¹ • b) (x i)\n    simp [smul_add]\n  map_mul' := by\n    intro a b\n    ext x i\n    change ρ (i⁻¹ • (a*b)) (x i) = ρ (i⁻¹ • a) (ρ (i⁻¹ • b) (x i))\n    simp [smul_mul']\n  commutes' := by\n    intro c\n    ext x i\n    change ρ (i⁻¹ • algebraMap ℂ A c) (x i) = c • x i\n    rw [Algebra.algebraMap_eq_smul_one, smul_comm, smul_one, map_smul, map_one]\n    rfl\nend BrownOzawa41.Regular\nend\n\nnoncomputable section\nnamespace BrownOzawa41.Regular\nopen scoped Classical InnerProductSpace CStarAlgebra\nopen SkewMonoidAlgebra ContinuousLinearMap\nvariable {G A H : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n  [SMulCommClass G ℂ A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\nvariable [StarAction G A]\nvariable (ρ : A →⋆ₐ[ℂ] Op H)\n\ndef integrated : SkewMonoidAlgebra A G →ₐ[ℂ] Op (K G H) :=\n  liftNCAlgHom (diagonal ρ) shift (by\n    intro a g\n    ext x i\n    change ρ (i⁻¹ • (g • a)) (x (g⁻¹ * i)) = ρ ((g⁻¹ * i)⁻¹ • a) (x (g⁻¹ * i))\n    rw [mul_inv_rev, inv_inv, mul_smul])\n\ntheorem monomial (g : G) (a : A) (x : K G H) (i : G) :\n    integrated ρ (single g a) x i = ρ (i⁻¹ • a) (x (g⁻¹ * i)) := by\n  change liftNC ((diagonal ρ : A →ₐ[ℂ] Op (K G H)) : A →+ Op (K G H))\n    shift (single g a) x i = _\n  rw [liftNC_single]\n  rfl\n\ntheorem adjoint (z : SkewMonoidAlgebra A G) :\n    integrated ρ (adj z) = star (integrated ρ z) := by\n  induction z using SkewMonoidAlgebra.induction_on' with\n  | add x y hx hy => rw [adj_add, map_add, hx, hy, map_add, star_add]\n  | single g a =>\n    rw [adj_single]\n    apply ContinuousLinearMap.ext\n    intro x\n    apply ext_inner_right ℂ\n    intro y\n    rw [ContinuousLinearMap.star_eq_adjoint, adjoint_inner_left, lp.inner_eq_tsum,\n      lp.inner_eq_tsum, ← (Equiv.mulLeft g).tsum_eq (fun i => inner ℂ (x i)\n        (integrated ρ (single g a) y i))]\n    apply tsum_congr\n    intro i\n    rw [monomial, monomial, inv_inv, show Equiv.mulLeft g i = g * i from rfl, inv_mul_cancel_left,\n      mul_inv_rev, mul_smul, ← StarAction.compatible, ← StarAction.compatible,\n      map_star, ContinuousLinearMap.star_eq_adjoint, adjoint_inner_left]\n\ndef polynomials : StarSubalgebra ℂ (Op (K G H)) where\n  __ := (integrated ρ).range\n  star_mem' := by\n    rintro _ ⟨x, rfl⟩\n    exact ⟨adj x, adjoint ρ x⟩\n\n/-- Norm closure of the integrated regular representation. -/\ndef reduced := (polynomials (G := G) ρ).topologicalClosure\n\ninstance closedReduced : IsClosed (reduced (G := G) ρ : Set (Op (K G H))) :=\n  (polynomials ρ).isClosed_topologicalClosure\n\nabbrev Cross (G : Type*) [Group G] [MulSemiringAction G A] [SMulCommClass G ℂ A]\n    [StarAction G A] := ↥(reduced (G := G) ρ)\n\ndef embed : SkewMonoidAlgebra A G →ₐ[ℂ] Cross ρ G :=\n  (integrated ρ).codRestrict (reduced ρ).toSubalgebra fun x =>\n    subset_closure (Set.mem_range_self (f := integrated (G := G) ρ) x)\n\ntheorem dense : DenseRange (embed (G := G) ρ) := by\n  let s := Set.range (integrated (G := G) ρ)\n  exact ((denseRange_inclusion_iff (subset_closure (s := s))).2 Set.Subset.rfl).comp\n    (Set.rangeFactorization_surjective (f := integrated (G := G) ρ)).denseRange\n    (continuous_inclusion subset_closure)\n\ndef block (i k : G) (T : Cross ρ G) : Op H :=\n  (lp.evalCLM ℂ (fun _ : G => H) 2 i).comp\n    (T.val.comp (lp.singleContinuousLinearMap ℂ (fun _ : G => H) 2 k))\n\ntheorem continuous_block (i k : G) : Continuous (block ρ i k) :=\n  continuous_const.clm_comp (continuous_subtype_val.clm_comp continuous_const)\n\ntheorem block_embed (i k : G) (x : SkewMonoidAlgebra A G) :\n    block ρ i k (embed ρ x) = ρ (i⁻¹ • x.coeff (i * k⁻¹)) := by\n  induction x using SkewMonoidAlgebra.induction_on' with\n  | add x y hx hy =>\n    rw [map_add, coeff_add, Finsupp.add_apply, smul_add, map_add, ← hx, ← hy]\n    rfl\n  | single g a =>\n    apply ContinuousLinearMap.ext\n    intro v\n    change integrated ρ (single g a) (lp.single (E := fun _ : G => H) 2 k v) i = _\n    rw [monomial, lp.single_apply, coeff_single, Finsupp.single_apply, Pi.single_apply]\n    have he : g⁻¹ * i = k ↔ g = i * k⁻¹ := by\n      rw [inv_mul_eq_iff_eq_mul, eq_mul_inv_iff_mul_eq, eq_comm]\n    by_cases h : g = i * k⁻¹\n    · simp [h]\n    · simp [h, mt he.mp h]\nend BrownOzawa41.Regular\nend\n\nnoncomputable section\nnamespace BrownOzawa41.Regular\nopen scoped Classical InnerProductSpace CStarAlgebra\nopen SkewMonoidAlgebra ContinuousLinearMap\nvariable {G A H : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n  [SMulCommClass G ℂ A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\nvariable [StarAction G A]\nvariable (ρ : A →⋆ₐ[ℂ] Op H)\nvariable (hρ : Function.Injective ρ)\n\ninclude hρ in\ntheorem iso : Isometry ρ := NonUnitalStarAlgHom.isometry ρ.toNonUnitalStarAlgHom hρ\n\ninclude hρ in\ntheorem in_range (g : G) (T : Cross ρ G) : block ρ 1 g⁻¹ T ∈ Set.range ρ := by\n  refine (dense ρ).induction_on T ?_ ?_\n  · exact (iso ρ hρ).isClosedEmbedding.isClosed_range.preimage (continuous_block ρ 1 g⁻¹)\n  · intro x\n    rw [block_embed]\n    exact Set.mem_range_self _\n\ndef fourier (g : G) : Cross ρ G →L[ℂ] A where\n  toFun T := (in_range ρ hρ g T).choose\n  map_add' X Y := by\n    apply hρ\n    rw [map_add, (in_range ρ hρ g (X+Y)).choose_spec, (in_range ρ hρ g X).choose_spec,\n      (in_range ρ hρ g Y).choose_spec]\n    rfl\n  map_smul' c X := by\n    apply hρ\n    rw [map_smul, (in_range ρ hρ g (c • X)).choose_spec, (in_range ρ hρ g X).choose_spec]\n    rfl\n  cont := by\n    apply (iso ρ hρ).isEmbedding.continuous_iff.mpr\n    exact (continuous_block ρ 1 g⁻¹).congr fun T => (in_range ρ hρ g T).choose_spec.symm\n\ntheorem fourier_embed (g : G) (x : SkewMonoidAlgebra A G) :\n    fourier ρ hρ g (embed ρ x) = x.coeff g := by\n  apply hρ\n  exact (in_range ρ hρ g (embed ρ x)).choose_spec.trans (by simp [block_embed])\n\nend BrownOzawa41.Regular\nend\n\nnoncomputable section\nnamespace BrownOzawa41.Regular\nopen scoped Classical InnerProductSpace CStarAlgebra\nopen SkewMonoidAlgebra ContinuousLinearMap\nvariable {G A H : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n  [SMulCommClass G ℂ A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\nvariable [StarAction G A]\nvariable (ρ : A →⋆ₐ[ℂ] Op H)\nvariable (hρ : Function.Injective ρ)\n\ndef concrete : FourierModel G A (Cross ρ G) where\n  j := (embed ρ).toRingHom\n  dense := dense ρ\n  adjoint x := Subtype.ext (adjoint ρ x)\n  c := fourier ρ hρ\n  coeff := fourier_embed ρ hρ\n\nvariable [PartialOrder A] [StarOrderedRing A]\n\nend BrownOzawa41.Regular\nend\n\nnoncomputable section\nnamespace BrownOzawa41.Regular\nopen scoped Classical InnerProductSpace CStarAlgebra\nopen SkewMonoidAlgebra ContinuousLinearMap\nvariable {G A H : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n  [SMulCommClass G ℂ A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\nvariable [StarAction G A]\nvariable (ρ : A →⋆ₐ[ℂ] Op H)\nvariable (hρ : Function.Injective ρ)\n\ndef incl : A →⋆ₐ[ℂ] Cross ρ G where\n  toFun a := embed ρ (single 1 a)\n  map_one' := by rw [single_one_one, map_one]\n  map_zero' := by simp\n  map_mul' := by intros; rw [← map_mul, single_mul_single]; simp\n  map_add' := by intros; rw [← map_add, single_add]\n  commutes' c := (embed ρ).commutes c\n  map_star' a := by\n    have e : embed (G := G) ρ (adj (single 1 a)) = star (embed ρ (single 1 a)) :=\n      Subtype.ext (adjoint ρ _)\n    simpa using e\n\ndef unitaryAt (g : G) : Cross ρ G := embed ρ (single g 1)\n\nabbrev expectation : Cross ρ G →L[ℂ] A := (concrete (G := G) ρ hρ).E\n\nvariable [PartialOrder A] [StarOrderedRing A]\nlocal instance crossOrder : PartialOrder (Cross ρ G) := CStarAlgebra.spectralOrder _\nlocal instance crossStarOrder : StarOrderedRing (Cross ρ G) := CStarAlgebra.spectralOrderedRing _\n\nset_option maxHeartbeats 1500000\n\ninclude hρ\n\nend BrownOzawa41.Regular\nend\n",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms commuting with scalars and with the star (`StarAction`), and let $\\rho : A \\to B(H)$ be a unital \\*-representation on a Hilbert space $H$. On $K = \\ell^2(G, H)$, let $\\tilde\\rho(a)$ act by $(\\tilde\\rho(a)\\xi)(i) = \\rho(i^{-1} \\cdot a)\\,\\xi(i)$ and $\\lambda_g$ by $(\\lambda_g \\xi)(i) = \\xi(g^{-1} i)$. The reduced crossed product `Cross ρ G` is the norm closure of the image of the skew group ring $A[G]$ under $\\sum_g a_g u_g \\mapsto \\sum_g \\tilde\\rho(a_g)\\lambda_g$ (`embed`), a C\\*-subalgebra of $B(K)$. Assume $\\rho$ is injective (faithful). Then `fourier ρ hρ g : Cross ρ G → A` is the continuous linear map with $\\rho(\\mathrm{fourier}_g(T)) = $ the $(1, g^{-1})$ block of $T$, so that $\\mathrm{fourier}_g(\\mathrm{embed}(x))$ is the $g$-th coefficient of $x$, and the expectation $E = \\mathrm{fourier}_1$ (`expectation`). $u_g$ (`unitaryAt`) is the image of $1 \\cdot u_g$. The bundle also builds `concrete`, the reduced crossed product as a `FourierModel` (see `BrownOzawa_BrownOzawa41`), the inclusion `incl : A → Cross ρ G`, and supporting lemmas (`adjoint`, `dense`, `block_embed`, `in_range`, `fourier_embed`, ...).\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 4.1.9 (the canonical conditional expectation on a reduced crossed product). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 4.1.9",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "BrownOzawa_BrownOzawa41"
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "BrownOzawa41.MatrixTest.amplify",
+   "theorem_title": "A positive, bimodular, self-adjoint map is completely positive",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Algebra.SkewMonoidAlgebra.Lift\nimport Mathlib.Analysis.CStarAlgebra.Classes\nimport Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap\nimport Mathlib.Analysis.CStarAlgebra.Hom\nimport Mathlib.Analysis.CStarAlgebra.PositiveLinearMap\nimport Mathlib.Analysis.InnerProductSpace.Adjoint\nimport Mathlib.Analysis.InnerProductSpace.l2Space\nimport Mathlib.Analysis.Normed.Lp.lpHolder\nimport Definitions.Def_BrownOzawa_BrownOzawa419\n\nopen BrownOzawa41\nopen scoped CStarAlgebra\nopen CStarMatrix\nvariable {A B : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]\n  [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]\n  {n : Type*} [Fintype n] [DecidableEq n]\n",
+   "formal_statement": "theorem BrownOzawa41.MatrixTest.amplify (E : B →L[ℂ] A) (ι : A → B) (hs : ∀ a, ι (star a) = star (ι a))\n    (he : ∀ b, E (star b) = star (E b)) (hp : ∀ b, 0 ≤ b → 0 ≤ E b)\n    (hb : ∀ b a c, E (ι a * b * ι c) = a * E b * c)\n    (M : CStarMatrix n n B) (hm : 0 ≤ M) : 0 ≤ M.map E := by sorry",
+   "natural_language_statement": "Let $A, B$ be unital C\\*-algebras with their C\\*-orders, $E : B \\to A$ continuous linear and $\\iota : A \\to B$ star-preserving, with $E(b^*) = E(b)^*$, $E(b) \\ge 0$ for $b \\ge 0$, and $E(\\iota(a)\\, b\\, \\iota(c)) = a E(b) c$ for all $a, c \\in A$, $b \\in B$. Then for every finite index type $n$ and every positive $M \\in M_n(B)$ (as a C\\*-matrix), the matrix $(E(M_{ij}))_{ij}$ is positive in $M_n(A)$; i.e. $E$ is completely positive.\n\n_Role:_ the complete positivity step in Proposition 4.1.9.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 4.1.9 (the canonical conditional expectation on a reduced crossed product). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 4.1.9",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.separates",
+   "theorem_title": "Fourier coefficients separate points of the reduced crossed product",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Algebra.SkewMonoidAlgebra.Lift\nimport Mathlib.Analysis.CStarAlgebra.Classes\nimport Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap\nimport Mathlib.Analysis.CStarAlgebra.Hom\nimport Mathlib.Analysis.CStarAlgebra.PositiveLinearMap\nimport Mathlib.Analysis.InnerProductSpace.Adjoint\nimport Mathlib.Analysis.InnerProductSpace.l2Space\nimport Mathlib.Analysis.Normed.Lp.lpHolder\nimport Definitions.Def_BrownOzawa_BrownOzawa419\n\nopen BrownOzawa41\nopen BrownOzawa41.Regular\nopen scoped Classical InnerProductSpace CStarAlgebra\nopen SkewMonoidAlgebra ContinuousLinearMap\nvariable {G A H : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n  [SMulCommClass G ℂ A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\nvariable [StarAction G A]\nvariable (ρ : A →⋆ₐ[ℂ] Op H)\nvariable (hρ : Function.Injective ρ)\n",
+   "formal_statement": "theorem BrownOzawa41.Regular.separates (T : Cross ρ G) (hz : ∀ g, fourier ρ hρ g T = 0) : T = 0 := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms commuting with scalars and with the star (`StarAction`), and let $\\rho : A \\to B(H)$ be a unital \\*-representation on a Hilbert space $H$. On $K = \\ell^2(G, H)$, let $\\tilde\\rho(a)$ act by $(\\tilde\\rho(a)\\xi)(i) = \\rho(i^{-1} \\cdot a)\\,\\xi(i)$ and $\\lambda_g$ by $(\\lambda_g \\xi)(i) = \\xi(g^{-1} i)$. The reduced crossed product `Cross ρ G` is the norm closure of the image of the skew group ring $A[G]$ under $\\sum_g a_g u_g \\mapsto \\sum_g \\tilde\\rho(a_g)\\lambda_g$ (`embed`), a C\\*-subalgebra of $B(K)$. Assume $\\rho$ is injective (faithful). Then `fourier ρ hρ g : Cross ρ G → A` is the continuous linear map with $\\rho(\\mathrm{fourier}_g(T)) = $ the $(1, g^{-1})$ block of $T$, so that $\\mathrm{fourier}_g(\\mathrm{embed}(x))$ is the $g$-th coefficient of $x$, and the expectation $E = \\mathrm{fourier}_1$ (`expectation`). $u_g$ (`unitaryAt`) is the image of $1 \\cdot u_g$. If $T \\in A \\rtimes_r G$ and $\\mathrm{fourier}_g(T) = 0$ for all $g \\in G$, then $T = 0$.\n\n_Role:_ Proposition 4.1.9.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 4.1.9 (the canonical conditional expectation on a reduced crossed product). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 4.1.9",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.faithful",
+   "theorem_title": "The canonical expectation on the reduced crossed product is faithful",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Algebra.SkewMonoidAlgebra.Lift\nimport Mathlib.Analysis.CStarAlgebra.Classes\nimport Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap\nimport Mathlib.Analysis.CStarAlgebra.Hom\nimport Mathlib.Analysis.CStarAlgebra.PositiveLinearMap\nimport Mathlib.Analysis.InnerProductSpace.Adjoint\nimport Mathlib.Analysis.InnerProductSpace.l2Space\nimport Mathlib.Analysis.Normed.Lp.lpHolder\nimport Definitions.Def_BrownOzawa_BrownOzawa419\n\nopen BrownOzawa41\nopen BrownOzawa41.Regular\nopen scoped Classical InnerProductSpace CStarAlgebra\nopen SkewMonoidAlgebra ContinuousLinearMap\nvariable {G A H : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n  [SMulCommClass G ℂ A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\nvariable [StarAction G A]\nvariable (ρ : A →⋆ₐ[ℂ] Op H)\nvariable (hρ : Function.Injective ρ)\nvariable [PartialOrder A] [StarOrderedRing A]\n",
+   "formal_statement": "theorem BrownOzawa41.Regular.faithful (T : Cross ρ G) :\n    (concrete ρ hρ).E (star T * T) = 0 ↔ T = 0 := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms commuting with scalars and with the star (`StarAction`), and let $\\rho : A \\to B(H)$ be a unital \\*-representation on a Hilbert space $H$. On $K = \\ell^2(G, H)$, let $\\tilde\\rho(a)$ act by $(\\tilde\\rho(a)\\xi)(i) = \\rho(i^{-1} \\cdot a)\\,\\xi(i)$ and $\\lambda_g$ by $(\\lambda_g \\xi)(i) = \\xi(g^{-1} i)$. The reduced crossed product `Cross ρ G` is the norm closure of the image of the skew group ring $A[G]$ under $\\sum_g a_g u_g \\mapsto \\sum_g \\tilde\\rho(a_g)\\lambda_g$ (`embed`), a C\\*-subalgebra of $B(K)$. Assume $\\rho$ is injective (faithful). Then `fourier ρ hρ g : Cross ρ G → A` is the continuous linear map with $\\rho(\\mathrm{fourier}_g(T)) = $ the $(1, g^{-1})$ block of $T$, so that $\\mathrm{fourier}_g(\\mathrm{embed}(x))$ is the $g$-th coefficient of $x$, and the expectation $E = \\mathrm{fourier}_1$ (`expectation`). $u_g$ (`unitaryAt`) is the image of $1 \\cdot u_g$. With $A$ ordered as a C\\*-algebra: for $T \\in A \\rtimes_r G$, $E(T^* T) = 0$ if and only if $T = 0$.\n\n_Role:_ Proposition 4.1.9.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 4.1.9 (the canonical conditional expectation on a reduced crossed product). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 4.1.9",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.expectation_star",
+   "theorem_title": "The canonical expectation preserves the star",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Algebra.SkewMonoidAlgebra.Lift\nimport Mathlib.Analysis.CStarAlgebra.Classes\nimport Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap\nimport Mathlib.Analysis.CStarAlgebra.Hom\nimport Mathlib.Analysis.CStarAlgebra.PositiveLinearMap\nimport Mathlib.Analysis.InnerProductSpace.Adjoint\nimport Mathlib.Analysis.InnerProductSpace.l2Space\nimport Mathlib.Analysis.Normed.Lp.lpHolder\nimport Definitions.Def_BrownOzawa_BrownOzawa419\n\nopen BrownOzawa41\nopen BrownOzawa41.Regular\nopen scoped Classical InnerProductSpace CStarAlgebra\nopen SkewMonoidAlgebra ContinuousLinearMap\nvariable {G A H : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n  [SMulCommClass G ℂ A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\nvariable [StarAction G A]\nvariable (ρ : A →⋆ₐ[ℂ] Op H)\nvariable (hρ : Function.Injective ρ)\n",
+   "formal_statement": "theorem BrownOzawa41.Regular.expectation_star (x : Cross ρ G) :\n    expectation (G := G) ρ hρ (star x) = star (expectation (G := G) ρ hρ x) := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms commuting with scalars and with the star (`StarAction`), and let $\\rho : A \\to B(H)$ be a unital \\*-representation on a Hilbert space $H$. On $K = \\ell^2(G, H)$, let $\\tilde\\rho(a)$ act by $(\\tilde\\rho(a)\\xi)(i) = \\rho(i^{-1} \\cdot a)\\,\\xi(i)$ and $\\lambda_g$ by $(\\lambda_g \\xi)(i) = \\xi(g^{-1} i)$. The reduced crossed product `Cross ρ G` is the norm closure of the image of the skew group ring $A[G]$ under $\\sum_g a_g u_g \\mapsto \\sum_g \\tilde\\rho(a_g)\\lambda_g$ (`embed`), a C\\*-subalgebra of $B(K)$. Assume $\\rho$ is injective (faithful). Then `fourier ρ hρ g : Cross ρ G → A` is the continuous linear map with $\\rho(\\mathrm{fourier}_g(T)) = $ the $(1, g^{-1})$ block of $T$, so that $\\mathrm{fourier}_g(\\mathrm{embed}(x))$ is the $g$-th coefficient of $x$, and the expectation $E = \\mathrm{fourier}_1$ (`expectation`). $u_g$ (`unitaryAt`) is the image of $1 \\cdot u_g$. For $x \\in A \\rtimes_r G$: $E(x^*) = E(x)^*$.\n\n_Role:_ Proposition 4.1.9.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 4.1.9 (the canonical conditional expectation on a reduced crossed product). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 4.1.9",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.equivariant",
+   "theorem_title": "The canonical expectation is G-equivariant",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Algebra.SkewMonoidAlgebra.Lift\nimport Mathlib.Analysis.CStarAlgebra.Classes\nimport Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap\nimport Mathlib.Analysis.CStarAlgebra.Hom\nimport Mathlib.Analysis.CStarAlgebra.PositiveLinearMap\nimport Mathlib.Analysis.InnerProductSpace.Adjoint\nimport Mathlib.Analysis.InnerProductSpace.l2Space\nimport Mathlib.Analysis.Normed.Lp.lpHolder\nimport Definitions.Def_BrownOzawa_BrownOzawa419\n\nopen BrownOzawa41\nopen BrownOzawa41.Regular\nopen scoped Classical InnerProductSpace CStarAlgebra\nopen SkewMonoidAlgebra ContinuousLinearMap\nvariable {G A H : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n  [SMulCommClass G ℂ A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\nvariable [StarAction G A]\nvariable (ρ : A →⋆ₐ[ℂ] Op H)\nvariable (hρ : Function.Injective ρ)\n",
+   "formal_statement": "theorem BrownOzawa41.Regular.equivariant (x : Cross ρ G) (g : G) :\n    expectation (G := G) ρ hρ (unitaryAt ρ g * x * star (unitaryAt ρ g)) =\n    g • expectation (G := G) ρ hρ x := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms commuting with scalars and with the star (`StarAction`), and let $\\rho : A \\to B(H)$ be a unital \\*-representation on a Hilbert space $H$. On $K = \\ell^2(G, H)$, let $\\tilde\\rho(a)$ act by $(\\tilde\\rho(a)\\xi)(i) = \\rho(i^{-1} \\cdot a)\\,\\xi(i)$ and $\\lambda_g$ by $(\\lambda_g \\xi)(i) = \\xi(g^{-1} i)$. The reduced crossed product `Cross ρ G` is the norm closure of the image of the skew group ring $A[G]$ under $\\sum_g a_g u_g \\mapsto \\sum_g \\tilde\\rho(a_g)\\lambda_g$ (`embed`), a C\\*-subalgebra of $B(K)$. Assume $\\rho$ is injective (faithful). Then `fourier ρ hρ g : Cross ρ G → A` is the continuous linear map with $\\rho(\\mathrm{fourier}_g(T)) = $ the $(1, g^{-1})$ block of $T$, so that $\\mathrm{fourier}_g(\\mathrm{embed}(x))$ is the $g$-th coefficient of $x$, and the expectation $E = \\mathrm{fourier}_1$ (`expectation`). $u_g$ (`unitaryAt`) is the image of $1 \\cdot u_g$. For $x \\in A \\rtimes_r G$ and $g \\in G$: $E(u_g x u_g^*) = g \\cdot E(x)$.\n\n_Role:_ Proposition 4.1.9.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 4.1.9 (the canonical conditional expectation on a reduced crossed product). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 4.1.9",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.recovery",
+   "theorem_title": "Fourier coefficients from the canonical expectation",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Algebra.SkewMonoidAlgebra.Lift\nimport Mathlib.Analysis.CStarAlgebra.Classes\nimport Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap\nimport Mathlib.Analysis.CStarAlgebra.Hom\nimport Mathlib.Analysis.CStarAlgebra.PositiveLinearMap\nimport Mathlib.Analysis.InnerProductSpace.Adjoint\nimport Mathlib.Analysis.InnerProductSpace.l2Space\nimport Mathlib.Analysis.Normed.Lp.lpHolder\nimport Definitions.Def_BrownOzawa_BrownOzawa419\n\nopen BrownOzawa41\nopen BrownOzawa41.Regular\nopen scoped Classical InnerProductSpace CStarAlgebra\nopen SkewMonoidAlgebra ContinuousLinearMap\nvariable {G A H : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n  [SMulCommClass G ℂ A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\nvariable [StarAction G A]\nvariable (ρ : A →⋆ₐ[ℂ] Op H)\nvariable (hρ : Function.Injective ρ)\n",
+   "formal_statement": "theorem BrownOzawa41.Regular.recovery (x : Cross ρ G) (g : G) :\n    expectation (G := G) ρ hρ (x * star (unitaryAt ρ g)) = fourier ρ hρ g x := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms commuting with scalars and with the star (`StarAction`), and let $\\rho : A \\to B(H)$ be a unital \\*-representation on a Hilbert space $H$. On $K = \\ell^2(G, H)$, let $\\tilde\\rho(a)$ act by $(\\tilde\\rho(a)\\xi)(i) = \\rho(i^{-1} \\cdot a)\\,\\xi(i)$ and $\\lambda_g$ by $(\\lambda_g \\xi)(i) = \\xi(g^{-1} i)$. The reduced crossed product `Cross ρ G` is the norm closure of the image of the skew group ring $A[G]$ under $\\sum_g a_g u_g \\mapsto \\sum_g \\tilde\\rho(a_g)\\lambda_g$ (`embed`), a C\\*-subalgebra of $B(K)$. Assume $\\rho$ is injective (faithful). Then `fourier ρ hρ g : Cross ρ G → A` is the continuous linear map with $\\rho(\\mathrm{fourier}_g(T)) = $ the $(1, g^{-1})$ block of $T$, so that $\\mathrm{fourier}_g(\\mathrm{embed}(x))$ is the $g$-th coefficient of $x$, and the expectation $E = \\mathrm{fourier}_1$ (`expectation`). $u_g$ (`unitaryAt`) is the image of $1 \\cdot u_g$. For $x \\in A \\rtimes_r G$ and $g \\in G$: $E(x u_g^*) = \\mathrm{fourier}_g(x)$.\n\n_Role:_ Proposition 4.1.9.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 4.1.9 (the canonical conditional expectation on a reduced crossed product). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 4.1.9",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.proposition419",
+   "theorem_title": "Proposition 4.1.9: the canonical expectation on the reduced crossed product",
+   "preamble": "import Mathlib.Algebra.SkewMonoidAlgebra.Basic\nimport Mathlib.Algebra.SkewMonoidAlgebra.Lift\nimport Mathlib.Analysis.CStarAlgebra.Classes\nimport Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\nimport Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap\nimport Mathlib.Analysis.CStarAlgebra.Hom\nimport Mathlib.Analysis.CStarAlgebra.PositiveLinearMap\nimport Mathlib.Analysis.InnerProductSpace.Adjoint\nimport Mathlib.Analysis.InnerProductSpace.l2Space\nimport Mathlib.Analysis.Normed.Lp.lpHolder\nimport Definitions.Def_BrownOzawa_BrownOzawa419\n\nattribute [local instance] BrownOzawa41.Regular.crossOrder BrownOzawa41.Regular.crossStarOrder\n\nopen BrownOzawa41\nopen BrownOzawa41.Regular\nopen scoped Classical InnerProductSpace CStarAlgebra\nopen SkewMonoidAlgebra ContinuousLinearMap\nvariable {G A H : Type*} [Group G] [CStarAlgebra A] [MulSemiringAction G A]\n  [SMulCommClass G ℂ A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\nvariable [StarAction G A]\nvariable (ρ : A →⋆ₐ[ℂ] Op H)\nvariable (hρ : Function.Injective ρ)\nvariable [PartialOrder A] [StarOrderedRing A]\nset_option maxHeartbeats 1500000\ninclude hρ\n",
+   "formal_statement": "theorem BrownOzawa41.Regular.proposition419 :\n    ∃! E : Cross ρ G →CP A,\n      (∀ x : SkewMonoidAlgebra A G, E (embed ρ x) = x.coeff 1) ∧\n      E 1 = 1 ∧\n      (∀ a, E (incl (G := G) ρ a) = a) ∧\n      (∀ x a b, E (incl (G := G) ρ a * x * incl (G := G) ρ b) = a * E x * b) ∧\n      (∀ x, ‖E x‖ ≤ ‖x‖) ∧\n      (∀ x, E (star x * x) = 0 ↔ x = 0) ∧\n      (∀ x g, E (unitaryAt ρ g * x * star (unitaryAt ρ g)) = g • E x) := by sorry",
+   "natural_language_statement": "Let $G$ be a group acting on a unital C\\*-algebra $A$ by ring automorphisms commuting with scalars and with the star (`StarAction`), and let $\\rho : A \\to B(H)$ be a unital \\*-representation on a Hilbert space $H$. On $K = \\ell^2(G, H)$, let $\\tilde\\rho(a)$ act by $(\\tilde\\rho(a)\\xi)(i) = \\rho(i^{-1} \\cdot a)\\,\\xi(i)$ and $\\lambda_g$ by $(\\lambda_g \\xi)(i) = \\xi(g^{-1} i)$. The reduced crossed product `Cross ρ G` is the norm closure of the image of the skew group ring $A[G]$ under $\\sum_g a_g u_g \\mapsto \\sum_g \\tilde\\rho(a_g)\\lambda_g$ (`embed`), a C\\*-subalgebra of $B(K)$. Assume $\\rho$ is injective. Give `Cross ρ G` its C\\*-algebra order. Then there is exactly one completely positive map $E : A \\rtimes_r G \\to A$ with $E(\\mathrm{embed}(x)) = x_1$ (the coefficient at the identity) for every $x \\in A[G]$, and this $E$ satisfies: $E(1) = 1$; $E(a) = a$ for $a \\in A$ (via the inclusion `incl`); $E(a x b) = a E(x) b$ for $a, b \\in A$; $\\|E(x)\\| \\le \\|x\\|$; $E(x^* x) = 0 \\iff x = 0$ (faithful); and $E(u_g x u_g^*) = g \\cdot E(x)$ (equivariant).\n\n_Role:_ Proposition 4.1.9.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 4.1.9 (the canonical conditional expectation on a reduced crossed product). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Proposition 4.1.9",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "BrownOzawa41.MatrixTest.amplify",
+   "file": "Solutions/Sol_BrownOzawa41_MatrixTest_amplify.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa419.lean by Rasmus Østergaard (written with assistance from ChatGPT). Helper lemmas inlined: `diag`, `factor`, `test`, `vanish`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.separates",
+   "file": "Solutions/Sol_BrownOzawa41_Regular_separates.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa419.lean by Rasmus Østergaard (written with assistance from ChatGPT). Helper lemmas inlined: `blocks`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.faithful",
+   "file": "Solutions/Sol_BrownOzawa41_Regular_faithful.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa419.lean by Rasmus Østergaard (written with assistance from ChatGPT). The proof uses the platform theorems `BrownOzawa41.FourierModel.faithful_iff`, `BrownOzawa41.Regular.separates`, `BrownOzawa41.faithful`.",
+   "imports_theorems": [
+    "BrownOzawa41.FourierModel.faithful_iff",
+    "BrownOzawa41.Regular.separates",
+    "BrownOzawa41.faithful"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.expectation_star",
+   "file": "Solutions/Sol_BrownOzawa41_Regular_expectation_star.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa419.lean by Rasmus Østergaard (written with assistance from ChatGPT). Helper lemmas inlined: `expectation_embed`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.equivariant",
+   "file": "Solutions/Sol_BrownOzawa41_Regular_equivariant.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa419.lean by Rasmus Østergaard (written with assistance from ChatGPT). Helper lemmas inlined: `expectation_embed`, `star_unitaryAt`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.recovery",
+   "file": "Solutions/Sol_BrownOzawa41_Regular_recovery.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa419.lean by Rasmus Østergaard (written with assistance from ChatGPT). Helper lemmas inlined: `expectation_embed`, `star_unitaryAt`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.proposition419",
+   "file": "Solutions/Sol_BrownOzawa41_Regular_proposition419.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa419.lean by Rasmus Østergaard (written with assistance from ChatGPT). The proof uses the platform theorems `BrownOzawa41.FourierModel.bimodular`, `BrownOzawa41.MatrixTest.amplify`, `BrownOzawa41.Regular.faithful`, `BrownOzawa41.FourierModel.unital`, `BrownOzawa41.Regular.expectation_star`, `BrownOzawa41.FourierModel.norm_coeff_le`, `BrownOzawa41.Regular.equivariant`, `BrownOzawa41.FourierModel.positive`. Helper lemmas inlined: `cpExpectation`, `expectation_embed`.",
+   "imports_theorems": [
+    "BrownOzawa41.FourierModel.bimodular",
+    "BrownOzawa41.MatrixTest.amplify",
+    "BrownOzawa41.Regular.faithful",
+    "BrownOzawa41.FourierModel.unital",
+    "BrownOzawa41.Regular.expectation_star",
+    "BrownOzawa41.FourierModel.norm_coeff_le",
+    "BrownOzawa41.Regular.equivariant",
+    "BrownOzawa41.FourierModel.positive"
+   ]
+  }
+ ]
+}

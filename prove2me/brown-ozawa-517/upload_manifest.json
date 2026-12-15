@@ -1,0 +1,165 @@
+{
+ "tag": "brown-ozawa",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "BrownOzawa_BrownOzawa517",
+   "definition_title": "Amenable actions of discrete groups",
+   "definition": "import Mathlib.Analysis.Normed.Lp.lpSpace\nimport Mathlib.Topology.Algebra.ConstMulAction\nimport Mathlib.Topology.Compactification.StoneCech\n\nnoncomputable section\nnamespace BrownOzawa517\nuniverse u v\nvariable {G : Type u} [Group G]\n\nabbrev L1 (G : Type u) := ↥(lp (fun _ : G => ℝ) 1)\n\n/-- Probability measures on a discrete group with the ℓ¹ metric. -/\ndef Prob (G : Type u) := {p : L1 G // (∀ t, 0 ≤ p t) ∧ HasSum (fun t => p t) 1}\n\ninstance : MetricSpace (Prob G) := inferInstanceAs\n  (MetricSpace {p : L1 G // (∀ t, 0 ≤ p t) ∧ HasSum (fun t => p t) 1})\n\ndef translate (s : G) (p : Prob G) : Prob G := by\n  let e := Equiv.mulLeft s⁻¹\n  have hp : 0 < (1 : ENNReal).toReal := by simp\n  refine ⟨⟨fun t => p.val (e t), (memℓp_gen_iff hp).mpr\n    (e.summable_iff.mpr ((memℓp_gen_iff hp).mp (lp.memℓp p.val)))⟩,\n    fun t => p.property.1 (e t), e.hasSum_iff.mpr p.property.2⟩\n\n/-- Uniform approximate equivariance for continuous probability maps. -/\ndef AmenableAction (G : Type u) [Group G] (X : Type v) [TopologicalSpace X] [MulAction G X] :=\n  ∀ F : Finset G, ∀ ε : ℝ, 0 < ε → ∃ m : X → Prob G, Continuous m ∧\n    ∀ s ∈ F, ∀ x, dist (m (s • x)) (translate s (m x)) < ε\n\nvariable [TopologicalSpace G] [DiscreteTopology G]\n\ndef left (s : G) : StoneCech G → StoneCech G :=\n  stoneCechExtend (continuous_of_discreteTopology\n    (f := fun t : G => stoneCechUnit (s * t)))\n\n@[simp] theorem left_unit (s t : G) : left s (stoneCechUnit t) = stoneCechUnit (s*t) :=\n  stoneCechExtend_stoneCechUnit _ t\n\ntheorem continuous_left (s : G) : Continuous (left s) := continuous_stoneCechExtend _\n\nscoped instance betaAction : MulAction G (StoneCech G) where\n  smul := left\n  one_smul := by\n    have e : left (1 : G) = id := stoneCech_hom_ext (continuous_left _) continuous_id\n      (by funext t; simp)\n    exact fun x => congrFun e x\n  mul_smul s t := by\n    have e : left (s*t) = left s ∘ left t := stoneCech_hom_ext (continuous_left _)\n      ((continuous_left s).comp (continuous_left t)) (by funext x; simp [mul_assoc])\n    exact fun x => congrFun e x\n\nvariable {X : Type v} [TopologicalSpace X] [CompactSpace X] [T2Space X]\n  [MulAction G X] [ContinuousConstSMul G X]\n\ndef HasCompactAmenableAction (G : Type u) [Group G] : Prop :=\n  ∃ (Y : Type u) (_ : TopologicalSpace Y) (_ : CompactSpace Y) (_ : T2Space Y)\n    (_ : Nonempty Y) (_ : MulAction G Y) (_ : ContinuousConstSMul G Y), AmenableAction G Y\n\n/-- A criterion on G itself. Each approximating map has image inside\na compact subset of ℓ¹-probabilities, which can vary with F and ε. -/\ndef CompactRangeApprox (G : Type u) [Group G] : Prop :=\n  ∀ F : Finset G, ∀ ε : ℝ, 0 < ε →\n    ∃ (m : G → Prob G) (K : Set (Prob G)), IsCompact K ∧ (∀ t, m t ∈ K) ∧\n      ∀ s ∈ F, ∀ t, dist (m (s*t)) (translate s (m t)) < ε\n\nend BrownOzawa517\nend\n\n",
+   "natural_language_statement": "$\\mathrm{Prob}(G)$ is the set of probability vectors in $\\ell^1(G)$ with the $\\ell^1$ metric, and $s.\\mu$ is the left translate $(s.\\mu)(t) = \\mu(s^{-1} t)$. `AmenableAction G X` (for a group $G$ acting on a topological space $X$): for every finite $F \\subseteq G$ and $\\varepsilon > 0$ there is a norm-continuous $m : X \\to \\mathrm{Prob}(G)$ with $\\|m(s \\cdot x) - s.m(x)\\|_1 < \\varepsilon$ for all $s \\in F$ and all $x \\in X$. $\\mathrm{Prob}(G)$ is the set of probability vectors in $\\ell^1(G)$ with the $\\ell^1$ metric, and $s.\\mu$ is the left translate $(s.\\mu)(t) = \\mu(s^{-1} t)$. `HasCompactAmenableAction G`: $G$ acts by homeomorphisms on some nonempty compact Hausdorff space $Y$ (in the same universe as $G$) with `AmenableAction G Y`. `CompactRangeApprox G`: for every finite $F \\subseteq G$ and $\\varepsilon > 0$ there are $m : G \\to \\mathrm{Prob}(G)$ and a compact $K \\subseteq \\mathrm{Prob}(G)$ with $m(G) \\subseteq K$ and $\\|m(st) - s.m(t)\\|_1 < \\varepsilon$ for all $s \\in F$, $t \\in G$. `left s` is the extension of left translation by $s$ to $\\beta G$, and `betaAction` (scoped) is the resulting action.\n\nThis covers the amenable-action part of Theorem 5.1.7: a discrete group acts amenably on some compact Hausdorff space if and only if it acts amenably on its Stone–Čech compactification $\\beta G$, together with an equivalent criterion stated on $G$ itself. The clauses of Theorem 5.1.7 about exactness of C\\*-algebras are not formalised here.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 5.1.7 (amenable-action conditions only). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 5.1.7 (amenable-action conditions)",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "BrownOzawa517.pullback",
+   "theorem_title": "Amenable actions pull back along equivariant maps",
+   "preamble": "import Mathlib.Analysis.Normed.Lp.lpSpace\nimport Mathlib.Topology.Algebra.ConstMulAction\nimport Mathlib.Topology.Compactification.StoneCech\nimport Definitions.Def_BrownOzawa_BrownOzawa517\n\nuniverse u v\n\nopen BrownOzawa517\nvariable {G : Type u} [Group G]\n",
+   "formal_statement": "theorem BrownOzawa517.pullback {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]\n    [MulAction G X] [MulAction G Y] (f : X → Y) (hf : Continuous f)\n    (he : ∀ s : G, ∀ x, f (s • x) = s • f x) (h : AmenableAction G Y) :\n    AmenableAction G X := by sorry",
+   "natural_language_statement": "Let $G$ act on topological spaces $X$ and $Y$, and let $f : X \\to Y$ be continuous and $G$-equivariant. If `AmenableAction G Y`, then `AmenableAction G X`. `AmenableAction G X` (for a group $G$ acting on a topological space $X$): for every finite $F \\subseteq G$ and $\\varepsilon > 0$ there is a norm-continuous $m : X \\to \\mathrm{Prob}(G)$ with $\\|m(s \\cdot x) - s.m(x)\\|_1 < \\varepsilon$ for all $s \\in F$ and all $x \\in X$. $\\mathrm{Prob}(G)$ is the set of probability vectors in $\\ell^1(G)$ with the $\\ell^1$ metric, and $s.\\mu$ is the left translate $(s.\\mu)(t) = \\mu(s^{-1} t)$.\n\n_Role:_ This covers the amenable-action part of Theorem 5.1.7: a discrete group acts amenably on some compact Hausdorff space if and only if it acts amenably on its Stone–Čech compactification $\\beta G$, together with an equivalent criterion stated on $G$ itself. The clauses of Theorem 5.1.7 about exactness of C\\*-algebras are not formalised here.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 5.1.7 (amenable-action conditions only). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 5.1.7 (amenable-action conditions)",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa517.orbit_extension",
+   "theorem_title": "Orbit maps extend uniquely to the Stone–Čech compactification",
+   "preamble": "import Mathlib.Analysis.Normed.Lp.lpSpace\nimport Mathlib.Topology.Algebra.ConstMulAction\nimport Mathlib.Topology.Compactification.StoneCech\nimport Definitions.Def_BrownOzawa_BrownOzawa517\n\nuniverse u v\n\nopen BrownOzawa517\nvariable {G : Type u} [Group G]\nvariable [TopologicalSpace G] [DiscreteTopology G]\nvariable {X : Type v} [TopologicalSpace X] [CompactSpace X] [T2Space X]\n  [MulAction G X] [ContinuousConstSMul G X]\n",
+   "formal_statement": "theorem BrownOzawa517.orbit_extension (x : X) :\n    ∃! f : StoneCech G → X, Continuous f ∧ (∀ t, f (stoneCechUnit t) = t • x) ∧\n      ∀ s : G, ∀ p, f (s • p) = s • f p := by sorry",
+   "natural_language_statement": "Give $G$ the discrete topology; $G$ acts on $\\beta G$ by the continuous extensions of left translation. Let $X$ be compact Hausdorff with $G$ acting by homeomorphisms, and $x \\in X$. Then there is exactly one continuous $f : \\beta G \\to X$ with $f(t) = t \\cdot x$ for $t \\in G$ and $f(s \\cdot p) = s \\cdot f(p)$ for all $s \\in G$, $p \\in \\beta G$.\n\n_Role:_ This covers the amenable-action part of Theorem 5.1.7: a discrete group acts amenably on some compact Hausdorff space if and only if it acts amenably on its Stone–Čech compactification $\\beta G$, together with an equivalent criterion stated on $G$ itself. The clauses of Theorem 5.1.7 about exactness of C\\*-algebras are not formalised here.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 5.1.7 (amenable-action conditions only). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 5.1.7 (amenable-action conditions)",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa517.amenable_beta_of_compact",
+   "theorem_title": "An amenable action on a compact space gives one on the Stone–Čech compactification",
+   "preamble": "import Mathlib.Analysis.Normed.Lp.lpSpace\nimport Mathlib.Topology.Algebra.ConstMulAction\nimport Mathlib.Topology.Compactification.StoneCech\nimport Definitions.Def_BrownOzawa_BrownOzawa517\n\nuniverse u v\n\nopen BrownOzawa517\nvariable {G : Type u} [Group G]\nvariable [TopologicalSpace G] [DiscreteTopology G]\nvariable {X : Type v} [TopologicalSpace X] [CompactSpace X] [T2Space X]\n  [MulAction G X] [ContinuousConstSMul G X]\ninclude G in\n",
+   "formal_statement": "theorem BrownOzawa517.amenable_beta_of_compact (x : X) (h : AmenableAction G X) :\n    AmenableAction G (StoneCech G) := by sorry",
+   "natural_language_statement": "Give $G$ the discrete topology; $G$ acts on $\\beta G$ by the continuous extensions of left translation. Let $X$ be compact Hausdorff with $G$ acting by homeomorphisms and $x \\in X$. If `AmenableAction G X`, then `AmenableAction G (βG)`. `AmenableAction G X` (for a group $G$ acting on a topological space $X$): for every finite $F \\subseteq G$ and $\\varepsilon > 0$ there is a norm-continuous $m : X \\to \\mathrm{Prob}(G)$ with $\\|m(s \\cdot x) - s.m(x)\\|_1 < \\varepsilon$ for all $s \\in F$ and all $x \\in X$. $\\mathrm{Prob}(G)$ is the set of probability vectors in $\\ell^1(G)$ with the $\\ell^1$ metric, and $s.\\mu$ is the left translate $(s.\\mu)(t) = \\mu(s^{-1} t)$.\n\n_Role:_ This covers the amenable-action part of Theorem 5.1.7: a discrete group acts amenably on some compact Hausdorff space if and only if it acts amenably on its Stone–Čech compactification $\\beta G$, together with an equivalent criterion stated on $G$ itself. The clauses of Theorem 5.1.7 about exactness of C\\*-algebras are not formalised here.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 5.1.7 (amenable-action conditions only). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 5.1.7 (amenable-action conditions)",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa517.compact_iff_beta",
+   "theorem_title": "Amenable on some compact space iff amenable on the Stone–Čech compactification",
+   "preamble": "import Mathlib.Analysis.Normed.Lp.lpSpace\nimport Mathlib.Topology.Algebra.ConstMulAction\nimport Mathlib.Topology.Compactification.StoneCech\nimport Definitions.Def_BrownOzawa_BrownOzawa517\n\nuniverse u v\n\nopen BrownOzawa517\nvariable {G : Type u} [Group G]\nvariable [TopologicalSpace G] [DiscreteTopology G]\nvariable {X : Type v} [TopologicalSpace X] [CompactSpace X] [T2Space X]\n  [MulAction G X] [ContinuousConstSMul G X]\n",
+   "formal_statement": "theorem BrownOzawa517.compact_iff_beta :\n    HasCompactAmenableAction G ↔ AmenableAction G (StoneCech G) := by sorry",
+   "natural_language_statement": "Give $G$ the discrete topology; $G$ acts on $\\beta G$ by the continuous extensions of left translation. Then `HasCompactAmenableAction G` holds if and only if `AmenableAction G (βG)`. `HasCompactAmenableAction G`: $G$ acts by homeomorphisms on some nonempty compact Hausdorff space $Y$ (in the same universe as $G$) with `AmenableAction G Y`. `AmenableAction G X` (for a group $G$ acting on a topological space $X$): for every finite $F \\subseteq G$ and $\\varepsilon > 0$ there is a norm-continuous $m : X \\to \\mathrm{Prob}(G)$ with $\\|m(s \\cdot x) - s.m(x)\\|_1 < \\varepsilon$ for all $s \\in F$ and all $x \\in X$. $\\mathrm{Prob}(G)$ is the set of probability vectors in $\\ell^1(G)$ with the $\\ell^1$ metric, and $s.\\mu$ is the left translate $(s.\\mu)(t) = \\mu(s^{-1} t)$.\n\n_Role:_ This covers the amenable-action part of Theorem 5.1.7: a discrete group acts amenably on some compact Hausdorff space if and only if it acts amenably on its Stone–Čech compactification $\\beta G$, together with an equivalent criterion stated on $G$ itself. The clauses of Theorem 5.1.7 about exactness of C\\*-algebras are not formalised here.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 5.1.7 (amenable-action conditions only). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 5.1.7 (amenable-action conditions)",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa517.beta_iff_approx",
+   "theorem_title": "Amenable action on the Stone–Čech compactification iff compact-range approximation",
+   "preamble": "import Mathlib.Analysis.Normed.Lp.lpSpace\nimport Mathlib.Topology.Algebra.ConstMulAction\nimport Mathlib.Topology.Compactification.StoneCech\nimport Definitions.Def_BrownOzawa_BrownOzawa517\n\nuniverse u v\n\nopen BrownOzawa517\nvariable {G : Type u} [Group G]\nvariable [TopologicalSpace G] [DiscreteTopology G]\nvariable {X : Type v} [TopologicalSpace X] [CompactSpace X] [T2Space X]\n  [MulAction G X] [ContinuousConstSMul G X]\n",
+   "formal_statement": "theorem BrownOzawa517.beta_iff_approx :\n    AmenableAction G (StoneCech G) ↔ CompactRangeApprox G := by sorry",
+   "natural_language_statement": "Give $G$ the discrete topology; $G$ acts on $\\beta G$ by the continuous extensions of left translation. Then `AmenableAction G (βG)` holds if and only if `CompactRangeApprox G`. `CompactRangeApprox G`: for every finite $F \\subseteq G$ and $\\varepsilon > 0$ there are $m : G \\to \\mathrm{Prob}(G)$ and a compact $K \\subseteq \\mathrm{Prob}(G)$ with $m(G) \\subseteq K$ and $\\|m(st) - s.m(t)\\|_1 < \\varepsilon$ for all $s \\in F$, $t \\in G$. `AmenableAction G X` (for a group $G$ acting on a topological space $X$): for every finite $F \\subseteq G$ and $\\varepsilon > 0$ there is a norm-continuous $m : X \\to \\mathrm{Prob}(G)$ with $\\|m(s \\cdot x) - s.m(x)\\|_1 < \\varepsilon$ for all $s \\in F$ and all $x \\in X$. $\\mathrm{Prob}(G)$ is the set of probability vectors in $\\ell^1(G)$ with the $\\ell^1$ metric, and $s.\\mu$ is the left translate $(s.\\mu)(t) = \\mu(s^{-1} t)$.\n\n_Role:_ This covers the amenable-action part of Theorem 5.1.7: a discrete group acts amenably on some compact Hausdorff space if and only if it acts amenably on its Stone–Čech compactification $\\beta G$, together with an equivalent criterion stated on $G$ itself. The clauses of Theorem 5.1.7 about exactness of C\\*-algebras are not formalised here.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 5.1.7 (amenable-action conditions only). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 5.1.7 (amenable-action conditions)",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "BrownOzawa517.compact_iff_approx",
+   "theorem_title": "Amenable action on a compact space iff compact-range approximation",
+   "preamble": "import Mathlib.Analysis.Normed.Lp.lpSpace\nimport Mathlib.Topology.Algebra.ConstMulAction\nimport Mathlib.Topology.Compactification.StoneCech\nimport Definitions.Def_BrownOzawa_BrownOzawa517\n\nuniverse u v\n\nopen BrownOzawa517\nvariable {G : Type u} [Group G]\nvariable [TopologicalSpace G] [DiscreteTopology G]\nvariable {X : Type v} [TopologicalSpace X] [CompactSpace X] [T2Space X]\n  [MulAction G X] [ContinuousConstSMul G X]\n",
+   "formal_statement": "theorem BrownOzawa517.compact_iff_approx (G : Type u) [Group G] :\n    HasCompactAmenableAction G ↔ CompactRangeApprox G := by sorry",
+   "natural_language_statement": "For every group $G$: `HasCompactAmenableAction G` holds if and only if `CompactRangeApprox G` (a condition on $G$ alone, with no compactification). `HasCompactAmenableAction G`: $G$ acts by homeomorphisms on some nonempty compact Hausdorff space $Y$ (in the same universe as $G$) with `AmenableAction G Y`. `CompactRangeApprox G`: for every finite $F \\subseteq G$ and $\\varepsilon > 0$ there are $m : G \\to \\mathrm{Prob}(G)$ and a compact $K \\subseteq \\mathrm{Prob}(G)$ with $m(G) \\subseteq K$ and $\\|m(st) - s.m(t)\\|_1 < \\varepsilon$ for all $s \\in F$, $t \\in G$. `AmenableAction G X` (for a group $G$ acting on a topological space $X$): for every finite $F \\subseteq G$ and $\\varepsilon > 0$ there is a norm-continuous $m : X \\to \\mathrm{Prob}(G)$ with $\\|m(s \\cdot x) - s.m(x)\\|_1 < \\varepsilon$ for all $s \\in F$ and all $x \\in X$. $\\mathrm{Prob}(G)$ is the set of probability vectors in $\\ell^1(G)$ with the $\\ell^1$ metric, and $s.\\mu$ is the left translate $(s.\\mu)(t) = \\mu(s^{-1} t)$.\n\n_Role:_ This covers the amenable-action part of Theorem 5.1.7: a discrete group acts amenably on some compact Hausdorff space if and only if it acts amenably on its Stone–Čech compactification $\\beta G$, together with an equivalent criterion stated on $G$ itself. The clauses of Theorem 5.1.7 about exactness of C\\*-algebras are not formalised here.\n\nSource: N. P. Brown and N. Ozawa, *C\\*-Algebras and Finite-Dimensional Approximations*, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 5.1.7 (amenable-action conditions only). Lean proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "N. P. Brown and N. Ozawa, C*-Algebras and Finite-Dimensional Approximations, Graduate Studies in Mathematics 88, AMS, 2008, Theorem 5.1.7 (amenable-action conditions)",
+   "tags": [
+    "brown-ozawa"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "BrownOzawa517.pullback",
+   "file": "Solutions/Sol_BrownOzawa517_pullback.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa517.lean by Rasmus Østergaard (written with assistance from ChatGPT).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "BrownOzawa517.orbit_extension",
+   "file": "Solutions/Sol_BrownOzawa517_orbit_extension.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa517.lean by Rasmus Østergaard (written with assistance from ChatGPT).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "BrownOzawa517.amenable_beta_of_compact",
+   "file": "Solutions/Sol_BrownOzawa517_amenable_beta_of_compact.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa517.lean by Rasmus Østergaard (written with assistance from ChatGPT). The proof uses the platform theorems `BrownOzawa517.orbit_extension`, `BrownOzawa517.pullback`.",
+   "imports_theorems": [
+    "BrownOzawa517.orbit_extension",
+    "BrownOzawa517.pullback"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa517.compact_iff_beta",
+   "file": "Solutions/Sol_BrownOzawa517_compact_iff_beta.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa517.lean by Rasmus Østergaard (written with assistance from ChatGPT). The proof uses the platform theorems `BrownOzawa517.amenable_beta_of_compact`. Helper lemmas inlined: `betaContinuous`.",
+   "imports_theorems": [
+    "BrownOzawa517.amenable_beta_of_compact"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa517.beta_iff_approx",
+   "file": "Solutions/Sol_BrownOzawa517_beta_iff_approx.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa517.lean by Rasmus Østergaard (written with assistance from ChatGPT). Helper lemmas inlined: `translate_isometry`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "BrownOzawa517.compact_iff_approx",
+   "file": "Solutions/Sol_BrownOzawa517_compact_iff_approx.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from BrownOzawa517.lean by Rasmus Østergaard (written with assistance from ChatGPT). The proof uses the platform theorems `BrownOzawa517.compact_iff_beta`, `BrownOzawa517.beta_iff_approx`.",
+   "imports_theorems": [
+    "BrownOzawa517.compact_iff_beta",
+    "BrownOzawa517.beta_iff_approx"
+   ]
+  }
+ ]
+}
