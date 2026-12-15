@@ -1,7 +1,7 @@
 # Packages for Prove2Me
 
 This folder holds results from this repository, cut into the form that
-[Prove2Me](https://prove2.me) accepts. All seven packages below have been uploaded, and every
+[Prove2Me](https://prove2.me) accepts. All eight packages below have been uploaded, and every
 theorem in them shows as Proved on the site.
 
 Prove2Me stores a project as three kinds of item:
@@ -29,6 +29,7 @@ never by retyping them.
 | [`three-primes/`](three-primes) | Vinogradov's three-primes theorem and the prime number theorem with error term, from [`ThreePrimes/`](../ThreePrimes) | `ThreePrimes.threePrimes`, `ThreePrimes.pnt` | 15 new definition bundles, 86 new theorems (reuses 14 theorems and 9 bundles of `siegel-walfisz` and `bdh`) |
 | [`erdos1056/`](erdos1056) | A k = 15 witness for Erdős Problem 1056 (p = 34614961, from [`Problem1056/`](../Problem1056)), written directly rather than cut from a project; see its README | `witness_k15`, `erdos_1056_k15`, `noll_simmons_k16` | 1 definition bundle, 49 theorems (43 are pieces of one kernel computation) |
 | [`wilson-factorials/`](wilson-factorials) | Wilson-type congruences for double, super- and hyperfactorials (Aebi–Cairns, Theorems 2, 5, 6), from [`FactorialProducts/WilsonFactorials/`](../FactorialProducts/WilsonFactorials), written directly; see its README | `composite_double`, `super_wilson`, `hyper_wilson` | 1 definition bundle, 6 theorems |
+| [`brown-ozawa-extra/`](brown-ozawa-extra) | Brown–Ozawa Theorem 2.6.8 (Følner direction), Proposition 3.3.7 and Section 4.1, from [`BrownOzawaExtra/`](../BrownOzawaExtra) | `folner_to_net`, `universal`, `commuting`, `faithful`, `FourierModel.faithful_iff`, ... | 3 definition bundles, 18 theorems |
 
 A package can reuse items that an earlier package already uploaded: `"published"` in
 `config.json` lists those packages. Their definition bundles and theorem statements are imported

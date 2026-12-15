@@ -1,0 +1,52 @@
+{
+ "project_dir": "../../BrownOzawaExtra",
+ "prefix": "BrownOzawa268",
+ "prefixes": {
+  "BrownOzawa337": "../../BrownOzawaExtra",
+  "BrownOzawa41": "../../BrownOzawaExtra"
+ },
+ "source_rels": {
+  "BrownOzawa268": "BrownOzawaExtra",
+  "BrownOzawa337": "BrownOzawaExtra",
+  "BrownOzawa41": "BrownOzawaExtra"
+ },
+ "roots": [
+  "BrownOzawa268.positive",
+  "BrownOzawa268.approximate",
+  "BrownOzawa268.folner_to_positive_definite",
+  "BrownOzawa268.folner_to_net",
+  "BrownOzawa337.universal",
+  "BrownOzawa337.characterization",
+  "BrownOzawa337.commuting",
+  "BrownOzawa41.involution",
+  "BrownOzawa41.reverse_mul",
+  "BrownOzawa41.bimodule",
+  "BrownOzawa41.recover",
+  "BrownOzawa41.parseval",
+  "BrownOzawa41.faithful",
+  "BrownOzawa41.FourierModel.bimodular",
+  "BrownOzawa41.FourierModel.faithful_iff",
+  "BrownOzawa41.FourierModel.positive",
+  "BrownOzawa41.FourierModel.unital",
+  "BrownOzawa41.FourierModel.norm_coeff_le"
+ ],
+ "def_prefix": "BrownOzawa",
+ "bundle_full_module": true,
+ "source_rel": "BrownOzawaExtra",
+ "tag": "brown-ozawa",
+ "auto_ascii": true,
+ "project_title": "Brown and Ozawa: Theorem 2.6.8 (Folner to positive definite), Proposition 3.3.7 (maximal tensor product), Section 4.1 (crossed product expectation)",
+ "graph": "graph.jsonl",
+ "out_dir": "staged",
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "force_inline": [
+  "_private.BrownOzawa337.0.BrownOzawa337.extend_fn"
+ ],
+ "root_module": "BrownOzawaExtra",
+ "source_sha": "SHA"
+}
