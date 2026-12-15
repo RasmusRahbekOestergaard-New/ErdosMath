@@ -115,6 +115,14 @@ and primitive-character forms) is the starting point. Stages:
      (`youngBound_shift_T`).
    - [`Hybrid/Lemma54Two.lean`](Young/Hybrid/Lemma54Two.lean): Lemma 5.4 with sides of different
      sizes M₁, M₂ (`lemma54_two`), as the blueprint needs for a₁′b₁′ and a₂′b₂′.
+   - [`Hybrid/SInfty.lean`](Young/Hybrid/SInfty.lean): the exact, finite steps of S_∞ (blueprint
+     Prop. 5.5, Steps 1–4). Orthogonality turns S_∞ into a sum over pairs x, y and moduli q, where
+     the weight qk/φ(qk) cancels φ(qk) (`smoothSumInf_eq`). Its terms are weighted by
+     W(L) = ∫ w(|t|/T) e^{itL} dt (`wHat`). The diagonal a₁b₂ = a₂b₁ gives at most
+     16B²Q²kT‖α‖² when w ≤ B, which is (5.26) (`smoothSumInf_diag_le`). By sign symmetry the rest is
+     2 Re O₊ (`sum_sInfTerm_eq`). For one pair with a₁b₂ > a₂b₁, the congruence mod qk reduces to
+     (q, g) = 1 and qk ∣ D = m₁ − m₂ (`orthCond_iff`). Möbius detection and the switch q = D/(kr)
+     turn the q-sum into ∑_{d∣g} μ(d) ∑_{r : dkr ∣ D} (`sum_moduliW_orthCond`, `sum_offPlus_eq`).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.

@@ -29,3 +29,7 @@ import Young
 #print axioms Young.Hybrid.card_smooth_le_rpow
 #print axioms Young.Hybrid.youngBound_shift_T
 #print axioms Young.Hybrid.lemma54_two
+#print axioms Young.Hybrid.smoothSumInf_eq
+#print axioms Young.Hybrid.smoothSumInf_diag_le
+#print axioms Young.Hybrid.sum_sInfTerm_eq
+#print axioms Young.Hybrid.sum_offPlus_eq
