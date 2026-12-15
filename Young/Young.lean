@@ -23,3 +23,6 @@ import Young.Hybrid.Orthogonality
 import Young.Hybrid.SmoothWeight
 import Young.Hybrid.CharDecomp
 import Young.Hybrid.ConductorSplit
+import Young.Hybrid.GcdParam
+import Young.Hybrid.SmoothCount
+import Young.Hybrid.ShiftT

@@ -104,6 +104,15 @@ and primitive-character forms) is the starting point. Stages:
    - [`Hybrid/ConductorSplit.lean`](Young/Hybrid/ConductorSplit.lean): q = r_k q′ (k-smooth part
      times k-coprime part), Young's size cond_{q′}(ψ)·r_k of ψ mod qk (equal to q for primitive
      ψ), and the conductor split S ≤ S_∞ − S_{≤Y} for Y ≤ Q/4 (`smoothSum_le_sub`).
+   - [`Hybrid/GcdParam.lean`](Young/Hybrid/GcdParam.lean): blueprint Lemma A, gcd(a₁b₂, a₂b₁) =
+     (a₁, a₂)(b₁, b₂) for coprime pairs (`gcd_mul_cross`), and the key Möbius identity
+     ∑_{d∣g} μ(d) ∑_{r∣D, r∣g^∞} [dr ∣ D] G(dr) = G(1) (`sum_moebius_smooth_eq`) that replaces
+     Young's four-way split (5.39) in the main-term cancellation.
+   - [`Hybrid/SmoothCount.lean`](Young/Hybrid/SmoothCount.lean): #{n ≤ X : n ∣ m^∞} ≪_ε (Xm)^ε by
+     Rankin's trick and Mathlib's Euler products (`card_smooth_le_rpow`).
+   - [`Hybrid/ShiftT.lean`](Young/Hybrid/ShiftT.lean): Lemma T. Translating t moves into the
+     coefficients, so Δ(Q, k, T, N) ≤ 4(T/T′) Δ(Q, k, T′, N) for 0 < T′ ≤ T
+     (`youngBound_shift_T`).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.

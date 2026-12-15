@@ -24,3 +24,7 @@ import Young
 #print axioms Young.Hybrid.youngBound2_of_smooth
 #print axioms Young.Hybrid.prodChar_bijective
 #print axioms Young.Hybrid.smoothSum_le_sub
+#print axioms Young.Hybrid.gcd_mul_cross
+#print axioms Young.Hybrid.sum_moebius_smooth_eq
+#print axioms Young.Hybrid.card_smooth_le_rpow
+#print axioms Young.Hybrid.youngBound_shift_T
