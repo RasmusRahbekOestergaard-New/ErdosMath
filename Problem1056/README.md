@@ -42,6 +42,7 @@ print(len(ms), ms)
   It checks Wilson's theorem for every prime as a built-in sanity check.
 - `search/run.sh` is the resumable driver for the a(16) search (17 equal factorials), starting above a(15).
 - `search/legacy/` is the original program used to find a(15) (p < 2^26).
+- `verify/` has small independent checkers (C and plain Python) and the heuristic estimate script.
 
 ## Search for a(16)
 Stopped. OEIS A060427 now lists a(16) = 169916011. We verified independently that this prime has 17 equal
