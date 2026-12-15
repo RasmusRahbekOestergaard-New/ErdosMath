@@ -282,4 +282,252 @@ theorem h1_of_h2 (T16 : Theorem16) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h 
         · exact le_add_of_nonneg_left hCI0
         · linarith
 
+/-! ### Proposition 2.5 -/
+
+theorem A_le_X_sq {Q T N : ℝ} {k : ℕ} (hQ : 1 ≤ Q) (hk : 1 ≤ k) (hT : 1 ≤ T) (hN : 1 ≤ N) :
+    Q ^ 2 * k * T ≤ (Q * k * T * N) ^ 2 := by
+  obtain ⟨hX1, hQX, hkX, hTX, hNX⟩ := le_prod_facts hQ hk hT hN
+  have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have h1 : Q * k * T ≤ Q * k * T * N := le_mul_of_one_le_right (by positivity) hN
+  calc Q ^ 2 * k * T = Q * (Q * k * T) := by ring
+    _ ≤ (Q * k * T * N) * (Q * k * T * N) := mul_le_mul hQX h1 (by positivity) (by linarith)
+    _ = (Q * k * T * N) ^ 2 := by ring
+
+/-- The main case of Proposition 2.5: `(Q²kT)² ≤ N (Q²kT)^{1/e}`, i.e. `(Q²kT)^{2-1/e} ≤ N`. -/
+theorem h2_caseI (T15 : Theorem15) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H1 e) :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N →
+      (Q ^ 2 * k * T) ^ 2 ≤ N * (Q ^ 2 * k * T) ^ (1 / e) →
+        YoungBound Q k T N (C * (Q * k * T * N) ^ ε * N) := by
+  intro ε hε
+  set η := min (ε / 30) (1 / 60) with hηdef
+  have hη : 0 < η := lt_min (by positivity) (by norm_num)
+  have hη30 : 30 * η ≤ ε := by have := min_le_left (ε / 30) (1 / 60); linarith
+  have hη60 : 60 * η ≤ 1 := by have := min_le_right (ε / 30) (1 / 60); linarith
+  obtain ⟨C15, hC15, hT15⟩ := T15 η hη
+  obtain ⟨C1, hC1, hDP⟩ := deltaPrime_of_h1 he1 h hη
+  refine ⟨C15 * (1 + 2 * C1), by positivity, fun Q T N k hQ hk hT hN hcase ↦ ?_⟩
+  obtain ⟨hX1, hQX, hkX, hTX, hNX⟩ := le_prod_facts hQ hk hT hN
+  have hAX := A_le_X_sq hQ hk hT hN
+  have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  set A := Q ^ 2 * k * T with hAdef
+  set X := Q * k * T * N with hXdef
+  have hA : 1 ≤ A := by
+    have := one_le_pow₀ (n := 2) hQ
+    have := one_le_mul_of_one_le_of_one_le this hk'
+    exact one_le_mul_of_one_le_of_one_le this hT
+  have he0 : 0 < e := by linarith
+  have hAe : A ^ (1 / e) ≤ A := by
+    calc A ^ (1 / e) ≤ A ^ (1 : ℝ) :=
+          Real.rpow_le_rpow_of_exponent_le hA (by rw [div_le_one he0]; exact he1)
+      _ = A := Real.rpow_one A
+  have hAN : A ≤ N := by nlinarith [Real.rpow_nonneg (show (0 : ℝ) ≤ A by linarith) (1 / e)]
+  have hcond : A * (Q * k * T) ^ (-η) ≤ N := by
+    have h1 : (Q * k * T) ^ (-η) ≤ 1 :=
+      Real.rpow_le_one_of_one_le_of_nonpos (by nlinarith) (by linarith)
+    nlinarith
+  set Ns := Q ^ 4 * k ^ 2 * T ^ 2 / N with hNs
+  have hNsA : Ns = A ^ 2 / N := by rw [hNs, hAdef]; ring
+  have hNs0 : 0 ≤ Ns := by positivity
+  set W := (Q ^ 2 * k * T * Ns) ^ η with hW
+  have hW0 : 0 ≤ W := by positivity
+  set V := X ^ η with hV
+  have hV1 : 1 ≤ V := Real.one_le_rpow hX1 hη.le
+  have hWV : W ≤ V ^ 6 := by
+    rw [hW, hV, ← pow_rpow_comm' (by linarith)]
+    refine Real.rpow_le_rpow (by positivity) ?_ hη.le
+    rw [hNsA]
+    have h1 : A * (A ^ 2 / N) ≤ A ^ 3 := by
+      rw [mul_div_assoc', div_le_iff₀ (by linarith)]; nlinarith [pow_pos (by linarith : (0:ℝ) < A) 3]
+    calc A * (A ^ 2 / N) ≤ A ^ 3 := h1
+      _ ≤ ((X) ^ 2) ^ 3 := pow_le_pow_left₀ (by linarith) hAX 3
+      _ = X ^ 6 := by ring
+  set B := A * W ^ 3 with hB
+  have hB0 : 0 ≤ B := by positivity
+  set Dw := C1 * (B ^ 3 * (Ns * W)) ^ η * (B + (Ns * W) ^ e) with hDw
+  have hbar : DeltaPrimeBarBound η Q k T Ns Dw := by
+    intro R U M hR1 hR2 hU1 hU2 hM1 hM2
+    refine deltaPrimeBound_mono (hDP R U M k (by linarith)) ?_
+    have hRk : R ^ 2 * k * U ≤ B := by
+      have hR : R ^ 2 ≤ (Q * W) ^ 2 := pow_le_pow_left₀ (by linarith) hR2 2
+      calc R ^ 2 * k * U ≤ (Q * W) ^ 2 * k * (T * W) := by gcongr; linarith
+        _ = B := by rw [hB, hAdef]; ring
+    have hRk0 : 0 ≤ R ^ 2 * k * U := by
+      have : 0 ≤ U := by linarith
+      positivity
+    have hM0 : 0 ≤ M := by linarith
+    refine mul_le_mul (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (by positivity)
+      (mul_le_mul (pow_le_pow_left₀ hRk0 hRk 3) hM2 hM0 (by positivity)) hη.le) hC1)
+      (add_le_add hRk (Real.rpow_le_rpow hM0 hM2 (by linarith))) (by positivity)
+      (by positivity)
+  have hY := hT15 Q T N k hQ hk hT hN hcond Dw (by positivity) hbar
+  refine youngBound_mono hY ?_
+  -- the arithmetic
+  have hA2N : A ^ 2 / N ≤ A ^ (1 / e) := by
+    rw [div_le_iff₀ (by linarith)]; linarith [mul_comm N (A ^ (1 / e))]
+  have hNsWe : (Ns * W) ^ e ≤ A * V ^ 18 := by
+    rw [Real.mul_rpow hNs0 hW0, hNsA]
+    have h1 : (A ^ 2 / N) ^ e ≤ A := by
+      calc (A ^ 2 / N) ^ e ≤ (A ^ (1 / e)) ^ e :=
+            Real.rpow_le_rpow (by positivity) hA2N (by linarith)
+        _ = A := rpow_inv_rpow' (by linarith) he0
+    have h2 : W ^ e ≤ (V ^ 6) ^ 2 := rpow_le_sq_of_le hW0 hWV (one_le_pow₀ hV1) (by linarith) he2
+    have h3 : (V ^ 6) ^ 2 ≤ V ^ 18 := by
+      rw [← pow_mul]; exact pow_le_pow_right₀ hV1 (by norm_num)
+    exact mul_le_mul h1 (h2.trans h3) (by positivity) (by linarith)
+  have hBle : B ≤ A * V ^ 18 := by
+    rw [hB]
+    calc A * W ^ 3 ≤ A * (V ^ 6) ^ 3 :=
+          mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hW0 hWV 3) (by linarith)
+      _ = A * V ^ 18 := by ring
+  have hpowη : (B ^ 3 * (Ns * W)) ^ η ≤ V ^ 11 := by
+    have hNsle : Ns ≤ X ^ 4 := by
+      rw [hNsA]
+      calc A ^ 2 / N ≤ A ^ 2 := div_le_self (by positivity) hN
+        _ ≤ (X ^ 2) ^ 2 := pow_le_pow_left₀ (by linarith) hAX 2
+        _ = X ^ 4 := by ring
+    have h1 : B ^ 3 * (Ns * W) ≤ X ^ 10 * V ^ 60 := by
+      have hB' : B ≤ X ^ 2 * V ^ 18 := by
+        rw [hB]
+        calc A * W ^ 3 ≤ X ^ 2 * (V ^ 6) ^ 3 :=
+              mul_le_mul hAX (pow_le_pow_left₀ hW0 hWV 3) (by positivity) (by positivity)
+          _ = X ^ 2 * V ^ 18 := by ring
+      calc B ^ 3 * (Ns * W) ≤ (X ^ 2 * V ^ 18) ^ 3 * (X ^ 4 * V ^ 6) :=
+            mul_le_mul (pow_le_pow_left₀ hB0 hB' 3) (mul_le_mul hNsle hWV hW0 (by positivity))
+              (by positivity) (by positivity)
+        _ = X ^ 10 * V ^ 60 := by ring
+    calc (B ^ 3 * (Ns * W)) ^ η ≤ (X ^ 10 * V ^ 60) ^ η :=
+          Real.rpow_le_rpow (by positivity) h1 hη.le
+      _ = (X ^ 10) ^ η * (V ^ 60) ^ η := Real.mul_rpow (by positivity) (by positivity)
+      _ = V ^ 10 * (V ^ 60) ^ η := by rw [pow_rpow_comm' (by linarith)]
+      _ ≤ V ^ 10 * V := mul_le_mul_of_nonneg_left
+          (pow_rpow_le_self hV1 hη.le (by push_cast; linarith)) (by positivity)
+      _ = V ^ 11 := by ring
+  have hDw : N / A * Dw ≤ 2 * C1 * V ^ 29 * N := by
+    have hNA0 : 0 ≤ N / A := by positivity
+    have h1 : N / A * (B + (Ns * W) ^ e) ≤ 2 * N * V ^ 18 := by
+      have := add_le_add hBle hNsWe
+      calc N / A * (B + (Ns * W) ^ e) ≤ N / A * (A * V ^ 18 + A * V ^ 18) :=
+            mul_le_mul_of_nonneg_left this hNA0
+        _ = 2 * N * V ^ 18 := by field_simp; ring
+    calc N / A * Dw = C1 * (B ^ 3 * (Ns * W)) ^ η * (N / A * (B + (Ns * W) ^ e)) := by
+          rw [hDw]; ring
+      _ ≤ C1 * V ^ 11 * (2 * N * V ^ 18) :=
+          mul_le_mul (mul_le_mul_of_nonneg_left hpowη hC1) h1 (by positivity) (by positivity)
+      _ = 2 * C1 * V ^ 29 * N := by ring
+  have hV30 : V ^ 30 ≤ X ^ ε := by
+    rw [hV, ← Real.rpow_natCast, ← Real.rpow_mul (by linarith)]
+    exact Real.rpow_le_rpow_of_exponent_le hX1 (by push_cast; linarith)
+  calc C15 * X ^ η * (N + N / A * Dw) ≤ C15 * V * (N + 2 * C1 * V ^ 29 * N) :=
+        mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+    _ ≤ C15 * V * (V ^ 29 * N + 2 * C1 * V ^ 29 * N) := by
+        gcongr
+        exact le_mul_of_one_le_left (by linarith) (one_le_pow₀ hV1)
+    _ = C15 * (1 + 2 * C1) * V ^ 30 * N := by ring
+    _ ≤ C15 * (1 + 2 * C1) * X ^ ε * N := by gcongr
+
+/-- **Young's Proposition 2.5**: Theorem 1.5 and `H1(e)` give `H2(2 - 1/e)`. -/
+theorem h2_of_h1 (T15 : Theorem15) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H1 e) :
+    H2 (2 - 1 / e) := by
+  intro ε hε
+  set ε1 := ε / 12 with hε1
+  obtain ⟨CI, hCI0, hCI⟩ := h2_caseI T15 he1 he2 h ε1 (by positivity)
+  set η := min (ε / 8) (1 / 4) with hηdef
+  have hη : 0 < η := lt_min (by positivity) (by norm_num)
+  have hη8 : 8 * η ≤ ε := by have := min_le_left (ε / 8) (1 / 4); linarith
+  have hη4 : 4 * η ≤ 1 := by have := min_le_right (ε / 8) (1 / 4); linarith
+  obtain ⟨K, C₀, hK, hC₀, hpush⟩ := youngBound_push_N hη
+  refine ⟨CI + C₀ * CI * K ^ ε1 * K, by positivity, fun Q T N k hQ hk hT hN ↦ ?_⟩
+  obtain ⟨hX1, hQX, hkX, hTX, hNX⟩ := le_prod_facts hQ hk hT hN
+  have hAX := A_le_X_sq hQ hk hT hN
+  have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have he0 : 0 < e := by linarith
+  set A := Q ^ 2 * k * T with hAdef
+  set X := Q * k * T * N with hXdef
+  have hA : 1 ≤ A := by
+    have := one_le_pow₀ (n := 2) hQ
+    have := one_le_mul_of_one_le_of_one_le this hk'
+    exact one_le_mul_of_one_le_of_one_le this hT
+  have hAe1 : 1 ≤ A ^ (1 / e) := Real.one_le_rpow hA (by positivity)
+  have hAe' : 0 ≤ A ^ (2 - 1 / e) := by positivity
+  have hXε1 : X ^ ε1 ≤ X ^ ε := Real.rpow_le_rpow_of_exponent_le hX1 (by linarith)
+  by_cases hc : A ^ 2 ≤ N * A ^ (1 / e)
+  · refine youngBound_mono (hCI Q T N k hQ hk hT hN hc) ?_
+    show CI * X ^ ε1 * N ≤ (CI + C₀ * CI * K ^ ε1 * K) * X ^ ε * (A ^ (2 - 1 / e) + N)
+    gcongr
+    all_goals first
+      | exact le_add_of_nonneg_right (by positivity)
+      | linarith
+  push Not at hc
+  have hNA : 0 < N * A ^ (1 / e) := by positivity
+  set Y := A ^ 2 / (N * A ^ (1 / e)) with hYdef
+  have hY1 : 1 ≤ Y := by rw [hYdef, le_div_iff₀ hNA]; linarith
+  have hYX : Y ≤ X ^ 4 := by
+    calc Y ≤ A ^ 2 := div_le_self (by positivity) (one_le_mul_of_one_le_of_one_le hN hAe1)
+      _ ≤ (X ^ 2) ^ 2 := pow_le_pow_left₀ (by linarith) hAX 2
+      _ = X ^ 4 := by ring
+  set V4 := (X ^ 4) ^ η with hV4
+  have hV40 : 0 ≤ V4 := by positivity
+  have hV4X : V4 ≤ X := pow_rpow_le_self hX1 hη.le (by push_cast; linarith)
+  set D := CI * (X * Y * (K * V4)) ^ ε1 * (N * Y * (K * V4)) with hD
+  have hD0 : 0 ≤ D := by positivity
+  have hfin := hpush Q T N k hQ hk hT hN Y hY1 hYX D hD0 fun N' h1 h2 ↦ by
+    have hN' : 1 ≤ N' := le_trans hN (le_trans (le_mul_of_one_le_right (by linarith) hY1) h1)
+    have hc' : A ^ 2 ≤ N' * A ^ (1 / e) := by
+      have e1 : N * Y * A ^ (1 / e) = A ^ 2 := by rw [hYdef]; field_simp
+      calc A ^ 2 = N * Y * A ^ (1 / e) := e1.symm
+        _ ≤ N' * A ^ (1 / e) := by gcongr
+    refine youngBound_mono (hCI Q T N' k hQ hk hT hN' hc') ?_
+    have hX' : Q * k * T * N' ≤ X * Y * (K * V4) := by
+      calc Q * k * T * N' ≤ Q * k * T * (N * Y * (K * V4)) := by gcongr
+        _ = X * Y * (K * V4) := by rw [hXdef]; ring
+    rw [hD]
+    gcongr
+    all_goals first
+      | exact Real.rpow_le_rpow (by positivity) hX' (by positivity)
+      | exact h2
+  refine youngBound_mono hfin ?_
+  -- the arithmetic
+  have hNY : N * Y = A ^ (2 - 1 / e) := by
+    rw [hYdef, rpow_two_sub (by linarith)]; field_simp
+  have hYle : Y ≤ X ^ 4 := hYX
+  have hbase : X * Y * (K * V4) ≤ K * X ^ 6 := by
+    calc X * Y * (K * V4) ≤ X * X ^ 4 * (K * X) :=
+          mul_le_mul (mul_le_mul_of_nonneg_left hYle (by linarith))
+            (mul_le_mul_of_nonneg_left hV4X hK.le) (by positivity) (by positivity)
+      _ = K * X ^ 6 := by ring
+  have hpow1 : (X * Y * (K * V4)) ^ ε1 ≤ K ^ ε1 * X ^ (6 * ε1) := by
+    calc (X * Y * (K * V4)) ^ ε1 ≤ (K * X ^ 6) ^ ε1 := Real.rpow_le_rpow (by positivity) hbase
+          (by positivity)
+      _ = K ^ ε1 * X ^ (6 * ε1) := by
+          rw [Real.mul_rpow hK.le (by positivity), pow_rpow_comm' (by linarith), rpow_pow_eq
+            (by linarith)]
+          push_cast; ring_nf
+  have hV4' : V4 = X ^ (4 * η) := by
+    rw [hV4, pow_rpow_comm' (by linarith), rpow_pow_eq (by linarith)]
+    push_cast; ring_nf
+  have hXexp : X ^ (6 * ε1) * X ^ (4 * η) ≤ X ^ ε := by
+    rw [← Real.rpow_add (by linarith)]
+    exact Real.rpow_le_rpow_of_exponent_le hX1 (by rw [hε1]; linarith)
+  have hDle : D ≤ CI * K ^ ε1 * K * X ^ ε * A ^ (2 - 1 / e) := by
+    have e1 : N * Y * (K * V4) = K * V4 * (N * Y) := by ring
+    rw [hD, e1, hNY, hV4']
+    calc CI * (X * Y * (K * X ^ (4 * η))) ^ ε1 * (K * X ^ (4 * η) * A ^ (2 - 1 / e))
+        ≤ CI * (K ^ ε1 * X ^ (6 * ε1)) * (K * X ^ (4 * η) * A ^ (2 - 1 / e)) := by
+          gcongr
+          rw [← hV4']; exact hpow1
+      _ = CI * K ^ ε1 * K * (X ^ (6 * ε1) * X ^ (4 * η)) * A ^ (2 - 1 / e) := by ring
+      _ ≤ CI * K ^ ε1 * K * X ^ ε * A ^ (2 - 1 / e) := by gcongr
+  calc C₀ * D ≤ C₀ * (CI * K ^ ε1 * K * X ^ ε * A ^ (2 - 1 / e)) :=
+        mul_le_mul_of_nonneg_left hDle hC₀.le
+    _ = (C₀ * CI * K ^ ε1 * K) * X ^ ε * A ^ (2 - 1 / e) := by ring
+    _ ≤ (CI + C₀ * CI * K ^ ε1 * K) * X ^ ε * (A ^ (2 - 1 / e) + N) := by
+        gcongr
+        · exact le_add_of_nonneg_left hCI0
+        · linarith
+
+/-- **Young's Theorem 1.1 from Theorems 1.5 and 1.6** (the bootstrap of Section 2). -/
+theorem theorem11_of_theorem15_theorem16 (T15 : Theorem15) (T16 : Theorem16) : Theorem11 :=
+  theorem11_of_props (fun _ he1 he2 h ↦ h2_of_h1 T15 he1 he2 h)
+    (fun _ he1 he2 h ↦ h1_of_h2 T16 he1 he2 h)
+
 end Young.Hybrid
