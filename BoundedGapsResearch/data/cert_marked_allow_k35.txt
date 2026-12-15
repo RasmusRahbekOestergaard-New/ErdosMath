@@ -1,0 +1,23 @@
+k = 35: c_* = 0.260129103995; orbit counts k, k2/2, k2, 2 k2, k2/2, k3, k4/4 = 35, 595, 1190, 2380, 595, 39270, 314160
+sum |f_j| = 3.154017, sum |v_j| = 3.222956 (manuscript at 35 sites: both < 3.23)
+sum a_j |f_j| = 0.135743, sum a_j |v_j| = 0.114833 (manuscript at 35 sites: < .136, < .115)
+mass bounds (B, C1, D, E, J) at k sites, by the rule of (kernel:mass): 0.28845, 0.24402, 0.12259, 0.17131, 0.14492   (manuscript at 35 sites: .30, .25, .125, .175, .15)
+J_17(F) < 384.9383
+J_17(R) < 305.6427
+J_0(F) < 8.5444
+J_0(R) < 3.5125
+   (manuscript: 384.94, 305.65, 8.55, 3.52; used as 390, 320, 10, 5)
+m = 0 (K = 35): W_m < 0.05438   T'_m < 3.2588e-16   radii+conversion U'_m < 5.438e-17   inversion error per entry < 1.385e-12   [with |Re|+|Im| as modulus, as in the manuscript: W 0.06849, T' 4.2857e-16]
+m = 1 (K = 34): W_m < 0.06480   T'_m < 1.0099e-15   radii+conversion U'_m < 6.480e-17   inversion error per entry < 1.374e-12   [with |Re|+|Im| as modulus, as in the manuscript: W 0.08188, T' 1.2144e-15]
+m = 2 (K = 33): W_m < 0.07727   T'_m < 3.1322e-15   radii+conversion U'_m < 7.727e-17   inversion error per entry < 1.371e-12   [with |Re|+|Im| as modulus, as in the manuscript: W 0.09823, T' 4.1926e-15]
+m = 3 (K = 32): W_m < 0.09220   T'_m < 9.7243e-15   radii+conversion U'_m < 9.220e-17   inversion error per entry < 1.405e-12   [with |Re|+|Im| as modulus, as in the manuscript: W 0.11708, T' 1.2244e-14]
+m = 4 (K = 31): W_m < 0.11011   T'_m < 3.0222e-14   radii+conversion U'_m < 1.101e-16   inversion error per entry < 1.608e-12   [with |Re|+|Im| as modulus, as in the manuscript: W 0.13891, T' 3.7775e-14]
+   (manuscript at 35 sites: W = .06856 .08197 .09834 .1173 .1391; 1e15 T' = .4290 1.216 4.197 12.26 37.82; 1e13 U' = 1.258 1.354 1.564 1.812 2.100; inversion 3e-12)
+frequency tail 192 <= nu <= 800: cost < 1.115e-05   (manuscript at 35 sites: < .0000163)
+inversion error: cost < 3.112e-07   (manuscript at 35 sites: < .0000011)
+polynomial M: S < 0.1339  X1 < 4.683e-11  X2 < 1.339e-16  bound (marked:total) < 5.009e-11
+polynomial N: S < 0.4230  X1 < 2.348e-10  X2 < 4.230e-16  bound (marked:total) < 2.451e-10
+   (manuscript at 35 sites: M: .170, 5.95e-11, 2.79e-13, 6.40e-11;  N: .538, 2.99e-10, 8.44e-13, 3.13e-10)
+arithmetic and discretisation allowance of the manuscript's procedure: < 7.422e-05   (manuscript: < .000101)
+TOTAL ALLOWANCE at k = 35: < 8.568e-05   (manuscript at 35 sites: < .000130)
+Status: tail and inversion costs are certified given (kernel:mass) and (kernel:wiener); the arithmetic allowance is the manuscript's recurrence with its printed local table and applies to the manuscript's 53-bit procedure, not to glazer_marked.py.

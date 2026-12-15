@@ -130,18 +130,21 @@ def run(recs, drop_from=None, reopt=False):
                 wstar = best[1]; w = best[2]
                 if w[top] == 0 and sS:
                     pass
+        # constraints the manuscript places on shares (comparison:squares): nonnegative, sum one (at most one is enough), w_* > 0
+        assert wstar > 0 and all(x >= 0 for x in w[1:]) and sum(w[1:]) + wstar <= 1, "share constraints"
         Lp = [0] * 83
         for l in range(top, 0, -1):
             Lp[l] = Lp[l + 1] + floor(E0 * w[l] / Jq[l])
-        Lp = [max(v, 1) for v in Lp]
         N = [0] * 82
         Vp = [None] * 88
+        dead = False                                    # v_l = 0 for some l <= i: c_i infinite, alpha_i = 0
         for i in range(1, 82):
-            if i <= top:
+            if i <= top and not dead and Lp[i] > 0:
                 N[i] = N[i - 1] + ceil(Fr(E0 * E0) * Aq[i] / Lp[i])
                 R = (E0 * E0) // N[i] + floor(E0 * wstar / d[0])
             else:
-                R = floor(E0 * wstar / d[0])            # only the C_1 identity is available
+                dead = True
+                R = floor(E0 * wstar / d[0])            # only the C_1 identity is used (alpha_i = 0)
             Vp[i] = -(-(E0 * E0) // R)
         for l in range(1, 7):
             Vp[81 + l] = ceil(E0 * d[l - 1] / wstar)
