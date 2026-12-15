@@ -1,0 +1,38 @@
+#!/bin/bash
+# a(17) search worker (OEIS A060427: least prime with 18 equal factorials mod p).
+# Usage: ./run_worker.sh WORKER NWORKERS
+# Blocks: block k = [START + k*SEG, START + (k+1)*SEG), k = 0,1,2,...; worker i does the blocks with k % NWORKERS == i,
+# in increasing order, so all workers advance together. Resumable: finished blocks are in done_w<i>.txt.
+# Primes with 17 or more equal factorials go to hits_w<i>.txt. Uses the Wilson-symmetry program in ../wilson.
+set -u
+W=$1; N=$2
+START=${START:-169916012}         # just above a(16) = 169916011
+SEG=${SEG:-500000}
+END=${END:-1073741823}          # program limit: p < 2^30
+REPORT=17
+cd "$(dirname "$0")"
+BIN=../wilson/a060427
+if [ ! -x "$BIN" ]; then
+  ( cd ../wilson && make -s ) || exit 1     # native build: picks AVX-512 IFMA, AVX-512 FMA or portable code
+fi
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-$(nproc)}
+# self-test on known terms before starting
+$BIN 34614960 34614962 16 2>/dev/null | grep -q "p=34614961 count=16 value=33919633" || { echo "SELF-TEST a(15) FAILED"; exit 1; }
+$BIN 169916010 169916012 17 2>/dev/null | grep -q "p=169916011 count=17 value=140320727" || { echo "SELF-TEST a(16) FAILED"; exit 1; }
+DONE=done_w$W.txt; HITS=hits_w$W.txt
+touch "$DONE" "$HITS"
+k=$W
+while :; do
+  lo=$((START + k * SEG)); hi=$((lo + SEG)); [ $hi -gt $END ] && hi=$END
+  [ $lo -ge $END ] && break
+  if ! grep -qx "$lo $hi" "$DONE"; then
+    echo "$(date -u '+%F %T') worker $W scanning [$lo, $hi)"
+    out=$($BIN $lo $hi $REPORT 2>/dev/null); rc=$?
+    if [ $rc -ne 0 ]; then echo "program failed (rc=$rc) on [$lo, $hi)"; exit 1; fi
+    [ -n "$out" ] && echo "$out" | tee -a "$HITS"
+    echo "$lo $hi" >> "$DONE"
+    echo "$out" | grep -qE "count=(1[89]|[2-9][0-9])" && echo "*** 18+ equal factorials found: candidate for a(17) ***"
+  fi
+  k=$((k + N))
+done
+echo "worker $W finished all blocks below $END"

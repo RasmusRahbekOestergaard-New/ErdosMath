@@ -1,0 +1,15 @@
+model name	: AMD EPYC 9V74 80-Core Processor
+gcc (Debian 14.2.0-19) 14.2.0
+Four threads, CLI arguments 169916011 169916411 17
+original primes=23 steps=3.91e+09 time=2.7s ns/step(total, all threads)=0.683 wall=4.0876
+Wilson backend=AVX-512 IFMA workers=4 range=[169916011,169916411) report=17
+primes=23 steps=3908072750 sieve=0.000110 scan=1.453570 total=1.453680 ns/step=0.3719 wall=1.4573
+Wilson backend=AVX-512 IFMA workers=4 range=[169916011,169916411) report=17
+primes=23 steps=3908072750 sieve=0.000048 scan=1.499321 total=1.499369 ns/step=0.3836 wall=1.5026
+original primes=23 steps=3.91e+09 time=2.7s ns/step(total, all threads)=0.693 wall=4.0031
+original primes=23 steps=3.91e+09 time=3.0s ns/step(total, all threads)=0.756 wall=4.2038
+Wilson backend=AVX-512 IFMA workers=4 range=[169916011,169916411) report=17
+primes=23 steps=3908072750 sieve=0.000109 scan=1.489956 total=1.490065 ns/step=0.3813 wall=1.4939
+All outputs match: p=169916011 count=17 value=140320727
+Median scan (ns per full-range index): original 0.6930, Wilson 0.3813, speedup 1.82x
+Median wall (s): original 4.0876, Wilson 1.4939, speedup 2.74x

@@ -1,0 +1,35 @@
+Independent direct scans with reference.c
+p=10428007 count=15 value=8978998
+p=34614961 count=16 value=33919633
+p=169916011 count=17 value=140320727
+p=1073741789 count=12 value=1048946788
+
+Native, FMA, portable tests and a forced overflow fallback (-DCAP=16384)
+./a060427 1267 primes vs Python full scans at 8 thresholds, including 689 ties and 60 midpoint winners above 320
+./a060427 passed positive and negative thresholds at the three record primes
+./fma 1267 primes vs Python full scans at 8 thresholds, including 689 ties and 60 midpoint winners above 320
+./fma passed positive and negative thresholds at the three record primes
+./portable 1267 primes vs Python full scans at 8 thresholds, including 689 ties and 60 midpoint winners above 320
+./portable passed positive and negative thresholds at the three record primes
+backend=AVX-512 IFMA workers=1 range=[10428007,10428008) report=15
+Exact scalar fallback at p=10428007
+p=10428007 count=15 value=8978998
+primes=1 steps=10428006 sieve=0.000033 scan=0.258825 total=0.258859 ns/step=24.8202
+Driver passed segment boundaries, restart, separate thresholds and invalid block size.
+
+Largest supported prime on all three builds
+backend=AVX-512 IFMA workers=1 range=[1073741789,1073741824) report=1
+p=1073741789 count=12 value=1048946788
+primes=1 steps=1073741788 sieve=0.000066 scan=2.991836 total=2.991902 ns/step=2.7864
+backend=AVX-512 FMA workers=1 range=[1073741789,1073741824) report=1
+p=1073741789 count=12 value=1048946788
+primes=1 steps=1073741788 sieve=0.000267 scan=2.962377 total=2.962644 ns/step=2.7589
+backend=portable integer workers=1 range=[1073741789,1073741824) report=1
+p=1073741789 count=12 value=1048946788
+primes=1 steps=1073741788 sieve=0.000135 scan=5.237858 total=5.237993 ns/step=4.8781
+
+First block at threshold 18, independently checked by trial division for 271 primes with sum(p-1) = 46047922904
+2026-12-15 14:11:19 scanning [169916011,169921011)
+backend=AVX-512 IFMA workers=4 range=[169916011,169921011) report=18
+primes=271 steps=46047922904 sieve=0.000063 scan=20.901048 total=20.901111 ns/step=0.4539
+Finished [169916011,169921011) without a hit at threshold 18.
