@@ -1,0 +1,6 @@
+k=36 numax=127  printed multiplier: c*=0.282921404230
+M(F,R) = 0.00984384182972   (ms k=35: .00995429787405)
+N(F,F) = 0.00692488646193   (ms k=35: .00732249973749)
+N(R,R) = 0.00264271980358   (ms k=35: .00237086570029)
+Q finite = 2M - 26/25 N(F,F) - 14/13 N(R,R) = 0.009639795797   (ms k=35: .009739956036)
+re-scaled multiplier (c*, alpha, beta, gamma free; same bands): Q = 0.009765245820 at c*=0.317611 alpha=0.94701 beta=1.01062 gamma=1.048334 (printed gamma 1.012865)

@@ -1,0 +1,12 @@
+# Ledger in millionths, all lines computed by our scripts (double precision), printed profiles and printed multiplier.
+# P = P(F,U)-|F|^2 (glazer_pfu.py); Q = 2M(F,R) - 26/25 N(F,F) - 14/13 N(R,R) (glazer_marked.py, nu<=191;
+# identical to 12 digits with nu<=127); mask = 2sqrt(kY m S_F)+2sqrt(kX' n S_U)+(13+D_q)m+D_p n+(26+D_1)j (glazer_mask.py,
+# the manuscript's upper bounds).  mask* uses D_p maximised only over shells meeting the support of U.
+# The profiles are not renormalised at k=36, so the last columns divide by |F|^2.
+case                                               |F|^2          P         Q     -mask     total total/|F|^2    -mask*    total* total*/|F|^2
+k=35, manuscript prices (with Young)            0.999842  -8866.035  9739.956  -486.436   387.485     387.546
+k=35, no rows S74-S81 (re-allocated shares)     0.999842  -9638.549  9739.956  -693.110  -591.703    -591.797  -507.525  -406.118     -406.182
+k=36, manuscript prices (with Young)            0.934023  -3010.926  9639.796  -330.026  6298.844    6743.779
+k=36, no rows S74-S81 (re-allocated shares)     0.934023  -3832.577  9639.796  -473.682  5333.537    5710.285  -344.805  5462.414     5848.266
+# manuscript's own k=35 ledger (rounded bounds): -8867 + 9600 - 487.386 = 245.614; its 9600 is 9739.956 less an error allowance of 130 and rounding
+# multiplier with four scale parameters re-optimised (same bands): Q = 10047.717 at k=35 (+307.8), 9765.246 at k=36 (+125.4)
