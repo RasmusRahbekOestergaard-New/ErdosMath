@@ -1,0 +1,28 @@
+{
+ "project_dir": "../../BrownOzawaExtra",
+ "prefix": "BrownOzawa517",
+ "roots": [
+  "BrownOzawa517.pullback",
+  "BrownOzawa517.orbit_extension",
+  "BrownOzawa517.amenable_beta_of_compact",
+  "BrownOzawa517.compact_iff_beta",
+  "BrownOzawa517.beta_iff_approx",
+  "BrownOzawa517.compact_iff_approx"
+ ],
+ "def_prefix": "BrownOzawa",
+ "bundle_full_module": true,
+ "source_rel": "BrownOzawaExtra",
+ "tag": "brown-ozawa",
+ "auto_ascii": true,
+ "project_title": "Brown and Ozawa, Theorem 5.1.7 (amenable actions on compact spaces and on the Stone-Cech compactification)",
+ "graph": "graph.jsonl",
+ "out_dir": "staged",
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "root_module": "BrownOzawa517",
+ "source_sha": "SHA"
+}
