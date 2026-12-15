@@ -92,6 +92,10 @@ and primitive-character forms) is the starting point. Stages:
    - [`Hybrid/Lemma54.lean`](Young/Hybrid/Lemma54.lean): Lemma 5.4, removing (a₁b₁, a₂b₂) = 1 from
      the bilinear form by Möbius inversion (`lemma54`, and `lemma54'` with the divisor bound).
      One Möbius variable e ∣ (a₁b₁, a₂b₂) suffices (Young uses four).
+   - [`Hybrid/Orthogonality.lean`](Young/Hybrid/Orthogonality.lean): the first steps of
+     Proposition 5.5. Orthogonality of all characters mod m for natural arguments, the expansion
+     of ∑_ψ |∑ α λ_ψ|² into pairs with a₁b₂ ≡ a₂b₁ (mod m), and the diagonal: on coprime pairs
+     a₁b₂ = a₂b₁ forces (a₁, b₁) = (a₂, b₂), so the diagonal is φ(m) ∑_{(ab,m)=1} |α|².
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
