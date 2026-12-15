@@ -18,22 +18,23 @@ open Finset Real
 namespace Young.Hybrid
 
 /-- `Δ(Q, k, T, N) ≪_ε (QkTN)^ε F(Q, k, T, N)`. -/
-def HBound (F : ℝ → ℕ → ℝ → ℝ → ℝ) : Prop :=
+def HBound (Θ : ThetaSel) (F : ℝ → ℕ → ℝ → ℝ → ℝ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T → 1 ≤ N →
-    YoungBound Q k T N (C * (Q * k * T * N) ^ ε * F Q k T N)
+    YoungBound Θ Q k T N (C * (Q * k * T * N) ^ ε * F Q k T N)
 
 /-- Young's hypothesis `H1(e)`: `Δ ≪ X^ε (Q²kT + N^e)`. -/
-def H1 (e : ℝ) : Prop := HBound fun Q k T N ↦ Q ^ 2 * k * T + N ^ e
+def H1 (Θ : ThetaSel) (e : ℝ) : Prop := HBound Θ fun Q k T N ↦ Q ^ 2 * k * T + N ^ e
 
 /-- Young's hypothesis `H2(e)`: `Δ ≪ X^ε ((Q²kT)^e + N)`. -/
-def H2 (e : ℝ) : Prop := HBound fun Q k T N ↦ (Q ^ 2 * k * T) ^ e + N
+def H2 (Θ : ThetaSel) (e : ℝ) : Prop := HBound Θ fun Q k T N ↦ (Q ^ 2 * k * T) ^ e + N
 
 theorem pairs_eq_empty {N : ℝ} (hN : N < 1) : pairs N = ∅ := by
   unfold pairs
   rw [Nat.floor_eq_zero.2 hN]
   simp
 
-theorem youngBound_of_lt_one {Q T N D : ℝ} {k : ℕ} (hN : N < 1) : YoungBound Q k T N D := by
+theorem youngBound_of_lt_one {Θ : ThetaSel} {Q T N D : ℝ} {k : ℕ} (hN : N < 1) :
+    YoungBound Θ Q k T N D := by
   intro α
   simp [youngSum, pairs_eq_empty hN]
 
@@ -79,7 +80,7 @@ theorem deltaPrime_aux {X' R' U' C' : ℝ} {ℓ : ℕ} {B M : ℝ} (hX : 1 ≤ X
   exact mul_le_mul h1 hMC (div_nonneg hM (by linarith)) (pow_nonneg (by linarith) 3)
 
 /-- **Young's Lemma 2.4**: `H2(e)` bounds `Δ'`. -/
-theorem deltaPrime_of_h2 {e : ℝ} (he : 1 ≤ e) (h : H2 e) {η : ℝ} (hη : 0 < η) :
+theorem deltaPrime_of_h2 {e : ℝ} (he : 1 ≤ e) (h : H2 allΘ e) {η : ℝ} (hη : 0 < η) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (R U M : ℝ) (k : ℕ), 0 ≤ M →
       DeltaPrimeBound R k U M (C * ((R ^ 2 * k * U) ^ 3 * M) ^ η * ((R ^ 2 * k * U) ^ e + M)) := by
   unfold H2 HBound at h
@@ -114,7 +115,7 @@ theorem deltaPrime_of_h2 {e : ℝ} (he : 1 ≤ e) (h : H2 e) {η : ℝ} (hη : 0
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h1 hC0) (by positivity)
 
 /-- **Young's Lemma 2.3**: `H1(e)` bounds `Δ'`. -/
-theorem deltaPrime_of_h1 {e : ℝ} (he : 1 ≤ e) (h : H1 e) {η : ℝ} (hη : 0 < η) :
+theorem deltaPrime_of_h1 {e : ℝ} (he : 1 ≤ e) (h : H1 allΘ e) {η : ℝ} (hη : 0 < η) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (R U M : ℝ) (k : ℕ), 0 ≤ M →
       DeltaPrimeBound R k U M (C * ((R ^ 2 * k * U) ^ 3 * M) ^ η * (R ^ 2 * k * U + M ^ e)) := by
   unfold H1 HBound at h
@@ -156,7 +157,7 @@ theorem one_add_log_le {x ε : ℝ} (hx : 1 ≤ x) (hε : 0 < ε) :
   linarith
 
 /-- **The trivial bound gives `H2(2)`.** -/
-theorem h2_two : H2 2 := by
+theorem h2_two {Θ : ThetaSel} : H2 Θ 2 := by
   intro ε hε
   refine ⟨12400 * (1 + 1 / ε) ^ 2, by positivity, fun Q T N k hQ hk hT hN ↦ ?_⟩
   obtain ⟨hX1, hQX, hkX, hTX, hNX⟩ := le_prod_facts hQ hk hT hN
@@ -198,7 +199,7 @@ theorem h2_two : H2 2 := by
     _ = 12400 * (1 + 1 / ε) ^ 2 * X ^ ε * (A ^ 2 + N) := by ring
 
 /-- **`H1(e)` for `e` arbitrarily close to `1` gives Theorem 1.1.** -/
-theorem theorem11_of_h1 (h : ∀ δ : ℝ, 0 < δ → ∃ e, 1 ≤ e ∧ e ≤ 1 + δ ∧ H1 e) : Theorem11 := by
+theorem theorem11_of_h1 (h : ∀ δ : ℝ, 0 < δ → ∃ e, 1 ≤ e ∧ e ≤ 1 + δ ∧ H1 allΘ e) : Theorem11 := by
   intro ε hε
   obtain ⟨e, he1, he2, he⟩ := h (ε / 2) (by positivity)
   obtain ⟨C, hC0, hC⟩ := he (ε / 2) (by positivity)
@@ -231,8 +232,8 @@ theorem two_sub_inv_exp (n : ℕ) : 2 - 1 / (1 + 1 / ((n : ℝ) + 1)) = 1 + 1 / 
 
 /-- **The bootstrap**: Propositions 2.5 and 2.6, iterated from `H2(2)`, give Theorem 1.1. -/
 theorem theorem11_of_props
-    (P25 : ∀ e : ℝ, 1 ≤ e → e ≤ 2 → H1 e → H2 (2 - 1 / e))
-    (P26 : ∀ e : ℝ, 1 ≤ e → e ≤ 2 → H2 e → H1 (2 - 1 / e)) : Theorem11 := by
+    (P25 : ∀ e : ℝ, 1 ≤ e → e ≤ 2 → H1 allΘ e → H2 allΘ (2 - 1 / e))
+    (P26 : ∀ e : ℝ, 1 ≤ e → e ≤ 2 → H2 allΘ e → H1 allΘ (2 - 1 / e)) : Theorem11 := by
   set ex : ℕ → ℝ := fun n ↦ 1 + 1 / ((n : ℝ) + 1) with hex
   have hex1 : ∀ n, 1 ≤ ex n := fun n ↦ by
     simp only [hex]
@@ -244,7 +245,7 @@ theorem theorem11_of_props
       rw [div_le_one (by positivity)]; linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
     linarith
   have hstep : ∀ n, 2 - 1 / ex n = ex (n + 1) := fun n ↦ two_sub_inv_exp n
-  have hH2 : ∀ n, H2 (ex (2 * n)) := by
+  have hH2 : ∀ n, H2 allΘ (ex (2 * n)) := by
     intro n
     induction n with
     | zero =>

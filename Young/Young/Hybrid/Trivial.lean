@@ -246,10 +246,11 @@ theorem setIntegral_Icc_eq_intervalIntegral {T : ℝ} (hT : 0 ≤ T) (f : ℝ �
 open scoped Classical in
 /-- **Young's trivial bound (1.5)**:
 `Δ(Q, k, T, N) ≤ 6200 (1 + log N)(1 + log T)(Q²kT√N + N)`. -/
-theorem trivial_bound {Q T N : ℝ} {k : ℕ} (hQ : 1 ≤ Q) (hk : 1 ≤ k) (hT : 1 ≤ T) (hN : 1 ≤ N) :
-    YoungBound Q k T N
-      (6200 * (1 + Real.log N) * (1 + Real.log T) * (Q ^ 2 * k * T * Real.sqrt N + N)) := by
-  intro α
+theorem trivial_bound_all {Q T N : ℝ} {k : ℕ} (hQ : 1 ≤ Q) (hk : 1 ≤ k) (hT : 1 ≤ T)
+    (hN : 1 ≤ N) (α : ℕ × ℕ → ℂ) :
+    youngSumAll Q k T N α ≤
+      (6200 * (1 + Real.log N) * (1 + Real.log T) * (Q ^ 2 * k * T * Real.sqrt N + N)) *
+        ∑ p ∈ pairs N, ‖α p‖ ^ 2 := by
   set Q' : ℕ := ⌊Q⌋₊ with hQ'
   have hQ'1 : 1 ≤ Q' := Nat.le_floor (by exact_mod_cast hQ)
   have hQ'Q : (Q' : ℝ) ≤ Q := Nat.floor_le (by linarith)
@@ -284,7 +285,7 @@ theorem trivial_bound {Q T N : ℝ} {k : ℕ} (hQ : 1 ≤ Q) (hk : 1 ≤ k) (hT 
       continuous_const.mul (continuous_finsetSum _ fun q _ ↦ continuous_const.mul
         (continuous_finsetSum _ fun χ _ ↦ continuous_finsetSum _ fun θ _ ↦ cI2 a q χ θ))))
   -- Step A: the dyadic range lies in `[−T, T]`
-  have stepA : youngSum Q k T N α ≤ ∫ t in Set.Icc (-T) T, G t := by
+  have stepA : youngSumAll Q k T N α ≤ ∫ t in Set.Icc (-T) T, G t := by
     refine setIntegral_mono_set cG.integrableOn_Icc
       (Filter.Eventually.of_forall fun t ↦ by positivity) ?_
     refine Filter.Eventually.of_forall fun t ht ↦ ?_
@@ -418,12 +419,60 @@ theorem trivial_bound {Q T N : ℝ} {k : ℕ} (hQ : 1 ≤ Q) (hk : 1 ≤ k) (hT 
       linarith
   have hS0 : 0 ≤ ∑ p ∈ pairsLo N, ‖α p‖ ^ 2 := by positivity
   have hS1 : 0 ≤ ∑ p ∈ pairsHi N, ‖α p‖ ^ 2 := by positivity
-  calc youngSum Q k T N α ≤ ∫ t in Set.Icc (-T) T, R t := stepA.trans stepB
+  calc youngSumAll Q k T N α ≤ ∫ t in Set.Icc (-T) T, R t := stepA.trans stepB
     _ ≤ 2 * H * (LT * Y * ∑ p ∈ pairsLo N, ‖α p‖ ^ 2) +
           2 * H * (LT * Y * ∑ p ∈ pairsHi N, ‖α p‖ ^ 2) := by
         rw [stepC]; gcongr
     _ = 2 * H * LT * Y * ∑ p ∈ pairs N, ‖α p‖ ^ 2 := by rw [← hsumAll]; ring
     _ ≤ 2 * (1 + Real.log N) * LT * Y * ∑ p ∈ pairs N, ‖α p‖ ^ 2 := by gcongr
     _ = _ := by rw [hLT, hY]; ring
+
+open scoped Classical in
+theorem norm_sum_lamΘ_le (Θ : ThetaSel) {q k : ℕ} (χ : DirichletCharacter ℂ q)
+    (θ : DirichletCharacter ℂ k) (t N : ℝ) (α : ℕ × ℕ → ℂ) :
+    ‖∑ p ∈ pairs N, α p * lamΘ Θ χ θ t p‖ ^ 2 ≤ ‖∑ p ∈ pairs N, α p * lam χ θ t p‖ ^ 2 := by
+  unfold lamΘ
+  split_ifs
+  · exact le_rfl
+  · simp
+
+theorem continuous_lamΘ (Θ : ThetaSel) {q k : ℕ} (χ : DirichletCharacter ℂ q)
+    (θ : DirichletCharacter ℂ k) (p : ℕ × ℕ) : Continuous fun t ↦ lamΘ Θ χ θ t p := by
+  unfold lamΘ lam
+  split_ifs
+  · fun_prop
+  · exact continuous_const
+
+open scoped Classical in
+/-- `Δ_Θ ≤ Δ`. -/
+theorem youngSum_le_all (Θ : ThetaSel) (Q : ℝ) (k : ℕ) (T N : ℝ) (α : ℕ × ℕ → ℂ) :
+    youngSum Θ Q k T N α ≤ youngSumAll Q k T N α := by
+  unfold youngSum youngSumAll
+  refine setIntegral_mono_on ?_ ?_ ?_ fun t _ ↦ ?_
+  · refine (Continuous.integrableOn_Icc (a := -|T|) (b := |T|) ?_).mono_set ?_
+    · refine continuous_finsetSum _ fun q _ ↦ continuous_finsetSum _ fun χ _ ↦
+        continuous_finsetSum _ fun θ _ ↦ ((continuous_finsetSum _ fun p _ ↦
+          continuous_const.mul (continuous_lamΘ Θ χ θ p)).norm.pow 2)
+    · intro t ht
+      simp only [dyadic, Set.mem_ofPred_eq] at ht
+      exact abs_le.1 (ht.2.trans (le_abs_self T))
+  · refine (Continuous.integrableOn_Icc (a := -|T|) (b := |T|) ?_).mono_set ?_
+    · unfold lam; fun_prop
+    · intro t ht
+      simp only [dyadic, Set.mem_ofPred_eq] at ht
+      exact abs_le.1 (ht.2.trans (le_abs_self T))
+  · exact measurableSet_le measurable_const continuous_abs.measurable |>.inter
+      (measurableSet_le continuous_abs.measurable measurable_const)
+  · exact sum_le_sum fun q _ ↦ sum_le_sum fun χ _ ↦ sum_le_sum fun θ _ ↦
+      norm_sum_lamΘ_le Θ χ θ t N α
+
+open scoped Classical in
+/-- **Young's trivial bound (1.5)**:
+`Δ_Θ(Q, k, T, N) ≤ 6200 (1 + log N)(1 + log T)(Q²kT√N + N)`. -/
+theorem trivial_bound {Θ : ThetaSel} {Q T N : ℝ} {k : ℕ} (hQ : 1 ≤ Q) (hk : 1 ≤ k) (hT : 1 ≤ T)
+    (hN : 1 ≤ N) :
+    YoungBound Θ Q k T N
+      (6200 * (1 + Real.log N) * (1 + Real.log T) * (Q ^ 2 * k * T * Real.sqrt N + N)) :=
+  fun α ↦ (youngSum_le_all Θ Q k T N α).trans (trivial_bound_all hQ hk hT hN α)
 
 end Young.Hybrid

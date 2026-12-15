@@ -62,6 +62,15 @@ theorem lam_mul_left {q k : ℕ} (χ : DirichletCharacter ℂ q) (θ : Dirichlet
   simp only [map_mul]
   ring
 
+theorem lamΘ_mul_left (Θ : ThetaSel) {q k : ℕ} (χ : DirichletCharacter ℂ q)
+    (θ : DirichletCharacter ℂ k) (t : ℝ) {p a b : ℕ} (hp : 1 ≤ p) (ha : 1 ≤ a) :
+    lamΘ Θ χ θ t (p * a, b) = (χ p * θ p * eit t p) * lamΘ Θ χ θ t (a, b) := by
+  classical
+  unfold lamΘ
+  split_ifs
+  · exact lam_mul_left χ θ t hp ha
+  · simp
+
 /-- The coefficients `δ(A, b) = γ(A/p, b)` on the pairs of size `Np` coming from pairs `(a, b)`
 of size `N` with `p ∤ ab`. -/
 noncomputable def liftCoeff (N : ℝ) (p : ℕ) (γ : ℕ × ℕ → ℂ) (y : ℕ × ℕ) : ℂ := by
@@ -137,18 +146,23 @@ theorem sum_norm_liftCoeff_le {N : ℝ} {p : ℕ} (hp : p.Prime) (γ : ℕ × �
 
 open scoped Classical in
 /-- The integrand of `youngSum`. -/
-noncomputable def famG (Q : ℝ) (k : ℕ) (N : ℝ) (γ : ℕ × ℕ → ℂ) (t : ℝ) : ℝ :=
+noncomputable def famG (Θ : ThetaSel) (Q : ℝ) (k : ℕ) (N : ℝ) (γ : ℕ × ℕ → ℂ) (t : ℝ) : ℝ :=
   ∑ q ∈ moduli Q k, ∑ χ : DirichletCharacter ℂ q with χ.IsPrimitive,
-    ∑ θ : DirichletCharacter ℂ k, ‖∑ x ∈ pairs N, γ x * lam χ θ t x‖ ^ 2
+    ∑ θ : DirichletCharacter ℂ k, ‖∑ x ∈ pairs N, γ x * lamΘ Θ χ θ t x‖ ^ 2
+
+variable {Θ : ThetaSel}
 
 theorem youngSum_eq_famG (Q : ℝ) (k : ℕ) (T N : ℝ) (γ : ℕ × ℕ → ℂ) :
-    youngSum Q k T N γ = ∫ t in dyadic T, famG Q k N γ t := rfl
+    youngSum Θ Q k T N γ = ∫ t in dyadic T, famG Θ Q k N γ t := rfl
 
 theorem continuous_famG (Q : ℝ) (k : ℕ) (N : ℝ) (γ : ℕ × ℕ → ℂ) :
-    Continuous (famG Q k N γ) := by
-  unfold famG lam; fun_prop
+    Continuous (famG Θ Q k N γ) := by
+  unfold famG
+  exact continuous_finsetSum _ fun q _ ↦ continuous_finsetSum _ fun χ _ ↦
+    continuous_finsetSum _ fun θ _ ↦ ((continuous_finsetSum _ fun p _ ↦
+      continuous_const.mul (continuous_lamΘ Θ χ θ p)).norm.pow 2)
 
-theorem famG_nonneg (Q : ℝ) (k : ℕ) (N : ℝ) (γ : ℕ × ℕ → ℂ) (t : ℝ) : 0 ≤ famG Q k N γ t := by
+theorem famG_nonneg (Q : ℝ) (k : ℕ) (N : ℝ) (γ : ℕ × ℕ → ℂ) (t : ℝ) : 0 ≤ famG Θ Q k N γ t := by
   unfold famG; positivity
 
 theorem dyadic_subset (T : ℝ) : dyadic T ⊆ Set.Icc (-|T|) |T| := by
@@ -184,22 +198,22 @@ open scoped Classical in
 theorem pointwise_monoN {Q N P : ℝ} {k : ℕ} (hQ : 1 ≤ Q) (hP : 1 < P) (Ps : Finset ℕ)
     (hprime : ∀ p ∈ Ps, p.Prime) (hpk : ∀ p ∈ Ps, ¬ p ∣ k) (hpP : ∀ p ∈ Ps, P ≤ p)
     (γ : ℕ × ℕ → ℂ) (t : ℝ) :
-    (Ps.card : ℝ) * famG Q k N γ t ≤ Real.log Q / Real.log P * famG Q k N γ t +
-      ∑ p ∈ Ps, (2 * famG Q k (N * p) (liftCoeff N p γ) t + 2 * famG Q k N (divCoeff p γ) t) := by
+    (Ps.card : ℝ) * famG Θ Q k N γ t ≤ Real.log Q / Real.log P * famG Θ Q k N γ t +
+      ∑ p ∈ Ps, (2 * famG Θ Q k (N * p) (liftCoeff N p γ) t + 2 * famG Θ Q k N (divCoeff p γ) t) := by
   have hlogP : 0 < Real.log P := Real.log_pos hP
   set Y : ℕ → ℝ := fun q ↦ ∑ χ : DirichletCharacter ℂ q with χ.IsPrimitive,
-    ∑ θ : DirichletCharacter ℂ k, ‖∑ x ∈ pairs N, γ x * lam χ θ t x‖ ^ 2 with hY
+    ∑ θ : DirichletCharacter ℂ k, ‖∑ x ∈ pairs N, γ x * lamΘ Θ χ θ t x‖ ^ 2 with hY
   have hY0 : ∀ q, 0 ≤ Y q := fun q ↦ by simp only [hY]; positivity
-  have hG : famG Q k N γ t = ∑ q ∈ moduli Q k, Y q := rfl
+  have hG : famG Θ Q k N γ t = ∑ q ∈ moduli Q k, Y q := rfl
   -- split the moduli according to `p ∣ q`
-  have hsplit : (Ps.card : ℝ) * famG Q k N γ t =
+  have hsplit : (Ps.card : ℝ) * famG Θ Q k N γ t =
       ∑ p ∈ Ps, ∑ q ∈ (moduli Q k).filter (fun q ↦ p ∣ q), Y q +
         ∑ p ∈ Ps, ∑ q ∈ (moduli Q k).filter (fun q ↦ ¬ p ∣ q), Y q := by
     rw [← sum_add_distrib, hG, ← nsmul_eq_mul, ← sum_const]
     exact sum_congr rfl fun p _ ↦ (sum_filter_add_sum_filter_not _ _ _).symm
   -- the moduli divisible by some `p ∈ Ps`
   have partA : ∑ p ∈ Ps, ∑ q ∈ (moduli Q k).filter (fun q ↦ p ∣ q), Y q ≤
-      Real.log Q / Real.log P * famG Q k N γ t := by
+      Real.log Q / Real.log P * famG Θ Q k N γ t := by
     rw [hG, mul_sum]
     calc ∑ p ∈ Ps, ∑ q ∈ (moduli Q k).filter (fun q ↦ p ∣ q), Y q
         = ∑ q ∈ moduli Q k, ((Ps.filter (· ∣ q)).card : ℝ) * Y q := by
@@ -215,7 +229,7 @@ theorem pointwise_monoN {Q N P : ℝ} {k : ℕ} (hQ : 1 ≤ Q) (hP : 1 < P) (Ps 
             (Real.log_le_log (by exact_mod_cast hq1) hqQ)
   -- the other moduli
   have partB : ∀ p ∈ Ps, ∑ q ∈ (moduli Q k).filter (fun q ↦ ¬ p ∣ q), Y q ≤
-      2 * famG Q k (N * p) (liftCoeff N p γ) t + 2 * famG Q k N (divCoeff p γ) t := by
+      2 * famG Θ Q k (N * p) (liftCoeff N p γ) t + 2 * famG Θ Q k N (divCoeff p γ) t := by
     intro p hp
     have hpp := hprime p hp
     unfold famG
@@ -232,24 +246,24 @@ theorem pointwise_monoN {Q N P : ℝ} {k : ℕ} (hQ : 1 ≤ Q) (hP : 1 < P) (Ps 
     refine sum_le_sum fun θ _ ↦ ?_
     have hc : ‖χ p * θ p * eit t p‖ = 1 := by
       rw [norm_mul, norm_mul, norm_char_eq_one χ hpq, norm_char_eq_one θ hpk', norm_eit]; ring
-    have e1 : ∑ x ∈ pairs N, γ x * lam χ θ t x =
-        ∑ x ∈ (pairs N).filter (fun x ↦ ¬ p ∣ x.1 * x.2), γ x * lam χ θ t x +
-          ∑ x ∈ pairs N, divCoeff p γ x * lam χ θ t x := by
+    have e1 : ∑ x ∈ pairs N, γ x * lamΘ Θ χ θ t x =
+        ∑ x ∈ (pairs N).filter (fun x ↦ ¬ p ∣ x.1 * x.2), γ x * lamΘ Θ χ θ t x +
+          ∑ x ∈ pairs N, divCoeff p γ x * lamΘ Θ χ θ t x := by
       rw [← sum_filter_add_sum_filter_not (pairs N) (fun x ↦ ¬ p ∣ x.1 * x.2)]
       congr 1
       simp only [not_not, divCoeff]
       rw [sum_filter]
       refine sum_congr rfl fun x _ ↦ ?_
       split_ifs <;> simp
-    have e2 : ∑ y ∈ pairs (N * p), liftCoeff N p γ y * lam χ θ t y =
+    have e2 : ∑ y ∈ pairs (N * p), liftCoeff N p γ y * lamΘ Θ χ θ t y =
         (χ p * θ p * eit t p) *
-          ∑ x ∈ (pairs N).filter (fun x ↦ ¬ p ∣ x.1 * x.2), γ x * lam χ θ t x := by
+          ∑ x ∈ (pairs N).filter (fun x ↦ ¬ p ∣ x.1 * x.2), γ x * lamΘ Θ χ θ t x := by
       rw [sum_liftCoeff hpp, mul_sum]
       refine sum_congr rfl fun x hx ↦ ?_
-      rw [lam_mul_left χ θ t hpp.one_lt.le (mem_pairs (mem_filter.1 hx).1).1]
+      rw [lamΘ_mul_left Θ χ θ t hpp.one_lt.le (mem_pairs (mem_filter.1 hx).1).1]
       ring
-    have e3 : ‖∑ x ∈ (pairs N).filter (fun x ↦ ¬ p ∣ x.1 * x.2), γ x * lam χ θ t x‖ =
-        ‖∑ y ∈ pairs (N * p), liftCoeff N p γ y * lam χ θ t y‖ := by
+    have e3 : ‖∑ x ∈ (pairs N).filter (fun x ↦ ¬ p ∣ x.1 * x.2), γ x * lamΘ Θ χ θ t x‖ =
+        ‖∑ y ∈ pairs (N * p), liftCoeff N p γ y * lamΘ Θ χ θ t y‖ := by
       rw [e2, norm_mul, hc, one_mul]
     rw [e1]
     refine (norm_add_sq_le' _ _).trans (le_of_eq ?_)
@@ -286,52 +300,52 @@ theorem youngBound_of_mul_prime {Q T N P D : ℝ} {k : ℕ} (hQ : 1 ≤ Q) (hk :
     (hN : 1 ≤ N) (hP : 1 < P) (Ps : Finset ℕ) (hne : Ps.Nonempty) (hprime : ∀ p ∈ Ps, p.Prime)
     (hpk : ∀ p ∈ Ps, ¬ p ∣ k) (hpP : ∀ p ∈ Ps, P ≤ p)
     (hcard : 2 * (Real.log Q + 2 * Real.log N) ≤ Ps.card * Real.log P) (hD : 0 ≤ D)
-    (hb : ∀ p ∈ Ps, YoungBound Q k T (N * p) D) : YoungBound Q k T N (4 * D) := by
-  have h0 := exists_youngBound hQ hk hT hN
-  set Δ₀ := youngNorm Q k T N with hΔ₀
+    (hb : ∀ p ∈ Ps, YoungBound Θ Q k T (N * p) D) : YoungBound Θ Q k T N (4 * D) := by
+  have h0 := exists_youngBound (Θ := Θ) hQ hk hT hN
+  set Δ₀ := youngNorm Θ Q k T N with hΔ₀
   have hΔ0 : 0 ≤ Δ₀ := youngNorm_nonneg h0
   have hΔ := youngBound_youngNorm h0
-  have key : YoungBound Q k T N (Δ₀ / 2 + 2 * D) := by
+  have key : YoungBound Θ Q k T N (Δ₀ / 2 + 2 * D) := by
     intro γ
     set A := ∑ x ∈ pairs N, ‖γ x‖ ^ 2 with hA
     have hA0 : 0 ≤ A := sum_nonneg fun _ _ ↦ sq_nonneg _
-    set S := youngSum Q k T N γ with hS
+    set S := youngSum Θ Q k T N γ with hS
     have hlogP : 0 < Real.log P := Real.log_pos hP
     have hlogQ : 0 ≤ Real.log Q := Real.log_nonneg hQ
     have hlogN : 0 ≤ Real.log N := Real.log_nonneg hN
     have hc : (1 : ℝ) ≤ Ps.card := by exact_mod_cast hne.card_pos
     -- integrate the pointwise inequality
     have hint : (Ps.card : ℝ) * S ≤ Real.log Q / Real.log P * S +
-        ∑ p ∈ Ps, (2 * youngSum Q k T (N * p) (liftCoeff N p γ) +
-          2 * youngSum Q k T N (divCoeff p γ)) := by
+        ∑ p ∈ Ps, (2 * youngSum Θ Q k T (N * p) (liftCoeff N p γ) +
+          2 * youngSum Θ Q k T N (divCoeff p γ)) := by
       classical
       simp only [hS, youngSum_eq_famG]
       rw [← integral_const_mul, ← integral_const_mul]
-      have hI : ∀ (M : ℝ) (β : ℕ × ℕ → ℂ), Integrable (famG Q k M β) (volume.restrict (dyadic T)) :=
+      have hI : ∀ (M : ℝ) (β : ℕ × ℕ → ℂ), Integrable (famG Θ Q k M β) (volume.restrict (dyadic T)) :=
         fun M β ↦ integrableOn_dyadic (continuous_famG Q k M β) T
-      have hsum : ∑ p ∈ Ps, ((2 * ∫ t in dyadic T, famG Q k (N * p) (liftCoeff N p γ) t) +
-          2 * ∫ t in dyadic T, famG Q k N (divCoeff p γ) t) =
-          ∫ t in dyadic T, ∑ p ∈ Ps, (2 * famG Q k (N * p) (liftCoeff N p γ) t +
-            2 * famG Q k N (divCoeff p γ) t) := by
+      have hsum : ∑ p ∈ Ps, ((2 * ∫ t in dyadic T, famG Θ Q k (N * p) (liftCoeff N p γ) t) +
+          2 * ∫ t in dyadic T, famG Θ Q k N (divCoeff p γ) t) =
+          ∫ t in dyadic T, ∑ p ∈ Ps, (2 * famG Θ Q k (N * p) (liftCoeff N p γ) t +
+            2 * famG Θ Q k N (divCoeff p γ) t) := by
         rw [integral_finsetSum Ps fun p _ ↦ (show Integrable (fun t ↦
-          2 * famG Q k (N * p) (liftCoeff N p γ) t + 2 * famG Q k N (divCoeff p γ) t)
+          2 * famG Θ Q k (N * p) (liftCoeff N p γ) t + 2 * famG Θ Q k N (divCoeff p γ) t)
             (volume.restrict (dyadic T)) from ((hI _ _).const_mul 2).add ((hI _ _).const_mul 2))]
         refine sum_congr rfl fun p _ ↦ ?_
         rw [integral_add ((hI _ _).const_mul 2) ((hI _ _).const_mul 2), integral_const_mul,
           integral_const_mul]
-      have hJ : Integrable (fun t ↦ ∑ p ∈ Ps, (2 * famG Q k (N * p) (liftCoeff N p γ) t +
-          2 * famG Q k N (divCoeff p γ) t)) (volume.restrict (dyadic T)) :=
+      have hJ : Integrable (fun t ↦ ∑ p ∈ Ps, (2 * famG Θ Q k (N * p) (liftCoeff N p γ) t +
+          2 * famG Θ Q k N (divCoeff p γ) t)) (volume.restrict (dyadic T)) :=
         integrable_finsetSum _ fun p _ ↦ ((hI _ _).const_mul 2).add ((hI _ _).const_mul 2)
-      have hK : Integrable (fun t ↦ Real.log Q / Real.log P * famG Q k N γ t)
+      have hK : Integrable (fun t ↦ Real.log Q / Real.log P * famG Θ Q k N γ t)
           (volume.restrict (dyadic T)) := (hI _ _).const_mul _
       rw [hsum, ← integral_add hK hJ]
       refine integral_mono ((hI _ _).const_mul _) (hK.add hJ) fun t ↦ ?_
       exact pointwise_monoN hQ hP Ps hprime hpk hpP γ t
-    have hlift : ∀ p ∈ Ps, youngSum Q k T (N * p) (liftCoeff N p γ) ≤ D * A := fun p hp ↦
+    have hlift : ∀ p ∈ Ps, youngSum Θ Q k T (N * p) (liftCoeff N p γ) ≤ D * A := fun p hp ↦
       (hb p hp _).trans (mul_le_mul_of_nonneg_left (sum_norm_liftCoeff_le (hprime p hp) γ) hD)
-    have hdiv : ∑ p ∈ Ps, youngSum Q k T N (divCoeff p γ) ≤
+    have hdiv : ∑ p ∈ Ps, youngSum Θ Q k T N (divCoeff p γ) ≤
         Δ₀ * (Real.log N / Real.log P * A) := by
-      calc ∑ p ∈ Ps, youngSum Q k T N (divCoeff p γ)
+      calc ∑ p ∈ Ps, youngSum Θ Q k T N (divCoeff p γ)
           ≤ ∑ p ∈ Ps, Δ₀ * ∑ x ∈ pairs N, ‖divCoeff p γ x‖ ^ 2 := sum_le_sum fun p _ ↦ hΔ _
         _ = Δ₀ * ∑ p ∈ Ps, ∑ x ∈ pairs N, ‖divCoeff p γ x‖ ^ 2 := (mul_sum _ _ _).symm
         _ ≤ Δ₀ * (Real.log N / Real.log P * A) :=
@@ -339,8 +353,8 @@ theorem youngBound_of_mul_prime {Q T N P D : ℝ} {k : ℕ} (hQ : 1 ≤ Q) (hk :
     have hSle : S ≤ Δ₀ * A := hΔ γ
     have hS0 : 0 ≤ S := setIntegral_nonneg_of_ae_restrict
       (Filter.Eventually.of_forall fun t ↦ famG_nonneg Q k N γ t)
-    have hR : ∑ p ∈ Ps, (2 * youngSum Q k T (N * p) (liftCoeff N p γ) +
-        2 * youngSum Q k T N (divCoeff p γ)) ≤
+    have hR : ∑ p ∈ Ps, (2 * youngSum Θ Q k T (N * p) (liftCoeff N p γ) +
+        2 * youngSum Θ Q k T N (divCoeff p γ)) ≤
         2 * (Ps.card * (D * A)) + 2 * (Δ₀ * (Real.log N / Real.log P * A)) := by
       rw [sum_add_distrib, ← mul_sum, ← mul_sum]
       have := sum_le_sum hlift
