@@ -4,3 +4,6 @@ import Young
 #print axioms Young.eLpNorm_convolution_count_le
 #print axioms ENNReal.eLpNorm_convolution_le_enorm_mul
 #print axioms ENNReal.eLpNorm_Ioc_convolution_le_enorm_mul
+#print axioms Young.Hybrid.largeSieve_family
+#print axioms Young.Hybrid.kernel_identity
+#print axioms Young.Hybrid.hybridLargeSieve

@@ -175,6 +175,69 @@ theorem kernel_identity {T : ℝ} (hT : 0 < T) :
   push_cast
   field_simp
 
+theorem integrable_kernel_expSum {T : ℝ} (hT : 0 < T) :
+    Integrable (fun t : ℝ ↦ Real.exp (-(Real.pi / T ^ 2) * t ^ 2) * ‖expSum s d lam t‖ ^ 2) := by
+  by_contra H
+  have hb : (-((Real.pi / T ^ 2 : ℝ) : ℂ)).re < 0 := by
+    simp only [neg_re, ofReal_re, Left.neg_neg_iff]; positivity
+  -- the complex version is integrable, being a finite sum of integrable functions
+  have hc : Integrable (fun t : ℝ ↦
+      ((Real.exp (-(Real.pi / T ^ 2) * t ^ 2) * ‖expSum s d lam t‖ ^ 2 : ℝ) : ℂ)) := by
+    have h : (fun t : ℝ ↦
+        ((Real.exp (-(Real.pi / T ^ 2) * t ^ 2) * ‖expSum s d lam t‖ ^ 2 : ℝ) : ℂ)) =
+        fun t : ℝ ↦ ∑ m ∈ s, ∑ n ∈ s, d m * (starRingEnd ℂ) (d n) *
+          cexp (-((Real.pi / T ^ 2 : ℝ) : ℂ) * t ^ 2 + ((lam m - lam n : ℝ) * I) * t + 0) := by
+      funext t
+      rw [ofReal_mul, normSq_cast_eq, expSum, map_sum, sum_mul_sum, mul_sum]
+      refine sum_congr rfl fun m _ ↦ ?_
+      rw [mul_sum]
+      refine sum_congr rfl fun n _ ↦ ?_
+      rw [map_mul, ← exp_conj, ofReal_exp]
+      have e : cexp (-((Real.pi / T ^ 2 : ℝ) : ℂ) * t ^ 2 + ((lam m - lam n : ℝ) * I) * t + 0) =
+          cexp ((-(Real.pi / T ^ 2) * t ^ 2 : ℝ)) * (cexp ((t * lam m : ℝ) * I) *
+            cexp ((starRingEnd ℂ) ((t * lam n : ℝ) * I))) := by
+        rw [← exp_add, ← exp_add]
+        congr 1
+        simp only [map_mul, conj_ofReal, conj_I]
+        push_cast; ring
+      rw [e]; ring
+    rw [h]
+    exact integrable_finsetSum _ fun m _ ↦ integrable_finsetSum _ fun n _ ↦
+      (integrable_cexp_quadratic' hb _ _).const_mul _
+  refine H ((hc.norm).congr (Filter.Eventually.of_forall fun t ↦ ?_))
+  simp only [Complex.norm_real, Real.norm_eq_abs]
+  exact abs_of_nonneg (by positivity)
+
+theorem integrable_normSq_gaussSum' {a : ℝ} (ha : 0 < a) :
+    Integrable (fun x : ℝ ↦ ‖gaussSum' s d lam a x‖ ^ 2) := by
+  have hb : (-(2 * a : ℂ)).re < 0 := by simp; positivity
+  have hint : ∀ u v : ℝ, Integrable (fun x : ℝ ↦
+      ((Real.exp (-a * (x - u) ^ 2) * Real.exp (-a * (x - v) ^ 2) : ℝ) : ℂ)) := by
+    intro u v
+    have h : (fun x : ℝ ↦ ((Real.exp (-a * (x - u) ^ 2) * Real.exp (-a * (x - v) ^ 2) : ℝ) : ℂ)) =
+        fun x : ℝ ↦ cexp (-(2 * a : ℂ) * x ^ 2 + (2 * a * (u + v) : ℂ) * x +
+          (-(a * (u ^ 2 + v ^ 2)) : ℂ)) := by
+      funext x
+      rw [← Real.exp_add, ofReal_exp]
+      congr 1
+      push_cast; ring
+    rw [h]; exact integrable_cexp_quadratic' hb _ _
+  have hc : Integrable (fun x : ℝ ↦ ((‖gaussSum' s d lam a x‖ ^ 2 : ℝ) : ℂ)) := by
+    have h : (fun x : ℝ ↦ ((‖gaussSum' s d lam a x‖ ^ 2 : ℝ) : ℂ)) =
+        fun x : ℝ ↦ ∑ m ∈ s, ∑ n ∈ s, d m * (starRingEnd ℂ) (d n) *
+          ((Real.exp (-a * (x - lam m) ^ 2) * Real.exp (-a * (x - lam n) ^ 2) : ℝ) : ℂ) := by
+      funext x
+      rw [normSq_cast_eq, gaussSum', map_sum, sum_mul_sum]
+      refine sum_congr rfl fun m _ ↦ ?_
+      refine sum_congr rfl fun n _ ↦ ?_
+      rw [map_mul, conj_ofReal]; push_cast; ring
+    rw [h]
+    exact integrable_finsetSum _ fun m _ ↦ integrable_finsetSum _ fun n _ ↦
+      (hint _ _).const_mul _
+  refine (hc.norm).congr (Filter.Eventually.of_forall fun x ↦ ?_)
+  simp only [Complex.norm_real, Real.norm_eq_abs]
+  exact abs_of_nonneg (by positivity)
+
 end identity
 
 end Young.Hybrid
