@@ -4,6 +4,11 @@ Erdős Problem 1056 ([erdosproblems.com/1056](https://www.erdosproblems.com/1056
 
 **Result: A060427 a(15) = 34614961.**
 
+**Priority.** a(15) = 34614961 and a(16) = 169916011 were first added to OEIS A060427 by Paul J. Lee
+(Oct 30 2026). The work here is an independent computation, done without knowledge of that entry,
+that confirms a(15) including minimality, confirms that 169916011 has 17 equal factorials, and adds
+side data (primes with 15 and 16 equal factorials).
+
 a(n) is the least prime p such that some residue occurs n+1 times among 1!, 2!, …, (p−1)! (mod p).
 If m₀ < … < mₙ have equal factorials mod p, the n consecutive intervals (mᵢ₋₁, mᵢ] each have
 product ≡ 1 (mod p). That is the shape asked for in Erdős Problem #1056, so a(15) gives k = 15.

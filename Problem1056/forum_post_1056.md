@@ -1,4 +1,6 @@
-**A060427 a(15) = 34614961, which gives 15 consecutive intervals for #1056**
+**Independent confirmation of A060427 a(15) = 34614961 (15 consecutive intervals for #1056), plus side data**
+
+a(15) = 34614961 and a(16) = 169916011 were added to OEIS A060427 by Paul J. Lee (Oct 30 2026). The computation below was done independently and confirms a(15), including minimality, and that 169916011 has 17 equal factorials.
 
 Let p = 34614961, which is prime. Exactly 16 values of m in [1, p−1] have the same factorial residue, m! ≡ 33919633 (mod p):
 
@@ -18,7 +20,9 @@ for m in range(1, p):
 print(len(ms), ms)
 ```
 
-**Side data.** Below a(15), these primes have exactly 15 equal factorials (besides 10428007): 13976021, 16920511, 18463909, 20205343, 22161773, 24222313, 24976799, 26927543, 28259477, 29181541, 29329897, 30540997, 30558961, 30872957, 31059701, 32515243, 32663329, 33261439.
+**Side data (a(16) search).** Every prime in (34614961, 122614962) was scanned; none has 17 equal factorials. These primes there have exactly 16: 61629773, 72575047, 92160031, 99586769, 102860507, 108986873, 110078699, 120970211. Separately, p = 169916011 has 17 values of m with m! ≡ 140320727 (mod p), matching OEIS a(16).
+
+**Side data (below a(15)).** Below a(15), these primes have exactly 15 equal factorials (besides 10428007): 13976021, 16920511, 18463909, 20205343, 22161773, 24222313, 24976799, 26927543, 28259477, 29181541, 29329897, 30540997, 30558961, 30872957, 31059701, 32515243, 32663329, 33261439.
 
 One of them connects to the recent tetrads note (Agustín-Aquino & Hernández Santiago, infinitely many primes with four factorials ≡ 1). For p = 26927543, there are 15 values of m with m! ≡ 1 (mod p):
 
