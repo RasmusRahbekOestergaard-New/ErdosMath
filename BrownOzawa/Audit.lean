@@ -24,3 +24,8 @@ import BrownOzawa
 #print axioms BrownOzawa.IsOperatorSystem.norm_eq_extension_nonneg
 #print axioms BrownOzawa.IsOperatorSystem.exists_positive_extension
 #print axioms BrownOzawa.IsOperatorSystem.exists_cp_extension
+#print axioms BrownOzawa.IsNuclearMap.comp_left
+#print axioms BrownOzawa.IsNuclearMap.comp_right
+#print axioms BrownOzawa.IsNuclearMap.of_approx
+#print axioms BrownOzawa.isNuclear_matrix
+#print axioms BrownOzawa.isNuclear_continuousMap

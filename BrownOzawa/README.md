@@ -151,6 +151,25 @@ makes it positive by Mathlib's `ContinuousLinearMap.monotone_iff_opNorm_eq_map_o
 φ̂ is positive on the operator system Mₘ(E) ⊆ Mₘ(A), extends to a positive F on Mₘ(A), and
 F = ψ̂ for ψ(a)ᵢⱼ = F(a eᵢⱼ), which is c.p. by Proposition 1.5.14.
 
+## Nuclear maps and nuclear C\*-algebras (Chapter 2)
+
+[`BrownOzawa/Nuclear.lean`](BrownOzawa/Nuclear.lean). A map θ : A → B is nuclear
+(`IsNuclearMap`) if for every finite F ⊆ A and ε > 0 there are completely positive contractions
+φ : A → Mₖ(ℂ) and ψ : Mₖ(ℂ) → B with ‖ψ(φ(a)) − θ(a)‖ < ε on F, which is point-norm convergence of
+a net of such factorizations. A is nuclear (`IsNuclear`) if id_A is nuclear.
+
+| Name | Statement |
+|---|---|
+| `IsNuclearMap.comp_left`, `IsNuclearMap.comp_right` | composing a nuclear map with a c.c.p. map on either side is nuclear |
+| `IsNuclearMap.of_approx` | point-norm limits of nuclear maps are nuclear |
+| `isNuclear_matrix` | Mₙ(ℂ) is nuclear |
+| `isNuclear_continuousMap` | C(X) is nuclear for compact Hausdorff X (Proposition 2.4.2, unital case) |
+
+For C(X): cover X by finitely many open sets Uⱼ ∋ xⱼ on which the given functions vary by less
+than ε/2 and take a subordinate partition of unity (ρⱼ). Then φ(f) = diag(f(xⱼ)) is a
+\*-homomorphism, ψ(T) = ∑ⱼ Tⱼⱼ ρⱼ is completely positive because its Choi matrix diag(ρⱼ) is
+positive (Proposition 1.5.12), and ψ(φ(f)) = ∑ⱼ f(xⱼ)ρⱼ is uniformly within ε/2 of f.
+
 ## Not formalised (yet)
 
 - Tomiyama's theorem (1.5.10): the proof passes to double duals and uses that von Neumann algebras
