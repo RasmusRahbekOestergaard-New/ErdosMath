@@ -16,7 +16,7 @@ and the table below says where each one stands.
 | [881](Problem881) | Exposition | Lean (complete) | Solved by others (yes for k ≤ 2, no for k ≥ 3); review of a flawed attempt, and Lean proofs of the k = 1 case and the private-target reduction |
 | [910](Problem910) | Exposition | Lean (complete) | Complete Lean proof of Rudin's CH theorem (a connected M ⊆ ℝ² with M \ N countable for every nondegenerate connected N ⊆ M), checked against the exact formal-conjectures statement `erdos_910.variants.rudin_CH` |
 | [995](Problem995) | Exposition | Lean (complete) | Solved by Ho (answer: no); copy of Sigurd Høystad's Lean proof (Apache 2.0) of the disproof and the sharp N√(log N) growth scale |
-| [1056](Problem1056) | Computation | Computer check | A060427 a(15) = 34614961 |
+| [1056](Problem1056) | Computation | Computer check | A060427 a(15) = 34614961, a(16) = 169916011 |
 | [1182](Problem1182) | Partial | Lean (complete) | Lean: R(K₃,G) ≥ 2n − 1, Chvátal's theorem (trees are good), F(n) ≥ n − 1, the host criterion, Kₙ not good; computer-checked new upper bounds F(17) ≤ 42, F(18) ≤ 40, F(19) ≤ 48, F(20) ≤ 50 |
 | [1188](Problem1188) | Exposition | Lean (complete) | Solved by Snyder (F(x) = exp(x^{1+o(1)})), though the site still lists it as open; copy of Will Blair's Lean proof (MIT), checked against the exact formal-conjectures statement, and our exact counts F(x) = 0 for x ≤ 11 and 24 for 12 ≤ x ≤ 21 |
 | [Bounded gaps](BoundedGaps) | Exposition | Lean (complete) | Not an Erdős problem: p_{n+1} − p_n ≤ 246 infinitely often (Polymath 8b) and ≤ 600 (Maynard), unconditionally in Lean, by feeding our Bombieri–Vinogradov proof into AxiomMath's PrimeGapsLib (Apache 2.0), which formalises the sieve with BV as a hypothesis |
