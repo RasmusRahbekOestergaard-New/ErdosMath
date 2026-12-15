@@ -19,3 +19,8 @@ import BrownOzawa
 #print axioms BrownOzawa.GNSUniqueness.exists_ext_unitarilyEquivalent
 #print axioms BrownOzawa.tendsto_cfc_mul_sub_mul_cfc
 #print axioms BrownOzawa.tendsto_quasicentral_decomposition
+#print axioms BrownOzawa.stinespring_unique
+#print axioms BrownOzawa.IsOperatorSystem.norm_eq_map_one
+#print axioms BrownOzawa.IsOperatorSystem.norm_eq_extension_nonneg
+#print axioms BrownOzawa.IsOperatorSystem.exists_positive_extension
+#print axioms BrownOzawa.IsOperatorSystem.exists_cp_extension

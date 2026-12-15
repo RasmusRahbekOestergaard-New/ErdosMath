@@ -120,12 +120,43 @@ The book proves the "if" direction with the GNS representation of φ̂. Here it 
 for M = s\*s ∈ Mₖ(A) and a vector v, the quadratic form of φₖ(M) at v is φ̂(Y) with
 Y = ∑ₗ [tₗᵢ\*tₗⱼ] ≥ 0, tₗᵢ = ∑ₚ vₚᵢ sₗₚ.
 
+## Uniqueness of minimal Stinespring dilations (after Theorem 1.5.3)
+
+[`BrownOzawa/StinespringUnique.lean`](BrownOzawa/StinespringUnique.lean):
+
+| Name | Statement |
+|---|---|
+| `stinespring_unique` | if (π₁, K₁, V₁) and (π₂, K₂, V₂) are minimal dilations with V₁\* π₁(a) V₁ = V₂\* π₂(a) V₂, there is a unitary U : K₁ → K₂ with U V₁ = V₂ and U π₁(a) = π₂(a) U |
+
+The two families π_i(a)V_iξ have the same Gram matrix ⟨ξ, V_i\*π_i(a\*b)V_iη⟩, so
+π₁(a)V₁ξ ↦ π₂(a)V₂ξ extends from the dense span to an isometry (`LinearMap.extendOfIsometry`),
+which is onto because its range is closed and dense.
+
+## Positive maps on operator systems (Lemma 1.5.15, Corollary 1.5.16)
+
+An operator subsystem E ⊆ A is a self-adjoint subspace containing 1 (`IsOperatorSystem`).
+[`BrownOzawa/OperatorSystem.lean`](BrownOzawa/OperatorSystem.lean):
+
+| Name | Statement |
+|---|---|
+| `IsOperatorSystem.norm_eq_map_one` | Lemma 1.5.15: a positive functional ψ on E has ‖ψ‖ = ψ(1) |
+| `IsOperatorSystem.norm_eq_extension_nonneg` | Lemma 1.5.15: a norm-preserving extension of ψ to A is positive |
+| `IsOperatorSystem.exists_positive_extension` | Krein: every positive functional on E extends to a positive functional on A |
+| `IsOperatorSystem.exists_cp_extension` | Corollary 1.5.16: every c.p. map E → Mₘ(ℂ) extends to a c.p. map A → Mₘ(ℂ) |
+
+The proof of 1.5.15 is the book's. A positive functional ψ on E is real on self-adjoint h (write
+h = ‖h‖1 − (‖h‖1 − h)), so ψ(x\*) = conj ψ(x), and after rotating x by a unimodular scalar
+|ψ(x)| = ψ((x + x\*)/2) ≤ ψ(1)‖x‖. A norm-preserving extension g then has ‖g‖ = g(1), which
+makes it positive by Mathlib's `ContinuousLinearMap.monotone_iff_opNorm_eq_map_one`. For 1.5.16,
+φ̂ is positive on the operator system Mₘ(E) ⊆ Mₘ(A), extends to a positive F on Mₘ(A), and
+F = ψ̂ for ψ(a)ᵢⱼ = F(a eᵢⱼ), which is c.p. by Proposition 1.5.14.
+
 ## Not formalised (yet)
 
 - Tomiyama's theorem (1.5.10): the proof passes to double duals and uses that von Neumann algebras
   are spanned by projections, none of which is in Mathlib.
-- Arveson's extension theorem (1.6.1) and Lemma 1.5.15: these need operator systems and a
-  Hahn–Banach extension for them.
+- Arveson's extension theorem (1.6.1) for 𝔹(H): Corollary 1.5.16 gives the finite-rank
+  compressions; the remaining step is a point-ultraweak compactness argument.
 - Prop 1.5.7 for a general codomain B: needs a faithful representation B ⊆ 𝔹(H)
   (Gelfand–Naimark), which Mathlib lacks.
 
