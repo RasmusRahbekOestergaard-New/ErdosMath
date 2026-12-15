@@ -10,6 +10,9 @@ START=${START:-169916012}         # just above a(16) = 169916011
 SEG=${SEG:-500000}
 END=${END:-1073741823}          # program limit: p < 2^30
 REPORT=17
+BUDGET=${BUDGET:-0}               # seconds; 0 = run until done. With a budget, stop (exit 0) before a block
+                                  # that would not finish in time, judged by the previous block's duration.
+T0=$(date +%s); LAST=${FIRST_EST:-1800}   # first estimate: 30 min per block
 cd "$(dirname "$0")"
 BIN=../wilson/a060427
 if [ ! -x "$BIN" ]; then
@@ -26,11 +29,17 @@ while :; do
   lo=$((START + k * SEG)); hi=$((lo + SEG)); [ $hi -gt $END ] && hi=$END
   [ $lo -ge $END ] && break
   if ! grep -qx "$lo $hi" "$DONE"; then
+    now=$(date +%s)
+    if [ "$BUDGET" -gt 0 ] && [ $((now - T0 + LAST * 11 / 10)) -gt "$BUDGET" ]; then
+      echo "$(date -u '+%F %T') worker $W: time budget reached, stopping before [$lo, $hi). Run again to continue."
+      exit 0
+    fi
     echo "$(date -u '+%F %T') worker $W scanning [$lo, $hi)"
     out=$($BIN $lo $hi $REPORT 2>/dev/null); rc=$?
     if [ $rc -ne 0 ]; then echo "program failed (rc=$rc) on [$lo, $hi)"; exit 1; fi
     [ -n "$out" ] && echo "$out" | tee -a "$HITS"
     echo "$lo $hi" >> "$DONE"
+    LAST=$(( $(date +%s) - now )); echo "$(date -u '+%F %T') worker $W done [$lo, $hi) in ${LAST}s"
     echo "$out" | grep -qE "count=(1[89]|[2-9][0-9])" && echo "*** 18+ equal factorials found: candidate for a(17) ***"
   fi
   k=$((k + N))
