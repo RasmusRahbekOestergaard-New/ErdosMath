@@ -426,6 +426,8 @@ def main():
     if k == 35:
         log("   manuscript (k = 35): .00995429787405 +- 5.0e-8, .00732249973749 +- 1.1e-8, .00237086570029 +- 1.1e-8")
         log(f"   differences: {MFR-.00995429787405:.3e}, {NFF-.00732249973749:.3e}, {NRR-.00237086570029:.3e}")
+        # automated gate: the manuscript's certified centres must be reproduced well inside its radii
+        assert numax < 191 or max(abs(MFR-.00995429787405), abs(NFF-.00732249973749), abs(NRR-.00237086570029)) < 1e-11, 'k = 35 gate failed'
     log(f"finite Q = {Qfin:.14f}")
     # error table
     wM = {t_: abs(cM.get(t_, 0.0)) for t_ in TERMS}; wN = {t_: abs(2 * csf * cM.get(t_, 0.0)) + abs(cN.get(t_, 0.0)) + (csf * csf if t_ == '1' else 0.0) for t_ in TERMS}

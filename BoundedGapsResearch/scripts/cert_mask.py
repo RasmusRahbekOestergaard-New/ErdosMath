@@ -265,6 +265,7 @@ def do_cut(i_cut):
         out[nm] = U(slab[nm] + errS[nm] + GL['Kval'][nm] * tailS)
     for c in virt:
         out[c[0] + c[1] + 'v'] = U(virt[c] + errV[c] + GL['Dstar_noM'][c] * Msum * tailV)
+    assert all(v.is_finite() for v in out.values()), 'non-finite ball in a cut'  # mid_rad_10exp maps these to 0
     return i_cut, nkept, {key: v.mid_rad_10exp() for key, v in out.items()}, (float(L0), float(V0))
 
 

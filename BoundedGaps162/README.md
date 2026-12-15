@@ -18,6 +18,7 @@ theorem frequently_nth_prime_gap_le_162_of_oneHitPositivity (hpos : OneHitPositi
 |---|---|
 | `BoundedGaps162/Tuple.lean` | `tuple162`, a set of 36 shifts in [0, 162]; `tuple162_admissible`: it misses a residue class modulo every prime |
 | `BoundedGaps162/OneHit.lean` | `exists_two_le_primeCount_of_oneHit`: the one-hit criterion. If D ≥ 0 and D ≥ H pointwise, w ≥ 0 and Σ w(n)(r(n)H(n) − D(n)) > 0, where r(n) counts the primes among n + h, then some n has r(n) ≥ 2 |
+| `BoundedGaps162/Ledger.lean` | The final real arithmetic of the numerical ledger: `mask_loss_le`, `prime_side_ge`, `multiplier_gain_ge`, `ledger_total`. Hypotheses restate the outputs of the Python certificates; the quantities are not defined in Lean, so this checks the last additions and square roots only |
 | `BoundedGaps162/Gaps.lean` | From one-hit positivity to two primes at distance ≤ 162 beyond every bound, and from there to consecutive primes (`Nat.nth Nat.Prime`) |
 
 `Audit.lean` prints the axioms: `propext`, `Classical.choice`, `Quot.sound` for every theorem.
