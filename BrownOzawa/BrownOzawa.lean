@@ -7,3 +7,5 @@ import BrownOzawa.Quasicentral
 import BrownOzawa.StinespringUnique
 import BrownOzawa.OperatorSystem
 import BrownOzawa.Nuclear
+import BrownOzawa.BlockOperator
+import BrownOzawa.Arveson

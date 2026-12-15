@@ -29,3 +29,5 @@ import BrownOzawa
 #print axioms BrownOzawa.IsNuclearMap.of_approx
 #print axioms BrownOzawa.isNuclear_matrix
 #print axioms BrownOzawa.isNuclear_continuousMap
+#print axioms BrownOzawa.cstarMatrix_clm_nonneg_iff
+#print axioms BrownOzawa.arveson_extension
