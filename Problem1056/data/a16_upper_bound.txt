@@ -1,0 +1,10 @@
+p = 169916011 (prime) has 17 equal factorials mod p:
+m! ≡ 140320727 (mod p) for exactly these 17 values of m:
+1309627 18412281 44736402 44831451 46789287 57243054 59449242 86843187 108076990
+108853377 111309733 121283195 129898421 144445796 145598172 151727983 157387059
+
+Verified with three independent programs (simple exact max count, the AVX-512
+search program, and a direct count of m with m! ≡ 140320727).
+
+So a(16) <= 169916011 (A060427). It equals a(16) if no prime in the
+not-yet-searched range below it has 17 equal factorials; see a16_done.txt.
