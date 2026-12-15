@@ -1,0 +1,18 @@
+k=35 variant=ms bscale=1.0 order=4: printed profiles: |F|^2=0.999841951705 2<EF,EU>=2.012994362801 q-cost=0.004432511121 p-cost=1.017585934515 (P-|F|^2)/|F|^2 = -8867.436 millionths; shells with infinite price under U: []
+k=35 variant=ms bscale=1.0 order=4: printed F, best U on the knots: -7894.819 millionths
+k=35 variant=ms bscale=1.0 order=4: re-optimised F and U: eigenvalue 992862.503, re-evaluated -6317.686 millionths (|F|^2=1, 2<EF,EU>/|F|^2=1.998360, q-cost 0.005498, p-cost 0.999180)
+k=35 variant=noyoung bscale=1.0 order=4: printed profiles: |F|^2=0.999841951705 2<EF,EU>=2.012994362801 q-cost=0.004432511121 p-cost=1.018548904456 (P-|F|^2)/|F|^2 = -9830.558 millionths; shells with infinite price under U: [3182, 3183, 3184, 3185, 3186]
+k=35 variant=noyoung bscale=1.0 order=4: printed F, best U on the knots: -8894.070 millionths
+k=35 variant=noyoung bscale=1.0 order=4: re-optimised F and U: eigenvalue 990915.202, re-evaluated -7264.970 millionths (|F|^2=1, 2<EF,EU>/|F|^2=1.996360, q-cost 0.005445, p-cost 0.998180)
+k=35 variant=noyoung_reopt bscale=1.0 order=4: printed profiles: |F|^2=0.999841951705 2<EF,EU>=2.012994362801 q-cost=0.004432511121 p-cost=1.018358449347 (P-|F|^2)/|F|^2 = -9640.073 millionths; shells with infinite price under U: []
+k=35 variant=noyoung_reopt bscale=1.0 order=4: printed F, best U on the knots: -8702.001 millionths
+k=35 variant=noyoung_reopt bscale=1.0 order=4: re-optimised F and U: eigenvalue 991304.176, re-evaluated -7074.754 millionths (|F|^2=1, 2<EF,EU>/|F|^2=1.996758, q-cost 0.005454, p-cost 0.998379)
+k=36 variant=ms bscale=1.0 order=4: printed profiles: |F|^2=0.934022869682 2<EF,EU>=1.900794856031 q-cost=0.004623608851 p-cost=0.965159303843 (P-|F|^2)/|F|^2 = -3223.611 millionths; shells with infinite price under U: []
+k=36 variant=ms bscale=1.0 order=4: printed F, best U on the knots: -2226.324 millionths
+k=36 variant=ms bscale=1.0 order=4: re-optimised F and U: eigenvalue 1005673.194, re-evaluated 49.617 millionths (|F|^2=1, 2<EF,EU>/|F|^2=2.011247, q-cost 0.005574, p-cost 1.005624)
+k=36 variant=noyoung bscale=1.0 order=4: printed profiles: |F|^2=0.934022869682 2<EF,EU>=1.900794856031 q-cost=0.004623608851 p-cost=0.966182724055 (P-|F|^2)/|F|^2 = -4319.323 millionths; shells with infinite price under U: [3182, 3183, 3184, 3185, 3186]
+k=36 variant=noyoung bscale=1.0 order=4: printed F, best U on the knots: -3313.372 millionths
+k=36 variant=noyoung bscale=1.0 order=4: re-optimised F and U: eigenvalue 1003700.969, re-evaluated -909.684 millionths (|F|^2=1, 2<EF,EU>/|F|^2=2.009221, q-cost 0.005520, p-cost 1.004611)
+k=36 variant=noyoung_reopt bscale=1.0 order=4: printed profiles: |F|^2=0.934022869682 2<EF,EU>=1.900794856031 q-cost=0.004623608851 p-cost=0.965980954429 (P-|F|^2)/|F|^2 = -4103.301 millionths; shells with infinite price under U: []
+k=36 variant=noyoung_reopt bscale=1.0 order=4: printed F, best U on the knots: -3104.629 millionths
+k=36 variant=noyoung_reopt bscale=1.0 order=4: re-optimised F and U: eigenvalue 1004095.341, re-evaluated -716.845 millionths (|F|^2=1, 2<EF,EU>/|F|^2=2.009624, q-cost 0.005529, p-cost 1.004812)

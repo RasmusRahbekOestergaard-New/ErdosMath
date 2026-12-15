@@ -298,7 +298,7 @@ than one step in k. That conversion is a heuristic.
 | Refereed inputs only | 246 | 246 (GRH gives level 1/2, no more than Bombieri–Vinogradov) |
 | 168 paper's inputs (no Young) | 168 claimed, surplus 596 millionths; k = 36 needs about 5500 more | same |
 | 158 route with Young assumed | 158 claimed (margin 245.6), 156 claimed (71.4) | 156 margin becomes 206.9, also using two lemmas of Liu's 160 paper |
-| 158 route without Young | loses of order 10000 millionths: k = 35 fails, k = 36 is not supported | same: GRH is not known to replace the hybrid large sieve |
+| 158 route without Young | superseded by section 8: the loss is about 770 millionths (computed), not 10000; k = 35 fails by about 530, k = 36 has a heuristic surplus of about 5000 | same: GRH does not replace the hybrid large sieve |
 
 What GRH buys: Liu's character-sum bound (7.4), hence cheaper prices on the last two rows (135.5
 millionths at k = 34). It does not imply Young's large sieve, which is a mean-value bound for
@@ -307,8 +307,87 @@ arbitrary coefficients, and it does not give the estimates B, L, T, O beyond lev
 A k = 36 argument for 162 would use the tuple {0, 2, 6, …, 156, 158, 162} (the 158 tuple plus 162,
 admissible, checked) and needs: the bilinear, one-smooth, direct ternary and ordinary estimates of
 the 158 manuscript; a new 36-position trial with rows P, S1–S73, C1–C5; re-optimised shares; and a
-36-dimensional numerical certificate. On present evidence its margin is more likely negative than
-positive.
+36-dimensional numerical certificate. The margin estimate that stood here (negative) was a heuristic and is
+superseded by the computation in section 8.
+
+## 8. The prime-side functional evaluated: 162 on the 158 route without Young (15 December 2026)
+
+Everything here rests on the 158 manuscript's analytic chapters, which we have not verified and
+which are not refereed. Nothing in this section is a proof of a bound on prime gaps.
+
+### 8a. The evaluator and the gate (computed and reproduced)
+
+`scripts/glazer_pfu.py` evaluates P(F,U) − ‖F‖² = 2⟨EF,EU⟩ − ‖√q·EF‖² − ‖EU/√p‖² − ‖F‖² on the
+capped harmonic measure for the manuscript's product-form trial, following the recipe of its
+chapter "The comparison before the common restriction" (Laplace inversion of the density of the sum
+of k site totals, one erased site). It is an independent double-precision implementation; the
+manuscript's code was not run. At k = 35 with the manuscript's prices (`data/glazer_pfu_gate.txt`):
+
+| quantity | ours | manuscript |
+|---|---|---|
+| A₀₀(0) | 1.00002630904538 | 1.00002630904538 |
+| ∫q, ∫1/p | .1720149714204241, .3241491752221599 | .1720149714204241, .3241491752221598 |
+| ‖F‖² | .999841951705330 | .999841951705476 |
+| 2⟨EF,EU⟩ | 2.012994362800651 | 2.012994362800713 |
+| ‖√q·EF‖² | .004432511121072 | .004432511121075 |
+| ‖EU/√p‖² | 1.017585934515299 | 1.017585934515339 |
+| P(F,U) − ‖F‖² | −.00886603454105 | −.00886603454118 |
+
+All four integrals agree to about 10⁻¹³, far inside the manuscript's stated radii; the number of
+integration pieces (3806) also matches. The gate passes.
+
+### 8b. Without the Young rows (computed, given the manuscript's pricing rules)
+
+Prices from `scripts/glazer_prices.py` with rows S74–S81 removed and the crude per-prefix share
+re-allocation; profiles as printed. In millionths, (P − ‖F‖²)/‖F‖²:
+
+| | manuscript prices | no rows S74–S81 | change |
+|---|---|---|---|
+| k = 35, printed profiles | −8867.4 | −9640.1 | −772.6 |
+| k = 36, same profiles on 36 sites (‖F‖² = .934) | −3223.6 | −4103.3 | −879.7 |
+| k = 35, profiles re-optimised on the same knots | −6317.7 | −7074.8 | −757.1 |
+| k = 36, profiles re-optimised on the same knots | +49.6 | −716.8 | −766.5 |
+
+The paid part of the inner cost, ‖EU/√p‖² − ‖EU‖², is 4425 millionths at k = 35 and rises to 5198
+without the Young rows. The estimate of section 7c (a loss of order 10000) was a heuristic built on
+a wrong proxy for the paid part (8.5 per cent instead of 0.44 per cent) and is withdrawn. With the
+shares exactly as printed, the Young-free prices are infinite on shells 3182–3186, where EU is not
+zero, so only the re-allocated variant is usable. A better re-allocation can only move the
+Young-free numbers towards the manuscript-price column.
+
+`scripts/glazer_pfu_opt.py` builds the quadratic forms in the knot values (it reproduces the printed
+profiles' value) and solves for the best profiles. The re-optimised rows are computed, but the
+manuscript's multiplier gain and mask loss were computed for the printed profiles only, so those
+rows cannot be put into its ledger.
+
+### 8c. Ledger (the +9600 and −487.386 are taken from the manuscript as they stand)
+
+| millionths | k = 35 with Young (manuscript) | k = 35 without | k = 36 without |
+|---|---|---|---|
+| P(F,U) − ‖F‖², printed profiles | −8867 | −9640 | −4103 |
+| multiplier gain, from the manuscript, computed there for k = 35 | +9600 | +9600 | +9600 (not recomputed for 36 sites) |
+| mask loss, from the manuscript, computed there for k = 35 | −487.4 | −487.4 | −487.4 (not recomputed) |
+| total | +245.6 | −527 | about +5010 (heuristic) |
+
+So on this route: k = 35 without Young fails by about 530 millionths with the printed trial, and
+k = 36 without Young has a heuristic surplus of about 5000 millionths. The k = 36 line breaks even
+only if the multiplier gain at 36 sites were below about 4590, less than half the k = 35 figure; in
+our own probe model (section 7b) the gain rises slightly from k = 35 to 36.
+
+What the k = 36 line assumes: (i) all analytic chapters of the 158 manuscript except the hybrid
+large sieve, valid with 36 sites in place of 35 (bilinear, one-smooth, direct ternary and ordinary
+estimates; the dimension enters the sieve chapters explicitly and they would have to be redone);
+(ii) the multiplier gain and mask loss recomputed for 36 sites staying near their k = 35 values;
+(iii) a rigorous interval-arithmetic version of this computation. None of (i)–(iii) has been done.
+
+### 8d. GRH and the hybrid step
+
+No, as the argument stands. In the application (manuscript chapter "Three smooth variables and the
+determinant switch", subsection "Keeping the short variables together") the weights a(m,m′) contain
+"the two α weights", and α(m) is "arbitrary of size x^o(1)" in the lemma they come from. GRH gives
+cancellation in character sums with smooth or multiplicative coefficients, not with arbitrary ones,
+so it cannot replace the fourth-moment step there. On the k = 36 ledger above the step is not
+needed.
 
 ## Reproducing
 
@@ -324,4 +403,6 @@ pip install scipy numpy
 python3 scripts/onehit_probe.py 36 0.025 0.15 5      # probe multiplier (about 8 min)
 python3 scripts/probe_validate.py 0.3 0.2 20000000 1e12,1e18
 python3 scripts/glazer_prices.py path/to/data.tex   # needs the 158 manuscript's data appendix
+python3 scripts/glazer_pfu.py path/to/data.tex 35 ms             # the gate (about 30 s)
+python3 scripts/glazer_pfu_opt.py path/to/data.tex 36 noyoung_reopt  # forms and re-optimised profiles
 ```
