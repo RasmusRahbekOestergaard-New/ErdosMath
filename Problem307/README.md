@@ -29,7 +29,7 @@ re-derivation and cross-check, documented as such.
 | Level-60 lemmas: Jacobi kill, tail bound r ≤ num P | `Erdos307/Sixty.lean` | proved |
 | No solution with exactly 60 primes (independent replication of Bonfioli) | `search/`, `scripts/*case2*`, `notes.md` §7 | **done: no solution with exactly 60 primes, so \|P ∪ Q\| ≥ 61** (computer-assisted, not formalised) |
 | No solution with exactly 62 primes all ≤ 500, 63 primes all ≤ 420, or 64 primes all ≤ 400 | `search/bounded.c`, `notes.md` §8 | computer search (Legendre filter, 0 survivors) |
-| **No solution with exactly 62 primes all ≤ 100,000** | `search/coretail.c`, `notes.md` §9 | computer search (core/tail split, Legendre filter, 0 survivors) |
+| **No solution with exactly 62 primes all ≤ 1,000,000** | `search/coretail.c` (≤ 10⁵), `search/ctjoin.c` (largest prime in (10⁵, 10⁶]), `notes.md` §9–10 | computer search (core/tail split, Legendre filter, 0 survivors) |
 
 `card_ge_60` uses the axioms `propext`, `Classical.choice`, `Quot.sound` and the `native_decide`
 evaluation of `check_59`, which is a depth-first search of about 3·10⁷ nodes, proved sound in Lean
@@ -70,6 +70,7 @@ Run them from inside `scripts/` (`modkill.py` and `structure59.py` load `check59
 - `mitm.c`, `mitm2.c`: Stage A, the meet in the middle for r > B (`mitm2.c` is the fast chunked version).
 - `bounded.c`: every set of k primes all ≤ X with Σ 1/p > 2, with the Legendre filter (`notes.md` §8); survivors go to `../scripts/check_bounded.py`. Results in `../data/bounded/`.
 - `coretail.c`: level-k search with the primes above X0 as a tail solved by hash lookups and a pair table (`notes.md` §9); level 62 with all primes ≤ 10⁵. Results in `../data/coretail/`; cross-checked against `bounded.c` by `../scripts/validate_coretail.sh`.
+- `ctjoin.c`: the same search restricted to sets whose largest prime is in (B1, B2]; long tail loops are deferred and joined in cache-blocked passes against all tail pairs (`notes.md` §10); level 62 for (10⁵, 10⁶]. Cross-checked against `coretail.c` by `../scripts/validate_ctjoin.sh`.
 - `../data/`: the bases left open after each step, and the logs of the runs.
 
 ## Earlier runs

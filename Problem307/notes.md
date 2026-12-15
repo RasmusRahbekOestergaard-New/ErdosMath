@@ -326,9 +326,69 @@ computer-assisted and uses the Legendre filter only, so no exact square test was
 found through the pair table under a mass restriction (reported as "uncounted"). The condition
 has about 60 bits, so finding nothing is the expected outcome.
 
-**Why not B = 10⁶.** The cost is set by the 1.8·10⁸ cores of 60 primes ≤ 500 whose reciprocal sum
+**Why not B = 10⁶ with this program.** (§10 reaches 10⁶ by deferring these cases to a bulk join.) The cost is set by the 1.8·10⁸ cores of 60 primes ≤ 500 whose reciprocal sum
 already exceeds 2. For those, any pair of tail primes satisfies the mass condition. At B = 10⁵ the
 pair table holds all 4.5·10⁷ pairs. At B = 10⁶ it would need 3·10⁹ pairs (24 GB), and the loop
 over the smaller tail prime costs about 100 CPU-hours for j = 2 alone. Pushing much further needs
 the large primes treated as in Bonfioli's level-61 work, for example with the Legendre sieve of §7 per core,
 rather than listed.
+
+## 10. Level 62 up to 10⁶: the largest prime in (10⁵, 10⁶]
+
+§9 covers every 62-set with all primes ≤ 10⁵. `search/ctjoin.c` covers the rest up to B₂ = 10⁶: the
+sets whose **largest prime lies in S₂ = (10⁵, 10⁶]**. The split is the same as in §9, with the core
+being the primes ≤ 500 and the tail the j primes above 500. The new constraint is that the largest
+tail prime is in S₂. That constraint is also a strong mass condition: the other 61 primes must sum
+to more than 2 − 1/100003.
+
+**Tail search.**
+
+* The first j − 2 tail primes are looped over, with mass pruning that assumes the last prime is at
+  least 100003.
+* j = 1: one hash lookup in S₂ per core.
+* For the last two tail primes a < b with b ∈ S₂, the state is handled in one of two ways:
+  * if the range of a is short (at most LOOPMAX = 500), a is looped over and b is found by lookup;
+  * otherwise the state (core, earlier tail primes, need, target vector) is **deferred**.
+* Deferred states are collected in batches of 1.2·10⁷. Each batch is indexed by its target bits on
+  the first 28 odd primes, and joined in one pass against all pairs (a, b), b ∈ S₂. That is
+  about 5.4·10⁹ pairs per pass.
+* The pass is cache-blocked. The key space is split into 2¹⁰ blocks by its top bits. For a fixed
+  block and a fixed a, the b whose key lands in the block form one contiguous run of S₂ sorted by
+  signature. This made a pass 5–7 times faster (about 15 s instead of 90 s).
+* Every match on the 28 key bits is checked in full: start index, mass, all core coordinates, and
+  then (L) at the tail primes.
+* A state whose core lacks one of the 28 key primes is looped over instead (counted as
+  "fallback").
+
+Checks (`scripts/validate_ctjoin.sh`): for each j, the (L)-survivors of `ctjoin` with (B₁, B₂] must
+equal the survivors of `coretail` with B = B₂ minus those with B = B₁.
+
+* k = 10, core ≤ 30, (1000, 5000], threshold 1.35: 1,160,100 survivors, identical. This includes
+  10 with j = 1 and 6,473 with j = 2.
+* k = 20, core ≤ 80, (250, 400], threshold 1.68: 346 survivors, identical.
+
+These were run with tiny batches (7–1000 states, so that up to 34,000 join passes run in the middle
+of the depth-first search), tiny loop limits (0–5), 3–6 key bits and 2–5 block bits. So the join,
+the blocking, the loop path and the fallback are all exercised. For every j, the level-62 core
+count equals the `bounded.c` count at the exact threshold.
+
+Results (0 survivors for every j; 19 sets passed (L) at the core primes and failed it at a tail prime):
+
+| j | cores | deferred states | join passes | wall time (4 cores) |
+|---:|---:|---:|---:|---:|
+| 1 | 48,986,539,796 | – | – | ≈ 28 min |
+| 2 | 4,524,154,636 | 269,495,656 | 36 | ≈ 12 min |
+| 3 | 272,998,764 | 4,351,040,894 | 549 | ≈ 65 min |
+| 4 | 8,960,311 | 144,655,793 | 14 | 7 min |
+| 5 | 128,724 | 163,144 | 4 | 20 s |
+| 6 | 288 | 0 | 0 | < 1 s |
+| 7 | 0 | – | – | – |
+
+Total: 53,792,782,519 cores and 4,765,355,487 deferred states, about 2 h on 4 cores. Only 39 deferred
+states (all at j = 2) lacked a key prime and were looped over instead. One j = 3 shard was rerun with
+a smaller batch (4·10⁶) after the first attempt was killed for lack of memory. One j = 2 shard and
+the j = 1 run were restarted after a worker restart. Each shard's output is complete (one DONE
+line each). Outputs: `data/coretail/k62_X0500_B100000-1000000_*`.
+
+So, with §8 and §9: **no solution of #307 has exactly 62 primes, all ≤ 1,000,000** (computer-assisted,
+Legendre filter only).
