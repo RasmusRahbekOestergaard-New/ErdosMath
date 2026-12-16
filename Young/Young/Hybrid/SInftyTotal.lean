@@ -441,4 +441,59 @@ theorem exists_hTot_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) (w : YWeight)
 
 end total
 
+
+/-- The size of `H_∞(y)/(1 + |s|)^4`, as produced by `exists_hTot_le`. -/
+noncomputable def shiftBound (Cn Cf Kp Cd Cs Cm ε : ℝ) (n : ℕ) (T Bw Q : ℝ) (k : ℕ) (N : ℝ)
+    (B J : ℕ) (Lam D₀ : ℝ) : ℝ :=
+  ((Cd * ((⌊N⌋₊ * ⌊N⌋₊ : ℕ) : ℝ) ^ ε) * (J + 2 : ℕ) *
+      (Cs * (B : ℝ) ^ ε * ((k * (⌊N⌋₊ * ⌊N⌋₊) : ℕ) : ℝ) ^ ε) *
+      (Nat.clog 2 (⌊N⌋₊ * ⌊N⌋₊) + 2 : ℕ)) *
+    (Cn * ((Nat.clog 2 B + 1 : ℕ) : ℝ) * ((((⌊N⌋₊ * ⌊N⌋₊) * k * B : ℕ) : ℝ)) ^ ε *
+        ((2 : ℝ) ^ (J + 1)) ^ (3 * ε) * ((k : ℝ) * N) ^ (3 * ε) * Bw *
+        (Q ^ 2 * k * T * D₀ / N) +
+      (#(allPrim B) : ℝ) * (Kp * (Q * k) * (1 + k * B * B * Q) * B * (k * N ^ 4)) *
+        (Cf * T / T ^ n / Lam ^ n) * N ^ 2) * (Cm * N ^ ε)
+
+/-- **The shifted term `O₊' = (1/2π) ∫ Φ(y) H_∞(y) dy`.** -/
+theorem exists_shiftTotal_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (w : YWeight) (n : ℕ) :
+    ∃ Cn Cf Kp Cd Cs Cm Iφ : ℝ, 0 ≤ Cn ∧ 0 ≤ Cf ∧ 0 < Kp ∧ 1 ≤ Cd ∧ 1 ≤ Cs ∧ 1 ≤ Cm ∧ 0 ≤ Iφ ∧
+    ∀ (T Bw : ℝ), 1 ≤ T → (∀ x, w.w x ≤ Bw) → ∀ (Q : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k →
+    ∀ (α : ℕ × ℕ → ℂ) (N N₁ N₂ : ℝ) (B J : ℕ), 1 ≤ N → 0 < N₁ → 0 < N₂ →
+    BoxSupp α N₁ N₂ → N ≤ 8 * (N₁ * N₂) → N₁ * N₂ ≤ N → 1 ≤ B →
+    4 * 2 ^ (J + 1) / (k * Q) ≤ B →
+    ∀ Lam Kc D₀ : ℝ, 0 < Lam → 0 ≤ D₀ →
+    32768 * N ^ 2 * (1024 * T * Lam ^ 2 + 1400 * Lam) / (k * Q ^ 2) ≤ Kc →
+    (∀ (X R U C : ℝ) (ℓ : ℕ), 1 ≤ X → 1 ≤ R → 1 ≤ U → 1 ≤ C → 1 ≤ ℓ →
+      X * R ^ 2 * ℓ * U ≤ Kc → X ≤ C → YoungBound allΘ R ℓ U (N / C) (D₀ / X)) →
+    ‖1 / (2 * Real.pi) * ∫ t, phiLine (wDual w) ε t * hTot w Q T N ε k B J α t‖ ≤
+      Iφ * shiftBound Cn Cf Kp Cd Cs Cm ε n T Bw Q k N B J Lam D₀ * ∑ x ∈ pairs N, ‖α x‖ ^ 2 := by
+  obtain ⟨Cn, Cf, Kp, Cd, Cs, Cm, hCn, hCf, hKp, hCd, hCs, hCm, h⟩ :=
+    exists_hTot_le hε hε1.le w n
+  set Φw := fun t : ℝ ↦ ‖phiLine (wDual w) ε t‖ * (1 + ‖(ε : ℂ) + t * I‖) ^ 4 with hΦw
+  have hint : Integrable Φw := integrable_phiLine_weight (wDual w) hε hε1
+  refine ⟨Cn, Cf, Kp, Cd, Cs, Cm, 1 / (2 * Real.pi) * ∫ t, Φw t, hCn, hCf, hKp, hCd, hCs, hCm,
+    mul_nonneg (by positivity) (integral_nonneg fun t ↦ by positivity), ?_⟩
+  intro T Bw hT hB Q k hQ hk α N N₁ N₂ B J hN hN₁ hN₂ hα hN8 hNN hB1 hJB Lam Kc D₀ hLam hD₀ hKc hΔ
+  set K := shiftBound Cn Cf Kp Cd Cs Cm ε n T Bw Q k N B J Lam D₀ * ∑ x ∈ pairs N, ‖α x‖ ^ 2
+  have hpt : ∀ t, ‖phiLine (wDual w) ε t * hTot w Q T N ε k B J α t‖ ≤ Φw t * K := by
+    intro t
+    rw [norm_mul]
+    have := h T Bw hT hB Q k hQ hk α N N₁ N₂ B J t hN hN₁ hN₂ hα hN8 hNN hB1 hJB Lam Kc D₀ hLam
+      hD₀ hKc hΔ
+    calc ‖phiLine (wDual w) ε t‖ * ‖hTot w Q T N ε k B J α t‖
+        ≤ ‖phiLine (wDual w) ε t‖ * ((1 + ‖(ε : ℂ) + t * I‖) ^ 4 *
+            shiftBound Cn Cf Kp Cd Cs Cm ε n T Bw Q k N B J Lam D₀ * ∑ x ∈ pairs N, ‖α x‖ ^ 2) :=
+          mul_le_mul_of_nonneg_left this (norm_nonneg _)
+      _ = Φw t * K := by simp only [hΦw, K]; ring
+  rw [norm_mul]
+  have h1 : ‖(1 / (2 * Real.pi) : ℂ)‖ = 1 / (2 * Real.pi) := by
+    rw [norm_div, norm_one, Complex.norm_mul, Complex.norm_ofNat, Complex.norm_real,
+      Real.norm_eq_abs, abs_of_pos Real.pi_pos]
+  have h2 := norm_integral_le_of_norm_le (hint.mul_const K) (Filter.Eventually.of_forall hpt)
+  rw [integral_mul_const] at h2
+  calc ‖(1 / (2 * Real.pi) : ℂ)‖ * ‖∫ t, phiLine (wDual w) ε t * hTot w Q T N ε k B J α t‖
+      ≤ 1 / (2 * Real.pi) * ((∫ t, Φw t) * K) := by
+        rw [h1]; exact mul_le_mul_of_nonneg_left h2 (by positivity)
+    _ = _ := by simp only [K]; ring
+
 end Young.Hybrid
