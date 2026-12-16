@@ -38,3 +38,6 @@ lake exe cache get && lake build
 ```
 
 The result is also on Prove2Me, as the [`b3-rigidity`](../../prove2me/b3-rigidity) package.
+
+A follow-up, [`B3Overlap`](../B3Overlap), sharpens the counting by the largest translate overlap
+and classifies all B attaining the second smallest size.
