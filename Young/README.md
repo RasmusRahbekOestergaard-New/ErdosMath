@@ -153,6 +153,9 @@ and primitive-character forms) is the starting point. Stages:
    - [`Hybrid/Prop53Chars.lean`](Young/Hybrid/Prop53Chars.lean): the characters of S≤Y (Prop 5.3). Each
      ψ mod qk is θχ* with θ mod r_k k and χ* primitive mod q′* ∣ q′, of size q′* r_k (`gcd_conductor_prodChar`,
      `sum_small_eq`); the θ-sum is orthogonality mod r_k k (`sum_theta_norm_sq`).
+   - [`Hybrid/ModuliSeries.lean`](Young/Hybrid/ModuliSeries.lean): the moduli sum of S≤Y is a Z_{c,d} series
+     (Prop 5.3). For q = r q′ with c = q′* ∣ q′ and (q′, g) = 1, Σ w(q/Q) q′/φ(q′) = (c/φ(c)) Σ_m zCoef_{c,kg}(m) w(m rc/Q)
+     (`sum_moduli_eq_tsum`), which is the residue term plus the Re s = ε integral (`sum_moduli_eq_shift`).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
