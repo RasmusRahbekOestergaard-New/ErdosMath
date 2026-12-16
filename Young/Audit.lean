@@ -76,3 +76,6 @@ import Young
 #print axioms Young.Hybrid.norm_sum_far_le
 #print axioms Young.Hybrid.sum_moebius_gcd_eq
 #print axioms Young.Hybrid.sum_pairs_gcd_eq
+#print axioms Young.Hybrid.dvd_sub_detect
+#print axioms Young.Hybrid.offPlus_summand_eq
+#print axioms Young.Hybrid.sum_offPlus_detect

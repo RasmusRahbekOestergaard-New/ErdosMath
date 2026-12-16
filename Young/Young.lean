@@ -45,3 +45,4 @@ import Young.Hybrid.Prop53Final
 import Young.Hybrid.WHatDecay
 import Young.Hybrid.SInftyTrunc
 import Young.Hybrid.SInftyGcd
+import Young.Hybrid.SInftyDetect

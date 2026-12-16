@@ -181,6 +181,9 @@ and primitive-character forms) is the starting point. Stages:
      |log(m₁/m₂)| > Λ contribute ≪ K T^{1−n} Λ^{−n} N ‖α‖² (`norm_sum_far_le`).
    - [`Hybrid/SInftyGcd.lean`](Young/Hybrid/SInftyGcd.lean): the gcds (a₁, a₂), (b₁, b₂) fixed by
      separable Möbius inversion (`sum_moebius_gcd_eq`, `sum_pairs_gcd_eq`).
+   - [`Hybrid/SInftyDetect.lean`](Young/Hybrid/SInftyDetect.lean): exact character detection
+     1[ℓ ∣ m₁ − m₂] = φ(ℓ)⁻¹ Σ_χ χ(m₁) χ̄(m₂) for coprime m₁ > m₂ (`dvd_sub_detect`), and O₊ with the
+     gcds freed and the divisibility dkr ∣ D detected by characters (`sum_offPlus_detect`).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
