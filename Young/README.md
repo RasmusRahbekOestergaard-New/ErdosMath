@@ -199,6 +199,8 @@ and primitive-character forms) is the starting point. Stages:
      ε ≤ σ ≤ 2, by n integrations by parts (`norm_mellinW_le_pow`).
    - [`Hybrid/SInftyLine.lean`](Young/Hybrid/SInftyLine.lean): the shifted part of O₊ as one line
      integral (1/2π)∫Φ(y)H_∞(y)dy with H_∞ a finite sum (`shiftTotal_eq`).
+   - [`Hybrid/SInftyReduce.lean`](Young/Hybrid/SInftyReduce.lean): H_∞ in reduced pairs
+     u, v ∈ pairs(N/(g₁g₂)), where m₁ = u₁v₂ and m₂ = v₁u₂ are the cross terms of u, v (`hTot_eq_reduced`).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.

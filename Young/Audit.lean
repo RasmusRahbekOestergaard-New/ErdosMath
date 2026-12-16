@@ -88,3 +88,5 @@ import Young
 #print axioms Young.Hybrid.sum_offPlus_main_shift
 #print axioms Young.Hybrid.norm_mellinW_le_pow
 #print axioms Young.Hybrid.shiftTotal_eq
+#print axioms Young.Hybrid.sum_pairs_div_eq
+#print axioms Young.Hybrid.hTot_eq_reduced
