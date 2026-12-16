@@ -123,6 +123,12 @@ and primitive-character forms) is the starting point. Stages:
      2 Re O₊ (`sum_sInfTerm_eq`). For one pair with a₁b₂ > a₂b₁, the congruence mod qk reduces to
      (q, g) = 1 and qk ∣ D = m₁ − m₂ (`orthCond_iff`). Möbius detection and the switch q = D/(kr)
      turn the q-sum into ∑_{d∣g} μ(d) ∑_{r : dkr ∣ D} (`sum_moduliW_orthCond`, `sum_offPlus_eq`).
+   - [`Hybrid/CharDetect.lean`](Young/Hybrid/CharDetect.lean): character detection and the
+     primitive reduction (Prop. 5.5, Step 6). Lifting is a bijection from primitive characters at
+     the divisors of k onto all characters mod k (`sum_char_eq_sum_primitive`), so the congruence
+     m₁ ≡ m₂ (mod r) is detected through primitive characters (`sum_primitive_mul_conj`). For
+     r₁ = q′t, with s₁ the q′-smooth part of t and s₂ the rest, φ(q′t) = φ(q′)s₁φ(s₂)
+     (`totient_split`), and χ(m) = χ*(m)·1[(m, s₂) = 1] (`liftChar_apply_eq`).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.

@@ -33,3 +33,7 @@ import Young
 #print axioms Young.Hybrid.smoothSumInf_diag_le
 #print axioms Young.Hybrid.sum_sInfTerm_eq
 #print axioms Young.Hybrid.sum_offPlus_eq
+#print axioms Young.Hybrid.sum_char_eq_sum_primitive
+#print axioms Young.Hybrid.sum_primitive_mul_conj
+#print axioms Young.Hybrid.totient_split
+#print axioms Young.Hybrid.liftChar_apply_eq

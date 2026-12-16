@@ -28,3 +28,4 @@ import Young.Hybrid.SmoothCount
 import Young.Hybrid.ShiftT
 import Young.Hybrid.Lemma54Two
 import Young.Hybrid.SInfty
+import Young.Hybrid.CharDetect
