@@ -6,7 +6,9 @@ ENV = '0df444a360eaa60ab8c11dca51a86af692955474'
 SRC = "A. G. Vosper, The critical pairs of subsets of a group of prime order, J. London Math. Soc. 31 (1956), 200-205"
 TAGS = ['vosper']
 CITE = ('Source: A. G. Vosper, *The critical pairs of subsets of a group of prime order*, J. London Math. Soc. 31 (1956). '
-        'An independent, machine-verified proof by Rasmus Østergaard, with assistance from ChatGPT.')
+        'An independent, machine-verified proof by Rasmus Østergaard, with assistance from ChatGPT, written by minimal fragments '
+        '(Hamidoune\'s method) directly on Mathlib\'s Cauchy–Davenport. Another proof of the same theorem is on Prove2Me as '
+        '`AbelianPromises.Dichotomy.vosper`.')
 def read(p): return open(os.path.join(S, p), encoding='utf-8').read()
 NL = (r"Let $p$ be prime and $A, B \subseteq \mathbb{Z}/p\mathbb{Z}$ with $|A|, |B| \ge 2$ and "
       r"$|A + B| = |A| + |B| - 1 \le p - 2$. Then there are $d \ne 0$ and $a, b$ such that "
