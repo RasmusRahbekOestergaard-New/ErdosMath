@@ -61,3 +61,5 @@ import Young
 #print axioms Young.Hybrid.smoothSumSmall_eq
 #print axioms Young.Hybrid.smoothSumSmall_regroup
 #print axioms Young.Hybrid.moduliSum_eq
+#print axioms Young.Hybrid.deltaFac_sep
+#print axioms Young.Hybrid.norm_sepSum_le

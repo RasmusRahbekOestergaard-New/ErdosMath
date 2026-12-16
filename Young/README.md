@@ -161,6 +161,9 @@ and primitive-character forms) is the starting point. Stages:
    - [`Hybrid/Prop53Regroup.lean`](Young/Hybrid/Prop53Regroup.lean): S≤Y regrouped by (χ*, r_k) (Prop 5.3,
      `smoothSumSmall_regroup`). The q-sum is `moduliSum`, which is the residue term plus the Re s = ε integral, or
      zero (`moduliSum_eq`).
+   - [`Hybrid/DeltaSep.lean`](Young/Hybrid/DeltaSep.lean): the δ-factor of Z_{c,kg} separated in x and y by
+     inclusion–exclusion on the common primes (`deltaFac_sep`), with the separating sum ≪ a^ε (`norm_sepSum_le`).
+     This replaces the gcd parametrisation that the paper uses for the shifted integral of S≤Y.
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
