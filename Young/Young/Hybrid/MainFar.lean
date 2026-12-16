@@ -164,4 +164,163 @@ theorem far_term_eq (w : YWeight) {N Q T Lam : ℝ} {k B J : ℕ} (J₀ : ℕ �
         exact lt_of_lt_of_le hlt (hlog.trans (le_abs_self _))
     · simp
 
+/-- Size facts for a pair of pairs: `g ≤ N`, `m₁, m₂ ≤ N²`. -/
+theorem pair_size {N : ℝ} {x y : ℕ × ℕ} (hx : x ∈ pairs N) (hy : y ∈ pairs N) :
+    ((Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2 : ℕ) : ℝ) ≤ N ∧
+      (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y : ℝ) ≤ N ^ 2 ∧
+      (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y : ℝ) ≤ N ^ 2 := by
+  obtain ⟨h1, h2, hG⟩ := pair_facts hx hy
+  obtain ⟨hx1, hx2, hxN⟩ := mem_pairs hx
+  obtain ⟨hy1, hy2, hyN⟩ := mem_pairs hy
+  have hx1R : (1 : ℝ) ≤ x.1 := by exact_mod_cast hx1
+  have hx2R : (1 : ℝ) ≤ x.2 := by exact_mod_cast hx2
+  have hy1R : (1 : ℝ) ≤ y.1 := by exact_mod_cast hy1
+  have hy2R : (1 : ℝ) ≤ y.2 := by exact_mod_cast hy2
+  have hGle : Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2 ≤ x.1 * x.2 :=
+    Nat.mul_le_mul (Nat.gcd_le_left _ (by omega)) (Nat.gcd_le_left _ (by omega))
+  have hGR : (1 : ℝ) ≤ ((Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2 : ℕ) : ℝ) := by exact_mod_cast hG
+  have hx1N : (x.1 : ℝ) ≤ N := by nlinarith
+  have hy2N : (y.2 : ℝ) ≤ N := by nlinarith
+  have hy1N : (y.1 : ℝ) ≤ N := by nlinarith
+  have hx2N : (x.2 : ℝ) ≤ N := by nlinarith
+  refine ⟨?_, ?_, ?_⟩
+  · calc ((Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2 : ℕ) : ℝ) ≤ ((x.1 * x.2 : ℕ) : ℝ) := by
+          exact_mod_cast hGle
+      _ ≤ N := by push_cast; exact hxN
+  · have e : ((Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2 : ℕ) : ℝ) *
+        (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y : ℝ) = (x.1 : ℝ) * y.2 := by
+      exact_mod_cast h1.symm
+    have hm0 : (0 : ℝ) ≤ (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y : ℝ) := Nat.cast_nonneg _
+    nlinarith
+  · have e : ((Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2 : ℕ) : ℝ) *
+        (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y : ℝ) = (y.1 : ℝ) * x.2 := by
+      exact_mod_cast h2.symm
+    have hm0 : (0 : ℝ) ≤ (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y : ℝ) := Nat.cast_nonneg _
+    nlinarith
+
+/-- Crude bound for the residue kernel `κ₀(c, K)` at `s = 1`. -/
+theorem norm_kap0_le : ∃ K₀ : ℝ, 0 < K₀ ∧ ∀ c K : ℕ, c ≠ 0 → K ≠ 0 →
+    ‖kap0 c K‖ ≤ K₀ * c * K := by
+  obtain ⟨K₁, hK₁, h₁⟩ := norm_nuFac_le (ε := 1) one_pos
+  obtain ⟨K₂, hK₂, h₂⟩ := norm_deltaFac_le (ε := 1) one_pos
+  refine ⟨K₁ * K₂, by positivity, fun c K hc hK ↦ ?_⟩
+  unfold kap0
+  have hφ : ‖((c.totient : ℂ))⁻¹‖ ≤ 1 := by
+    rw [norm_inv, Complex.norm_natCast]
+    have : (1 : ℝ) ≤ c.totient := by exact_mod_cast Nat.totient_pos.2 (Nat.pos_of_ne_zero hc)
+    exact inv_le_one_of_one_le₀ this
+  have a := h₁ c hc 1 (by simp)
+  have b := h₂ c K hK 1 (by simp)
+  rw [Real.rpow_one] at a b
+  rw [norm_mul, norm_mul]
+  calc ‖((c.totient : ℂ))⁻¹‖ * (‖nuFac c 1‖ * ‖deltaFac c K 1‖)
+      ≤ 1 * ((K₁ * c) * (K₂ * K)) := by gcongr
+    _ = K₁ * K₂ * c * K := by ring
+
+open scoped Classical in
+/-- **The far part of the main difference.** -/
+theorem exists_far_main_le (w : YWeight) (n : ℕ) :
+    ∃ C K₀ : ℝ, 0 ≤ C ∧ 0 ≤ K₀ ∧ ∀ (N Q T Lam : ℝ) (k B J : ℕ) (J₀ : ℕ → ℕ) (α : ℕ × ℕ → ℂ)
+      (N₁ N₂ : ℝ), 0 < Q → 0 < T → 0 < Lam → k ≠ 0 → 1 ≤ N → BoxSupp α N₁ N₂ →
+      (∀ g, J₀ g ≤ J) → (∀ g, 1 ≤ g → 4 * N₁ * N₂ * Lam ≤ 2 ^ (J₀ g) * g) →
+      ‖∑ x ∈ pairs N, ∑ y ∈ pairs N, α x * conj (α y) *
+          Rfar w Q T k B J J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
+            (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y)
+            (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y)‖ ≤
+        (N * (B * (#(allPrim B) * ((K₀ * B * (k * N ^ 5)) * (2 * J + 5))))) *
+          (C * T / T ^ n / Lam ^ n) * (#(pairs N) * ∑ x ∈ pairs N, ‖α x‖ ^ 2) := by
+  obtain ⟨C, hC, hfar⟩ := norm_sum_far_le w n
+  obtain ⟨K₀, hK₀, hκ⟩ := norm_kap0_le
+  refine ⟨C, K₀, hC, hK₀.le, fun N Q T Lam k B J J₀ α N₁ N₂ hQ hT hLam hk hN hbox hJ0 hLJ ↦ ?_⟩
+  set cF : ℕ × ℕ → ℕ × ℕ → ℂ := fun x y ↦
+    if x ∈ pairs N ∧ y ∈ pairs N ∧
+        mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y < mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y then
+      wGen B k (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2) (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y)
+        (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y)
+        (fun _ r c ↦ (if ((r * c : ℕ) : ℝ) ≤ Ycut Q k J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2) then 1 else 0) -
+          hJ Q k J (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y -
+            mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) (r * c) -
+          hOm Q k (J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2))
+            (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y -
+              mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) (r * c))
+    else 0 with hcF
+  have hN0 : (0 : ℝ) ≤ N := by linarith
+  have hKc : ∀ x y, ‖cF x y‖ ≤ N * (B * (#(allPrim B) * ((K₀ * B * (k * N ^ 5)) * (2 * J + 5)))) := by
+    intro x y
+    have hB0 : (0 : ℝ) ≤ B := Nat.cast_nonneg _
+    have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast Nat.one_le_iff_ne_zero.2 hk
+    have hpos : 0 ≤ N * (B * (#(allPrim B) * ((K₀ * B * (k * N ^ 5)) * (2 * J + 5)))) := by
+      positivity
+    simp only [hcF]
+    split_ifs with h
+    · obtain ⟨hx, hy, hm⟩ := h
+      obtain ⟨h1, h2, hG⟩ := pair_facts hx hy
+      obtain ⟨sG, s1, s2⟩ := pair_size hx hy
+      have hm1 : 0 < mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y := by omega
+      have hm2 : 0 < mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y := by
+        obtain ⟨hy1, -, -⟩ := mem_pairs hy
+        obtain ⟨-, hx2, -⟩ := mem_pairs hx
+        have : 0 < y.1 * x.2 := Nat.mul_pos hy1 hx2
+        rw [h2] at this; exact Nat.pos_of_mul_pos_left this
+      refine (norm_wGen_le (Kκ := K₀ * B * (k * N ^ 5)) (H := 2 * J + 5) ?_ ?_).trans ?_
+      · intro c hc hcB
+        have hK0 : k * (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2) *
+            (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y * mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y)
+            ≠ 0 := by positivity
+        refine (hκ c _ (by omega) hK0).trans ?_
+        have hcR : (c : ℝ) ≤ B := by exact_mod_cast hcB
+        have hKR : ((k * (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2) *
+            (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y *
+              mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) : ℕ) : ℝ) ≤ k * N ^ 5 := by
+          push_cast
+          have a : ((Nat.gcd x.1 y.1 : ℕ) : ℝ) * (Nat.gcd x.2 y.2 : ℕ) ≤ N := by
+            have := sG; push_cast at this; exact this
+          have hk0 : (0 : ℝ) ≤ k := by positivity
+          calc (k : ℝ) * ((Nat.gcd x.1 y.1 : ℕ) * (Nat.gcd x.2 y.2 : ℕ)) *
+                ((mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y : ℝ) *
+                  (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y : ℝ))
+              ≤ k * N * (N ^ 2 * N ^ 2) := by gcongr
+            _ = k * N ^ 5 := by ring
+        exact mul_le_mul (mul_le_mul_of_nonneg_left hcR hK₀.le) hKR (Nat.cast_nonneg _)
+          (by positivity)
+      · intro d r c
+        set a := (if ((r * c : ℕ) : ℝ) ≤ Ycut Q k J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2) then (1 : ℂ)
+          else 0)
+        have e1 : ‖a‖ ≤ 1 := by simp only [a]; split_ifs <;> simp
+        have e2 := norm_hJ_le Q k J (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y -
+            mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) (r * c)
+        have e3 := norm_hOm_le Q k (J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2))
+          (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y -
+            mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) (r * c)
+        have e4 : (J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2) : ℝ) ≤ J := by exact_mod_cast hJ0 _
+        have e5 := norm_sub_le (a - hJ Q k J (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y -
+            mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) (r * c))
+          (hOm Q k (J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2))
+            (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y -
+              mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) (r * c))
+        have e6 := norm_sub_le a (hJ Q k J (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y -
+            mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) (r * c))
+        linarith
+      · have hdiv : (#(Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2).divisors : ℝ) ≤ N :=
+          (by exact_mod_cast Nat.card_divisors_le_self _ : (#(Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2).divisors : ℝ)
+            ≤ ((Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2 : ℕ) : ℝ)).trans sG
+        have : 0 ≤ B * (#(allPrim B) * ((K₀ * B * (k * N ^ 5)) * (2 * J + 5))) := by positivity
+        exact mul_le_mul_of_nonneg_right hdiv this
+    · rw [norm_zero]; exact hpos
+  have heq : ∑ x ∈ pairs N, ∑ y ∈ pairs N, α x * conj (α y) *
+      Rfar w Q T k B J J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
+        (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) =
+      ∑ x ∈ pairs N, ∑ y ∈ pairs N, if Lam < |logRatio x y| then
+        cF x y * α x * conj (α y) * wHat w T (logRatio x y) else 0 := by
+    refine sum_congr rfl fun x hx ↦ sum_congr rfl fun y hy ↦ ?_
+    rw [far_term_eq w J₀ hQ hk hLam.le hbox hJ0 hLJ hx hy]
+    split_ifs with h1 h2
+    · simp only [hcF, if_pos (And.intro hx (And.intro hy h2))]
+    · simp only [hcF]
+      rw [if_neg (show ¬(x ∈ pairs N ∧ y ∈ pairs N ∧ mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y <
+        mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) from fun h ↦ h2 h.2.2)]
+    · rfl
+  rw [heq]
+  exact hfar T Lam N _ α cF hT hLam hKc
+
 end Young.Hybrid
