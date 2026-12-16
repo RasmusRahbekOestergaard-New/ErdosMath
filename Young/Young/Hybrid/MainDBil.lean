@@ -216,4 +216,68 @@ theorem RD_form_sep (w : YWeight) {T Y N : ℝ} {k B g : ℕ} (hk : k ≠ 0) (hg
   refine sum_congr rfl fun v _ ↦ ?_
   ring
 
+open scoped Classical in
+theorem hDw_facts {Y : ℝ} {g d r c : ℕ} (hdg : d ≤ g) (hg : 0 < g) :
+    (hDw Y g d r c ≠ 0 → ((c * (d * r) : ℕ) : ℝ) ≤ Y ∧ Y / g < ((r * c : ℕ) : ℝ)) ∧
+      ‖hDw Y g d r c‖ ≤ 1 := by
+  have hg' : (0 : ℝ) < g := by exact_mod_cast hg
+  have himp : ((r * c : ℕ) : ℝ) ≤ Y / g → ((c * (d * r) : ℕ) : ℝ) ≤ Y := by
+    intro h
+    rw [le_div_iff₀ hg'] at h
+    have : ((c * (d * r) : ℕ) : ℝ) ≤ ((r * c : ℕ) : ℝ) * g := by
+      push_cast
+      have : (d : ℝ) ≤ g := by exact_mod_cast hdg
+      have : (0 : ℝ) ≤ r * c := by positivity
+      nlinarith
+    linarith
+  unfold hDw
+  by_cases h1 : ((c * (d * r) : ℕ) : ℝ) ≤ Y <;> by_cases h2 : ((r * c : ℕ) : ℝ) ≤ Y / g
+  · rw [if_pos h1, if_pos h2]; simp
+  · simp only [if_pos h1, if_neg h2]
+    exact ⟨fun _ ↦ ⟨h1, lt_of_not_ge h2⟩, by simp⟩
+  · exact absurd (himp h2) h1
+  · rw [if_neg h1, if_neg h2]; simp
+
+open scoped Classical in
+/-- `|κ_𝒟(c)| ≤ K Y^{2ε}/c`. -/
+theorem norm_kapD_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ (Y : ℝ) (k g d r c : ℕ), 0 ≤ Y → 1 ≤ d → d ≤ g → 0 < g → 1 ≤ r →
+      ‖kapD Y k g d r c‖ ≤ K * Y ^ (2 * ε) / c := by
+  obtain ⟨K₁, hK₁, h₁⟩ := div_totient_le_rpow hε hε1
+  obtain ⟨K₂, hK₂, h₂⟩ := norm_nuFac_le hε
+  refine ⟨K₁ * K₂, by positivity, fun Y k g d r c hY hd hdg hg hr ↦ ?_⟩
+  by_cases hc : c = 0
+  · subst hc; simp [kapD]
+  by_cases hz : kapD Y k g d r c = 0
+  · rw [hz, norm_zero]; positivity
+  have hc0 : (0 : ℝ) < c := by exact_mod_cast Nat.pos_of_ne_zero hc
+  unfold kapD at hz ⊢
+  split_ifs at hz ⊢ with hcop
+  swap
+  · exact absurd rfl hz
+  have hD := hDw_facts (Y := Y) (r := r) (c := c) hdg hg
+  have hne : hDw Y g d r c ≠ 0 := fun h ↦ hz (by rw [h, mul_zero])
+  have hcY : (c : ℝ) ≤ Y := by
+    have := (hD.1 hne).1
+    push_cast at this
+    have hdr : (1 : ℝ) ≤ d * r := by
+      have : (1 : ℝ) ≤ d := by exact_mod_cast hd
+      have : (1 : ℝ) ≤ r := by exact_mod_cast hr
+      nlinarith
+    nlinarith
+  rw [norm_mul, norm_mul, norm_inv, Complex.norm_natCast]
+  have a1 := h₁ c hc
+  have a2 := h₂ c hc 1 (by simpa using hε1)
+  have a4 : (c : ℝ) ^ ε ≤ Y ^ ε := Real.rpow_le_rpow hc0.le hcY hε.le
+  have hY2 : Y ^ (2 * ε) = Y ^ ε * Y ^ ε := by rw [two_mul, Real.rpow_add' hY (by linarith)]
+  have hφ : (0 : ℝ) < c.totient := Nat.cast_pos.2 (Nat.totient_pos.2 (Nat.pos_of_ne_zero hc))
+  have e : ((c.totient : ℝ))⁻¹ = (c : ℝ) / c.totient / c := by field_simp
+  rw [e, hY2]
+  have b1 : (c : ℝ) / c.totient ≤ K₁ * Y ^ ε := a1.trans (by gcongr)
+  have b2 : ‖nuFac c 1‖ ≤ K₂ * Y ^ ε := a2.trans (by gcongr)
+  have hφc : 0 ≤ (c : ℝ) / c.totient := by positivity
+  calc (c : ℝ) / c.totient / c * ‖nuFac c 1‖ * ‖hDw Y g d r c‖
+      ≤ (K₁ * Y ^ ε) / c * (K₂ * Y ^ ε) * 1 := by gcongr; exact hD.2
+    _ = K₁ * K₂ * (Y ^ ε * Y ^ ε) / c := by ring
+
 end Young.Hybrid
