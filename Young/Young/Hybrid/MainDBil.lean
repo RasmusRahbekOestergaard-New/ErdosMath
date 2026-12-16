@@ -425,7 +425,7 @@ theorem exists_D_dr_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
           ∑ x ∈ allPrim B₀, kapD Y k g d r x.1 *
             formD w T N (d * k * r) (sepCoeff A (k * g) S 1) (sepCoeff' A (k * g) S 1) x‖ ≤
       if (∀ p, p.Prime → p ∣ r → p ∣ k * g) ∧ (r : ℝ) ≤ Y then
-        C * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) * (k * g * N) ^ (3 * ε) * (D₀ / Y) *
+        C * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) * (k * g * N) ^ (3 * ε) * (D₀ / (k * Y)) *
           ∑ u ∈ pairs N, ‖A u‖ ^ 2
       else 0 := by
   obtain ⟨Kp, hKp, hpiece⟩ := exists_D_piece_le hε hε1
@@ -442,7 +442,7 @@ theorem exists_D_dr_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
   have hY0 : (0 : ℝ) < Y := by linarith
   have hSA0 : 0 ≤ ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by positivity
   have hRHS0 : 0 ≤ 3 * Kp * K₁ * K₄ * K₃ * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) *
-      (k * g * N) ^ (3 * ε) * (D₀ / Y) * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by positivity
+      (k * g * N) ^ (3 * ε) * (D₀ / (k * Y)) * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by positivity
   by_cases hsm : ∀ p, p.Prime → p ∣ r → p ∣ k * g
   swap
   · rw [sum_eq_zero fun S _ ↦ by rw [if_neg hsm]; ring, norm_zero]
@@ -455,7 +455,7 @@ theorem exists_D_dr_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     rw [kapD_eq_zero_of_lt hd1 hdg (by omega) (mem_allPrim.1 hx).1.1 (lt_of_not_ge hrY), zero_mul]
   rw [if_pos (And.intro hsm hrY)]
   have hkg : k * g ≠ 0 := by positivity
-  set P : ℝ := K₁ * (g * k * Y) ^ ε * (K₄ * Y ^ ε) * (Bw * 3 * Kp * Y ^ (2 * ε) * D₀ / Y) with hP
+  set P : ℝ := K₁ * (g * k * Y) ^ ε * (K₄ * Y ^ ε) * (Bw * 3 * Kp * Y ^ (2 * ε) * D₀ / (k * Y)) with hP
   have hP0 : 0 ≤ P := by positivity
   have hS : ∀ S ∈ (primeBox (k * g) N).powerset,
       ‖(μ d : ℂ) * (if ∀ p, p.Prime → p ∣ r → p ∣ k * g then 1 else 0) * (∏ p ∈ S, sepF 1 p) *
@@ -492,6 +492,21 @@ theorem exists_D_dr_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
             gcongr
         _ ≤ K₁ * ((d * k * r : ℕ) : ℝ) ^ ε := a
         _ ≤ K₁ * (g * k * Y) ^ ε := by gcongr
+    have hrdk : (r : ℝ) * d / (d * k * r).totient ≤ K₁ * (g * k * Y) ^ ε / k := by
+      have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
+      have a := h₁ _ hℓ0
+      have c : ((d * k * r : ℕ) : ℝ) ≤ g * k * Y := by
+        push_cast
+        have : (d : ℝ) ≤ g := by exact_mod_cast hdg
+        have : (d : ℝ) * k ≤ g * k := by gcongr
+        calc (d : ℝ) * k * r ≤ g * k * r := by gcongr
+          _ ≤ g * k * Y := by gcongr
+      have e : (r : ℝ) * d / (d * k * r).totient =
+          ((d * k * r : ℕ) : ℝ) / (d * k * r).totient / k := by
+        push_cast; field_simp
+      rw [e]
+      gcongr
+      exact a.trans (by gcongr)
     have hcl : ((Nat.clog 2 ⌊Y / (d * r)⌋₊ + 1 : ℕ) : ℝ) ≤ K₄ * Y ^ ε := by
       have hY1 : 1 ≤ ⌊Y⌋₊ := Nat.le_floor (by simpa using hY)
       have m : Nat.clog 2 ⌊Y / (d * r)⌋₊ ≤ Nat.clog 2 ⌊Y⌋₊ := by
@@ -511,10 +526,17 @@ theorem exists_D_dr_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
         _ = _ := by field_simp
     have hZ' : Z ≤ P * SS := by
       refine hZb.trans ?_
-      rw [hP]
       have : 0 ≤ Bw * 3 * Kp * Y ^ (2 * ε) * D₀ / Y := by positivity
       have : 0 ≤ (r : ℝ) * d / (d * k * r).totient := by positivity
-      gcongr
+      calc (r * d / (d * k * r).totient) * ((Nat.clog 2 ⌊Y / (d * r)⌋₊ + 1 : ℕ) : ℝ) *
+            (Bw * 3 * Kp * Y ^ (2 * ε) * D₀ / Y) * SS
+          ≤ (K₁ * (g * k * Y) ^ ε / k) * (K₄ * Y ^ ε) * (Bw * 3 * Kp * Y ^ (2 * ε) * D₀ / Y) * SS := by
+            gcongr
+        _ = P * SS := by
+            rw [hP]
+            have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
+            have hk0 : (k : ℝ) ≠ 0 := by positivity
+            field_simp
     have hμ : ‖(μ d : ℂ)‖ ≤ 1 := by
       rw [Complex.norm_intCast]; exact_mod_cast abs_moebius_le_one
     rw [if_pos hsm, mul_one, norm_mul, norm_mul]
@@ -545,7 +567,7 @@ theorem exists_D_form_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     (∀ (X R U : ℝ) (ℓ : ℕ), 1 ≤ X → 1 ≤ R → 1 ≤ U → 1 ≤ ℓ → X ≤ g → X * R ^ 2 * ℓ * U ≤ Kc →
       YoungBound allΘ R ℓ U N (D₀ / X)) →
     ‖∑ u ∈ pairs N, ∑ v ∈ pairs N, A u * conj (A v) * RD w T Y k B g (u.1 * v.2) (v.1 * u.2)‖ ≤
-      C * Bw * (Y * k * g * N) ^ (10 * ε) * (D₀ / Y) * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
+      C * Bw * (Y * k * g * N) ^ (10 * ε) * (D₀ / (k * Y)) * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
   obtain ⟨C₁, hC₁, hdr⟩ := exists_D_dr_le hε hε1
   obtain ⟨Cs, hCs, hsm⟩ := card_smooth_filter_le hε
   obtain ⟨Cd, hCd, hdiv⟩ := card_divisors_le_rpow hε
@@ -556,7 +578,7 @@ theorem exists_D_form_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
   have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
   have hg' : (1 : ℝ) ≤ g := by exact_mod_cast hg
   set Z : ℝ := Y * k * g * N with hZ
-  set G : ℝ := C₁ * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) * (k * g * N) ^ (3 * ε) * (D₀ / Y) *
+  set G : ℝ := C₁ * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) * (k * g * N) ^ (3 * ε) * (D₀ / (k * Y)) *
     ∑ u ∈ pairs N, ‖A u‖ ^ 2 with hG
   have hG0 : 0 ≤ G := by positivity
   rw [RD_form_sep w (by omega) (by omega) A]
@@ -581,7 +603,7 @@ theorem exists_D_form_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
       simp only [mem_filter, mem_Icc] at hr ⊢
       exact ⟨⟨hr.1.1, Nat.le_floor hr.2.2⟩, hr.2.1⟩
     have hcard := card_le_card hsub
-    have e : (G = C₁ * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) * (k * g * N) ^ (3 * ε) * (D₀ / Y) *
+    have e : (G = C₁ * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) * (k * g * N) ^ (3 * ε) * (D₀ / (k * Y)) *
       ∑ u ∈ pairs N, ‖A u‖ ^ 2) := hG
     rw [← e]
     calc (#((Icc 1 B).filter (fun r ↦ (∀ p, p.Prime → p ∣ r → p ∣ k * g) ∧ (r : ℝ) ≤ Y)) : ℝ) * G
@@ -612,10 +634,10 @@ theorem exists_D_form_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
   calc (#g.divisors : ℝ) * (Cs * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * G)
       ≤ (Cd * (g : ℝ) ^ ε) * (Cs * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * G) := by gcongr
     _ = Cd * Cs * C₁ * Bw * ((g : ℝ) ^ ε * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * (g * k * Y) ^ ε *
-          Y ^ (3 * ε) * (k * g * N) ^ (3 * ε)) * (D₀ / Y) * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
+          Y ^ (3 * ε) * (k * g * N) ^ (3 * ε)) * (D₀ / (k * Y)) * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
         rw [hG]; ring
     _ ≤ Cd * Cs * C₁ * Bw * (Z ^ ε * Z ^ ε * Z ^ ε * Z ^ ε * Z ^ (3 * ε) * Z ^ (3 * ε)) *
-          (D₀ / Y) * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
+          (D₀ / (k * Y)) * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
         gcongr
     _ = _ := by rw [hZe]
 

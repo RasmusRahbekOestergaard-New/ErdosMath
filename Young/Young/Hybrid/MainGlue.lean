@@ -69,14 +69,14 @@ theorem exists_D_total_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
         RD w T Y k B (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
           (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y)
           (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y)‖ ≤
-      C * Bw * (Y * k * N) ^ (10 * ε) * (D₀ / Y) * N ^ ε * ∑ x ∈ pairs N, ‖α x‖ ^ 2 := by
+      C * Bw * (Y * k * N) ^ (10 * ε) * (D₀ / (k * Y)) * N ^ ε * ∑ x ∈ pairs N, ‖α x‖ ^ 2 := by
   obtain ⟨C₁, hC₁, hD⟩ := exists_D_form_le hε hε1
   obtain ⟨Cg, hCg, hglue⟩ := exists_glue_le hε
   refine ⟨C₁ * Cg, by positivity, ?_⟩
   intro w T Bw hT hB Y k hY hk N α B D₀ Kc hN hYB hD₀ hKc hΔ
   have hBw : 0 ≤ Bw := (w.nonneg 0).trans (hB 0)
   have hY0 : (0 : ℝ) < Y := by linarith
-  set F : ℝ := C₁ * Bw * (Y * k * N) ^ (10 * ε) * (D₀ / Y) with hF
+  set F : ℝ := C₁ * Bw * (Y * k * N) ^ (10 * ε) * (D₀ / (k * Y)) with hF
   have hF0 : 0 ≤ F := by
     have : (0 : ℝ) ≤ Y * k * N := by positivity
     positivity

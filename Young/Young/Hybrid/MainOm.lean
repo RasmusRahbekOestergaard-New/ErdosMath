@@ -643,7 +643,7 @@ theorem exists_Om_S_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
             formK w T N (d * k * r) (2 ^ i / 2) (2 ^ j / 2) (sepCoeff A (k * g) S 1)
               (sepCoeff' A (k * g) S 1) x‖ ≤
       if (∀ p, p.Prime → p ∣ r → p ∣ k * g) ∧ (r : ℝ) ≤ Y then
-        C * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) * (k * g * N) ^ (3 * ε) * (D₀ / Y) *
+        C * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) * (k * g * N) ^ (3 * ε) * (D₀ / (k * Y)) *
           max 1 (Y * T * k * Q / (4 * g * (n₁ * n₂))) * ∑ u ∈ pairs N, ‖A u‖ ^ 2
       else 0 := by
   obtain ⟨Cp, hCp, hpiece⟩ := exists_Om_piece_le hε hε1
@@ -664,7 +664,7 @@ theorem exists_Om_S_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
   have hW₀1 : 1 ≤ W₀ := le_max_left _ _
   have hSA0 : 0 ≤ ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by positivity
   have hRHS0 : 0 ≤ Cp * K₁ * K₄ * K₃ * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) *
-      (k * g * N) ^ (3 * ε) * (D₀ / Y) * W₀ * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by positivity
+      (k * g * N) ^ (3 * ε) * (D₀ / (k * Y)) * W₀ * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by positivity
   by_cases hsm : ∀ p, p.Prime → p ∣ r → p ∣ k * g
   swap
   · rw [sum_eq_zero fun S _ ↦ by rw [if_neg hsm]; ring, norm_zero]
@@ -699,7 +699,7 @@ theorem exists_Om_S_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
       mul_le_mul_of_nonneg_left hsmall.le (by positivity)
     linarith
   have hkg : k * g ≠ 0 := by positivity
-  set P : ℝ := K₁ * (g * k * Y) ^ ε * (K₄ * Y ^ ε) * (Cp * Bw * Y ^ (2 * ε) * (D₀ / Y) * W₀) with hP
+  set P : ℝ := K₁ * (g * k * Y) ^ ε * (K₄ * Y ^ ε) * (Cp * Bw * Y ^ (2 * ε) * (D₀ / (k * Y)) * W₀) with hP
   have hP0 : 0 ≤ P := by positivity
   have hS : ∀ S ∈ (primeBox (k * g) N).powerset,
       ‖(μ d : ℂ) * (if ∀ p, p.Prime → p ∣ r → p ∣ k * g then 1 else 0) * (∏ p ∈ S, sepF 1 p) *
@@ -738,6 +738,21 @@ theorem exists_Om_S_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
             gcongr
         _ ≤ K₁ * ((d * k * r : ℕ) : ℝ) ^ ε := a
         _ ≤ K₁ * (g * k * Y) ^ ε := by gcongr
+    have hrdk : (r : ℝ) * d / (d * k * r).totient ≤ K₁ * (g * k * Y) ^ ε / k := by
+      have a := h₁ _ hℓ0
+      have c : ((d * k * r : ℕ) : ℝ) ≤ g * k * Y := by
+        push_cast
+        have : (d : ℝ) ≤ g := by exact_mod_cast hdg
+        have : (d : ℝ) * k ≤ g * k := by gcongr
+        calc (d : ℝ) * k * r ≤ g * k * r := by gcongr
+          _ ≤ g * k * Y := by gcongr
+      have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
+      have e : (r : ℝ) * d / (d * k * r).totient =
+          ((d * k * r : ℕ) : ℝ) / (d * k * r).totient / k := by
+        push_cast; field_simp
+      rw [e]
+      gcongr
+      exact a.trans (by gcongr)
     have hcl : ((Nat.clog 2 ⌊Y / (g * r)⌋₊ + 1 : ℕ) : ℝ) ≤ K₄ * Y ^ ε := by
       have hY1 : 1 ≤ ⌊Y⌋₊ := Nat.le_floor (by simpa using hY)
       have m : Nat.clog 2 ⌊Y / (g * r)⌋₊ ≤ Nat.clog 2 ⌊Y⌋₊ := by
@@ -757,10 +772,19 @@ theorem exists_Om_S_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
         _ = _ := by field_simp
     have hZ' : Z ≤ P * SS := by
       refine hZb.trans ?_
-      rw [hP]
       have : 0 ≤ (r : ℝ) * d / (d * k * r).totient := by positivity
-      have : 0 ≤ Cp * Bw * Y ^ (2 * ε) * (D₀ / Y) := by positivity
-      gcongr
+      have : 0 ≤ Cp * Bw * Y ^ (2 * ε) * (D₀ / Y) * max 1 (Y * T * k * Q / (8 * g * Mk)) := by
+        positivity
+      calc (r * d / (d * k * r).totient) * ((Nat.clog 2 ⌊Y / (g * r)⌋₊ + 1 : ℕ) : ℝ) *
+            (Cp * Bw * Y ^ (2 * ε) * (D₀ / Y) * max 1 (Y * T * k * Q / (8 * g * Mk))) * SS
+          ≤ (K₁ * (g * k * Y) ^ ε / k) * (K₄ * Y ^ ε) *
+            (Cp * Bw * Y ^ (2 * ε) * (D₀ / Y) * W₀) * SS := by
+            gcongr
+        _ = P * SS := by
+            rw [hP]
+            have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
+            have hk0 : (k : ℝ) ≠ 0 := by positivity
+            field_simp
     have hμ : ‖(μ d : ℂ)‖ ≤ 1 := by
       rw [Complex.norm_intCast]; exact_mod_cast abs_moebius_le_one
     rw [if_pos hsm, mul_one, norm_mul, norm_mul]
@@ -793,7 +817,7 @@ theorem exists_Om_form_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
       YoungBound allΘ R ℓ U N (D₀ / X)) →
     ‖∑ u ∈ pairs N, ∑ v ∈ pairs N, A u * conj (A v) * ROm w Q T Y k B J₀ g (u.1 * v.2) (v.1 * u.2)‖ ≤
       ((Nat.clog 2 (⌊N⌋₊ * ⌊N⌋₊) + 2 : ℕ) : ℝ) * ((J₀ g + 2 : ℕ) : ℝ) *
-        (C * Bw * (Y * k * g * N) ^ (10 * ε) * (D₀ / Y) *
+        (C * Bw * (Y * k * g * N) ^ (10 * ε) * (D₀ / (k * Y)) *
           max 1 (Y * T * k * Q / (4 * g * (n₁ * n₂))) * ∑ u ∈ pairs N, ‖A u‖ ^ 2) := by
   obtain ⟨C₁, hC₁, hS⟩ := exists_Om_S_le hε hε1
   obtain ⟨Cs, hCs, hsm⟩ := card_smooth_filter_le hε
@@ -807,7 +831,7 @@ theorem exists_Om_form_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
   set W₀ : ℝ := max 1 (Y * T * k * Q / (4 * g * (n₁ * n₂))) with hW₀
   have hW₀1 : 1 ≤ W₀ := le_max_left _ _
   set Z : ℝ := Y * k * g * N with hZ
-  set G : ℝ := C₁ * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) * (k * g * N) ^ (3 * ε) * (D₀ / Y) * W₀ *
+  set G : ℝ := C₁ * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) * (k * g * N) ^ (3 * ε) * (D₀ / (k * Y)) * W₀ *
     ∑ u ∈ pairs N, ‖A u‖ ^ 2 with hG
   have hG0 : 0 ≤ G := by
     have : (0 : ℝ) ≤ N := by linarith
@@ -837,7 +861,7 @@ theorem exists_Om_form_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
       _ ≤ Cs * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * G := by
           gcongr; exact Nat.floor_le hY0.le
   have hcol : ∑ d ∈ g.divisors, Cs * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * G ≤
-      Cd * Cs * C₁ * Bw * Z ^ (10 * ε) * (D₀ / Y) * W₀ * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
+      Cd * Cs * C₁ * Bw * Z ^ (10 * ε) * (D₀ / (k * Y)) * W₀ * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
     rw [sum_const, nsmul_eq_mul]
     have hD := hdiv g (by omega)
     have hYk : (1 : ℝ) ≤ Y * k := by nlinarith
@@ -856,10 +880,10 @@ theorem exists_Om_form_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     calc (#g.divisors : ℝ) * (Cs * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * G)
         ≤ (Cd * (g : ℝ) ^ ε) * (Cs * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * G) := by gcongr
       _ = Cd * Cs * C₁ * Bw * ((g : ℝ) ^ ε * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * (g * k * Y) ^ ε *
-            Y ^ (3 * ε) * (k * g * N) ^ (3 * ε)) * (D₀ / Y) * W₀ * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
+            Y ^ (3 * ε) * (k * g * N) ^ (3 * ε)) * (D₀ / (k * Y)) * W₀ * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
           rw [hG]; ring
       _ ≤ Cd * Cs * C₁ * Bw * (Z ^ ε * Z ^ ε * Z ^ ε * Z ^ ε * Z ^ (3 * ε) * Z ^ (3 * ε)) *
-            (D₀ / Y) * W₀ * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
+            (D₀ / (k * Y)) * W₀ * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
           gcongr
       _ = _ := by rw [hZe]
   refine (norm_sum_le _ _).trans ?_
@@ -882,7 +906,7 @@ theorem exists_Om_form_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
         simp only [sum_const, card_range, nsmul_eq_mul, ← mul_sum]
         ring
     _ ≤ ((I + 2 : ℕ) : ℝ) * ((J₀ g + 2 : ℕ) : ℝ) *
-          (Cd * Cs * C₁ * Bw * Z ^ (10 * ε) * (D₀ / Y) * W₀ * ∑ u ∈ pairs N, ‖A u‖ ^ 2) := by
+          (Cd * Cs * C₁ * Bw * Z ^ (10 * ε) * (D₀ / (k * Y)) * W₀ * ∑ u ∈ pairs N, ‖A u‖ ^ 2) := by
         gcongr
         exact (sum_le_sum hdr).trans hcol
     _ = _ := by ring
@@ -902,7 +926,7 @@ theorem exists_Om_total_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
           (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y)
           (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y)‖ ≤
       ((Nat.clog 2 (⌊N⌋₊ * ⌊N⌋₊) + 2 : ℕ) : ℝ) * ((J + 2 : ℕ) : ℝ) *
-        (C * Bw * (Y * k * N) ^ (10 * ε) * (D₀ / Y) *
+        (C * Bw * (Y * k * N) ^ (10 * ε) * (D₀ / (k * Y)) *
           max 1 (Y * T * k * Q / (4 * (N₁ * N₂)))) * N ^ ε * ∑ x ∈ pairs N, ‖α x‖ ^ 2 := by
   obtain ⟨C₁, hC₁, hOm⟩ := exists_Om_form_le hε hε1
   obtain ⟨Cg, hCg, hglue⟩ := exists_glue_le hε
@@ -912,7 +936,7 @@ theorem exists_Om_total_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
   have hY0 : (0 : ℝ) < Y := by linarith
   set W₀ : ℝ := max 1 (Y * T * k * Q / (4 * (N₁ * N₂))) with hW₀
   set Lc : ℝ := ((Nat.clog 2 (⌊N⌋₊ * ⌊N⌋₊) + 2 : ℕ) : ℝ) with hLc
-  set F : ℝ := Lc * ((J + 2 : ℕ) : ℝ) * (C₁ * Bw * (Y * k * N) ^ (10 * ε) * (D₀ / Y) * W₀) with hF
+  set F : ℝ := Lc * ((J + 2 : ℕ) : ℝ) * (C₁ * Bw * (Y * k * N) ^ (10 * ε) * (D₀ / (k * Y)) * W₀) with hF
   have hF0 : 0 ≤ F := by
     have : (0 : ℝ) ≤ Y * k * N := by positivity
     positivity
@@ -960,11 +984,11 @@ theorem exists_Om_total_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
       exact_mod_cast Nat.add_le_add_right (Nat.clog_mono_right 2 (Nat.mul_le_mul hfl hfl)) 2
     have hJ' : ((J₀ (g₁ * g₂) + 2 : ℕ) : ℝ) ≤ ((J + 2 : ℕ) : ℝ) := by
       exact_mod_cast Nat.add_le_add_right (hJ _) 2
-    have h0 : 0 ≤ C₁ * Bw * (Y * k * N) ^ (10 * ε) * (D₀ / Y) * W₀ *
+    have h0 : 0 ≤ C₁ * Bw * (Y * k * N) ^ (10 * ε) * (D₀ / (k * Y)) * W₀ *
         ∑ u ∈ pairs (N / (g₁ * g₂)), ‖redCoeff N α g₁ g₂ e₁ e₂ u‖ ^ 2 := by
       have : (0 : ℝ) ≤ Y * k * N := by positivity
       positivity
-    calc _ ≤ Lc * ((J + 2 : ℕ) : ℝ) * (C₁ * Bw * (Y * k * N) ^ (10 * ε) * (D₀ / Y) * W₀ *
+    calc _ ≤ Lc * ((J + 2 : ℕ) : ℝ) * (C₁ * Bw * (Y * k * N) ^ (10 * ε) * (D₀ / (k * Y)) * W₀ *
           ∑ u ∈ pairs (N / (g₁ * g₂)), ‖redCoeff N α g₁ g₂ e₁ e₂ u‖ ^ 2) := by gcongr
       _ = F * ∑ u ∈ pairs (N / (g₁ * g₂)), ‖redCoeff N α g₁ g₂ e₁ e₂ u‖ ^ 2 := by rw [hF]; ring
   refine h.trans (le_of_eq ?_)
