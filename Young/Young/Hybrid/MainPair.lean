@@ -164,4 +164,81 @@ theorem mainInf_eq (w : YWeight) (Q T N : ℝ) (k B J : ℕ) (α : ℕ × ℕ �
 
 end inf
 
+
+theorem div_lt_div_iff_of_dvd' {a b c : ℕ} (hc : 0 < c) (ha : c ∣ a) (hb : c ∣ b) :
+    a / c < b / c ↔ a < b := by
+  obtain ⟨a', rfl⟩ := ha
+  obtain ⟨b', rfl⟩ := hb
+  rw [Nat.mul_div_cancel_left _ hc, Nat.mul_div_cancel_left _ hc]
+  exact (Nat.mul_lt_mul_left hc).symm
+
+theorem mTwo_lt_mOne_iff {N : ℝ} {x y : ℕ × ℕ} (hx : x ∈ pairs N) (hy : y ∈ pairs N) :
+    mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y < mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y ↔
+      y.1 * x.2 < x.1 * y.2 := by
+  obtain ⟨hx1, hx2, -⟩ := mem_pairs hx
+  obtain ⟨hy1, hy2, -⟩ := mem_pairs hy
+  obtain ⟨h1, h2⟩ := cross_div_eq hx hy
+  have hg : 0 < crossGcd x y := by rw [crossGcd_eq hx hy]; positivity
+  have hd1 : crossGcd x y ∣ x.1 * y.2 := by
+    rw [crossGcd_eq hx hy]; exact Nat.mul_dvd_mul (Nat.gcd_dvd_left _ _) (Nat.gcd_dvd_right _ _)
+  have hd2 : crossGcd x y ∣ y.1 * x.2 := by
+    rw [crossGcd_eq hx hy]; exact Nat.mul_dvd_mul (Nat.gcd_dvd_right _ _) (Nat.gcd_dvd_left _ _)
+  rw [← h1, ← h2]
+  exact div_lt_div_iff_of_dvd' hg hd2 hd1
+
+theorem mellinW_one_eq (w : YWeight) :
+    mellinW w 1 = ((∫ t in Set.Ioi (0 : ℝ), w.w t : ℝ) : ℂ) := by
+  unfold mellinW mellin
+  rw [← integral_complex_ofReal]
+  refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun t ht ↦ ?_
+  simp
+
+theorem conj_eFac_one (p : ℕ) : conj (eFac p 1) = eFac p 1 := by
+  unfold eFac
+  rw [show (-(1 : ℂ)) = ((-1 : ℝ) : ℂ) by push_cast; ring,
+    show ((p : ℂ)) = (((p : ℝ)) : ℂ) by push_cast; ring, ← Complex.ofReal_cpow (Nat.cast_nonneg p)]
+  simp only [map_add, map_one, map_div₀, map_sub, Complex.conj_ofReal]
+
+theorem conj_kap0 (c K : ℕ) : conj (kap0 c K) = kap0 c K := by
+  unfold kap0 nuFac deltaFac
+  simp only [map_mul, map_inv₀, map_natCast, map_prod, conj_eFac_one, map_sub, map_one]
+  congr 2
+  refine prod_congr rfl fun p _ ↦ ?_
+  congr 1
+  rw [show (-(1 : ℂ)) = ((-1 : ℝ) : ℂ) by push_cast; ring,
+    show ((p : ℂ)) = (((p : ℝ)) : ℂ) by push_cast; ring, ← Complex.ofReal_cpow (Nat.cast_nonneg p),
+    Complex.conj_ofReal]
+
+theorem conj_mainConst (w : YWeight) (Q : ℝ) (k : ℕ) :
+    conj (((Q * k : ℝ) : ℂ) * mellinW w 1 * eProd 1) = ((Q * k : ℝ) : ℂ) * mellinW w 1 * eProd 1 := by
+  rw [map_mul, map_mul, Complex.conj_ofReal, mellinW_one_eq, Complex.conj_ofReal, eProd_one,
+    map_div₀, map_mul, ← riemannZeta_conj, ← riemannZeta_conj, ← riemannZeta_conj]
+  simp only [map_ofNat]
+
+theorem smallCond_comm {Y : ℝ} {k r : ℕ} {x : Σ j : ℕ, DirichletCharacter ℂ j} {u v : ℕ × ℕ}
+    (h : smallCond Y k r x u v) : smallCond Y k r x v u := by
+  obtain ⟨h1, ⟨h2, h3⟩, h4, h5⟩ := h
+  refine ⟨h1, ⟨?_, h3.symm⟩, ?_, h5⟩
+  · rw [← ZMod.isUnit_iff_coprime] at h2 ⊢
+    rw [show ((v.1 * u.2 : ℕ) : ZMod (r * k)) = ((u.1 * v.2 : ℕ) : ZMod (r * k)) from h3.symm] at h2
+    simpa [mul_comm] using h2
+  · have : k * (v.1 * v.2 * u.1 * u.2) = k * (u.1 * u.2 * v.1 * v.2) := by ring
+    rw [this]; exact h4
+
+open scoped Classical in
+theorem aSmall_swap (Q Y : ℝ) (k : ℕ) (u v : ℕ × ℕ) :
+    aSmall Q Y k v u = conj (aSmall Q Y k u v) := by
+  unfold aSmall
+  rw [map_sum]
+  refine sum_congr rfl fun x _ ↦ ?_
+  rw [map_sum]
+  refine sum_congr rfl fun r _ ↦ ?_
+  have hiff : smallCond Y k r x v u ↔ smallCond Y k r x u v := ⟨smallCond_comm, smallCond_comm⟩
+  by_cases h : smallCond Y k r x u v
+  · rw [if_pos (hiff.2 h), if_pos h]
+    simp only [map_mul, conj_kap0, Complex.conj_conj]
+    have : k * (v.1 * v.2 * u.1 * u.2) = k * (u.1 * u.2 * v.1 * v.2) := by ring
+    rw [this]; ring
+  · rw [if_neg (fun h' ↦ h (hiff.1 h')), if_neg h, map_zero]
+
 end Young.Hybrid
