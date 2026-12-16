@@ -212,6 +212,5 @@ theorem om_form_sep (w : YWeight) {Q T Y N : ℝ} {k B g : ℕ} (J₀ : ℕ → 
   rw [mul_sum, mul_sum]
   refine sum_congr rfl fun u _ ↦ ?_
   rw [mul_sum, mul_sum]
-  ring
 
 end Young.Hybrid
