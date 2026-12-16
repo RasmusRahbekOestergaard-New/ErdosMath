@@ -3,7 +3,7 @@ import Mathlib.Data.Nat.Prime.Basic
 /-! OEIS A248802, Chai Wah Wu's Conjecture 7, including the exceptional class.
 The certificate checks every integer divisor candidate from 2 through 2251.
 All arithmetic in the finite calculation is reduced after each squaring. -/
-namespace WuSeven
+namespace WuSevenCert
 
 def term (k : ℕ) := 2 ^ (2 ^ k + 2) + 3
 
@@ -145,8 +145,8 @@ theorem conjecture_seven (n : ℕ) (hn : n % 29 ≠ 19) :
     (2 ^ (2 ^ (300*n+68) + 2) + 3 : ℕ).minFac = 2251 := by
   exact (exact_minFac n).trans (if_neg hn)
 
-end WuSeven
+end WuSevenCert
 
 theorem solution (n : ℕ) :
     (2 ^ (2 ^ (300 * n + 68) + 2) + 3 : ℕ).minFac = if n % 29 = 19 then 1399 else 2251 :=
-  WuSeven.exact_minFac n
+  WuSevenCert.exact_minFac n
