@@ -167,6 +167,16 @@ and primitive-character forms) is the starting point. Stages:
    - [`Hybrid/Prop53Bound.lean`](Young/Hybrid/Prop53Bound.lean): polarized orthogonality (`sum_lam1_bilin`) and
      the bilinear family bound (`norm_family_le`): a separated (x, y)-form, summed over primitive χ of modulus
      in (R/2, R], is at most a sum of Δ-forms at heights T/2, T, 2T.
+   - [`Hybrid/Prop53Sep.lean`](Young/Hybrid/Prop53Sep.lean): the shifted integrand separated into x- and
+     y-coefficients (`charPart_delta_eq`), with the separated coefficients small on average (`sum_sepCoeff_le`).
+   - [`Hybrid/Prop53Shift.lean`](Young/Hybrid/Prop53Shift.lean): S≤Y = residue term + shifted integral
+     (`smoothSumSmall_split`); the shifted integral as one y-integral (`smallShift_eq`) with a separated
+     integrand (`shiftH_eq`).
+   - [`Hybrid/Prop53Final.lean`](Young/Hybrid/Prop53Final.lean): **the shifted integral S′≤Y is acceptable**
+     (`norm_smallShift_le`): |S′≤Y| ≪ Q^ε Y^{2ε} (Yk)^{3ε} (kN)^{3ε} D ‖α‖² given Δ ≤ D at the levels rk,
+     r ≤ Y k-smooth, moduli up to 2Y/r and heights T/2, T, 2T.
+   - [`Hybrid/WHatDecay.lean`](Young/Hybrid/WHatDecay.lean): rapid decay of the t-weight,
+     |W_T(L)| |L|^n ≪_n T^{1−n} (`norm_wHat_mul_pow_le`), for the truncation step of S_∞.
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.

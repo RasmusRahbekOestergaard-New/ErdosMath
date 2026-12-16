@@ -66,3 +66,10 @@ import Young
 #print axioms Young.Hybrid.sum_lam1_bilin
 #print axioms Young.Hybrid.norm_orth_wHat_le
 #print axioms Young.Hybrid.norm_family_le
+#print axioms Young.Hybrid.charPart_delta_eq
+#print axioms Young.Hybrid.sum_sepCoeff_le
+#print axioms Young.Hybrid.smoothSumSmall_split
+#print axioms Young.Hybrid.smallShift_eq
+#print axioms Young.Hybrid.shiftH_eq
+#print axioms Young.Hybrid.norm_smallShift_le
+#print axioms Young.Hybrid.norm_wHat_mul_pow_le
