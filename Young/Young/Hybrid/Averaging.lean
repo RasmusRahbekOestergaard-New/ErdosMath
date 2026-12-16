@@ -136,13 +136,14 @@ theorem inv_sq_le_envW {T c s : ℝ} (hc : 0 < c) (hs4 : 4 * T ≤ s) (hsc : c �
 /-- **Averaging the shifted weight.** Let `G ≥ 0` be continuous with `∫_a^{a+s} G ≤ D` for all
 `a`, let `0 ≤ W ≤ B` be continuous and vanish on `|t| ≥ 2T`, and let `0 ≤ m(η) ≤ μ (1+|η|)^{-2}`.
 If `4T ≤ s` and `c ≤ s`, then `∫ m(η) ∫ W(t − cη) G(t) dt dη ≤ 64 B μ (T/c) D`. -/
-theorem integral_shifted_le {G : ℝ → ℝ} (hG : Continuous G) (hG0 : ∀ t, 0 ≤ G t) {s D : ℝ}
+theorem lintegral_shifted_le {G : ℝ → ℝ} (hG : Continuous G) (hG0 : ∀ t, 0 ≤ G t) {s D : ℝ}
     (hblock : ∀ a, ∫ t in a..a + s, G t ≤ D) {W : ℝ → ℝ} (hW : Continuous W)
     (hW0 : ∀ t, 0 ≤ W t) {B T : ℝ} (hT : 0 < T) (hWB : ∀ t, W t ≤ B)
-    (hWs : ∀ t, 2 * T ≤ |t| → W t = 0) {m : ℝ → ℝ} (hm : Continuous m) (hm0 : ∀ η, 0 ≤ m η)
+    (hWs : ∀ t, 2 * T ≤ |t| → W t = 0) {m : ℝ → ℝ} (hm : Measurable m) (hm0 : ∀ η, 0 ≤ m η)
     {μ : ℝ} (hmμ : ∀ η, m η ≤ μ * ((1 + |η|) ^ 2)⁻¹) {c : ℝ} (hc : 0 < c) (hs4 : 4 * T ≤ s)
     (hsc : c ≤ s) :
-    ∫ η, m η * ∫ t, W (t - c * η) * G t ≤ 64 * B * μ * (T / c) * D := by
+    ∫⁻ η, ENNReal.ofReal (m η * ∫ t, W (t - c * η) * G t) ≤
+      ENNReal.ofReal (64 * B * μ * (T / c) * D) := by
   have hs : 0 < s := hc.trans_le hsc
   have hB : 0 ≤ B := (hW0 0).trans (hWB 0)
   have hμ : 0 ≤ μ := by
@@ -168,12 +169,6 @@ theorem integral_shifted_le {G : ℝ → ℝ} (hG : Continuous G) (hG0 : ∀ t, 
     simp [hWs _ h]
   have hI0 : ∀ η, 0 ≤ ∫ t, W (t - c * η) * G t := fun η ↦
     integral_nonneg fun t ↦ mul_nonneg (hW0 _) (hG0 t)
-  have hImeas : StronglyMeasurable fun η ↦ ∫ t, W (t - c * η) * G t :=
-    StronglyMeasurable.integral_prod_right (f := fun η t ↦ W (t - c * η) * G t)
-      hcont2.stronglyMeasurable
-  rw [integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall fun η ↦ mul_nonneg (hm0 η) (hI0 η))
-    (hm.stronglyMeasurable.mul hImeas).aestronglyMeasurable]
-  refine ENNReal.toReal_le_of_le_ofReal (by positivity) ?_
   -- to a double lintegral
   have e1 : ∀ η, ENNReal.ofReal (m η * ∫ t, W (t - c * η) * G t) =
       ∫⁻ t, ENNReal.ofReal (m η * W (t - c * η) * G t) := fun η ↦ by
@@ -185,8 +180,8 @@ theorem integral_shifted_le {G : ℝ → ℝ} (hG : Continuous G) (hG0 : ∀ t, 
   simp_rw [e1]
   have hmeas3 : Measurable (Function.uncurry fun η t ↦ ENNReal.ofReal (m η * W (t - c * η) * G t)) :=
     ENNReal.measurable_ofReal.comp
-      (((hm.comp continuous_fst).mul (hW.comp (continuous_snd.sub
-        (continuous_const.mul continuous_fst)))).mul (hG.comp continuous_snd)).measurable
+      (((hm.comp measurable_fst).mul (hW.comp (continuous_snd.sub
+        (continuous_const.mul continuous_fst))).measurable).mul (hG.comp continuous_snd).measurable)
   rw [lintegral_lintegral_swap hmeas3.aemeasurable]
   -- the inner `η`-integral is at most `16 B μ (T/c) e(t)`
   have hρ : ∀ t, ∫⁻ η, ENNReal.ofReal (m η * W (t - c * η) * G t) ≤
@@ -245,5 +240,34 @@ theorem integral_shifted_le {G : ℝ → ℝ} (hG : Continuous G) (hG0 : ∀ t, 
       (Eventually.of_forall fun t ↦ by simp only; ring)
   · exact Eventually.of_forall fun t ↦ by
       have := envW_pos hs t; have := hG0 t; positivity
+
+/-- The Bochner form of `lintegral_shifted_le`. -/
+theorem integral_shifted_le {G : ℝ → ℝ} (hG : Continuous G) (hG0 : ∀ t, 0 ≤ G t) {s D : ℝ}
+    (hblock : ∀ a, ∫ t in a..a + s, G t ≤ D) {W : ℝ → ℝ} (hW : Continuous W)
+    (hW0 : ∀ t, 0 ≤ W t) {B T : ℝ} (hT : 0 < T) (hWB : ∀ t, W t ≤ B)
+    (hWs : ∀ t, 2 * T ≤ |t| → W t = 0) {m : ℝ → ℝ} (hm : Continuous m) (hm0 : ∀ η, 0 ≤ m η)
+    {μ : ℝ} (hmμ : ∀ η, m η ≤ μ * ((1 + |η|) ^ 2)⁻¹) {c : ℝ} (hc : 0 < c) (hs4 : 4 * T ≤ s)
+    (hsc : c ≤ s) :
+    ∫ η, m η * ∫ t, W (t - c * η) * G t ≤ 64 * B * μ * (T / c) * D := by
+  have hs : 0 < s := hc.trans_le hsc
+  have hB : 0 ≤ B := (hW0 0).trans (hWB 0)
+  have hμ : 0 ≤ μ := by
+    have := (hm0 0).trans (hmμ 0)
+    simp only [abs_zero, add_zero, one_pow, inv_one, mul_one] at this
+    exact this
+  have hD : 0 ≤ D :=
+    (intervalIntegral.integral_nonneg (by linarith) fun t _ ↦ hG0 t).trans (hblock 0)
+  have hcont2 : Continuous fun p : ℝ × ℝ ↦ W (p.2 - c * p.1) * G p.2 :=
+    (hW.comp (continuous_snd.sub (continuous_const.mul continuous_fst))).mul
+      (hG.comp continuous_snd)
+  have hI0 : ∀ η, 0 ≤ ∫ t, W (t - c * η) * G t := fun η ↦
+    integral_nonneg fun t ↦ mul_nonneg (hW0 _) (hG0 t)
+  have hImeas : StronglyMeasurable fun η ↦ ∫ t, W (t - c * η) * G t :=
+    StronglyMeasurable.integral_prod_right (f := fun η t ↦ W (t - c * η) * G t)
+      hcont2.stronglyMeasurable
+  rw [integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall fun η ↦ mul_nonneg (hm0 η) (hI0 η))
+    (hm.stronglyMeasurable.mul hImeas).aestronglyMeasurable]
+  exact ENNReal.toReal_le_of_le_ofReal (by positivity)
+    (lintegral_shifted_le hG hG0 hblock hW hW0 hT hWB hWs hm.measurable hm0 hmμ hc hs4 hsc)
 
 end Young.Hybrid
