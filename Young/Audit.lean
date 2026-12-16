@@ -90,3 +90,5 @@ import Young
 #print axioms Young.Hybrid.shiftTotal_eq
 #print axioms Young.Hybrid.sum_pairs_div_eq
 #print axioms Young.Hybrid.hTot_eq_reduced
+#print axioms Young.Hybrid.kernel_eq_fSep
+#print axioms Young.Hybrid.fourierChar_inner_ptSep
