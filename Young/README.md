@@ -136,6 +136,12 @@ and primitive-character forms) is the starting point. Stages:
      (`tendsto_zCont_residue`), and P(1) = ζ(2)ζ(3)/ζ(6) (`eProd_one`). On the strip,
      ζ(s) = 1/(s−1) + 1 − s∫_1^∞ {t} t^{-s-1} dt (`riemannZeta_eq_zetaTail`), which gives
      |Z| ≪_ε (1/|s−1| + 1 + |s|) c^ε d^ε on Re s ≥ ε (`norm_zCont_le`).
+   - [`Hybrid/Separation.lean`](Young/Hybrid/Separation.lean): Lemma 5.2′ (blueprint stage 5).
+     In the coordinates x = log(m₂/M), ζ = (log(m₁/m₂) − log(1 + R/16))/min(R, 1), R = V/M, the
+     weight v(m₂/M) ω₀((m₁−m₂)/V) ((m₁−m₂)/V)^{s−1} is a fixed-box smooth function (`fSep_ptSep`)
+     whose derivatives up to order 4 are ≪ (1 + |s|)⁴ uniformly in M, V (`exists_bound_fSep`).
+     Fourier inversion on ℂ ≅ ℝ² then separates it, with (1 + ‖w‖)⁴ |𝓕f(w)| ≤ C (1 + |s|)⁴
+     (`separation`).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
