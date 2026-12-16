@@ -195,6 +195,10 @@ and primitive-character forms) is the starting point. Stages:
      in D, with the conductor restriction r₀c ≤ 8V/(kQ) imposed before the Mellin shift (`sum_r_split`).
    - [`Hybrid/SInftyMainShift.lean`](Young/Hybrid/SInftyMainShift.lean): O₊ = residue part + shifted
      part, after the Möbius expansion of the gcds (`sum_offPlus_main_shift`).
+   - [`Hybrid/MellinDecay.lean`](Young/Hybrid/MellinDecay.lean): |w̃(σ+it)|(1+|t|)^n ≪_n 1 on
+     ε ≤ σ ≤ 2, by n integrations by parts (`norm_mellinW_le_pow`).
+   - [`Hybrid/SInftyLine.lean`](Young/Hybrid/SInftyLine.lean): the shifted part of O₊ as one line
+     integral (1/2π)∫Φ(y)H_∞(y)dy with H_∞ a finite sum (`shiftTotal_eq`).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.

@@ -51,3 +51,5 @@ import Young.Hybrid.SInftyPrim
 import Young.Hybrid.DyadicPartition
 import Young.Hybrid.SInftySplit
 import Young.Hybrid.SInftyMainShift
+import Young.Hybrid.MellinDecay
+import Young.Hybrid.SInftyLine
