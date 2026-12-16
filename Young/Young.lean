@@ -36,3 +36,4 @@ import Young.Hybrid.MellinShift
 import Young.Hybrid.Prop53Chars
 import Young.Hybrid.ModuliSeries
 import Young.Hybrid.Prop53Expand
+import Young.Hybrid.Prop53Regroup

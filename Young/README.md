@@ -158,6 +158,9 @@ and primitive-character forms) is the starting point. Stages:
      (`sum_moduli_eq_tsum`), which is the residue term plus the Re s = ε integral (`sum_moduli_eq_shift`).
    - [`Hybrid/Prop53Expand.lean`](Young/Hybrid/Prop53Expand.lean): S≤Y expanded over (q, χ*, x, y) (Prop 5.3,
      `smoothGP_small_eq`); the weight qk/φ(qk) and the θ-orthogonality factor φ(r_k k) combine to qk/φ(q′).
+   - [`Hybrid/Prop53Regroup.lean`](Young/Hybrid/Prop53Regroup.lean): S≤Y regrouped by (χ*, r_k) (Prop 5.3,
+     `smoothSumSmall_regroup`). The q-sum is `moduliSum`, which is the residue term plus the Re s = ε integral, or
+     zero (`moduliSum_eq`).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
