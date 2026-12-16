@@ -57,3 +57,5 @@ import Young
 #print axioms Young.Hybrid.sum_moduli_eq_tsum
 #print axioms Young.Hybrid.sum_moduli_eq_shift
 #print axioms Young.Hybrid.mul_zCoef_eq
+#print axioms Young.Hybrid.smoothGP_small_eq
+#print axioms Young.Hybrid.smoothSumSmall_eq

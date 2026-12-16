@@ -156,6 +156,8 @@ and primitive-character forms) is the starting point. Stages:
    - [`Hybrid/ModuliSeries.lean`](Young/Hybrid/ModuliSeries.lean): the moduli sum of S≤Y is a Z_{c,d} series
      (Prop 5.3). For q = r q′ with c = q′* ∣ q′ and (q′, g) = 1, Σ w(q/Q) q′/φ(q′) = (c/φ(c)) Σ_m zCoef_{c,kg}(m) w(m rc/Q)
      (`sum_moduli_eq_tsum`), which is the residue term plus the Re s = ε integral (`sum_moduli_eq_shift`).
+   - [`Hybrid/Prop53Expand.lean`](Young/Hybrid/Prop53Expand.lean): S≤Y expanded over (q, χ*, x, y) (Prop 5.3,
+     `smoothGP_small_eq`); the weight qk/φ(qk) and the θ-orthogonality factor φ(r_k k) combine to qk/φ(q′).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
