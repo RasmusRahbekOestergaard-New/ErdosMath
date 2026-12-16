@@ -79,3 +79,10 @@ import Young
 #print axioms Young.Hybrid.dvd_sub_detect
 #print axioms Young.Hybrid.offPlus_summand_eq
 #print axioms Young.Hybrid.sum_offPlus_detect
+#print axioms Young.Hybrid.w_div_mul_eq_dual
+#print axioms Young.Hybrid.sum_r_prim_eq
+#print axioms Young.Hybrid.tsum_dual_eq
+#print axioms Young.Hybrid.sum_omega0_eq_one
+#print axioms Young.Hybrid.sum_r_split
+#print axioms Young.Hybrid.sInfF_eq_add
+#print axioms Young.Hybrid.sum_offPlus_main_shift
