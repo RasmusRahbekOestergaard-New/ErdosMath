@@ -175,6 +175,8 @@ and primitive-character forms) is the starting point. Stages:
    - [`Hybrid/Prop53Final.lean`](Young/Hybrid/Prop53Final.lean): **the shifted integral S′≤Y is acceptable**
      (`norm_smallShift_le`): |S′≤Y| ≪ Q^ε Y^{2ε} (Yk)^{3ε} (kN)^{3ε} D ‖α‖² given Δ ≤ D at the levels rk,
      r ≤ Y k-smooth, moduli up to 2Y/r and heights T/2, T, 2T.
+   - [`Hybrid/WHatDecay.lean`](Young/Hybrid/WHatDecay.lean): rapid decay of the t-weight,
+     |W_T(L)| |L|^n ≪_n T^{1−n} (`norm_wHat_mul_pow_le`), for the truncation step of S_∞.
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.

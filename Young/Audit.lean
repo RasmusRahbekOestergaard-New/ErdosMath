@@ -72,3 +72,4 @@ import Young
 #print axioms Young.Hybrid.smallShift_eq
 #print axioms Young.Hybrid.shiftH_eq
 #print axioms Young.Hybrid.norm_smallShift_le
+#print axioms Young.Hybrid.norm_wHat_mul_pow_le
