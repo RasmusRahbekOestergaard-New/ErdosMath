@@ -225,7 +225,7 @@ theorem exists_near_bound : ∃ C : ℝ, 0 ≤ C ∧ ∀ (w : YWeight) (T Bw : �
     (∀ c : ℕ, ((r₀ * c : ℕ) : ℝ) ≤ 4 * 2 ^ j / (k * Q) → c ≤ Mc) →
     ∀ Kκ : ℝ, (∀ c, ‖kappaInf Q ε k g r₀ j t c‖ ≤ Kκ) →
     ∀ sb D : ℝ, 0 ≤ D → 4 * T ≤ sb → 2 * Real.pi / min ((2 ^ j / 2) / (2 ^ i / 2)) 1 ≤ sb →
-    (∀ b : ℕ, YoungBound allΘ (2 ^ b) (d * k * r₀) (2 * sb) N D) →
+    (∀ b : ℕ, b < Nat.clog 2 Mc + 1 → YoungBound allΘ (2 ^ b) (d * k * r₀) (2 * sb) N D) →
     ∀ K₃ : ℝ, ∑ S ∈ (primeBox (k * g) N).powerset, ‖∏ p ∈ S, sepF (ε + t * I) p‖ *
         ∑ u ∈ pairs N, (‖sepCoeff A (k * g) S (ε + t * I) u‖ ^ 2 +
           ‖sepCoeff' A (k * g) S (ε + t * I) u‖ ^ 2) ≤ K₃ * ∑ u ∈ pairs N, ‖A u‖ ^ 2 →
@@ -277,11 +277,11 @@ theorem exists_near_bound : ∃ C : ℝ, 0 ≤ C ∧ ∀ (w : YWeight) (T Bw : �
                 (ptSep (2 ^ i / 2) (2 ^ j / 2) (u.1 * v.2 : ℕ) (v.1 * u.2 : ℕ))
           else 0)‖ ≤ Cst * ∑ u ∈ pairs N,
             (‖sepCoeff A (k * g) S s u‖ ^ 2 + ‖sepCoeff' A (k * g) S s u‖ ^ 2) := by
-      intro b _
+      intro b hb'
       have h := hfam w T Bw hT hB ℓ hℓ (2 ^ b) N (kappaInf Q ε k g r₀ j t) Kκ hκ
         (sepCoeff A (k * g) S s) (sepCoeff' A (k * g) S s) s (by simp [hsdef]; linarith)
         (by simp [hsdef]; linarith) (2 ^ i / 2) (2 ^ j / 2) (by positivity) (by positivity) sb D
-        hs4 hsc (hY b)
+        hs4 hsc (hY b (mem_range.1 hb'))
       rw [← sum_add_distrib] at h
       set Y := ‖∑ x ∈ primFam (2 ^ b) ℓ, kappaInf Q ε k g r₀ j t x.1 *
         ∑ u ∈ pairs N, ∑ v ∈ pairs N,

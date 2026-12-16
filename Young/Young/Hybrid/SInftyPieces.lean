@@ -251,8 +251,8 @@ theorem pieceTerm_eq_zero_of {Q ε : ℝ} {k g d r₀ j : ℕ} {t : ℝ} {x} {u 
 theorem norm_pieceP_far (w : YWeight) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q T ε : ℝ) (k g d r₀ : ℕ) (A : ℕ × ℕ → ℂ) (N : ℝ) (B₀ i j : ℕ)
       (t Lam Kt : ℝ), 0 < T → 0 < Lam → 0 ≤ Kt →
-      (∀ x ∈ allPrim B₀, ∀ u v, ‖pieceTerm Q ε k g d r₀ j t x u v‖ ≤ Kt) →
-      (∀ u ∈ pairs N, ∀ v ∈ pairs N, v.1 * u.2 < u.1 * v.2 →
+      (∀ x ∈ allPrim B₀, ∀ u ∈ pairs N, ∀ v ∈ pairs N, ‖pieceTerm Q ε k g d r₀ j t x u v‖ ≤ Kt) →
+      (∀ u ∈ pairs N, ∀ v ∈ pairs N, A u ≠ 0 → A v ≠ 0 → v.1 * u.2 < u.1 * v.2 →
         omega0 (2 * ((u.1 * v.2 - v.1 * u.2 : ℕ) : ℝ) / 2 ^ j) ≠ 0 →
         omega0 (2 * ((v.1 * u.2 : ℕ) : ℝ) / 2 ^ i) ≠ 0 → Lam < |logRatio u v|) →
       ‖pieceP w Q T ε k g d r₀ A N B₀ i j t‖ ≤
@@ -260,18 +260,19 @@ theorem norm_pieceP_far (w : YWeight) (n : ℕ) :
           (#(pairs N) * ∑ u ∈ pairs N, ‖A u‖ ^ 2) := by
   obtain ⟨C, hC, hb⟩ := norm_sum_far_le w n
   refine ⟨C, hC, fun Q T ε k g d r₀ A N B₀ i j t Lam Kt hT hLam hKt hterm hfar ↦ ?_⟩
-  set c : ℕ × ℕ → ℕ × ℕ → ℂ := fun u v ↦ if v.1 * u.2 < u.1 * v.2 then
+  set c : ℕ × ℕ → ℕ × ℕ → ℂ := fun u v ↦ if u ∈ pairs N ∧ v ∈ pairs N ∧ v.1 * u.2 < u.1 * v.2 then
     ∑ x ∈ allPrim B₀, pieceTerm Q ε k g d r₀ j t x u v *
       (omega0 (2 * ((v.1 * u.2 : ℕ) : ℝ) / 2 ^ i) : ℂ) else 0 with hc
   have hcb : ∀ u v, ‖c u v‖ ≤ #(allPrim B₀) * Kt := by
     intro u v
     simp only [hc]
-    split_ifs
+    split_ifs with huv
     · refine (norm_sum_le _ _).trans ?_
       rw [← smul_eq_mul, ← Finset.sum_const]
       refine Finset.sum_le_sum fun x hx ↦ ?_
       rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
-      calc _ ≤ Kt * 1 := mul_le_mul (hterm x hx u v) (abs_omega0_le _) (abs_nonneg _) hKt
+      calc _ ≤ Kt * 1 := mul_le_mul (hterm x hx u huv.1 v huv.2.1) (abs_omega0_le _)
+            (abs_nonneg _) hKt
         _ = Kt := mul_one _
     · simpa using mul_nonneg (Nat.cast_nonneg _) hKt
   have heq : pieceP w Q T ε k g d r₀ A N B₀ i j t =
@@ -283,7 +284,7 @@ theorem norm_pieceP_far (w : YWeight) (n : ℕ) :
     refine Finset.sum_congr rfl fun v hv ↦ ?_
     simp only [hc]
     by_cases hlt : v.1 * u.2 < u.1 * v.2
-    · simp only [hlt, if_true]
+    · simp only [hu, hv, hlt, true_and, if_true]
       split_ifs with hLm
       · rw [Finset.sum_mul, Finset.sum_mul, Finset.sum_mul]
         refine Finset.sum_congr rfl fun x _ ↦ ?_
@@ -293,7 +294,11 @@ theorem norm_pieceP_far (w : YWeight) (n : ℕ) :
         · rw [pieceTerm_eq_zero_of h1]; ring
         by_cases h2 : omega0 (2 * ((v.1 * u.2 : ℕ) : ℝ) / 2 ^ i) = 0
         · rw [h2]; push_cast; ring
-        exact absurd (hfar u hu v hv hlt h1 h2) hLm
+        by_cases hAu : A u = 0
+        · rw [hAu]; ring
+        by_cases hAv : A v = 0
+        · rw [hAv]; simp
+        exact absurd (hfar u hu v hv hAu hAv hlt h1 h2) hLm
     · simp [hlt]
   rw [heq]
   exact hb T Lam N _ A c hT hLam hcb
@@ -313,7 +318,7 @@ theorem exists_near_piece_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     ∀ (A : ℕ × ℕ → ℂ) (N : ℝ) (B₀ i j Mc : ℕ) (t : ℝ), Mc ≤ B₀ →
     (∀ c : ℕ, ((r₀ * c : ℕ) : ℝ) ≤ 4 * 2 ^ j / (k * Q) → c ≤ Mc) →
     ∀ sb D : ℝ, 0 ≤ D → 4 * T ≤ sb → 2 * Real.pi / min ((2 ^ j / 2) / (2 ^ i / 2)) 1 ≤ sb →
-    (∀ b : ℕ, YoungBound allΘ (2 ^ b) (d * k * r₀) (2 * sb) N D) →
+    (∀ b : ℕ, b < Nat.clog 2 Mc + 1 → YoungBound allΘ (2 ^ b) (d * k * r₀) (2 * sb) N D) →
     ‖pieceP w Q T ε k g d r₀ A N B₀ i j t‖ ≤
       (Nat.clog 2 Mc + 1 : ℕ) * (((d * k * r₀).totient : ℝ)⁻¹ *
         ((Q ^ 2 * (k : ℝ) ^ 2 * r₀) * ((2 : ℝ) ^ j / 2) ^ (3 * ε - 1) *
@@ -342,5 +347,118 @@ theorem exists_near_piece_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
   rw [hP]
   refine hb.trans (le_of_eq ?_)
   ring
+
+theorem rpow_sub_one_le_one_add_inv {X ε : ℝ} (hX : 0 < X) (hε : 0 < ε) (hε1 : ε ≤ 1) :
+    X ^ (ε - 1) ≤ 1 + X⁻¹ := by
+  rcases le_or_gt 1 X with h | h
+  · have := Real.rpow_le_one_of_one_le_of_nonpos h (by linarith : ε - 1 ≤ 0)
+    have : 0 ≤ X⁻¹ := by positivity
+    linarith
+  · have h2 := Real.rpow_le_rpow_of_exponent_ge hX h.le (by linarith : (-1 : ℝ) ≤ ε - 1)
+    rw [Real.rpow_neg_one] at h2
+    linarith
+
+/-- A crude polynomial bound for the inner term of a piece (used for the far pieces). -/
+theorem norm_pieceTerm_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
+    ∃ K : ℝ, 0 < K ∧ ∀ (Q : ℝ) (k g d r₀ j : ℕ) (t : ℝ) (N : ℝ) (B₀ : ℕ), 1 ≤ Q → 1 ≤ k →
+      1 ≤ g → 1 ≤ r₀ → ∀ x ∈ allPrim B₀, ∀ u ∈ pairs N, ∀ v ∈ pairs N,
+      ‖pieceTerm Q ε k g d r₀ j t x u v‖ ≤
+        K * (Q * k) * (1 + k * r₀ * B₀ * Q) * B₀ * (k * g * N ^ 4) := by
+  obtain ⟨K, hK, hL⟩ := norm_lineInf_le hε
+  refine ⟨K, hK, fun Q k g d r₀ j t N B₀ hQ hk hg hr₀ x hx u hu v hv ↦ ?_⟩
+  obtain ⟨⟨hx1, hxB⟩, -⟩ := mem_allPrim.1 hx
+  obtain ⟨hu1, hu2, hu3⟩ := mem_pairs hu
+  obtain ⟨hv1, hv2, hv3⟩ := mem_pairs hv
+  have hN : 1 ≤ N := by
+    have : (1 : ℝ) ≤ (u.1 : ℝ) * u.2 := one_le_mul_of_one_le_of_one_le (by exact_mod_cast hu1)
+      (by exact_mod_cast hu2)
+    linarith
+  have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have hg' : (1 : ℝ) ≤ g := by exact_mod_cast hg
+  have hr' : (1 : ℝ) ≤ r₀ := by exact_mod_cast hr₀
+  have hx1' : (1 : ℝ) ≤ x.1 := by exact_mod_cast hx1
+  have hxB' : (x.1 : ℝ) ≤ B₀ := by exact_mod_cast hxB
+  have hB' : (1 : ℝ) ≤ B₀ := hx1'.trans hxB'
+  have hRHS : 0 ≤ K * (Q * k) * (1 + k * r₀ * B₀ * Q) * B₀ * (k * g * N ^ 4) := by positivity
+  unfold pieceTerm
+  split_ifs with h
+  swap
+  · simpa using hRHS
+  set D : ℕ := u.1 * v.2 - v.1 * u.2 with hD
+  rcases Nat.eq_zero_or_pos D with hD0 | hDpos
+  · rw [hD0, omega0_eq_zero (by simp)]; simpa using hRHS
+  have hD1 : (1 : ℝ) ≤ D := by exact_mod_cast hDpos
+  -- the elementary factors
+  have hind : ‖indC (u.1 * v.2) (v.1 * u.2) (d * k * r₀)‖ ≤ 1 := by
+    unfold indC; split_ifs <;> simp
+  have hchi : ‖x.2 (u.1 * v.2 : ℕ) * conj (x.2 (v.1 * u.2 : ℕ))‖ ≤ 1 := by
+    rw [norm_mul, Complex.norm_conj]
+    exact mul_le_one₀ (DirichletCharacter.norm_le_one _ _) (norm_nonneg _)
+      (DirichletCharacter.norm_le_one _ _)
+  have hom : ‖(omega0 (2 * (D : ℝ) / 2 ^ j) : ℂ)‖ ≤ 1 := by
+    rw [Complex.norm_real, Real.norm_eq_abs]; exact abs_omega0_le _
+  have hphi : ‖(x.1.totient : ℂ)⁻¹ * ((Q * k / 2 : ℝ) : ℂ)‖ ≤ Q * k := by
+    have ht : (1 : ℝ) ≤ x.1.totient := by
+      exact_mod_cast Nat.totient_pos.2 (by omega)
+    rw [norm_mul, norm_inv, Complex.norm_natCast, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_pos (by positivity)]
+    calc (x.1.totient : ℝ)⁻¹ * (Q * k / 2) ≤ 1 * (Q * k / 2) :=
+          mul_le_mul_of_nonneg_right (inv_le_one_of_one_le₀ ht) (by positivity)
+      _ ≤ Q * k := by nlinarith
+  -- the line factor
+  set X : ℝ := 2 * ((D : ℝ) / (k * r₀ * x.1 * Q)) with hX
+  have hX0 : 0 < X := by positivity
+  have hm1 : ((u.1 * v.2 : ℕ) : ℝ) ≤ N ^ 2 := by
+    push_cast
+    have : (u.1 : ℝ) ≤ N := by nlinarith [(by exact_mod_cast hu2 : (1 : ℝ) ≤ u.2)]
+    have : (v.2 : ℝ) ≤ N := by nlinarith [(by exact_mod_cast hv1 : (1 : ℝ) ≤ v.1)]
+    nlinarith
+  have hm2 : ((v.1 * u.2 : ℕ) : ℝ) ≤ N ^ 2 := by
+    push_cast
+    have : (v.1 : ℝ) ≤ N := by nlinarith [(by exact_mod_cast hv2 : (1 : ℝ) ≤ v.2)]
+    have : (u.2 : ℝ) ≤ N := by nlinarith [(by exact_mod_cast hu1 : (1 : ℝ) ≤ u.1)]
+    nlinarith
+  have hline : ‖lineInf X ε x.1 (k * g * ((u.1 * v.2) * (v.1 * u.2))) t‖ ≤
+      K * ((1 + k * r₀ * B₀ * Q) * B₀ * (k * g * N ^ 4)) := by
+    have hd0 : k * g * ((u.1 * v.2) * (v.1 * u.2)) ≠ 0 := by
+      have : 0 < u.1 * v.2 := by positivity
+      have : 0 < v.1 * u.2 := by positivity
+      positivity
+    refine (hL X hX0 x.1 _ (by omega) hd0 t).trans ?_
+    have e1 : X ^ (ε - 1) ≤ 1 + k * r₀ * B₀ * Q := by
+      refine (rpow_sub_one_le_one_add_inv hX0 hε hε1).trans ?_
+      have : X⁻¹ ≤ k * r₀ * B₀ * Q := by
+        rw [hX, inv_le_iff_one_le_mul₀ (by positivity)]
+        have hkr : (0 : ℝ) < k * r₀ * x.1 * Q := by positivity
+        rw [show (k : ℝ) * r₀ * B₀ * Q * (2 * (D / (k * r₀ * x.1 * Q))) =
+          2 * D * (B₀ / x.1) by field_simp]
+        have : (1 : ℝ) ≤ B₀ / x.1 := by rw [le_div_iff₀ (by positivity)]; linarith
+        nlinarith
+      linarith
+    have e2 : (x.1 : ℝ) ^ ε ≤ B₀ := by
+      calc (x.1 : ℝ) ^ ε ≤ (x.1 : ℝ) ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le hx1' hε1
+        _ = x.1 := Real.rpow_one _
+        _ ≤ B₀ := hxB'
+    have e3 : (((k * g * ((u.1 * v.2) * (v.1 * u.2)) : ℕ) : ℝ)) ^ ε ≤ k * g * N ^ 4 := by
+      have h1 : (1 : ℝ) ≤ ((k * g * ((u.1 * v.2) * (v.1 * u.2)) : ℕ) : ℝ) := by
+        exact_mod_cast Nat.one_le_iff_ne_zero.2 hd0
+      calc _ ≤ (((k * g * ((u.1 * v.2) * (v.1 * u.2)) : ℕ) : ℝ)) ^ (1 : ℝ) :=
+            Real.rpow_le_rpow_of_exponent_le h1 hε1
+        _ = (k : ℝ) * g * (((u.1 * v.2 : ℕ) : ℝ) * ((v.1 * u.2 : ℕ) : ℝ)) := by
+            rw [Real.rpow_one]; push_cast; ring
+        _ ≤ k * g * (N ^ 2 * N ^ 2) := by gcongr
+        _ = k * g * N ^ 4 := by ring
+    calc X ^ (ε - 1) * K * (x.1 : ℝ) ^ ε * (((k * g * ((u.1 * v.2) * (v.1 * u.2)) : ℕ) : ℝ)) ^ ε
+        = K * (X ^ (ε - 1) * (x.1 : ℝ) ^ ε *
+          (((k * g * ((u.1 * v.2) * (v.1 * u.2)) : ℕ) : ℝ)) ^ ε) := by ring
+      _ ≤ K * ((1 + k * r₀ * B₀ * Q) * B₀ * (k * g * N ^ 4)) := by gcongr
+  rw [norm_mul, norm_mul, norm_mul, norm_mul]
+  calc ‖indC (u.1 * v.2) (v.1 * u.2) (d * k * r₀)‖ *
+        ‖x.2 (u.1 * v.2 : ℕ) * conj (x.2 (v.1 * u.2 : ℕ))‖ * ‖(omega0 (2 * (D : ℝ) / 2 ^ j) : ℂ)‖ *
+        ‖(x.1.totient : ℂ)⁻¹ * ((Q * k / 2 : ℝ) : ℂ)‖ *
+        ‖lineInf X ε x.1 (k * g * ((u.1 * v.2) * (v.1 * u.2))) t‖
+      ≤ 1 * 1 * 1 * (Q * k) * (K * ((1 + k * r₀ * B₀ * Q) * B₀ * (k * g * N ^ 4))) := by
+        gcongr
+    _ = _ := by ring
 
 end Young.Hybrid
