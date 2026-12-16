@@ -252,7 +252,7 @@ theorem norm_pieceP_far (w : YWeight) (n : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q T ε : ℝ) (k g d r₀ : ℕ) (A : ℕ × ℕ → ℂ) (N : ℝ) (B₀ i j : ℕ)
       (t Lam Kt : ℝ), 0 < T → 0 < Lam → 0 ≤ Kt →
       (∀ x ∈ allPrim B₀, ∀ u v, ‖pieceTerm Q ε k g d r₀ j t x u v‖ ≤ Kt) →
-      (∀ u v : ℕ × ℕ, v.1 * u.2 < u.1 * v.2 →
+      (∀ u ∈ pairs N, ∀ v ∈ pairs N, v.1 * u.2 < u.1 * v.2 →
         omega0 (2 * ((u.1 * v.2 - v.1 * u.2 : ℕ) : ℝ) / 2 ^ j) ≠ 0 →
         omega0 (2 * ((v.1 * u.2 : ℕ) : ℝ) / 2 ^ i) ≠ 0 → Lam < |logRatio u v|) →
       ‖pieceP w Q T ε k g d r₀ A N B₀ i j t‖ ≤
@@ -278,9 +278,9 @@ theorem norm_pieceP_far (w : YWeight) (n : ℕ) :
       ∑ u ∈ pairs N, ∑ v ∈ pairs N, if Lam < |logRatio u v| then
         c u v * A u * conj (A v) * wHat w T (logRatio u v) else 0 := by
     rw [pieceP_eq_term, Finset.sum_comm]
-    refine Finset.sum_congr rfl fun u _ ↦ ?_
+    refine Finset.sum_congr rfl fun u hu ↦ ?_
     rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun v _ ↦ ?_
+    refine Finset.sum_congr rfl fun v hv ↦ ?_
     simp only [hc]
     by_cases hlt : v.1 * u.2 < u.1 * v.2
     · simp only [hlt, if_true]
@@ -293,9 +293,54 @@ theorem norm_pieceP_far (w : YWeight) (n : ℕ) :
         · rw [pieceTerm_eq_zero_of h1]; ring
         by_cases h2 : omega0 (2 * ((v.1 * u.2 : ℕ) : ℝ) / 2 ^ i) = 0
         · rw [h2]; push_cast; ring
-        exact absurd (hfar u v hlt h1 h2) hLm
+        exact absurd (hfar u hu v hv hlt h1 h2) hLm
     · simp [hlt]
   rw [heq]
   exact hb T Lam N _ A c hT hLam hcb
+
+theorem pieceP_eq_zero_of_not_smooth (w : YWeight) (Q T ε : ℝ) {k g r₀ : ℕ} (d : ℕ)
+    (h : ¬ ∀ p, p.Prime → p ∣ r₀ → p ∣ k * g) (A : ℕ × ℕ → ℂ) (N : ℝ) (B₀ i j : ℕ) (t : ℝ) :
+    pieceP w Q T ε k g d r₀ A N B₀ i j t = 0 := by
+  unfold pieceP
+  refine sum_eq_zero fun x _ ↦ sum_eq_zero fun u _ ↦ sum_eq_zero fun v _ ↦ ?_
+  rw [if_neg (fun h' ↦ h h'.1)]; ring
+
+open scoped Classical in
+/-- **The near piece bound, with the sizes of `κ` and of the separated coefficients inserted.** -/
+theorem exists_near_piece_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (w : YWeight) (T Bw : ℝ), 0 < T → (∀ x, w.w x ≤ Bw) →
+    ∀ (Q : ℝ) (k g d r₀ : ℕ), 1 ≤ Q → 1 ≤ k → d ∣ g → g ≠ 0 → 1 ≤ r₀ →
+    ∀ (A : ℕ × ℕ → ℂ) (N : ℝ) (B₀ i j Mc : ℕ) (t : ℝ), Mc ≤ B₀ →
+    (∀ c : ℕ, ((r₀ * c : ℕ) : ℝ) ≤ 4 * 2 ^ j / (k * Q) → c ≤ Mc) →
+    ∀ sb D : ℝ, 0 ≤ D → 4 * T ≤ sb → 2 * Real.pi / min ((2 ^ j / 2) / (2 ^ i / 2)) 1 ≤ sb →
+    (∀ b : ℕ, YoungBound allΘ (2 ^ b) (d * k * r₀) (2 * sb) N D) →
+    ‖pieceP w Q T ε k g d r₀ A N B₀ i j t‖ ≤
+      (Nat.clog 2 Mc + 1 : ℕ) * (((d * k * r₀).totient : ℝ)⁻¹ *
+        ((Q ^ 2 * (k : ℝ) ^ 2 * r₀) * ((2 : ℝ) ^ j / 2) ^ (3 * ε - 1) *
+          (C * (1 + ‖(ε : ℂ) + t * I‖) ^ 4 * Bw * (T * min ((2 ^ j / 2) / (2 ^ i / 2)) 1) * D))) *
+        (((k * g : ℕ) : ℝ) * N) ^ (3 * ε) * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
+  obtain ⟨C₁, hC₁, hnear⟩ := exists_near_bound
+  obtain ⟨Kκ, hKκ, hκ⟩ := norm_kappaInf_le hε hε1
+  obtain ⟨K₃, hK₃, h₃⟩ := sum_sepCoeff_le hε
+  refine ⟨Kκ * C₁ * K₃, by positivity, ?_⟩
+  intro w T Bw hT hB Q k g d r₀ hQ hk hd hg hr₀ A N B₀ i j Mc t hMc hMc' sb D hD hs4 hsc hY
+  have hk0 : k ≠ 0 := by omega
+  have hd0 : d ≠ 0 := by rintro rfl; exact hg (zero_dvd_iff.1 hd)
+  by_cases hsm : ∀ p, p.Prime → p ∣ r₀ → p ∣ k * g
+  swap
+  · rw [pieceP_eq_zero_of_not_smooth w Q T ε d hsm, norm_zero]
+    have hBw : 0 ≤ Bw := (w.nonneg 0).trans (hB 0)
+    have : (0 : ℝ) ≤ min ((2 : ℝ) ^ j / 2 / (2 ^ i / 2)) 1 := le_min (by positivity) zero_le_one
+    positivity
+  have hℓ : 0 < d * k * r₀ := by positivity
+  have hQ0 : (0 : ℝ) < Q := by linarith
+  have e := near_piece_eq w hQ0 hε (T := T) (d := d) hk0 hg (by omega) hsm A N B₀ i j t
+  have hb := hnear w T Bw hT hB Q ε hε (by linarith) k g d r₀ hk0 hd hg hsm hℓ A N B₀ i j Mc t
+    hMc hMc' _ (fun c ↦ hκ Q k g r₀ j t c hQ hk hr₀) sb D hD hs4 hsc hY _
+    (h₃ A (k * g) (by positivity) N _ (by simp))
+  have hP : pieceP w Q T ε k g d r₀ A N B₀ i j t = _ := e
+  rw [hP]
+  refine hb.trans (le_of_eq ?_)
+  ring
 
 end Young.Hybrid
