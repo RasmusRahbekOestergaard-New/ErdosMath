@@ -145,6 +145,11 @@ and primitive-character forms) is the starting point. Stages:
    - [`Hybrid/ContourShift.lean`](Young/Hybrid/ContourShift.lean): blueprint stage 6. If f = G + c/(s − s₀)
      with G holomorphic on the strip a ≤ Re s ≤ b, f integrable on both edges and f → 0 uniformly
      as |Im s| → ∞, then ∫_(b) f − ∫_(a) f = 2πc (`contour_shift`).
+   - [`Hybrid/MellinShift.lean`](Young/Hybrid/MellinShift.lean): the Mellin step of Prop 5.3 (stage 7).
+     w̃(σ + it) ≪ (1 + |t|)⁻³ by three integrations by parts (`norm_mellinW_le`); Mellin inversion and
+     the sum–integral swap on Re s = 2; then the contour shift gives
+     Σ aₙ w(n/X) = w̃(1) X E(1) + (1/2π) ∫ w̃(ε + iy) X^{ε+iy} Z(ε + iy) dy (`mellin_shift`), specialised to
+     Z_{c,d} of Lemma 5.1 in `mellin_shift_zCont`.
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
