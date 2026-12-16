@@ -182,4 +182,36 @@ theorem om_term_sep (w : YWeight) {Q T Y N : ℝ} {k B g : ℕ} (J₀ : ℕ → 
   · ring
   · exact sum_congr rfl fun S _ ↦ by ring
 
+open scoped Classical in
+/-- **The `Ω` bilinear form, separated.** -/
+theorem om_form_sep (w : YWeight) {Q T Y N : ℝ} {k B g : ℕ} (J₀ : ℕ → ℕ) (hk : k ≠ 0)
+    (hg : g ≠ 0) (A : ℕ × ℕ → ℂ) {I : ℕ} (hI : ((⌊N⌋₊ * ⌊N⌋₊ : ℕ) : ℝ) ≤ 2 ^ I) :
+    ∑ u ∈ pairs N, ∑ v ∈ pairs N, A u * conj (A v) * ROm w Q T Y k B J₀ g (u.1 * v.2) (v.1 * u.2) =
+      ∑ i ∈ range (I + 2), ∑ d ∈ g.divisors, ∑ r ∈ Icc 1 B, ∑ j ∈ range (J₀ g + 2),
+        ∑ S ∈ (primeBox (k * g) N).powerset,
+          (μ d : ℂ) * (if ∀ p, p.Prime → p ∣ r → p ∣ k * g then 1 else 0) * (∏ p ∈ S, sepF 1 p) *
+            ∑ x ∈ allPrim B, kapOm Q Y k g r j x.1 *
+              formK w T N (d * k * r) (2 ^ i / 2) (2 ^ j / 2) (sepCoeff A (k * g) S 1)
+                (sepCoeff' A (k * g) S 1) x := by
+  rw [sum_congr rfl fun u hu ↦ sum_congr rfl fun v hv ↦
+    om_term_sep w (Q := Q) (T := T) (Y := Y) (B := B) J₀ hk hg A hI hu hv]
+  conv_lhs => rw [sum_swap3]
+  refine sum_congr rfl fun i _ ↦ ?_
+  conv_lhs => rw [sum_swap3]
+  refine sum_congr rfl fun d _ ↦ ?_
+  conv_lhs => rw [sum_swap3]
+  refine sum_congr rfl fun r _ ↦ ?_
+  conv_lhs => rw [sum_swap3]
+  refine sum_congr rfl fun j _ ↦ ?_
+  conv_lhs => rw [sum_swap3]
+  refine sum_congr rfl fun S _ ↦ ?_
+  conv_lhs => rw [sum_swap3]
+  rw [mul_sum]
+  refine sum_congr rfl fun x _ ↦ ?_
+  unfold formK
+  rw [mul_sum, mul_sum]
+  refine sum_congr rfl fun u _ ↦ ?_
+  rw [mul_sum, mul_sum]
+  ring
+
 end Young.Hybrid
