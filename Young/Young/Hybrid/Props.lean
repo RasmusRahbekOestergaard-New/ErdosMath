@@ -181,12 +181,15 @@ theorem h1_caseI (T16 : Theorem16' Θ) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2)
 theorem rpow_pow_eq {x : ℝ} (hx : 0 ≤ x) (a : ℝ) (n : ℕ) : (x ^ a) ^ n = x ^ ((n : ℝ) * a) := by
   rw [← Real.rpow_natCast, ← Real.rpow_mul hx, mul_comm]
 
-/-- **Young's Proposition 2.6**: Theorem 1.6 and `H2(e)` give `H1(2 - 1/e)`. -/
-theorem h1_of_h2 (T16 : Theorem16' Θ) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H2 allΘ e) :
+/-- The other case of Proposition 2.6, given the main case `hI` (`h1_caseI`). -/
+theorem h1_of_caseI {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2)
+    (hI : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q T N : ℝ) (k : ℕ), 1 ≤ Q → 1 ≤ k → 1 ≤ T →
+      1 ≤ N → N ^ 2 ≤ Q ^ 2 * k * T * N ^ (1 / e) →
+        YoungBound Θ Q k T N (C * (Q * k * T * N) ^ ε * (Q ^ 2 * k * T))) :
     H1 Θ (2 - 1 / e) := by
   intro ε hε
   set ε1 := ε / 8 with hε1
-  obtain ⟨CI, hCI0, hCI⟩ := h1_caseI T16 he1 he2 h ε1 (by positivity)
+  obtain ⟨CI, hCI0, hCI⟩ := hI ε1 (by positivity)
   set η := min (ε / 32) (1 / 4) with hηdef
   have hη : 0 < η := lt_min (by positivity) (by norm_num)
   have hη32 : 32 * η ≤ ε := by have := min_le_left (ε / 32) (1 / 4); linarith
@@ -520,6 +523,11 @@ theorem h2_of_h1 (T15 : Theorem15' Θ) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2)
         gcongr
         · exact le_add_of_nonneg_left hCI0
         · linarith
+
+/-- **Young's Proposition 2.6**: Theorem 1.6 and `H2(e)` give `H1(2 - 1/e)`. -/
+theorem h1_of_h2 (T16 : Theorem16' Θ) {e : ℝ} (he1 : 1 ≤ e) (he2 : e ≤ 2) (h : H2 allΘ e) :
+    H1 Θ (2 - 1 / e) :=
+  h1_of_caseI he1 he2 (h1_caseI T16 he1 he2 h)
 
 /-- **The bootstrap for a sub-family `Θ`.** If Theorems 1.5 and 1.6 hold for `Δ_Θ` (with the
 full `\bar{Δ'}` on the right, as in Young's Section 5) and every bound `H1`, `H2` for `Δ_Θ`
