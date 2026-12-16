@@ -43,3 +43,6 @@ import Young
 #print axioms Young.Hybrid.eProd_one
 #print axioms Young.Hybrid.riemannZeta_eq_zetaTail
 #print axioms Young.Hybrid.norm_zCont_le
+#print axioms Young.Hybrid.separation
+#print axioms Young.Hybrid.fSep_ptSep
+#print axioms Young.Hybrid.psiSep_eq_cpow
