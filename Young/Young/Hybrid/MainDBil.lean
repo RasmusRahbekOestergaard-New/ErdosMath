@@ -3,6 +3,7 @@ Copyright 2026 Rasmus Rahbek Østergaard and contributors. Licensed under the Ap
 -/
 import Young.Hybrid.MainDiag
 import Young.Hybrid.SInftyNear
+import Young.Hybrid.Prop53Final
 
 /-!
 # The error sum `𝒟` as separated bilinear forms (blueprint, Section 5.5)
@@ -115,5 +116,72 @@ theorem RD_term_sep (w : YWeight) {T Y N : ℝ} {k B g : ℕ} (hk : k ≠ 0) (hg
   refine sum_congr rfl fun x _ ↦ ?_
   rw [← key d r x]
   ring
+
+open scoped Classical in
+/-- **Dyadic family bound with block-dependent constants.** If `κ` is supported on `c ≤ M` coprime
+to `ℓ`, and on each dyadic block `(2^b/2, 2^b]` meeting its support `|κ| ≤ K_b` with
+`Δ(2^b, ℓ, U, N) ≤ D_b` for `U ∈ {T/2, T, 2T}` and `K_b D_b ≤ E`, then
+`φ(ℓ) |Σ_χ κ(c) formD| ≤ (⌈log₂ M⌉ + 1) B_w (3/2) E (‖A‖² + ‖A'‖²)`. -/
+theorem norm_dyadic_form_le (w : YWeight) {T Bw : ℝ} (hT : 0 < T) (hB : ∀ x, w.w x ≤ Bw)
+    {ℓ : ℕ} (hℓ : 1 ≤ ℓ) (N : ℝ) (κ : ℕ → ℂ) {M B₀ : ℕ} (hMB : M ≤ B₀)
+    (hκs : ∀ c, κ c ≠ 0 → c ≤ M ∧ Nat.Coprime c ℓ) (A A' : ℕ × ℕ → ℂ) {E : ℝ} (hE : 0 ≤ E)
+    (hblk : ∀ b < Nat.clog 2 M + 1, (∃ c : ℕ, (2 : ℝ) ^ b / 2 < c ∧ (c : ℝ) ≤ 2 ^ b ∧ κ c ≠ 0) →
+      ∃ K D : ℝ, (∀ c : ℕ, (2 : ℝ) ^ b / 2 < c → (c : ℝ) ≤ 2 ^ b → ‖κ c‖ ≤ K) ∧ K * D ≤ E ∧
+        ∀ U : ℝ, (U = T / 2 ∨ U = T ∨ U = 2 * T) → YoungBound allΘ (2 ^ b) ℓ U N D) :
+    (ℓ.totient : ℝ) * ‖∑ x ∈ allPrim B₀, κ x.1 * formD w T N ℓ A A' x‖ ≤
+      (Nat.clog 2 M + 1 : ℕ) * (Bw * (3 / 2 * E *
+        (∑ u ∈ pairs N, ‖A u‖ ^ 2 + ∑ u ∈ pairs N, ‖A' u‖ ^ 2))) := by
+  have hBw : 0 ≤ Bw := (w.nonneg 0).trans (hB 0)
+  set SA := ∑ u ∈ pairs N, ‖A u‖ ^ 2 + ∑ u ∈ pairs N, ‖A' u‖ ^ 2 with hSA
+  have hSA0 : 0 ≤ SA := by positivity
+  rw [sum_allPrim_dyadic (ℓ := ℓ) hMB _ fun x hx ↦ hκs x.1 (left_ne_zero_of_mul hx)]
+  refine (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (Nat.cast_nonneg _)).trans ?_
+  rw [mul_sum]
+  refine (sum_le_sum fun b hb ↦ ?_).trans (le_of_eq (by rw [sum_const, card_range, nsmul_eq_mul]))
+  by_cases hne : ∃ c : ℕ, (2 : ℝ) ^ b / 2 < c ∧ (c : ℝ) ≤ 2 ^ b ∧ κ c ≠ 0
+  swap
+  · push_neg at hne
+    rw [sum_eq_zero fun x hx ↦ ?_, norm_zero, mul_zero]
+    · positivity
+    · obtain ⟨⟨h1, h2, h3, h4⟩, -⟩ := mem_primFam.1 hx
+      have h2' : (x.1 : ℝ) ≤ 2 ^ b :=
+        (Nat.cast_le.2 h2).trans (Nat.floor_le (by positivity))
+      rw [hne x.1 h3 h2', zero_mul]
+  obtain ⟨K, D, hK, hKD, hY⟩ := hblk b (mem_range.1 hb) hne
+  obtain ⟨c₀, hc₀1, hc₀2, -⟩ := hne
+  have hK0 : 0 ≤ K := (norm_nonneg _).trans (hK c₀ hc₀1 hc₀2)
+  set κ' : ℕ → ℂ := fun c ↦ if (2 : ℝ) ^ b / 2 < c ∧ (c : ℝ) ≤ 2 ^ b then κ c else 0 with hκ'
+  have hκ'b : ∀ c, ‖κ' c‖ ≤ K := fun c ↦ by
+    simp only [hκ']
+    split_ifs with h
+    · exact hK c h.1 h.2
+    · simpa using hK0
+  have hsum : ∑ x ∈ primFam (2 ^ b) ℓ, κ x.1 * formD w T N ℓ A A' x =
+      ∑ x ∈ primFam (2 ^ b) ℓ, κ' x.1 * formD w T N ℓ A A' x := by
+    refine sum_congr rfl fun x hx ↦ ?_
+    obtain ⟨⟨h1, h2, h3, h4⟩, -⟩ := mem_primFam.1 hx
+    have h2' : (x.1 : ℝ) ≤ 2 ^ b :=
+      (Nat.cast_le.2 h2).trans (Nat.floor_le (by positivity))
+    simp only [hκ', if_pos (And.intro h3 h2')]
+  rw [hsum]
+  have h := norm_family_le w hT hB hℓ (2 ^ b) N κ' hκ'b A A'
+  unfold formD
+  refine h.trans ?_
+  have hb' : ∀ U, (U = T / 2 ∨ U = T ∨ U = 2 * T) →
+      (youngSum allΘ (2 ^ b) ℓ U N A + youngSum allΘ (2 ^ b) ℓ U N A') / 2 ≤ D * SA / 2 := by
+    intro U hU
+    have h1 := hY U hU A
+    have h2 := hY U hU A'
+    rw [hSA, mul_add]
+    linarith
+  have := add_le_add (add_le_add (hb' (T / 2) (Or.inl rfl)) (hb' T (Or.inr (Or.inl rfl))))
+    (hb' (2 * T) (Or.inr (Or.inr rfl)))
+  calc K * Bw * ((youngSum allΘ (2 ^ b) ℓ (T / 2) N A + youngSum allΘ (2 ^ b) ℓ (T / 2) N A') / 2 +
+          (youngSum allΘ (2 ^ b) ℓ T N A + youngSum allΘ (2 ^ b) ℓ T N A') / 2 +
+          (youngSum allΘ (2 ^ b) ℓ (2 * T) N A + youngSum allΘ (2 ^ b) ℓ (2 * T) N A') / 2)
+      ≤ K * Bw * (D * SA / 2 + D * SA / 2 + D * SA / 2) :=
+        mul_le_mul_of_nonneg_left this (mul_nonneg hK0 hBw)
+    _ = Bw * (3 / 2 * (K * D) * SA) := by ring
+    _ ≤ Bw * (3 / 2 * E * SA) := by gcongr
 
 end Young.Hybrid
