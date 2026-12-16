@@ -204,6 +204,12 @@ and primitive-character forms) is the starting point. Stages:
    - [`Hybrid/SInftySep.lean`](Young/Hybrid/SInftySep.lean): the separation kernel in the dyadic
      ranges m₂ ~ M, m₁ − m₂ ~ V (`kernel_eq_fSep`), and the Fourier phase split into a u-part and a
      v-part (`fourierChar_inner_ptSep`).
+   - **Shifted S_∞ term (Prop. 5.5)**: near and far dyadic pieces, the bound
+     for one piece, dyadic boxes (`smoothSum_le_boxes`), the bilinear form of
+     the residual part (`exists_bilin_restInf_le`), and the total bound for the
+     shifted term (`exists_shiftTotal_le`), conditional on a Δ′-type bound.
+   - **Main term, first steps**: both residue main terms written as pair sums
+     (`smallPart_main_eq`, `mainInf_eq`) and their symmetry (`aSmall_swap`).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
