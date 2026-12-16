@@ -73,3 +73,6 @@ import Young
 #print axioms Young.Hybrid.shiftH_eq
 #print axioms Young.Hybrid.norm_smallShift_le
 #print axioms Young.Hybrid.norm_wHat_mul_pow_le
+#print axioms Young.Hybrid.norm_sum_far_le
+#print axioms Young.Hybrid.sum_moebius_gcd_eq
+#print axioms Young.Hybrid.sum_pairs_gcd_eq
