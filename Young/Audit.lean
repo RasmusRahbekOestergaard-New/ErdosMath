@@ -54,3 +54,6 @@ import Young
 #print axioms Young.Hybrid.sum_small_eq
 #print axioms Young.Hybrid.gcd_conductor_prodChar
 #print axioms Young.Hybrid.sum_theta_norm_sq
+#print axioms Young.Hybrid.sum_moduli_eq_tsum
+#print axioms Young.Hybrid.sum_moduli_eq_shift
+#print axioms Young.Hybrid.mul_zCoef_eq
