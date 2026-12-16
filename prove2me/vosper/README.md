@@ -18,4 +18,7 @@ python3 gen_manifest.py                       # writes upload_manifest.json
 ../tools/upload.py . --live                   # needs PROVE2ME_API_KEY
 ```
 
-Upload status: not yet uploaded.
+Uploaded on 16 December 2026 (public, tag `vosper`); `Vosper.vosper` shows as Proved:
+[theorem page](https://prove2.me/theorems/7654af3e-a555-5e11-8cc2-227f9dd33924). The descriptions credit
+the proof to Rasmus Østergaard with assistance from ChatGPT and point to the other Vosper proof
+already on Prove2Me, `AbelianPromises.Dichotomy.vosper`.

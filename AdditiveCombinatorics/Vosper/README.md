@@ -19,7 +19,7 @@ are recovered by counting uncovered terms. [`Vosper.pdf`](Vosper.pdf) is a two-p
 the same argument (written with ChatGPT); it matches the Lean proof step by step.
 
 Vosper's theorem is a known result and already has other Lean proofs (for example in Google
-DeepMind's `formal-papers` and Meta's `atlas-lean`), and Mathlib has Cauchy–Davenport but not
+DeepMind's `formal-papers`, Meta's `atlas-lean`, and on Prove2Me as `AbelianPromises.Dichotomy.vosper`), and Mathlib has Cauchy–Davenport but not
 Vosper. This is a separate, short proof, written without them.
 
 `Vosper.vosper` uses only `propext`, `Classical.choice` and `Quot.sound`. Lean v4.33.1, Mathlib
@@ -29,4 +29,5 @@ Vosper. This is a separate, short proof, written without them.
 lake exe cache get && lake build
 ```
 
-The result is also on Prove2Me, as the [`vosper`](../../prove2me/vosper) package.
+The result is also on Prove2Me, proved, as the [`vosper`](../../prove2me/vosper) package
+([theorem page](https://prove2.me/theorems/7654af3e-a555-5e11-8cc2-227f9dd33924)).
