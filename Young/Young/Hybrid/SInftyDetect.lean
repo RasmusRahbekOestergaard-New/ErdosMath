@@ -109,9 +109,9 @@ noncomputable def sInfF (w : YWeight) (Q T : ℝ) (k B : ℕ) (α : ℕ × ℕ �
   else 0
 
 open scoped Classical in
-/-- **The `O₊` summand at the true gcds**, with `B = ⌊N⌋²`. -/
-theorem offPlus_summand_eq (w : YWeight) {Q T N : ℝ} {k : ℕ} (hk : k ≠ 0) (α : ℕ × ℕ → ℂ)
-    {x y : ℕ × ℕ} (hx : x ∈ pairs N) (hy : y ∈ pairs N) :
+/-- **The `O₊` summand at the true gcds**, for any `B ≥ ⌊N⌋²`. -/
+theorem offPlus_summand_eq (w : YWeight) {Q T N : ℝ} {k B : ℕ} (hk : k ≠ 0) (α : ℕ × ℕ → ℂ)
+    (hNB : ⌊N⌋₊ * ⌊N⌋₊ ≤ B) {x y : ℕ × ℕ} (hx : x ∈ pairs N) (hy : y ∈ pairs N) :
     (if y.1 * x.2 < x.1 * y.2 then
         α x * conj (α y) * wHat w T (logRatio x y) *
           ∑ d ∈ (crossGcd x y).divisors, (μ d : ℂ) *
@@ -119,7 +119,7 @@ theorem offPlus_summand_eq (w : YWeight) {Q T N : ℝ} {k : ℕ} (hk : k ≠ 0) 
               (w.w (((crossDiff x y / (k * r) : ℕ) : ℝ) / Q) : ℂ) *
                 ((crossDiff x y / (k * r) * k : ℕ) : ℂ)
       else 0) =
-      sInfF w Q T k (⌊N⌋₊ * ⌊N⌋₊) α (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y := by
+      sInfF w Q T k B α (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y := by
   obtain ⟨hx1, hx2, -⟩ := mem_pairs hx
   obtain ⟨hy1, hy2, -⟩ := mem_pairs hy
   unfold sInfF
@@ -154,13 +154,14 @@ theorem offPlus_summand_eq (w : YWeight) {Q T N : ℝ} {k : ℕ} (hk : k ≠ 0) 
   congr 1
   have hd0 : d ≠ 0 := Nat.pos_iff_ne_zero.1 (Nat.pos_of_mem_divisors hd)
   have hD0 : m₁ - m₂ ≠ 0 := by omega
-  have hB : m₁ - m₂ ≤ ⌊N⌋₊ * ⌊N⌋₊ := by
+  have hB : m₁ - m₂ ≤ B := by
+    refine le_trans ?_ hNB
     have hm1 : m₁ ≤ x.1 * y.2 := by rw [e1]; exact Nat.le_mul_of_pos_left _ hg
     have hb1 : x.1 ≤ ⌊N⌋₊ := (mem_Icc.1 (mem_product.1 (mem_filter.1 hx).1).1).2
     have hb2 : y.2 ≤ ⌊N⌋₊ := (mem_Icc.1 (mem_product.1 (mem_filter.1 hy).1).2).2
     exact (Nat.sub_le _ _).trans (hm1.trans (Nat.mul_le_mul hb1 hb2))
   rw [sum_filter]
-  rw [← sum_subset (s₁ := (m₁ - m₂).divisors) (s₂ := Icc 1 (⌊N⌋₊ * ⌊N⌋₊))]
+  rw [← sum_subset (s₁ := (m₁ - m₂).divisors) (s₂ := Icc 1 B)]
   · refine sum_congr rfl fun r hr ↦ ?_
     have hr0 : r ≠ 0 := Nat.pos_iff_ne_zero.1 (Nat.pos_of_mem_divisors hr)
     have hℓ : d * k * r ≠ 0 := mul_ne_zero (mul_ne_zero hd0 hk) hr0
@@ -194,16 +195,17 @@ open scoped Classical in
 /-- **`O₊` after character detection, with the gcds freed**: under the coprimality reduction,
 `∑_q w(q/Q) qk O₊(qk) = ∑_{g₁,g₂,e₁,e₂} μ(e₁)μ(e₂) ∑_{x,y} 1[g₁e₁ ∣ a₁, a₂; g₂e₂ ∣ b₁, b₂]
   sInfF(g₁, g₂, x, y)`. -/
-theorem sum_offPlus_detect (w : YWeight) {Q T N : ℝ} (hQ : 0 < Q) {k : ℕ} (hk : k ≠ 0)
-    (α : ℕ × ℕ → ℂ) (hα : ∀ x, ¬ Nat.Coprime (x.1 * x.2) k → α x = 0) :
+theorem sum_offPlus_detect (w : YWeight) {Q T N : ℝ} (hQ : 0 < Q) {k B : ℕ} (hk : k ≠ 0)
+    (α : ℕ × ℕ → ℂ) (hα : ∀ x, ¬ Nat.Coprime (x.1 * x.2) k → α x = 0)
+    (hNB : ⌊N⌋₊ * ⌊N⌋₊ ≤ B) :
     ∑ q ∈ moduliW Q, (w.w (q / Q) : ℂ) * ((q * k : ℕ) : ℂ) * offPlus w T N (q * k) α =
       ∑ g₁ ∈ Icc 1 ⌊N⌋₊, ∑ g₂ ∈ Icc 1 ⌊N⌋₊, ∑ e₁ ∈ Icc 1 ⌊N⌋₊, ∑ e₂ ∈ Icc 1 ⌊N⌋₊,
         (μ e₁ : ℂ) * (μ e₂ : ℂ) * ∑ x ∈ pairs N, ∑ y ∈ pairs N,
           if g₁ * e₁ ∣ x.1 ∧ g₁ * e₁ ∣ y.1 ∧ g₂ * e₂ ∣ x.2 ∧ g₂ * e₂ ∣ y.2 then
-            sInfF w Q T k (⌊N⌋₊ * ⌊N⌋₊) α g₁ g₂ x y
+            sInfF w Q T k B α g₁ g₂ x y
           else 0 := by
   rw [sum_offPlus_eq w hQ hk α hα, ← sum_pairs_gcd_eq N
-    (fun g₁ g₂ x y ↦ sInfF w Q T k (⌊N⌋₊ * ⌊N⌋₊) α g₁ g₂ x y)]
-  exact sum_congr rfl fun x hx ↦ sum_congr rfl fun y hy ↦ offPlus_summand_eq w hk α hx hy
+    (fun g₁ g₂ x y ↦ sInfF w Q T k B α g₁ g₂ x y)]
+  exact sum_congr rfl fun x hx ↦ sum_congr rfl fun y hy ↦ offPlus_summand_eq w hk α hNB hx hy
 
 end Young.Hybrid

@@ -49,3 +49,5 @@ import Young.Hybrid.SInftyDetect
 import Young.Hybrid.SInftyDual
 import Young.Hybrid.SInftyPrim
 import Young.Hybrid.DyadicPartition
+import Young.Hybrid.SInftySplit
+import Young.Hybrid.SInftyMainShift

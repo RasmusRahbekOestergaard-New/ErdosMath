@@ -191,6 +191,10 @@ and primitive-character forms) is the starting point. Stages:
      shift (`tsum_dual_eq`), whose residue term does not depend on D.
    - [`Hybrid/DyadicPartition.lean`](Young/Hybrid/DyadicPartition.lean): a smooth dyadic partition
      of unity ω₀ with tsupport in [1/2, 2] (`sum_omega0_eq_one`).
+   - [`Hybrid/SInftySplit.lean`](Young/Hybrid/SInftySplit.lean): the r-sum of one pair split dyadically
+     in D, with the conductor restriction r₀c ≤ 8V/(kQ) imposed before the Mellin shift (`sum_r_split`).
+   - [`Hybrid/SInftyMainShift.lean`](Young/Hybrid/SInftyMainShift.lean): O₊ = residue part + shifted
+     part, after the Möbius expansion of the gcds (`sum_offPlus_main_shift`).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
