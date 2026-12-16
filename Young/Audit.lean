@@ -46,3 +46,5 @@ import Young
 #print axioms Young.Hybrid.separation
 #print axioms Young.Hybrid.fSep_ptSep
 #print axioms Young.Hybrid.psiSep_eq_cpow
+#print axioms Young.Hybrid.contour_shift
+#print axioms Young.Hybrid.tendsto_integral_inv_line
