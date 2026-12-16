@@ -275,4 +275,52 @@ theorem exists_dyadic_kernel_le : ∃ C : ℝ, 0 ≤ C ∧ ∀ (w : YWeight) (T 
     _ ≤ (C * 16 * Bw * (T * min (V / Mk) 1) * SA) * E := by gcongr
     _ = _ := by ring
 
+open scoped Classical in
+theorem kapOm_ne_zero {Q Y : ℝ} {k g r j c : ℕ} (h : kapOm Q Y k g r j c ≠ 0) :
+    Nat.Coprime c (k * g) ∧ 4 * 2 ^ j / (k * Q) < ((r * c : ℕ) : ℝ) ∧
+      ((r * c : ℕ) : ℝ) ≤ Y / g := by
+  unfold kapOm at h
+  by_contra h'
+  exact h (if_neg h')
+
+open scoped Classical in
+/-- `|κ_Ω(c)| ≤ K Y^{2ε}/c`. -/
+theorem norm_kapOm_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ (Q Y : ℝ) (k g r j c : ℕ), 0 ≤ Y → 0 < g → 1 ≤ r →
+      ‖kapOm Q Y k g r j c‖ ≤ K * Y ^ (2 * ε) / c := by
+  obtain ⟨K₁, hK₁, h₁⟩ := div_totient_le_rpow hε hε1
+  obtain ⟨K₂, hK₂, h₂⟩ := norm_nuFac_le hε
+  refine ⟨K₁ * K₂, by positivity, fun Q Y k g r j c hY hg hr ↦ ?_⟩
+  by_cases hz : kapOm Q Y k g r j c = 0
+  · rw [hz, norm_zero]; positivity
+  have hf := kapOm_ne_zero hz
+  have hc : c ≠ 0 := by
+    rintro rfl
+    apply hz
+    unfold kapOm
+    simp
+  have hc0 : (0 : ℝ) < c := by exact_mod_cast Nat.pos_of_ne_zero hc
+  have hcY : (c : ℝ) ≤ Y := by
+    have h1 := hf.2.2
+    push_cast at h1
+    have hg' : (1 : ℝ) ≤ g := by exact_mod_cast hg
+    have hr' : (1 : ℝ) ≤ r := by exact_mod_cast hr
+    have h2 : (r : ℝ) * c * g ≤ Y := by rwa [le_div_iff₀ (by linarith)] at h1
+    have h3 : (c : ℝ) ≤ r * c := le_mul_of_one_le_left hc0.le hr'
+    have h4 : (r : ℝ) * c ≤ r * c * g := le_mul_of_one_le_right (by positivity) hg'
+    linarith
+  unfold kapOm
+  rw [if_pos hf, norm_mul, norm_inv, Complex.norm_natCast]
+  have a1 := h₁ c hc
+  have a2 := h₂ c hc 1 (by simpa using hε1)
+  have a4 : (c : ℝ) ^ ε ≤ Y ^ ε := Real.rpow_le_rpow hc0.le hcY hε.le
+  have hY2 : Y ^ (2 * ε) = Y ^ ε * Y ^ ε := by rw [two_mul, Real.rpow_add' hY (by linarith)]
+  have hφ : (0 : ℝ) < c.totient := Nat.cast_pos.2 (Nat.totient_pos.2 (Nat.pos_of_ne_zero hc))
+  have e : ((c.totient : ℝ))⁻¹ = (c : ℝ) / c.totient / c := by field_simp
+  rw [e, hY2]
+  have b1 : (c : ℝ) / c.totient ≤ K₁ * Y ^ ε := a1.trans (by gcongr)
+  have b2 : ‖nuFac c 1‖ ≤ K₂ * Y ^ ε := a2.trans (by gcongr)
+  calc (c : ℝ) / c.totient / c * ‖nuFac c 1‖ ≤ (K₁ * Y ^ ε) / c * (K₂ * Y ^ ε) := by gcongr
+    _ = K₁ * K₂ * (Y ^ ε * Y ^ ε) / c := by ring
+
 end Young.Hybrid
