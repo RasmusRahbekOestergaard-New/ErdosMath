@@ -51,3 +51,6 @@ import Young
 #print axioms Young.Hybrid.mellin_shift
 #print axioms Young.Hybrid.mellin_shift_zCont
 #print axioms Young.Hybrid.norm_mellinW_le
+#print axioms Young.Hybrid.sum_small_eq
+#print axioms Young.Hybrid.gcd_conductor_prodChar
+#print axioms Young.Hybrid.sum_theta_norm_sq
