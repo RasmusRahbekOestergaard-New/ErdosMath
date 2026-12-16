@@ -39,3 +39,6 @@ import Young.Hybrid.Prop53Expand
 import Young.Hybrid.Prop53Regroup
 import Young.Hybrid.DeltaSep
 import Young.Hybrid.Prop53Bound
+import Young.Hybrid.Prop53Sep
+import Young.Hybrid.Prop53Shift
+import Young.Hybrid.Prop53Final
