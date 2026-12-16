@@ -1,0 +1,47 @@
+{
+ "tag": "vosper",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "Vosper",
+   "definition_title": "Arithmetic progressions in ZMod p",
+   "definition": "import Mathlib.Combinatorics.Additive.CauchyDavenport\n\nnamespace Vosper\n\n/-- The first n terms starting at a with common difference d. -/\ndef progression {p : ℕ} (a d : ZMod p) (n : ℕ) : Finset (ZMod p) :=\n  (Finset.range n).image fun i => a + i • d\n\nend Vosper\n",
+   "natural_language_statement": "`Vosper.progression a d n` is the set $\\{a + i d : 0 \\le i < n\\}$ of the first $n$ terms of the arithmetic progression in $\\mathbb{Z}/p\\mathbb{Z}$ with start $a$ and common difference $d$.\n\nSource: A. G. Vosper, *The critical pairs of subsets of a group of prime order*, J. London Math. Soc. 31 (1956). An independent, machine-verified proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "A. G. Vosper, The critical pairs of subsets of a group of prime order, J. London Math. Soc. 31 (1956), 200-205",
+   "tags": [
+    "vosper"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Vosper.vosper",
+   "theorem_title": "Vosper's theorem",
+   "preamble": "import Mathlib.Combinatorics.Additive.CauchyDavenport\nimport Definitions.Def_Vosper\n\nopen Finset Pointwise\n\n",
+   "formal_statement": "theorem Vosper.vosper {p : ℕ} [Fact p.Prime] {A B : Finset (ZMod p)} (ha : 2 ≤ #A) (hb : 2 ≤ #B)\n    (he : #(A + B) = #A + #B - 1) (ht : #(A + B) + 2 ≤ p) :\n    ∃ d : ZMod p, d ≠ 0 ∧ ∃ a b, A = Vosper.progression a d #A ∧ B = Vosper.progression b d #B := by sorry",
+   "natural_language_statement": "Let $p$ be prime and $A, B \\subseteq \\mathbb{Z}/p\\mathbb{Z}$ with $|A|, |B| \\ge 2$ and $|A + B| = |A| + |B| - 1 \\le p - 2$. Then there are $d \\ne 0$ and $a, b$ such that $A = \\{a + id : 0 \\le i < |A|\\}$ and $B = \\{b + jd : 0 \\le j < |B|\\}$: both sets are arithmetic progressions with the same common difference.\n\n_Role:_ Vosper's inverse theorem for the equality case of the Cauchy–Davenport inequality.\n\nSource: A. G. Vosper, *The critical pairs of subsets of a group of prime order*, J. London Math. Soc. 31 (1956). An independent, machine-verified proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "source": "A. G. Vosper, The critical pairs of subsets of a group of prime order, J. London Math. Soc. 31 (1956), 200-205",
+   "tags": [
+    "vosper"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "Vosper.vosper",
+   "file": "Solutions/Sol_Vosper_vosper.lean",
+   "proof_type": "prove",
+   "explanation": "Hamidoune's isoperimetric method, on top of Mathlib's Cauchy–Davenport theorem. Call $(A, H)$ critical if $|H| \\ge 2$ and $|A + H| = |A| + |H| - 1 \\le p - 2$, and fix a critical partner $H$ of $A$ of least size $h$ (a 2-atom). (1) The set $D = -(G \\setminus (A + H))$ is another critical partner, so $h \\le |D|$, i.e. $|A| + 2h - 1 \\le p$. (2) If two translates $X, Y$ of $H$ share $i \\ge 2$ elements, inclusion–exclusion and Cauchy–Davenport make $(A, X \\cap Y)$ critical, so $i \\ge h$ and $X = Y$; hence distinct translates of $H$ meet in at most one element. (3) Taking a 2-atom $K$ for $H$ and comparing two shifts in each direction gives $|K| = h$, and a third shift would force $h \\le 2$; so $h = 2$. (4) With $H = \\{x, y\\}$ and $d = y - x$, $|A \\cup (A + d)| = |A| + 1$, which forces $A$ to be one progression of step $d$ (counting uncovered terms by induction). (5) The sets $S_j = \\bigcup_{i<j} (B + id)$ grow by at least one element per step but by $|A| - 1$ in total, so the first step adds exactly one element and $B$ is a progression of step $d$ too. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  }
+ ]
+}
