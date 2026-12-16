@@ -84,4 +84,84 @@ theorem smallPart_main_eq (w : YWeight) (Q T N Y : ℝ) (k : ℕ) (α : ℕ × �
       deltaFac x.1 (k * (u.1 * u.2 * v.1 * v.2)) 1)) * wHat w T (logRatio u v)) * key
   · simp
 
+
+section inf
+open ArithmeticFunction
+open scoped ArithmeticFunction.Moebius
+
+open scoped Classical in
+/-- `rMain` with the prefactor `Q k w̃(1) P(1)` removed. -/
+noncomputable def rMain0 (Q : ℝ) (k g d B J m₁ m₂ : ℕ) : ℂ :=
+  ∑ j ∈ range (J + 2), ∑ r₀ ∈ Icc 1 B, ∑ x ∈ allPrim B,
+    if (∀ p, p.Prime → p ∣ r₀ → p ∣ k * g) ∧ Nat.Coprime x.1 (k * g * (m₁ * m₂)) ∧
+        ((r₀ * x.1 : ℕ) : ℝ) ≤ 4 * 2 ^ j / (k * Q) then
+      indC m₁ m₂ (d * k * r₀) * (x.2 m₁ * conj (x.2 m₂)) *
+        (omega0 (2 * ((m₁ - m₂ : ℕ) : ℝ) / 2 ^ j) : ℂ) * kap0 x.1 (k * g * (m₁ * m₂))
+    else 0
+
+theorem rMain_eq (w : YWeight) (Q : ℝ) (k g d B J m₁ m₂ : ℕ) :
+    rMain w Q k g d B J m₁ m₂ = ((Q * k : ℝ) : ℂ) * mellinW w 1 * eProd 1 *
+      rMain0 Q k g d B J m₁ m₂ := by
+  classical
+  unfold rMain rMain0
+  simp only [mul_sum]
+  refine sum_congr rfl fun j _ ↦ sum_congr rfl fun r₀ _ ↦ sum_congr rfl fun x _ ↦ ?_
+  split_ifs
+  · unfold kap0
+    rw [mellinW_wDual_one]
+    push_cast
+    ring
+  · simp
+
+/-- The per-pair weight of the residue part of `O₊`, at the true gcds. -/
+noncomputable def aInf (Q : ℝ) (k B J : ℕ) (x y : ℕ × ℕ) : ℂ :=
+  ∑ d ∈ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2).divisors, (μ d : ℂ) *
+    rMain0 Q k (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2) d B J
+      (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y)
+
+theorem logRatio_eq_mOne_mTwo {N : ℝ} {x y : ℕ × ℕ} (hx : x ∈ pairs N) (hy : y ∈ pairs N) :
+    Real.log (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) -
+      Real.log (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) = logRatio x y := by
+  obtain ⟨hx1, hx2, -⟩ := mem_pairs hx
+  obtain ⟨hy1, hy2, -⟩ := mem_pairs hy
+  obtain ⟨h1, h2⟩ := cross_div_eq hx hy
+  have hg : 0 < crossGcd x y := by rw [crossGcd_eq hx hy]; positivity
+  have hd1 : crossGcd x y ∣ x.1 * y.2 := by
+    rw [crossGcd_eq hx hy]; exact Nat.mul_dvd_mul (Nat.gcd_dvd_left _ _) (Nat.gcd_dvd_right _ _)
+  have hd2 : crossGcd x y ∣ y.1 * x.2 := by
+    rw [crossGcd_eq hx hy]; exact Nat.mul_dvd_mul (Nat.gcd_dvd_right _ _) (Nat.gcd_dvd_left _ _)
+  rw [← h1, ← h2, Nat.cast_div hd1 (by positivity), Nat.cast_div hd2 (by positivity)]
+  unfold logRatio
+  have p1 : (0 : ℝ) < ((x.1 * y.2 : ℕ) : ℝ) := by positivity
+  have p2 : (0 : ℝ) < ((y.1 * x.2 : ℕ) : ℝ) := by positivity
+  rw [Real.log_div p1.ne' (by positivity), Real.log_div p2.ne' (by positivity)]
+  ring
+
+/-- **The residue part of `O₊` as a pair sum** (at the true gcds). -/
+theorem mainInf_eq (w : YWeight) (Q T N : ℝ) (k B J : ℕ) (α : ℕ × ℕ → ℂ) :
+    (∑ g₁ ∈ Icc 1 ⌊N⌋₊, ∑ g₂ ∈ Icc 1 ⌊N⌋₊, ∑ e₁ ∈ Icc 1 ⌊N⌋₊, ∑ e₂ ∈ Icc 1 ⌊N⌋₊,
+        (μ e₁ : ℂ) * (μ e₂ : ℂ) * ∑ x ∈ pairs N, ∑ y ∈ pairs N,
+          if g₁ * e₁ ∣ x.1 ∧ g₁ * e₁ ∣ y.1 ∧ g₂ * e₂ ∣ x.2 ∧ g₂ * e₂ ∣ y.2 then
+            mainInfF w Q T k B J α g₁ g₂ x y else 0) =
+      ((Q * k : ℝ) : ℂ) * mellinW w 1 * eProd 1 *
+        ∑ x ∈ pairs N, ∑ y ∈ pairs N,
+          if mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y <
+              mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y then
+            α x * conj (α y) * wHat w T (logRatio x y) * aInf Q k B J x y
+          else 0 := by
+  rw [← sum_pairs_gcd_eq N (fun g₁ g₂ x y ↦ mainInfF w Q T k B J α g₁ g₂ x y), mul_sum]
+  refine sum_congr rfl fun x hx ↦ ?_
+  rw [mul_sum]
+  refine sum_congr rfl fun y hy ↦ ?_
+  simp only [mainInfF]
+  split_ifs with h
+  · rw [logRatio_eq_mOne_mTwo hx hy, aInf]
+    simp only [mul_sum]
+    refine sum_congr rfl fun d _ ↦ ?_
+    rw [rMain_eq]
+    ring
+  · simp
+
+end inf
+
 end Young.Hybrid
