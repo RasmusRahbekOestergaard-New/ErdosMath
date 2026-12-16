@@ -164,6 +164,9 @@ and primitive-character forms) is the starting point. Stages:
    - [`Hybrid/DeltaSep.lean`](Young/Hybrid/DeltaSep.lean): the δ-factor of Z_{c,kg} separated in x and y by
      inclusion–exclusion on the common primes (`deltaFac_sep`), with the separating sum ≪ a^ε (`norm_sepSum_le`).
      This replaces the gcd parametrisation that the paper uses for the shifted integral of S≤Y.
+   - [`Hybrid/Prop53Bound.lean`](Young/Hybrid/Prop53Bound.lean): polarized orthogonality (`sum_lam1_bilin`) and
+     the bilinear family bound (`norm_family_le`): a separated (x, y)-form, summed over primitive χ of modulus
+     in (R/2, R], is at most a sum of Δ-forms at heights T/2, T, 2T.
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.

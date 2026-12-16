@@ -63,3 +63,6 @@ import Young
 #print axioms Young.Hybrid.moduliSum_eq
 #print axioms Young.Hybrid.deltaFac_sep
 #print axioms Young.Hybrid.norm_sepSum_le
+#print axioms Young.Hybrid.sum_lam1_bilin
+#print axioms Young.Hybrid.norm_orth_wHat_le
+#print axioms Young.Hybrid.norm_family_le
