@@ -241,4 +241,82 @@ theorem aSmall_swap (Q Y : ℝ) (k : ℕ) (u v : ℕ × ℕ) :
     rw [this]; ring
   · rw [if_neg (fun h' ↦ h (hiff.1 h')), if_neg h, map_zero]
 
+theorem termS_swap (w : YWeight) (Q T Y : ℝ) (k : ℕ) (α : ℕ × ℕ → ℂ) (x y : ℕ × ℕ) :
+    α y * conj (α x) * wHat w T (logRatio y x) * aSmall Q Y k y x =
+      conj (α x * conj (α y) * wHat w T (logRatio x y) * aSmall Q Y k x y) := by
+  rw [logRatio_comm, wHat_neg, aSmall_swap]
+  simp only [map_mul, Complex.conj_conj]
+  ring
+
+/-- The off-diagonal difference `Σ_{y₁x₂ < x₁y₂} ααW (a_small − a_∞)`. -/
+noncomputable def offD (w : YWeight) (Q T N Y : ℝ) (k B J : ℕ) (α : ℕ × ℕ → ℂ) : ℂ :=
+  ∑ x ∈ pairs N, ∑ y ∈ pairs N,
+    if y.1 * x.2 < x.1 * y.2 then
+      α x * conj (α y) * wHat w T (logRatio x y) * (aSmall Q Y k x y - aInf Q k B J x y)
+    else 0
+
+theorem main_diff_sum_eq (w : YWeight) (Q T N Y : ℝ) (k B J : ℕ) (α : ℕ × ℕ → ℂ) :
+    let Minf := ∑ x ∈ pairs N, ∑ y ∈ pairs N,
+          if mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y <
+              mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y then
+            α x * conj (α y) * wHat w T (logRatio x y) * aInf Q k B J x y
+          else 0
+    (∑ u ∈ pairs N, ∑ v ∈ pairs N, α u * conj (α v) * wHat w T (logRatio u v) *
+          aSmall Q Y k u v) - (Minf + conj Minf) =
+      (∑ x ∈ pairs N, α x * conj (α x) * wHat w T (logRatio x x) * aSmall Q Y k x x) +
+        (offD w Q T N Y k B J α + conj (offD w Q T N Y k B J α)) := by
+  intro Minf
+  set tS : ℕ × ℕ → ℕ × ℕ → ℂ := fun x y ↦
+    α x * conj (α y) * wHat w T (logRatio x y) * aSmall Q Y k x y with htS
+  have hM : Minf = ∑ x ∈ pairs N, ∑ y ∈ pairs N,
+      if y.1 * x.2 < x.1 * y.2 then
+        α x * conj (α y) * wHat w T (logRatio x y) * aInf Q k B J x y else 0 := by
+    refine sum_congr rfl fun x hx ↦ sum_congr rfl fun y hy ↦ ?_
+    rw [if_congr (mTwo_lt_mOne_iff hx hy) rfl rfl]
+  have split : ∀ x y : ℕ × ℕ, tS x y =
+      (if x.1 * y.2 = y.1 * x.2 then tS x y else 0) +
+      (if y.1 * x.2 < x.1 * y.2 then tS x y else 0) +
+      (if x.1 * y.2 < y.1 * x.2 then tS x y else 0) := by
+    intro x y
+    rcases lt_trichotomy (x.1 * y.2) (y.1 * x.2) with h | h | h
+    · simp [h, h.ne, not_lt.2 h.le]
+    · simp [h]
+    · simp [h, h.ne', not_lt.2 h.le]
+  have hdiag : ∑ x ∈ pairs N, ∑ y ∈ pairs N,
+      (if x.1 * y.2 = y.1 * x.2 then tS x y else 0) = ∑ x ∈ pairs N, tS x x := by
+    refine sum_congr rfl fun x hx ↦ ?_
+    rw [sum_eq_single x]
+    · rw [if_pos rfl]
+    · intro y hy hyx
+      rw [if_neg]
+      intro h
+      exact hyx (eq_of_mul_eq (coprime_of_mem_pairs hx) (coprime_of_mem_pairs hy) h).symm
+    · intro hx'; exact absurd hx hx'
+  have hneg : ∑ x ∈ pairs N, ∑ y ∈ pairs N,
+      (if x.1 * y.2 < y.1 * x.2 then tS x y else 0) =
+      conj (∑ x ∈ pairs N, ∑ y ∈ pairs N, if y.1 * x.2 < x.1 * y.2 then tS x y else 0) := by
+    rw [sum_comm, map_sum]
+    refine sum_congr rfl fun y _ ↦ ?_
+    rw [map_sum]
+    refine sum_congr rfl fun x _ ↦ ?_
+    have := termS_swap w Q T Y k α y x
+    split_ifs <;> simp [htS, this]
+  have hoff : (∑ x ∈ pairs N, ∑ y ∈ pairs N, if y.1 * x.2 < x.1 * y.2 then tS x y else 0) -
+      Minf = offD w Q T N Y k B J α := by
+    rw [hM, ← sum_sub_distrib]
+    unfold offD
+    refine sum_congr rfl fun x _ ↦ ?_
+    rw [← sum_sub_distrib]
+    refine sum_congr rfl fun y _ ↦ ?_
+    split_ifs
+    · simp only [htS]; ring
+    · simp
+  rw [show (∑ u ∈ pairs N, ∑ v ∈ pairs N, α u * conj (α v) * wHat w T (logRatio u v) *
+      aSmall Q Y k u v) = ∑ x ∈ pairs N, ∑ y ∈ pairs N, tS x y from rfl]
+  rw [show ∑ x ∈ pairs N, ∑ y ∈ pairs N, tS x y = _ from
+    sum_congr rfl fun x _ ↦ sum_congr rfl fun y _ ↦ split x y]
+  simp only [sum_add_distrib]
+  rw [hdiag, hneg, ← hoff, map_sub]
+  ring
+
 end Young.Hybrid
