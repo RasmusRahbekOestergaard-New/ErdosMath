@@ -1,0 +1,387 @@
+{
+ "definitions": [
+  {
+   "definition_name": "E488_Smooth",
+   "module": "Erdos488.Smooth",
+   "declarations": [
+    "Erdos488.Psi",
+    "Erdos488.S"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    20,
+    23
+   ]
+  },
+  {
+   "definition_name": "E488_Counting",
+   "module": "Erdos488.Counting",
+   "declarations": [
+    "Erdos488.Aset",
+    "Erdos488.Bset",
+    "Erdos488.Pr",
+    "Erdos488.Su",
+    "Erdos488.W",
+    "Erdos488.mval"
+   ],
+   "imports_definitions": [
+    "E488_Smooth"
+   ],
+   "lines": [
+    153,
+    156,
+    23,
+    89,
+    26,
+    173
+   ]
+  },
+  {
+   "definition_name": "E488_Analytic",
+   "module": "Erdos488.Analytic",
+   "declarations": [
+    "Erdos488.F"
+   ],
+   "imports_definitions": [
+    "E488_Counting"
+   ],
+   "lines": [
+    27
+   ]
+  },
+  {
+   "definition_name": "E488_Main",
+   "module": "Erdos488.Main",
+   "declarations": [
+    "Erdos488.Statement"
+   ],
+   "imports_definitions": [
+    "E488_Analytic"
+   ],
+   "lines": [
+    22
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos488.le_Psi_two_pow",
+   "slug": "Erdos488_le_Psi_two_pow",
+   "module": "Erdos488.Smooth",
+   "source_lines": [
+    56,
+    67
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Lower bound from the powers of two. "
+   ],
+   "statement_definitions": [
+    "E488_Smooth"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos488.two_pow_mem_S"
+   ]
+  },
+  {
+   "theorem_name": "Erdos488.Psi_two_pow_le",
+   "slug": "Erdos488_Psi_two_pow_le",
+   "module": "Erdos488.Smooth",
+   "source_lines": [
+    69,
+    103
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Upper bound: a smooth number up to `2^L` is determined by its exponents at the primes below\n62, each of which is at most `L`. "
+   ],
+   "statement_definitions": [
+    "E488_Smooth"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos488.prime_lt_of_mem_S"
+   ]
+  },
+  {
+   "theorem_name": "Erdos488.exists_ratio_small",
+   "slug": "Erdos488_exists_ratio_small",
+   "module": "Erdos488.Smooth",
+   "source_lines": [
+    113,
+    148
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Along powers of 67, `Ψ` cannot grow by a factor `1.01` at every step from some point on:\nit would grow exponentially, while `Ψ (67^j)` is at most polynomial in `j`. "
+   ],
+   "statement_definitions": [
+    "E488_Smooth"
+   ],
+   "proof_imports_theorems": [
+    "Erdos488.Psi_two_pow_le"
+   ],
+   "inlined_helpers": [
+    "Erdos488.Psi_67_pow_le",
+    "Erdos488.Psi_mono",
+    "Erdos488.one_le_Psi",
+    "Erdos488.one_mem_S",
+    "Erdos488.two_pow_mem_S"
+   ]
+  },
+  {
+   "theorem_name": "Erdos488.totient_Pr",
+   "slug": "Erdos488_totient_Pr",
+   "module": "Erdos488.Counting",
+   "source_lines": [
+    45,
+    69
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `φ(P) = P·W`. "
+   ],
+   "statement_definitions": [
+    "E488_Counting"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos488.Pr_pos"
+   ]
+  },
+  {
+   "theorem_name": "Erdos488.exists_dvd_window",
+   "slug": "Erdos488_exists_dvd_window",
+   "module": "Erdos488.Counting",
+   "source_lines": [
+    108,
+    134
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Step 2.** A smooth `u > T` has a divisor in `(T, 61T]`. "
+   ],
+   "statement_definitions": [
+    "E488_Smooth"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos488.pos_of_mem_S",
+    "Erdos488.prime_lt_of_mem_S"
+   ]
+  },
+  {
+   "theorem_name": "Erdos488.mem_window_of_dvd",
+   "slug": "Erdos488_mem_window_of_dvd",
+   "module": "Erdos488.Counting",
+   "source_lines": [
+    136,
+    147
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Step 1.** A multiple `k ≤ 67T - 1` of a smooth `a > T` is itself smooth and above `T`. "
+   ],
+   "statement_definitions": [
+    "E488_Smooth"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos488.mem_S_of_lt_67"
+   ]
+  },
+  {
+   "theorem_name": "Erdos488.card_B_le_n",
+   "slug": "Erdos488_card_B_le_n",
+   "module": "Erdos488.Counting",
+   "source_lines": [
+    159,
+    171
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Step 1.** `|B ∩ [1, n]| = |A|`. "
+   ],
+   "statement_definitions": [
+    "E488_Counting"
+   ],
+   "proof_imports_theorems": [
+    "Erdos488.mem_window_of_dvd"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos488.card_B_le_m_ge",
+   "slug": "Erdos488_card_B_le_m_ge",
+   "module": "Erdos488.Counting",
+   "source_lines": [
+    182,
+    223
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Step 3 (lower bound).** For every finite set `U` of smooth numbers above `T`,\n`|B ∩ [1, m]| ≥ m·W·Σ_{u ∈ U} 1/u`. "
+   ],
+   "statement_definitions": [
+    "E488_Counting",
+    "E488_Smooth"
+   ],
+   "proof_imports_theorems": [
+    "Erdos488.totient_Pr",
+    "Erdos488.exists_dvd_window"
+   ],
+   "inlined_helpers": [
+    "Erdos488.Pr_pos",
+    "Erdos488.card_Su",
+    "Erdos488.card_coprime_Ico",
+    "Erdos488.coprime_of_mem_S",
+    "Erdos488.disjoint_Su",
+    "Erdos488.pos_of_mem_S",
+    "Erdos488.prime_lt_of_mem_S"
+   ]
+  },
+  {
+   "theorem_name": "Erdos488.sum_inv_Ico_le_log",
+   "slug": "Erdos488_sum_inv_Ico_le_log",
+   "module": "Erdos488.Analytic",
+   "source_lines": [
+    30,
+    46
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Telescoping: `Σ_{a ≤ T < b} 1/T ≤ log (b - 1) - log (a - 1)` for `2 ≤ a ≤ b`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos488.inner_le",
+   "slug": "Erdos488_inner_le",
+   "module": "Erdos488.Analytic",
+   "source_lines": [
+    58,
+    87
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For `u ≥ 66001`, the weights `1/T` over `T < u ≤ 67T - 1` sum to less than `4.25`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos488.sum_inv_Ico_le_log"
+   ],
+   "inlined_helpers": [
+    "Erdos488.log_68_lt"
+   ]
+  },
+  {
+   "theorem_name": "Erdos488.averaging",
+   "slug": "Erdos488_averaging",
+   "module": "Erdos488.Analytic",
+   "source_lines": [
+    89,
+    176
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Averaging inequality, assuming the key inequality fails for every `T ≥ 1`. "
+   ],
+   "statement_definitions": [
+    "E488_Analytic",
+    "E488_Counting",
+    "E488_Smooth"
+   ],
+   "proof_imports_theorems": [
+    "Erdos488.inner_le"
+   ],
+   "inlined_helpers": [
+    "Erdos488.W_eq",
+    "Erdos488.W_pos",
+    "Erdos488.primesBelow_62"
+   ]
+  },
+  {
+   "theorem_name": "Erdos488.exists_good_T",
+   "slug": "Erdos488_exists_good_T",
+   "module": "Erdos488.Analytic",
+   "source_lines": [
+    196,
+    231
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Step 4.** Some `T ≥ 1` and `Z` satisfy `2·|A_T| ≤ W·(67T - 1)·F(T, Z)`. "
+   ],
+   "statement_definitions": [
+    "E488_Analytic",
+    "E488_Counting"
+   ],
+   "proof_imports_theorems": [
+    "Erdos488.exists_ratio_small",
+    "Erdos488.averaging",
+    "Erdos488.le_Psi_two_pow"
+   ],
+   "inlined_helpers": [
+    "Erdos488.Psi_le_add",
+    "Erdos488.Psi_mono",
+    "Erdos488.W_eq",
+    "Erdos488.W_le_one",
+    "Erdos488.W_lower",
+    "Erdos488.W_pos",
+    "Erdos488.card_le_Psi",
+    "Erdos488.le_Psi_67_pow",
+    "Erdos488.one_le_Psi",
+    "Erdos488.one_mem_S",
+    "Erdos488.primesBelow_62",
+    "Erdos488.two_pow_mem_S"
+   ]
+  },
+  {
+   "theorem_name": "Erdos488.not_statement",
+   "slug": "Erdos488_not_statement",
+   "module": "Erdos488.Main",
+   "source_lines": [
+    30,
+    78
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Erdős Problem 488 has a negative answer.** "
+   ],
+   "statement_definitions": [
+    "E488_Main"
+   ],
+   "proof_imports_theorems": [
+    "Erdos488.card_B_le_m_ge",
+    "Erdos488.card_B_le_n",
+    "Erdos488.exists_good_T"
+   ],
+   "inlined_helpers": [
+    "Erdos488.Pr_pos",
+    "Erdos488.lt_mval",
+    "Erdos488.pos_of_mem_S",
+    "Erdos488.two_pow_mem_S"
+   ]
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [],
+ "published_theorems_used": [],
+ "published_decls_used": []
+}

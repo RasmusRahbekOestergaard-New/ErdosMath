@@ -1,0 +1,114 @@
+{
+ "definitions": [
+  {
+   "definition_name": "E881_Basic",
+   "module": "Erdos881.Basic",
+   "declarations": [
+    "Erdos881.IsAsymptoticAddBasisOfOrder",
+    "Erdos881.IsMinimalAsymptoticAddBasisOfOrder",
+    "Erdos881.IsSumOf",
+    "Erdos881.Statement"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    35,
+    40,
+    31,
+    45
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos881.IsAsymptoticAddBasisOfOrder.mono",
+   "slug": "Erdos881_IsAsymptoticAddBasisOfOrder_mono",
+   "module": "Erdos881.Basic",
+   "source_lines": [
+    57,
+    59
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E881_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos881.IsSumOf.mono"
+   ]
+  },
+  {
+   "theorem_name": "Erdos881.private_target_criterion",
+   "slug": "Erdos881_private_target_criterion",
+   "module": "Erdos881.Basic",
+   "source_lines": [
+    106,
+    119
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Private-target criterion.** Let `A` be a basis of order `k` in which every element `a` has\ninfinitely many private targets, integers that are not sums of `k + 1` elements of `A \\ {a}`.\nThen `A` is minimal in the sense of Problem 881, and no infinite deletion leaves a basis of order\n`k + 1`. This is the mechanism of the known counterexamples for `k ≥ 3`. "
+   ],
+   "statement_definitions": [
+    "E881_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos881.IsAsymptoticAddBasisOfOrder.nonempty",
+    "Erdos881.IsAsymptoticAddBasisOfOrder.succ",
+    "Erdos881.IsSumOf.add",
+    "Erdos881.IsSumOf.mono",
+    "Erdos881.isAsymptoticAddBasisOfOrder_iff",
+    "Erdos881.not_basis_of_private"
+   ]
+  },
+  {
+   "theorem_name": "Erdos881.not_statement_of_private_targets",
+   "slug": "Erdos881_not_statement_of_private_targets",
+   "module": "Erdos881.Basic",
+   "source_lines": [
+    121,
+    129
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " So, to answer Problem 881 negatively, it suffices to build one set with private targets. "
+   ],
+   "statement_definitions": [
+    "E881_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos881.private_target_criterion"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos881.order_one",
+   "slug": "Erdos881_order_one",
+   "module": "Erdos881.Basic",
+   "source_lines": [
+    133,
+    160
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **The answer is yes for `k = 1`**, even without minimality. A basis of order `1` contains every\n`n ≥ N`; delete the multiples of `4` above `N`. Every large `n` is `x + y` with `x ∈ {M, M + 1}`,\n`M = 4N + 1`, and `y = n - x` chosen not divisible by `4`. "
+   ],
+   "statement_definitions": [
+    "E881_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos881.isAsymptoticAddBasisOfOrder_iff"
+   ]
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [],
+ "published_theorems_used": [],
+ "published_decls_used": []
+}

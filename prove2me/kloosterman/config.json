@@ -1,0 +1,28 @@
+{
+ "project_dir": "../../Kloosterman",
+ "prefix": "Kloosterman",
+ "roots": [
+  "Kloosterman.kloosterman_im",
+  "Kloosterman.kloosterman_unit_eq",
+  "Kloosterman.kloosterman_zero_right",
+  "Kloosterman.kloosterman_zero_zero",
+  "Kloosterman.norm_kloosterman_le",
+  "Kloosterman.norm_kloosterman_le_rpow",
+  "Kloosterman.sum_norm_sq_kloosterman"
+ ],
+ "def_prefix": "KL",
+ "bundle_full_module": false,
+ "source_rel": "Kloosterman",
+ "tag": "kloosterman-sums",
+ "auto_ascii": true,
+ "project_title": "Kloosterman sums",
+ "graph": "graph.jsonl",
+ "out_dir": "staged",
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "source_sha": "5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ }
+}

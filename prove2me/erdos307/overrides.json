@@ -1,0 +1,29 @@
+{
+ "theorems": {
+  "Erdos307.prod_pos_of": {
+   "title": "A product of positive integers is positive",
+   "statement": "If every element of a finite set `S ⊆ ℕ` is positive, then `∏_{t ∈ S} t > 0`.\n\n_Role:_ a basic lemma in the reductions for Erdős Problem 307 (erdosproblems.com/307). The precise statement is the Lean statement."
+  },
+  "Erdos307.structure_thm": {
+   "title": "Structure theorem",
+   "statement": "**Structure theorem.** If `P` and `Q` are sets of pairwise coprime positive integers with `(∑_P 1/p)(∑_Q 1/q) = 1`, then `num P = ∏ Q`, `num Q = ∏ P` and `∏ P`, `∏ Q` are coprime.\n\n_Role:_ part of the known reductions for Erdős Problem 307 (erdosproblems.com/307, open): finite sets of primes P, Q with (Σ_P 1/p)(Σ_Q 1/q) = 1. The precise statement is the Lean statement."
+  },
+  "Erdos307.num_insert_two": {
+   "title": "Adding one element r to R",
+   "statement": "Adding one element `r` to `R`: the two quantities of the square test.\n\n_Role:_ part of the known reductions for Erdős Problem 307 (erdosproblems.com/307, open): finite sets of primes P, Q with (Σ_P 1/p)(Σ_Q 1/q) = 1. The precise statement is the Lean statement."
+  },
+  "Erdos307.kill_prime": {
+   "title": "If a prime ℓ divides α and M' is not a square mod ℓ, then r α + M' is never a square",
+   "statement": "If a prime `ℓ` divides `α` and `M'` is not a square mod `ℓ`, then `r α + M'` is never a square.\n\n_Role:_ part of the known reductions for Erdős Problem 307 (erdosproblems.com/307, open): finite sets of primes P, Q with (Σ_P 1/p)(Σ_Q 1/q) = 1. The precise statement is the Lean statement."
+  },
+  "Erdos307.kill_jacobi": {
+   "title": "Jacobi-symbol version",
+   "statement": "Jacobi-symbol version: no factorisation of `d` is needed.\n\n_Role:_ part of the known reductions for Erdős Problem 307 (erdosproblems.com/307, open): finite sets of primes P, Q with (Σ_P 1/p)(Σ_Q 1/q) = 1. The precise statement is the Lean statement."
+  },
+  "Erdos307.tail_bound": {
+   "title": "Tail bound",
+   "statement": "**Tail bound.** In a solution with `r ∈ Q` (primes, or pairwise coprime positive integers), `r * ∏ Q' = num P` where `Q' = Q.erase r`; in particular `r ≤ num P`.\n\n_Role:_ part of the known reductions for Erdős Problem 307 (erdosproblems.com/307, open): finite sets of primes P, Q with (Σ_P 1/p)(Σ_Q 1/q) = 1. The precise statement is the Lean statement."
+  }
+ },
+ "definitions": {}
+}

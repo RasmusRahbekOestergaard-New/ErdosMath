@@ -1,0 +1,846 @@
+{
+ "definitions": [
+  {
+   "definition_name": "E128_Basic",
+   "module": "Erdos128.Basic",
+   "declarations": [
+    "Erdos128.DenseOnHalves",
+    "Erdos128.Statement"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    19,
+    24
+   ]
+  },
+  {
+   "definition_name": "E128_Blowup",
+   "module": "Erdos128.Blowup",
+   "declarations": [
+    "Erdos128.classCard"
+   ],
+   "imports_definitions": [
+    "E128_Basic"
+   ],
+   "lines": [
+    89
+   ]
+  },
+  {
+   "definition_name": "E128_Slab",
+   "module": "Erdos128.Slab",
+   "declarations": [
+    "Erdos128.Slab.B",
+    "Erdos128.Slab.Indep",
+    "Erdos128.Slab.IsInducedC5",
+    "Erdos128.Slab.U",
+    "Erdos128.Slab.cand",
+    "Erdos128.Slab.cyc",
+    "Erdos128.Slab.e5",
+    "Erdos128.Slab.edgeW",
+    "Erdos128.Slab.eps",
+    "Erdos128.Slab.fold",
+    "Erdos128.Slab.merged",
+    "Erdos128.Slab.nbrs",
+    "Erdos128.Slab.pos"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    193,
+    50,
+    174,
+    187,
+    55,
+    181,
+    86,
+    171,
+    190,
+    196,
+    282,
+    184,
+    59
+   ]
+  },
+  {
+   "definition_name": "E128_StrongSlab",
+   "module": "Erdos128.StrongSlab",
+   "declarations": [
+    "Erdos128.Slab.Bbar",
+    "Erdos128.Slab.Feasible",
+    "Erdos128.Slab.badIn",
+    "Erdos128.Slab.cycAdj",
+    "Erdos128.Slab.epsStar",
+    "Erdos128.Slab.instDecidableCycAdj",
+    "Erdos128.Slab.lfold",
+    "Erdos128.Slab.mass",
+    "Erdos128.Slab.pairW",
+    "Erdos128.Slab.pos2"
+   ],
+   "imports_definitions": [
+    "E128_Slab"
+   ],
+   "lines": [
+    215,
+    208,
+    44,
+    34,
+    347,
+    37,
+    342,
+    41,
+    205,
+    322
+   ]
+  },
+  {
+   "definition_name": "E128_Grotzsch",
+   "module": "Erdos128.Grotzsch",
+   "declarations": [
+    "Erdos128.Slab.apexFold",
+    "Erdos128.Slab.grotzsch",
+    "Erdos128.Slab.grotzschEdges",
+    "Erdos128.Slab.instDecidableRelFinOfNatNatAdjGrotzsch",
+    "Erdos128.Slab.outer"
+   ],
+   "imports_definitions": [
+    "E128_StrongSlab"
+   ],
+   "lines": [
+    58,
+    33,
+    27,
+    39,
+    51
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos128.statement_iff",
+   "slug": "Erdos128_statement_iff",
+   "module": "Erdos128.Basic",
+   "source_lines": [
+    30,
+    32
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E128_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos128.statement_of_maximal",
+   "slug": "Erdos128_statement_of_maximal",
+   "module": "Erdos128.Basic",
+   "source_lines": [
+    54,
+    63
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Reduction to maximal triangle-free graphs.** Erdős Problem 128 holds as soon as it holds\nfor maximal triangle-free graphs: a triangle-free counterexample can always be completed to a\nmaximal triangle-free counterexample on the same vertex set. "
+   ],
+   "statement_definitions": [
+    "E128_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos128.DenseOnHalves.mono",
+    "Erdos128.exists_maximal_cliqueFree",
+    "Erdos128.induce_edgeSet_ncard_mono"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.not_denseOnHalves_of_isIndepSet",
+   "slug": "Erdos128_not_denseOnHalves_of_isIndepSet",
+   "module": "Erdos128.Basic",
+   "source_lines": [
+    65,
+    79
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " An independent set of at least `⌊n/2⌋` vertices is a half with no edges, so the graph is not\ndense on halves. "
+   ],
+   "statement_definitions": [
+    "E128_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos128.degree_lt_of_denseOnHalves",
+   "slug": "Erdos128_degree_lt_of_denseOnHalves",
+   "module": "Erdos128.Basic",
+   "source_lines": [
+    81,
+    95
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " In a triangle-free graph that is dense on halves, every vertex has degree below `⌊n/2⌋`:\nits neighbourhood is an independent set. "
+   ],
+   "statement_definitions": [
+    "E128_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.not_denseOnHalves_of_isIndepSet"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos128.blowup_arith",
+   "slug": "Erdos128_blowup_arith",
+   "module": "Erdos128.Blowup",
+   "source_lines": [
+    34,
+    50
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The numerical heart of the argument: with the class sizes normalised as in the module\ndocstring, `t = ⌊n/2⌋ - (b₁ + b₄)` vertices fit in class 2, and `50·t·b₁ ≤ n²`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos128.induce_edgeSet_ncard_le_mul",
+   "slug": "Erdos128_induce_edgeSet_ncard_le_mul",
+   "module": "Erdos128.Blowup",
+   "source_lines": [
+    54,
+    72
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If every edge of `G` inside `S` joins a vertex of `T` to a vertex of `Y`, then `S` spans at\nmost `|T|·|Y|` edges. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos128.not_denseOnHalves_of_hom_normalised",
+   "slug": "Erdos128_not_denseOnHalves_of_hom_normalised",
+   "module": "Erdos128.Blowup",
+   "source_lines": [
+    101,
+    167
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The normalised case: `a₄ + a₁` is the largest sum `a_{i-1} + a_{i+1}` and `a₁ ≤ a₄`. "
+   ],
+   "statement_definitions": [
+    "E128_Basic",
+    "E128_Blowup"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.blowup_arith",
+    "Erdos128.not_denseOnHalves_of_isIndepSet",
+    "Erdos128.induce_edgeSet_ncard_le_mul"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos128.not_denseOnHalves_of_hom_rotated",
+   "slug": "Erdos128_not_denseOnHalves_of_hom_rotated",
+   "module": "Erdos128.Blowup",
+   "source_lines": [
+    171,
+    185
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Reduce to `a₁ ≤ a₄` by reflecting. "
+   ],
+   "statement_definitions": [
+    "E128_Basic",
+    "E128_Blowup"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.not_denseOnHalves_of_hom_normalised"
+   ],
+   "inlined_helpers": [
+    "Erdos128.classCard_comp",
+    "Erdos128.negIso",
+    "Erdos128.rotIso"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.not_denseOnHalves_of_hom_cycleGraph",
+   "slug": "Erdos128_not_denseOnHalves_of_hom_cycleGraph",
+   "module": "Erdos128.Blowup",
+   "source_lines": [
+    187,
+    200
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The blow-up case of Erdős Problem 128.** A graph with a homomorphism to `C₅` (a subgraph\nof a blow-up of `C₅`, with any class sizes) is never dense on halves: some set of at least\n`⌊n/2⌋` vertices spans at most `n²/50` edges. "
+   ],
+   "statement_definitions": [
+    "E128_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.not_denseOnHalves_of_hom_rotated"
+   ],
+   "inlined_helpers": [
+    "Erdos128.classCard_comp",
+    "Erdos128.rotIso"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.not_denseOnHalves_of_colorable_two",
+   "slug": "Erdos128_not_denseOnHalves_of_colorable_two",
+   "module": "Erdos128.Blowup",
+   "source_lines": [
+    202,
+    208
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Bipartite graphs (more generally, `2`-colourable graphs) are never dense on halves. "
+   ],
+   "statement_definitions": [
+    "E128_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.not_denseOnHalves_of_hom_cycleGraph"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos128.statement_of_hom_cycleGraph_case",
+   "slug": "Erdos128_statement_of_hom_cycleGraph_case",
+   "module": "Erdos128.Blowup",
+   "source_lines": [
+    210,
+    213
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Corollary.** A counterexample to Erdős Problem 128 admits no homomorphism to `C₅`. "
+   ],
+   "statement_definitions": [
+    "E128_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.not_denseOnHalves_of_hom_cycleGraph"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos128.Slab.c5_zero",
+   "slug": "Erdos128_Slab_c5_zero",
+   "module": "Erdos128.Slab",
+   "source_lines": [
+    89,
+    121
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The C₅ lemma with the largest non-adjacent pair at positions `0, 2`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos128.Slab.c5_lemma",
+   "slug": "Erdos128_Slab_c5_lemma",
+   "module": "Erdos128.Slab",
+   "source_lines": [
+    125,
+    165
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The C₅ lemma.** If `m i₀ + m (i₀ + 2) ≥ Q` for some `i₀`, the `C₅` blow-up with weights\n`m` has a half `z` with `e5 z ≤ max 0 (1/50 - 3/20·(Q - 2/5))`. "
+   ],
+   "statement_definitions": [
+    "E128_Slab"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.Slab.c5_zero"
+   ],
+   "inlined_helpers": [
+    "Erdos128.Slab.sum_five"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.adj_cases",
+   "slug": "Erdos128_Slab_adj_cases",
+   "module": "Erdos128.Slab",
+   "source_lines": [
+    233,
+    262
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Every edge either folds onto an edge of `C₅` or joins `U` to the outside of `C`. "
+   ],
+   "statement_definitions": [
+    "E128_Slab"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos128.Slab.fold_cyc",
+    "Erdos128.Slab.fold_next",
+    "Erdos128.Slab.fold_off",
+    "Erdos128.Slab.instDecidableIndep",
+    "Erdos128.Slab.nbrs_indep",
+    "Erdos128.Slab.not_triangle",
+    "Erdos128.Slab.pos_mem",
+    "Erdos128.Slab.pos_shadow",
+    "Erdos128.Slab.shadow_adj",
+    "Erdos128.Slab.shadow_form"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.count_target",
+   "slug": "Erdos128_Slab_count_target",
+   "module": "Erdos128.Slab",
+   "source_lines": [
+    264,
+    280
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Each vertex lands in positions `i, i+2` for at least 2 targets `i`, and vertices of `U`\nfor at least 3. "
+   ],
+   "statement_definitions": [
+    "E128_Slab"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos128.Slab.count_ge",
+    "Erdos128.Slab.cyc_count",
+    "Erdos128.Slab.fold_cyc",
+    "Erdos128.Slab.fold_off",
+    "Erdos128.Slab.instDecidableIndep",
+    "Erdos128.Slab.nbrs_indep",
+    "Erdos128.Slab.not_triangle"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_good_target",
+   "slug": "Erdos128_Slab_exists_good_target",
+   "module": "Erdos128.Slab",
+   "source_lines": [
+    295,
+    329
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Averaging.** Some target `i` has `m i + m (i+2) ≥ (2 + ε)/5`. "
+   ],
+   "statement_definitions": [
+    "E128_Slab"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.Slab.count_target"
+   ],
+   "inlined_helpers": [
+    "Erdos128.Slab.ne_add_two"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.pullback",
+   "slug": "Erdos128_Slab_pullback",
+   "module": "Erdos128.Slab",
+   "source_lines": [
+    331,
+    420
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Pull-back.** A half of the folded `C₅` gives a half of `G` with at most `B` more edge\nweight. "
+   ],
+   "statement_definitions": [
+    "E128_Slab"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.Slab.adj_cases"
+   ],
+   "inlined_helpers": [
+    "Erdos128.Slab.merged_nonneg",
+    "Erdos128.Slab.sum_five"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_le",
+   "slug": "Erdos128_Slab_exists_half_le",
+   "module": "Erdos128.Slab",
+   "source_lines": [
+    422,
+    436
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **The C₅ slab lemma.** For a triangle-free `G` with an induced 5-cycle `c` and weights `x`,\nthere is a half `y` with `e(y) ≤ max 0 (1/50 - 3ε/100) + B`. "
+   ],
+   "statement_definitions": [
+    "E128_Slab"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.Slab.c5_lemma",
+    "Erdos128.Slab.pullback",
+    "Erdos128.Slab.exists_good_target"
+   ],
+   "inlined_helpers": [
+    "Erdos128.Slab.merged_nonneg",
+    "Erdos128.Slab.merged_sum"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_le_of_offCycle_le",
+   "slug": "Erdos128_Slab_exists_half_le_of_offCycle_le",
+   "module": "Erdos128.Slab",
+   "source_lines": [
+    438,
+    465
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Corollary.** If at most `3/100` of the weight lies outside the induced 5-cycle, there is a\nhalf with edge weight at most `1/50`. "
+   ],
+   "statement_definitions": [
+    "E128_Slab"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.Slab.exists_half_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_pair_ge",
+   "slug": "Erdos128_Slab_exists_pair_ge",
+   "module": "Erdos128.StrongSlab",
+   "source_lines": [
+    63,
+    74
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Some pair of non-adjacent positions carries at least `2/5`. "
+   ],
+   "statement_definitions": [
+    "E128_StrongSlab"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos128.Slab.mass_sum",
+    "Erdos128.Slab.sum_five"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.pullback_gen",
+   "slug": "Erdos128_Slab_pullback_gen",
+   "module": "Erdos128.StrongSlab",
+   "source_lines": [
+    88,
+    163
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Pull-back along any fold.** A half `z` of the folded weights gives a half of `G` whose\nedge weight exceeds `e5 z` by at most the bad edges inside the support of `z`. "
+   ],
+   "statement_definitions": [
+    "E128_Slab",
+    "E128_StrongSlab"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos128.Slab.mass_nonneg",
+    "Erdos128.Slab.sum_fiber_mul",
+    "Erdos128.Slab.sum_five"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_fold",
+   "slug": "Erdos128_Slab_exists_half_fold",
+   "module": "Erdos128.StrongSlab",
+   "source_lines": [
+    166,
+    176
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Fold lemma.** For any map `f : V → Fin 5` and any position `i₀`, some half has edge weight\nat most `max 0 (1/50 - 3/20·(m i₀ + m (i₀+2) - 2/5))` plus the weight of the edges that `f` does\nnot send to edges of `C₅`. "
+   ],
+   "statement_definitions": [
+    "E128_Slab",
+    "E128_StrongSlab"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.Slab.pullback_gen",
+    "Erdos128.Slab.c5_lemma"
+   ],
+   "inlined_helpers": [
+    "Erdos128.Slab.mass_nonneg",
+    "Erdos128.Slab.mass_sum"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_le_of_hom",
+   "slug": "Erdos128_Slab_exists_half_le_of_hom",
+   "module": "Erdos128.StrongSlab",
+   "source_lines": [
+    190,
+    201
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Homomorphisms to `C₅`** (weighted version). If every edge of `G` folds onto an edge of\n`C₅`, every weighting has a half with edge weight at most `1/50`. "
+   ],
+   "statement_definitions": [
+    "E128_Slab",
+    "E128_StrongSlab"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.Slab.exists_pair_ge",
+    "Erdos128.Slab.exists_half_fold"
+   ],
+   "inlined_helpers": [
+    "Erdos128.Slab.exists_half_le_of_badIn_eq_zero"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.half_target",
+   "slug": "Erdos128_Slab_half_target",
+   "module": "Erdos128.StrongSlab",
+   "source_lines": [
+    220,
+    265
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " One of the ten halves: classes `i`, `i+2` whole, and `1/2 - P_i` from class `i+3` (if `b`)\nor `i+4` (if not). "
+   ],
+   "statement_definitions": [
+    "E128_Slab",
+    "E128_StrongSlab"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.Slab.pullback_gen"
+   ],
+   "inlined_helpers": [
+    "Erdos128.Slab.mass_nonneg",
+    "Erdos128.Slab.sum_five"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_avg",
+   "slug": "Erdos128_Slab_exists_half_avg",
+   "module": "Erdos128.StrongSlab",
+   "source_lines": [
+    268,
+    298
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Averaging over the ten halves.** "
+   ],
+   "statement_definitions": [
+    "E128_Slab",
+    "E128_StrongSlab"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.Slab.half_target"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos128.Slab.pos2_mem",
+   "slug": "Erdos128_Slab_pos2_mem",
+   "module": "Erdos128.StrongSlab",
+   "source_lines": [
+    329,
+    330
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " The fold respects the cycle: every cycle-neighbour sits next to the chosen position. "
+   ],
+   "statement_definitions": [
+    "E128_Slab",
+    "E128_StrongSlab"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos128.Slab.instDecidableIndep"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.pos2_single",
+   "slug": "Erdos128_Slab_pos2_single",
+   "module": "Erdos128.StrongSlab",
+   "source_lines": [
+    332,
+    335
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " A single (one cycle-neighbour) never lands in a partial class `i+3`, `i+4`: it is in a full\nclass or parked in the unused class `i+1`. "
+   ],
+   "statement_definitions": [
+    "E128_StrongSlab"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos128.Slab.exists_half_le_strong",
+   "slug": "Erdos128_Slab_exists_half_le_strong",
+   "module": "Erdos128.StrongSlab",
+   "source_lines": [
+    401,
+    414
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Strengthened slab lemma.** Let `G` be triangle-free with an induced 5-cycle `c`, choose a\nlean `σ v` for every vertex, and assume the ten halves built from the folds `lfold G c σ i` are\nfeasible. Then some half has edge weight at most `1/50 - 3ε*/100 - ε*²/50 + Bbar`, where\n`ε* = x(singles) + 3·x(free)` and `Bbar` is the average weight of bad edges inside the ten\nhalves. "
+   ],
+   "statement_definitions": [
+    "E128_Slab",
+    "E128_StrongSlab"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.Slab.exists_half_avg"
+   ],
+   "inlined_helpers": [
+    "Erdos128.Slab.avg_bound",
+    "Erdos128.Slab.cyc_count",
+    "Erdos128.Slab.exists_half_avg_le",
+    "Erdos128.Slab.instDecidableIndep",
+    "Erdos128.Slab.lfold_count",
+    "Erdos128.Slab.nbrs_indep",
+    "Erdos128.Slab.ne_add_two",
+    "Erdos128.Slab.not_triangle",
+    "Erdos128.Slab.pos2_count",
+    "Erdos128.Slab.sum_five",
+    "Erdos128.Slab.sum_pairW_ge"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.grotzsch_cliqueFree",
+   "slug": "Erdos128_Slab_grotzsch_cliqueFree",
+   "module": "Erdos128.Grotzsch",
+   "source_lines": [
+    45,
+    49
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E128_Grotzsch"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos128.Slab.grotzsch_no_triangle"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.outer_isInducedC5",
+   "slug": "Erdos128_Slab_outer_isInducedC5",
+   "module": "Erdos128.Grotzsch",
+   "source_lines": [
+    54,
+    56
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E128_Grotzsch",
+    "E128_Slab"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos128.Slab.grotzsch_apex_zero",
+   "slug": "Erdos128_Slab_grotzsch_apex_zero",
+   "module": "Erdos128.Grotzsch",
+   "source_lines": [
+    65,
+    76
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Apex weight 0.** If the apex carries no weight, some half has edge weight at most `1/50`. "
+   ],
+   "statement_definitions": [
+    "E128_Grotzsch",
+    "E128_Slab"
+   ],
+   "proof_imports_theorems": [
+    "Erdos128.Slab.exists_pair_ge",
+    "Erdos128.Slab.exists_half_fold"
+   ],
+   "inlined_helpers": [
+    "Erdos128.Slab.apexFold_bad",
+    "Erdos128.Slab.exists_half_le_of_badIn_eq_zero"
+   ]
+  },
+  {
+   "theorem_name": "Erdos128.Slab.grotzsch_Hstar",
+   "slug": "Erdos128_Slab_grotzsch_Hstar",
+   "module": "Erdos128.Grotzsch",
+   "source_lines": [
+    78,
+    99
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **The half `H*`** for D₅-symmetric weights near the balanced outer `C₅`. "
+   ],
+   "statement_definitions": [
+    "E128_Grotzsch",
+    "E128_Slab"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [],
+ "published_theorems_used": [],
+ "published_decls_used": []
+}

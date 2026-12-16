@@ -1,0 +1,287 @@
+{
+ "definitions": [
+  {
+   "definition_name": "E1182_Basic",
+   "module": "Erdos1182.Basic",
+   "declarations": [
+    "Erdos1182.F",
+    "Erdos1182.IsTriangleGood",
+    "Erdos1182.RamseySet",
+    "Erdos1182.bip",
+    "Erdos1182.cyc",
+    "Erdos1182.graphRamsey"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    49,
+    41,
+    55,
+    142,
+    349,
+    35
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos1182.greedy_isContained",
+   "slug": "Erdos1182_greedy_isContained",
+   "module": "Erdos1182.Greedy",
+   "source_lines": [
+    22,
+    94
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos1182.big_nbhd",
+   "slug": "Erdos1182_big_nbhd",
+   "module": "Erdos1182.Basic",
+   "source_lines": [
+    65,
+    87
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If some vertex `x` of `C` has at least `n` neighbours, then either `C` has a triangle, or the\nneighbourhood of `x` is a clique of `Cᶜ` and every graph on `n` vertices embeds in `Cᶜ`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos1182.dichotomy",
+   "slug": "Erdos1182_dichotomy",
+   "module": "Erdos1182.Basic",
+   "source_lines": [
+    99,
+    111
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The degree dichotomy: either `C` has a triangle, or every graph on `n` vertices lies in\n`Cᶜ`, or every vertex of `C` has at most `n - 1` neighbours. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos1182.big_nbhd"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos1182.not_isContained_compl_bip",
+   "slug": "Erdos1182_not_isContained_compl_bip",
+   "module": "Erdos1182.Basic",
+   "source_lines": [
+    159,
+    209
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A connected graph on `n` vertices does not embed in the complement of `bip n N` when\n`N ≤ 2n - 2`: the complement is two cliques of size at most `n - 1`. "
+   ],
+   "statement_definitions": [
+    "E1182_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos1182.tree_dist_ne_of_adj",
+   "slug": "Erdos1182_tree_dist_ne_of_adj",
+   "module": "Erdos1182.Basic",
+   "source_lines": [
+    229,
+    243
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " In a tree, adjacent vertices have different distances from any root. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos1182.tree_eq_of_adj_dist_lt",
+   "slug": "Erdos1182_tree_eq_of_adj_dist_lt",
+   "module": "Erdos1182.Basic",
+   "source_lines": [
+    245,
+    261
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " In a tree, every vertex has at most one neighbour closer to the root. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos1182.tree_mem_ramseySet",
+   "slug": "Erdos1182_tree_mem_ramseySet",
+   "module": "Erdos1182.Basic",
+   "source_lines": [
+    265,
+    284
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Chvátal's argument: every tree on `n` vertices embeds in the complement of every\ntriangle-free graph on `2n - 1` vertices. "
+   ],
+   "statement_definitions": [
+    "E1182_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos1182.dichotomy",
+    "Erdos1182.tree_dist_ne_of_adj",
+    "Erdos1182.tree_eq_of_adj_dist_lt",
+    "Erdos1182.greedy_isContained"
+   ],
+   "inlined_helpers": [
+    "Erdos1182.compl_nonnbrs"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1182.F_ge_pred",
+   "slug": "Erdos1182_F_ge_pred",
+   "module": "Erdos1182.Basic",
+   "source_lines": [
+    308,
+    314
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " `F n ≥ n - 1`, from Chvátal's theorem. "
+   ],
+   "statement_definitions": [
+    "E1182_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos1182.tree_mem_ramseySet",
+    "Erdos1182.dichotomy",
+    "Erdos1182.not_isContained_compl_bip",
+    "Erdos1182.greedy_isContained"
+   ],
+   "inlined_helpers": [
+    "Erdos1182.bip_triangleFree",
+    "Erdos1182.chvatal",
+    "Erdos1182.compl_nonnbrs",
+    "Erdos1182.graphRamsey_eq",
+    "Erdos1182.isTree_of_ncard_le",
+    "Erdos1182.le_F",
+    "Erdos1182.not_mem_ramseySet",
+    "Erdos1182.ramseySet_nonempty",
+    "Erdos1182.ramsey_ge",
+    "Erdos1182.sq_mem_ramseySet"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1182.not_good_of_host",
+   "slug": "Erdos1182_not_good_of_host",
+   "module": "Erdos1182.Basic",
+   "source_lines": [
+    318,
+    328
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If a triangle-free graph `H` on `2n - 1` vertices has no copy of `G` in its complement, then\n`G` is not good. "
+   ],
+   "statement_definitions": [
+    "E1182_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos1182.dichotomy",
+    "Erdos1182.greedy_isContained"
+   ],
+   "inlined_helpers": [
+    "Erdos1182.compl_nonnbrs",
+    "Erdos1182.graphRamsey_eq",
+    "Erdos1182.ramseySet_nonempty",
+    "Erdos1182.sq_mem_ramseySet"
+   ]
+  },
+  {
+   "theorem_name": "Erdos1182.F_lt_of_not_good",
+   "slug": "Erdos1182_F_lt_of_not_good",
+   "module": "Erdos1182.Basic",
+   "source_lines": [
+    330,
+    345
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A connected graph that is not good bounds `F` from above. "
+   ],
+   "statement_definitions": [
+    "E1182_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos1182.complete_not_isContained_compl_cyc",
+   "slug": "Erdos1182_complete_not_isContained_compl_cyc",
+   "module": "Erdos1182.Basic",
+   "source_lines": [
+    364,
+    399
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " An odd cycle `C_{2n-1}` has no independent set of size `n`, so `Kₙ` does not embed in its\ncomplement. "
+   ],
+   "statement_definitions": [
+    "E1182_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos1182.F_lt_choose",
+   "slug": "Erdos1182_F_lt_choose",
+   "module": "Erdos1182.Basic",
+   "source_lines": [
+    406,
+    413
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " `F n < n.choose 2` for `n ≥ 3`. "
+   ],
+   "statement_definitions": [
+    "E1182_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos1182.F_lt_of_not_good",
+    "Erdos1182.complete_not_isContained_compl_cyc",
+    "Erdos1182.not_good_of_host"
+   ],
+   "inlined_helpers": [
+    "Erdos1182.complete_not_good",
+    "Erdos1182.cyc_triangleFree"
+   ]
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [],
+ "published_theorems_used": [],
+ "published_decls_used": []
+}

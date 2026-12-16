@@ -1,0 +1,1485 @@
+{
+ "tag": "elliott-halberstam",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "EH_BasicMore",
+   "definition_title": "Definitions from Basic: FriedlanderGranvilleStatement",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_Basic\n\nopen Finset Real ArithmeticFunction\n\nnamespace ElliottHalberstam\n\n/-- The endpoint statement, in the shape used by formal-conjectures: the bound fails when the sum\nruns over all `q ≤ x`. Proved in `ElliottHalberstam/Endpoint.lean`\n(`friedlanderGranvilleStatement`); it is elementary. The actual theorem of [FG89] is\n`FriedlanderGranvilleStrongStatement` there. -/\ndef FriedlanderGranvilleStatement : Prop :=\n  ¬ ∀ A : ℝ, 0 < A → ∃ C > (0 : ℝ), ∀ x : ℕ, 2 < x →\n    ∑ q ∈ Icc 1 x, E x q ≤ C * x / Real.log x ^ A\n\nend ElliottHalberstam\n",
+   "natural_language_statement": "Definitions used in the formal proof of the Elliott-Halberstam conjecture: statement and structural results: `FriedlanderGranvilleStatement`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Basic.lean",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_Basic"
+   ]
+  },
+  {
+   "definition_name": "EH_ThetaFormMore",
+   "definition_title": "Definitions from ThetaForm: ElliottHalberstamConjectureTheta",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_BasicMore\nimport Definitions.Def_EH_ThetaForm\n\nopen Finset Real ArithmeticFunction\n\nnamespace ElliottHalberstam\n\n/-- The Elliott–Halberstam conjecture in the `ϑ` form (open). -/\ndef ElliottHalberstamConjectureTheta : Prop :=\n  ∀ θ : ℝ, θ < 1 → EHLevelTheta θ\n\nend ElliottHalberstam\n",
+   "natural_language_statement": "Definitions used in the formal proof of the Elliott-Halberstam conjecture: statement and structural results: `ElliottHalberstamConjectureTheta`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ThetaForm.lean",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_BasicMore",
+    "EH_ThetaForm"
+   ]
+  },
+  {
+   "definition_name": "EH_PrimitiveCancellation",
+   "definition_title": "Definitions from PrimitiveCancellation: EPrimitive, PrimitiveCancellation, primitiveWave",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_ThetaFormMore\nimport Definitions.Def_EH_Conductor\nimport Definitions.Def_EH_PartialSummation\n\nopen Finset ArithmeticFunction\nopen scoped Classical\n\nnamespace ElliottHalberstam\n\n/-- The nonprincipal Fourier sum with each twisted ψ evaluated at its conductor.\nThe phase is still evaluated modulo q. -/\nnoncomputable def primitiveWave (x : ℝ) {q : ℕ} [NeZero q] (a : (ZMod q)ˣ) : ℂ :=\n  ∑ χ ∈ univ.erase (1 : DirichletCharacter ℂ q),\n    (starRingEnd ℂ) (χ a) * psiChar x χ.primitiveCharacter\n\n/-- Maximum over reduced residues, with the norm outside the character sum.\nSet the unused q = 0 term to zero. -/\nnoncomputable def EPrimitive (x : ℝ) (q : ℕ) : ℝ :=\n  if h : q = 0 then 0 else\n    letI : NeZero q := ⟨h⟩\n    ⨆ a : (ZMod q)ˣ, ‖primitiveWave x a‖ / (q.totient : ℝ)\n\n/-- The cancellation required at a fixed level. -/\ndef PrimitiveCancellation (θ : ℝ) : Prop :=\n  ∀ A : ℝ, 0 < A → ∃ C > (0 : ℝ), ∀ x : ℝ, 2 < x →\n    ∑ q ∈ Icc 1 ⌊x ^ θ⌋₊, EPrimitive x q ≤ C * x / Real.log x ^ A\n\nend ElliottHalberstam\n",
+   "natural_language_statement": "Definitions used in the formal proof of the Elliott-Halberstam conjecture: statement and structural results: `EPrimitive`, `PrimitiveCancellation`, `primitiveWave`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimitiveCancellation.lean",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_ThetaFormMore",
+    "EH_Conductor",
+    "EH_PartialSummation"
+   ]
+  },
+  {
+   "definition_name": "EH_LargeConductor",
+   "definition_title": "Definitions from LargeConductor: ELarge, LargeConductorBound, LargeConductorTail, largeConductorWave, smallConductorMass, smallConductorWave",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_SiegelTheorem\nimport Definitions.Def_EH_PrimitiveCancellation\n\nopen Finset\nopen scoped Classical\n\nnamespace ElliottHalberstam\n\n/-- Part of the primitive wave with conductor strictly greater than D. -/\nnoncomputable def largeConductorWave (x : ℝ) (D : ℕ) {q : ℕ} [NeZero q]\n    (a : (ZMod q)ˣ) : ℂ :=\n  ∑ χ ∈ univ.erase (1 : DirichletCharacter ℂ q) with D < χ.conductor,\n    (starRingEnd ℂ) (χ a) * psiChar x χ.primitiveCharacter\n\n/-- The dropped terms, with the boundary conductor D included. -/\nnoncomputable def smallConductorWave (x : ℝ) (D : ℕ) {q : ℕ} [NeZero q]\n    (a : (ZMod q)ˣ) : ℂ :=\n  ∑ χ ∈ univ.erase (1 : DirichletCharacter ℂ q) with χ.conductor ≤ D,\n    (starRingEnd ℂ) (χ a) * psiChar x χ.primitiveCharacter\n\n/-- Maximum over all reduced residues, retaining the complex sum inside the norm. -/\nnoncomputable def ELarge (x : ℝ) (D q : ℕ) : ℝ :=\n  if h : q = 0 then 0 else\n    letI : NeZero q := ⟨h⟩\n    ⨆ a : (ZMod q)ˣ, ‖largeConductorWave x D a‖ / (q.totient : ℝ)\n\n/-- Absolute majorant for the discarded part after grouping by conductor. -/\nnoncomputable def smallConductorMass (x : ℝ) (D q : ℕ) : ℝ :=\n  (q.totient : ℝ)⁻¹ * ∑ d ∈ q.divisors with 2 ≤ d,\n    if d ≤ D then primSum ⌊x⌋₊ d else 0\n\n/-- A single log-saving target with the small conductors removed. -/\ndef LargeConductorBound (θ A B : ℝ) : Prop :=\n  ∃ C > (0 : ℝ), ∀ x : ℝ, 2 < x →\n    ∑ q ∈ Icc 1 ⌊x ^ θ⌋₊, ELarge x ⌊Real.log x ^ B⌋₊ q ≤ C * x / Real.log x ^ A\n\n/-- Restrict the large-conductor estimate to the moduli x^σ < q ≤ x^θ. -/\ndef LargeConductorTail (σ θ A B : ℝ) : Prop :=\n  ∃ C > (0 : ℝ), ∀ x : ℝ, 2 < x →\n    ∑ q ∈ Ioc ⌊x ^ σ⌋₊ ⌊x ^ θ⌋₊, ELarge x ⌊Real.log x ^ B⌋₊ q ≤\n      C * x / Real.log x ^ A\n\nend ElliottHalberstam\n",
+   "natural_language_statement": "Definitions used in the formal proof of the Elliott-Halberstam conjecture: statement and structural results: `ELarge`, `LargeConductorBound`, `LargeConductorTail`, `largeConductorWave`, `smallConductorMass`, `smallConductorWave`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_SiegelTheorem",
+    "EH_PrimitiveCancellation"
+   ]
+  },
+  {
+   "definition_name": "EH_CharacterDiagonal",
+   "definition_title": "Definitions from CharacterDiagonal: characterDiagonal, diagonalRoot, primitiveEnergy",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_LargeConductor\n\nopen Finset ArithmeticFunction\nopen scoped Classical\n\nnamespace ElliottHalberstam\n\n/-- Energy at primitive modulus d. -/\nnoncomputable def primitiveEnergy (x : ℝ) (d : ℕ) : ℝ :=\n  ∑ χ : DirichletCharacter ℂ d with χ.IsPrimitive, ‖psiChar x χ‖ ^ 2\n\n/-- The diagonal in the squared, unnormalised large-conductor wave. -/\nnoncomputable def characterDiagonal (x : ℝ) (D q : ℕ) : ℝ :=\n  if h : q = 0 then 0 else\n    letI : NeZero q := ⟨h⟩\n    ∑ χ ∈ univ.erase (1 : DirichletCharacter ℂ q) with D < χ.conductor,\n      ‖psiChar x χ.primitiveCharacter‖ ^ 2\n\n/-- Normalised square root, in the same units as ELarge. -/\nnoncomputable def diagonalRoot (x : ℝ) (D q : ℕ) : ℝ :=\n  √(characterDiagonal x D q) / (q.totient : ℝ)\n\nend ElliottHalberstam\n",
+   "natural_language_statement": "Definitions used in the formal proof of the Elliott-Halberstam conjecture: statement and structural results: `characterDiagonal`, `diagonalRoot`, `primitiveEnergy`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterDiagonal.lean",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_LargeConductor"
+   ]
+  },
+  {
+   "definition_name": "EH_CharacterOffDiagonal",
+   "definition_title": "Definitions from CharacterOffDiagonal: EOff, OffDiagonalTail, characterCross, crossTerms",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_CharacterDiagonal\n\nopen Finset\nopen scoped Classical\n\nnamespace ElliottHalberstam\n\n/-- Ordered pairs of distinct indices. The real part is taken after summation. -/\nnoncomputable def crossTerms {ι : Type*} (S : Finset ι) (f : ι → ℂ) : ℝ :=\n  (∑ i ∈ S, ∑ j ∈ S.erase i, f i * (starRingEnd ℂ) (f j)).re\n\n/-- The signed correlation of different characters at one reduced residue. -/\nnoncomputable def characterCross (x : ℝ) (D : ℕ) {q : ℕ} [NeZero q] (a : (ZMod q)ˣ) : ℝ :=\n  crossTerms ((univ.erase (1 : DirichletCharacter ℂ q)).filter (fun χ ↦ D < χ.conductor))\n    (fun χ ↦ (starRingEnd ℂ) (χ a) * psiChar x χ.primitiveCharacter)\n\n/-- Maximum square root of the positive part of the signed off-diagonal.\nTaking absolute values of individual pairs would destroy cancellation. -/\nnoncomputable def EOff (x : ℝ) (D q : ℕ) : ℝ :=\n  if h : q = 0 then 0 else\n    letI : NeZero q := ⟨h⟩\n    ⨆ a : (ZMod q)ˣ, √(max 0 (characterCross x D a)) / (q.totient : ℝ)\n\n/-- Only the off-diagonal on the remaining moduli, with prescribed exponent 2A+7. -/\ndef OffDiagonalTail (σ θ A : ℝ) : Prop :=\n  ∃ C > (0 : ℝ), ∀ x : ℝ, 2 < x →\n    ∑ q ∈ Ioc ⌊x ^ σ⌋₊ ⌊x ^ θ⌋₊, EOff x ⌊Real.log x ^ (A + A + 7)⌋₊ q ≤\n      C * x / Real.log x ^ A\n\nend ElliottHalberstam\n",
+   "natural_language_statement": "Definitions used in the formal proof of the Elliott-Halberstam conjecture: statement and structural results: `EOff`, `OffDiagonalTail`, `characterCross`, `crossTerms`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterOffDiagonal.lean",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_CharacterDiagonal"
+   ]
+  },
+  {
+   "definition_name": "EH_Endpoint",
+   "definition_title": "Definitions from Endpoint: FriedlanderGranvilleStrongStatement",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_BasicMore\nimport Definitions.Def_EH_Basic\n\nopen Finset Real\n\nnamespace ElliottHalberstam\n\n/-- **Friedlander–Granville** [FG89], as a statement (not proved here): for every `B > 0` the\nElliott–Halberstam bound already fails with the sum over `q ≤ x / (log x)^B`. This, rather than\n`FriedlanderGranvilleStatement`, is the real content of their theorem. -/\ndef FriedlanderGranvilleStrongStatement : Prop :=\n  ∀ B : ℝ, 0 < B → ¬ ∀ A : ℝ, 0 < A → ∃ C > (0 : ℝ), ∀ x : ℕ, 2 < x →\n    ∑ q ∈ Icc 1 ⌊(x : ℝ) / Real.log x ^ B⌋₊, E x q ≤ C * x / Real.log x ^ A\n\nend ElliottHalberstam\n",
+   "natural_language_statement": "Definitions used in the formal proof of the Elliott-Halberstam conjecture: statement and structural results: `FriedlanderGranvilleStrongStatement`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Endpoint.lean",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_BasicMore",
+    "EH_Basic"
+   ]
+  },
+  {
+   "definition_name": "EH_ExceptionalModuli",
+   "definition_title": "Definitions from ExceptionalModuli: ExceptionalWeightBound, PrimeWindowBound, exceptionalModuli, exceptionalWeight, primeWindow",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_ThetaFormMore\nimport Definitions.Def_EH_SiegelTheorem\n\nopen Finset\nopen scoped Classical\n\nnamespace ElliottHalberstam\n\nnoncomputable def primeWindow (σ θ : ℝ) (x : ℕ) : Finset ℕ :=\n  Ioc ⌊(x : ℝ) ^ σ⌋₊ ⌊(x : ℝ) ^ θ⌋₊\n\n/-- Only use moduli above a level where Bombieri–Vinogradov is available. -/\ndef PrimeWindowBound (σ θ : ℝ) : Prop :=\n  ∀ A : ℝ, 0 < A → ∃ C > (0 : ℝ), ∀ x : ℕ, 2 < x →\n    ∑ q ∈ primeWindow σ θ x, E x q ≤ C * x / Real.log x ^ A\n\n/-- An exceptional modulus has at least one large discrepancy in the sense\nof the maximum E. The inequality is strict. -/\nnoncomputable def exceptionalModuli (σ θ A : ℝ) (x : ℕ) : Finset ℕ :=\n  (primeWindow σ θ x).filter fun q ↦\n    (x : ℝ) / Real.log x ^ (A + 2) < (q.totient : ℝ) * E x q\n\nnoncomputable def exceptionalWeight (σ θ A : ℝ) (x : ℕ) : ℝ :=\n  ∑ q ∈ exceptionalModuli σ θ A x, (q.totient : ℝ)⁻¹\n\n/-- A necessary and sufficient concentration condition, measured across moduli. -/\ndef ExceptionalWeightBound (σ θ : ℝ) : Prop :=\n  ∀ A : ℝ, 0 < A → ∃ C > (0 : ℝ), ∀ x : ℕ, 2 < x →\n    exceptionalWeight σ θ A x ≤ C / Real.log x ^ A\n\nend ElliottHalberstam\n",
+   "natural_language_statement": "Definitions used in the formal proof of the Elliott-Halberstam conjecture: statement and structural results: `ExceptionalWeightBound`, `PrimeWindowBound`, `exceptionalModuli`, `exceptionalWeight`, `primeWindow`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ExceptionalModuli.lean",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_ThetaFormMore",
+    "EH_SiegelTheorem"
+   ]
+  },
+  {
+   "definition_name": "EH_PrimeFourthMoment",
+   "definition_title": "Definitions from PrimeFourthMoment: exceptionalFourth",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_ExceptionalModuli\n\nopen Finset\nopen scoped Classical\n\nnamespace ElliottHalberstam\n\n/-- Fourth powers of the worst residue errors on the exceptional moduli.\nNo hypothesis about the location of a maximising residue is imposed. -/\nnoncomputable def exceptionalFourth (σ θ A : ℝ) (x : ℕ) : ℝ :=\n  ∑ q ∈ exceptionalModuli σ θ A x, E x q ^ 4\n\nend ElliottHalberstam\n",
+   "natural_language_statement": "Definitions used in the formal proof of the Elliott-Halberstam conjecture: statement and structural results: `exceptionalFourth`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimeFourthMoment.lean",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_ExceptionalModuli"
+   ]
+  },
+  {
+   "definition_name": "EH_Level05005",
+   "definition_title": "Definitions from Level05005: referenceLevel",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_PrimeFourthMoment\n\nopen Finset\nopen scoped Classical\n\nnamespace ElliottHalberstam\n\n/-- A fixed reference cutoff just inside the unconditional range. -/\nnoncomputable abbrev referenceLevel : ℝ := 49999 / 100000\n\nend ElliottHalberstam\n",
+   "natural_language_statement": "Definitions used in the formal proof of the Elliott-Halberstam conjecture: statement and structural results: `referenceLevel`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_PrimeFourthMoment"
+   ]
+  },
+  {
+   "definition_name": "EH_PrimeGapsBridge",
+   "definition_title": "Definitions from PrimeGapsBridge: BombieriVinogradov, primeCountingZMod, pi",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_ThetaFormMore\nimport Definitions.Def_EH_SiegelTheorem\n\nopen Finset Real\n\nnamespace PrimeGapsChallenge\n\nnoncomputable def Real.primeCountingZMod (x : ℝ) (q : ℕ) (a : ZMod q) : ℕ :=\n  {p : ℕ | p.Prime ∧ (p : ZMod q) = a ∧ p ≤ x}.ncard\n\n-- from PNT+\nnoncomputable def pi (x : ℝ) : ℝ :=\n  ⌊x⌋₊.primeCounting\n\nlocal notation \"π(\" x \"; \" q \", \" a \")\" => Real.primeCountingZMod x q a\nlocal notation \"π(\" x \")\" => pi x\n\nopen Nat in\n-- Corresponds to (1.3) in James Maynard's paper *Small gaps between primes*.\ndef BombieriVinogradov : Prop := ∀ θ < (1 / 2 : ℝ), ∀ A ≥ (1 : ℝ), ∃ c > (0 : ℝ), ∀ x ≥ (3 : ℝ),\n    ∑ q ∈ Icc (1 : ℕ) ⌊x ^ θ⌋₊, ⨆ a : (ZMod q)ˣ, |(π(x; q, a) - π(x) / φ q : ℝ)| ≤ c * x / x.log ^ A\n\nend PrimeGapsChallenge\n\nnamespace ElliottHalberstam\n\nend ElliottHalberstam\n",
+   "natural_language_statement": "Definitions used in the formal proof of the Elliott-Halberstam conjecture: statement and structural results: `BombieriVinogradov`, `primeCountingZMod`, `pi`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimeGapsBridge.lean",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_ThetaFormMore",
+    "EH_SiegelTheorem"
+   ]
+  },
+  {
+   "definition_name": "EH_ResidueMeanSquare",
+   "definition_title": "Definitions from ResidueMeanSquare: exceptionalResidues, residueRMS, trimmedError",
+   "definition": "import Mathlib\nimport Definitions.Def_EH_CharacterDiagonal\n\nopen Finset\nopen scoped Classical\n\nnamespace ElliottHalberstam\n\n/-- Root mean square of the original discrepancy over the φ(q) reduced classes. -/\nnoncomputable def residueRMS (x : ℝ) (q : ℕ) : ℝ :=\n  if h : q = 0 then 0 else\n    letI : NeZero q := ⟨h⟩\n    √((∑ a : (ZMod q)ˣ, (psiMod x q a - Chebyshev.psi x / (q.totient : ℝ)) ^ 2) /\n      (q.totient : ℝ))\n\n/-- Reduced residues whose error exceeds (log x)^B times the RMS. -/\nnoncomputable def exceptionalResidues (x B : ℝ) (q : ℕ) [NeZero q] : Finset (ZMod q)ˣ :=\n  univ.filter fun a ↦ Real.log x ^ B * residueRMS x q <\n    |psiMod x q a - Chebyshev.psi x / (q.totient : ℝ)|\n\n/-- Maximum error after zeroing the exceptional reduced residues. -/\nnoncomputable def trimmedError (x B : ℝ) (q : ℕ) : ℝ :=\n  if h : q = 0 then 0 else\n    letI : NeZero q := ⟨h⟩\n    ⨆ a : (ZMod q)ˣ, if a ∈ exceptionalResidues x B q then (0 : ℝ)\n      else |psiMod x q a - Chebyshev.psi x / (q.totient : ℝ)|\n\nend ElliottHalberstam\n",
+   "natural_language_statement": "Definitions used in the formal proof of the Elliott-Halberstam conjecture: statement and structural results: `exceptionalResidues`, `residueRMS`, `trimmedError`. Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ResidueMeanSquare.lean",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "EH_CharacterDiagonal"
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff",
+   "theorem_title": "The Elliott–Halberstam conjecture, unfolded",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_BasicMore\nimport Definitions.Def_EH_Basic\n\nopen Finset Real ArithmeticFunction\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.elliottHalberstamConjecture_iff :\n    ElliottHalberstamConjecture ↔\n      ∀ θ : ℝ, θ < 1 → ∀ A : ℝ, 0 < A → ∃ C > (0 : ℝ), ∀ x : ℕ, 2 < x →\n        ∑ q ∈ Icc 1 ⌊(x : ℝ) ^ θ⌋₊, E x q ≤ C * x / Real.log x ^ A := by sorry",
+   "natural_language_statement": "Unfolded, the conjecture has exactly the shape of `ElliottHalberstamConjecture.elliott_halberstam` in formal-conjectures.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Basic.lean#L91-L97",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.ehLevel_of_nonpos",
+   "theorem_title": "For θ ≤ 0, only q = 1 is summed, and E(x; 1) = 0, so EH(θ) holds trivially",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_BasicMore\nimport Definitions.Def_EH_Basic\n\nopen Finset Real ArithmeticFunction\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.ehLevel_of_nonpos {θ : ℝ} (hθ : θ ≤ 0) : EHLevel θ := by sorry",
+   "natural_language_statement": "For `θ ≤ 0`, only `q = 1` is summed, and `E(x; 1) = 0`, so `EH(θ)` holds trivially.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Basic.lean#L122-L135",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.psiMod_eq_sum_characters",
+   "theorem_title": "ψ(x; q, a) = (1/φ(q)) ∑_χ χ̄(a) ψ(x, χ) for a coprime to q",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_BasicMore\nimport Definitions.Def_EH_CharacterExpansion\n\nopen Finset ArithmeticFunction\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.psiMod_eq_sum_characters {q : ℕ} [NeZero q] (x : ℝ) (a : (ZMod q)ˣ) :\n    (psiMod x q a : ℂ) =\n      (∑ χ : DirichletCharacter ℂ q, (starRingEnd ℂ) (χ a) * psiChar x χ) / q.totient := by sorry",
+   "natural_language_statement": "`ψ(x; q, a) = (1/φ(q)) ∑_χ χ̄(a) ψ(x, χ)` for `a` coprime to `q`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterExpansion.lean#L42-L48",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.E_le_trivial",
+   "theorem_title": "A trivial bound for the discrepancy E(n; q)",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_ThetaFormMore\nimport Definitions.Def_EH_PartialSummation\n\nopen Finset Real ArithmeticFunction\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.E_le_trivial (n : ℕ) {q : ℕ} (hq : 1 ≤ q) :\n    E n q ≤ 1 * ((n : ℝ) / q + 1) + 2 * n * ((q.totient : ℝ))⁻¹ := by sorry",
+   "natural_language_statement": "For `n : ℕ` and `q ≥ 1`, the maximal discrepancy `E(n; q)` of primes up to `n` in reduced residue classes mod `q` is at most `(n/q + 1) + 2n/φ(q)`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Equivalence.lean#L91-L117",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff_theta",
+   "theorem_title": "The π form of the Elliott–Halberstam conjecture is equivalent to the ϑ form",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_ThetaFormMore\nimport Definitions.Def_EH_PartialSummation\n\nopen Finset Real ArithmeticFunction\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.elliottHalberstamConjecture_iff_theta :\n    ElliottHalberstamConjecture ↔ ElliottHalberstamConjectureTheta := by sorry",
+   "natural_language_statement": "**The `π` form of the Elliott–Halberstam conjecture is equivalent to the `ϑ` form.**\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Equivalence.lean#L454-L467",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.vaughan_identity_apply",
+   "theorem_title": "Vaughan's identity for n > V",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_Vaughan\n\nopen ArithmeticFunction\nopen scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.vaughan_identity_apply (U V : ℕ) {n : ℕ} (hn : V < n) :\n    Λ n = (low (μ : ArithmeticFunction ℝ) U * log) n\n        - (low (μ : ArithmeticFunction ℝ) U * low Λ V * (ζ : ArithmeticFunction ℝ)) n\n        + (high (μ : ArithmeticFunction ℝ) U * high Λ V * (ζ : ArithmeticFunction ℝ)) n := by sorry",
+   "natural_language_statement": "Vaughan's identity at `n > V`: the term `Λ_{≤V}` drops out.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Vaughan.lean#L57-L72",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primitiveWave_error",
+   "theorem_title": "Error of replacing ψ(x; q, a) by its primitive-character wave",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_PrimitiveCancellation\n\nopen Finset ArithmeticFunction\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.primitiveWave_error (x : ℝ) {q : ℕ} [NeZero q] (a : (ZMod q)ˣ) :\n    |abs (psiMod x q a - Chebyshev.psi x / (q.totient : ℝ)) -\n      ‖primitiveWave x a‖ / (q.totient : ℝ)| ≤\n        (q.primeFactors.card : ℝ) * Real.log (⌊x⌋₊ : ℝ) := by sorry",
+   "natural_language_statement": "The principal term and each induction error cost at most the same sum T. There are exactly φ(q) such terms, cancelling the normalisation.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimitiveCancellation.lean#L31-L78",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.abs_EPsi_sub_EPrimitive_le",
+   "theorem_title": "E_ψ and E_primitive differ by at most the cost of induction",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_PrimitiveCancellation\n\nopen Finset ArithmeticFunction\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.abs_EPsi_sub_EPrimitive_le (x : ℝ) {q : ℕ} [NeZero q] :\n    |EPsi x q - EPrimitive x q| ≤\n      (q.primeFactors.card : ℝ) * Real.log (⌊x⌋₊ : ℝ) := by sorry",
+   "natural_language_statement": "The two maxima differ by at most the cost of induction, even when their maximising residues differ.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimitiveCancellation.lean#L80-L99",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_abs_EPsi_sub_EPrimitive_le",
+   "theorem_title": "Summed cost of passing to primitive characters is O(Q log² x)",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_PrimitiveCancellation\n\nopen Finset ArithmeticFunction\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_abs_EPsi_sub_EPrimitive_le {x : ℝ} (hx : 2 < x) {Q : ℕ} (hQ : (Q : ℝ) ≤ x) :\n    ∑ q ∈ Icc 1 Q, |EPsi x q - EPrimitive x q| ≤ 3 * Real.log x ^ 2 * Q := by sorry",
+   "natural_language_statement": "Linear dependence on Q, up to logarithms, instead of Q² log x.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimitiveCancellation.lean#L101-L121",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation",
+   "theorem_title": "The ψ form of EH(θ) is equivalent to primitive cancellation",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_PrimitiveCancellation\n\nopen Finset ArithmeticFunction\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation {θ : ℝ} (hθ : θ < 1) :\n    EHLevelPsi θ ↔ PrimitiveCancellation θ := by sorry",
+   "natural_language_statement": "For `θ < 1`, the `ψ` form `EHLevelPsi θ` of the Elliott–Halberstam estimate at level `θ` holds if and only if `PrimitiveCancellation θ`, the same estimate with each character replaced by its inducing primitive character. Both directions preserve the level, including at and above 1/2.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimitiveCancellation.lean#L128-L160",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff_primitiveCancellation",
+   "theorem_title": "The full conjecture is equivalent to the primitive cancellation estimates",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_PrimitiveCancellation\n\nopen Finset ArithmeticFunction\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.elliottHalberstamConjecture_iff_primitiveCancellation :\n    ElliottHalberstamConjecture ↔ ∀ θ : ℝ, θ < 1 → PrimitiveCancellation θ := by sorry",
+   "natural_language_statement": "The full conjecture is equivalent to the primitive cancellation estimates.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimitiveCancellation.lean#L162-L167",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.smallConductorWave_le",
+   "theorem_title": "Each inducing primitive character occurs at most once at modulus q",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_LargeConductor\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.smallConductorWave_le (x : ℝ) (D : ℕ) {q : ℕ} [NeZero q] (a : (ZMod q)ˣ) :\n    ‖smallConductorWave x D a‖ / (q.totient : ℝ) ≤ smallConductorMass x D q := by sorry",
+   "natural_language_statement": "Each inducing primitive character occurs at most once at modulus q.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L48-L69",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.abs_EPrimitive_sub_ELarge_le",
+   "theorem_title": "Dropping small-conductor characters changes the maximum by at most their mass",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_LargeConductor\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.abs_EPrimitive_sub_ELarge_le (x : ℝ) (D : ℕ) {q : ℕ} [NeZero q] :\n    |EPrimitive x q - ELarge x D q| ≤ smallConductorMass x D q := by sorry",
+   "natural_language_statement": "Comparing the maxima does not require the maximising residues to agree.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L71-L91",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_smallConductorMass_le",
+   "theorem_title": "A finite estimate for arbitrary Q and D, including D = 0 and D > Q",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_LargeConductor\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_smallConductorMass_le (x : ℝ) (D Q : ℕ) :\n    ∑ q ∈ Icc 1 Q, smallConductorMass x D q ≤\n      (∑ k ∈ Icc 1 Q, (k.totient : ℝ)⁻¹) * ∑ d ∈ Icc 2 D, (d : ℝ) * EPsi x d := by sorry",
+   "natural_language_statement": "A finite estimate for arbitrary Q and D, including D = 0 and D > Q.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L93-L116",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.smallConductorMass_saving",
+   "theorem_title": "The dropped mass saves any fixed power of log x, uniformly in Q ≤ x and D ≤ (log x)^B",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_LargeConductor\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.smallConductorMass_saving {A B : ℝ} (hA : 0 < A) (hB : 0 ≤ B) :\n    ∃ K > (0 : ℝ), ∀ x : ℝ, 2 < x → ∀ D Q : ℕ, (D : ℝ) ≤ Real.log x ^ B → (Q : ℝ) ≤ x →\n      ∑ q ∈ Icc 1 Q, smallConductorMass x D q ≤ K * x / Real.log x ^ A := by sorry",
+   "natural_language_statement": "The dropped mass saves any fixed power of log x, uniformly in Q ≤ x and D ≤ (log x)^B. The Siegel–Walfisz exponent pays for D² and the sum of reciprocal totients.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L118-L149",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_abs_EPrimitive_sub_ELarge_saving",
+   "theorem_title": "Dropping small-conductor characters is negligible on average",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_LargeConductor\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_abs_EPrimitive_sub_ELarge_saving {A B : ℝ} (hA : 0 < A) (hB : 0 ≤ B) :\n    ∃ K > (0 : ℝ), ∀ x : ℝ, 2 < x → ∀ D Q : ℕ, (D : ℝ) ≤ Real.log x ^ B → (Q : ℝ) ≤ x →\n      ∑ q ∈ Icc 1 Q, |EPrimitive x q - ELarge x D q| ≤ K * x / Real.log x ^ A := by sorry",
+   "natural_language_statement": "Even the sum of absolute changes in the maxima is negligible.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L151-L161",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primitiveBound_iff_largeConductorBound",
+   "theorem_title": "Primitive bound is equivalent to the large-conductor bound",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_LargeConductor\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.primitiveBound_iff_largeConductorBound {θ A B : ℝ}\n    (hθ : θ < 1) (hA : 0 < A) (hB : 0 ≤ B) :\n    (∃ C > (0 : ℝ), ∀ x : ℝ, 2 < x →\n      ∑ q ∈ Icc 1 ⌊x ^ θ⌋₊, EPrimitive x q ≤ C * x / Real.log x ^ A) ↔\n      LargeConductorBound θ A B := by sorry",
+   "natural_language_statement": "For `θ < 1`, `A > 0`, `B ≥ 0`: the level-`θ` bound for `EPrimitive` saving `(log x)^A` holds if and only if `LargeConductorBound θ A B`, where characters of conductor at most `(log x)^B` are dropped. The transfer preserves `θ` and `A`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L168-L194",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff_largeConductor",
+   "theorem_title": "EH is equivalent to large-conductor estimates",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_LargeConductor\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.elliottHalberstamConjecture_iff_largeConductor :\n    ElliottHalberstamConjecture ↔\n      ∀ θ : ℝ, 1 / 2 < θ → θ < 1 → ∀ A : ℝ, 0 < A →\n        ∃ B : ℝ, 0 < B ∧ LargeConductorBound θ A B := by sorry",
+   "natural_language_statement": "**Stage 7.** It suffices to prove a large-conductor estimate for each level strictly between 1/2 and 1 and each A > 0. The cutoff exponent B > 0 may depend on θ and A, but must be fixed before x is chosen. The endpoint θ = 1/2 follows by monotonicity from any larger level.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L209-L231",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.largeConductorBound_iff_tail",
+   "theorem_title": "Large-conductor bound equals its tail above x^σ",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_LargeConductor\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.largeConductorBound_iff_tail {σ θ A B : ℝ} (hσ : σ < 1 / 2)\n    (hA : 0 < A) (hB : 0 ≤ B) :\n    LargeConductorBound θ A B ↔ LargeConductorTail σ θ A B := by sorry",
+   "natural_language_statement": "For `σ < 1/2`, `A > 0`, `B ≥ 0`: `LargeConductorBound θ A B` holds if and only if `LargeConductorTail σ θ A B`, the same bound restricted to moduli above `x^σ`. Bombieri–Vinogradov pays for the moduli up to `x^σ`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L248-L275",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff_largeConductorTail",
+   "theorem_title": "EH is equivalent to large-conductor tail estimates above x^σ",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_LargeConductor\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.elliottHalberstamConjecture_iff_largeConductorTail {σ : ℝ} (hσ : σ < 1 / 2) :\n    ElliottHalberstamConjecture ↔\n      ∀ θ : ℝ, 1 / 2 < θ → θ < 1 → ∀ A : ℝ, 0 < A →\n        ∃ B : ℝ, 0 < B ∧ LargeConductorTail σ θ A B := by sorry",
+   "natural_language_statement": "Final target for any chosen σ < 1/2. Neither small moduli nor characters of polylogarithmic conductor need to be estimated again.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L277-L290",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primitiveEnergy_sieve",
+   "theorem_title": "The large sieve applied to the von Mangoldt coefficients",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_CharacterDiagonal\n\nopen Finset ArithmeticFunction\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.primitiveEnergy_sieve {x : ℝ} (hx : 2 < x) {Q : ℕ} (hQ : 1 ≤ Q) :\n    ∑ d ∈ Icc 1 Q, (d : ℝ) / d.totient * primitiveEnergy x d ≤\n      (8 * x + 5 * (Q : ℝ) ^ 2) * (x * Real.log x ^ 2) := by sorry",
+   "natural_language_statement": "The large sieve applied to the von Mangoldt coefficients.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterDiagonal.lean#L43-L73",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primitiveEnergy_block",
+   "theorem_title": "On a dyadic block trade the sieve weight d/φ(d) for 1/φ(d)",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_CharacterDiagonal\n\nopen Finset ArithmeticFunction\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.primitiveEnergy_block {x : ℝ} (hx : 2 < x) {R M Q : ℕ}\n    (hR : 1 ≤ R) (hRM : R ≤ M) (hMQ : M ≤ Q) :\n    ∑ d ∈ Ioc M (2 * M), (d.totient : ℝ)⁻¹ * primitiveEnergy x d ≤\n      (8 * x / R + 20 * Q) * (x * Real.log x ^ 2) := by sorry",
+   "natural_language_statement": "On a dyadic block trade the sieve weight d/φ(d) for 1/φ(d).\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterDiagonal.lean#L75-L106",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primitiveEnergy_tail",
+   "theorem_title": "A finite estimate for the weighted primitive tail",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_CharacterDiagonal\n\nopen Finset ArithmeticFunction\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.primitiveEnergy_tail {x : ℝ} (hx : 2 < x) {R : ℕ} (hR : 1 ≤ R) (Q : ℕ) :\n    ∑ d ∈ Ioc R Q, (d.totient : ℝ)⁻¹ * primitiveEnergy x d ≤\n      (Nat.log 2 Q + 1 : ℕ) * ((8 * x / R + 20 * Q) * (x * Real.log x ^ 2)) := by sorry",
+   "natural_language_statement": "A finite estimate for the weighted primitive tail.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterDiagonal.lean#L108-L141",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_characterDiagonal_le",
+   "theorem_title": "Count each primitive inducer once at each multiple of its conductor",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_CharacterDiagonal\n\nopen Finset ArithmeticFunction\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_characterDiagonal_le (x : ℝ) (D Q : ℕ) :\n    ∑ q ∈ Icc 1 Q, (q.totient : ℝ)⁻¹ * characterDiagonal x D q ≤\n      (∑ k ∈ Icc 1 Q, (k.totient : ℝ)⁻¹) *\n        ∑ d ∈ Ioc (max 1 D) Q, (d.totient : ℝ)⁻¹ * primitiveEnergy x d := by sorry",
+   "natural_language_statement": "Count each primitive inducer once at each multiple of its conductor.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterDiagonal.lean#L143-L177",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_diagonalRoot_sq_le",
+   "theorem_title": "Cauchy–Schwarz with reciprocal totients, followed by the large sieve",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_CharacterDiagonal\n\nopen Finset ArithmeticFunction\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_diagonalRoot_sq_le {x : ℝ} (hx : 2 < x) (D Q : ℕ) (hQ : (Q : ℝ) ≤ x) :\n    (∑ q ∈ Icc 1 Q, diagonalRoot x D q) ^ 2 ≤\n      192 * x * (Real.log x ^ 7 * (8 * x / (max 1 D : ℕ) + 20 * Q)) := by sorry",
+   "natural_language_statement": "Cauchy–Schwarz with reciprocal totients, followed by the large sieve.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterDiagonal.lean#L179-L205",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.diagonalRoot_saving",
+   "theorem_title": "The diagonal is negligible at every fixed level below one",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_CharacterDiagonal\n\nopen Finset ArithmeticFunction\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.diagonalRoot_saving {θ A : ℝ} (hθ : θ < 1) (hA : 0 < A) :\n    ∃ C > (0 : ℝ), ∀ x : ℝ, 2 < x →\n      ∑ q ∈ Icc 1 ⌊x ^ θ⌋₊, diagonalRoot x ⌊Real.log x ^ (A + A + 7)⌋₊ q ≤\n        C * x / Real.log x ^ A := by sorry",
+   "natural_language_statement": "The diagonal is negligible at every fixed level below one. The choice B = 2A + 7 accounts for the square root and all logarithmic losses.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterDiagonal.lean#L207-L248",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.offDiagonal_sandwich",
+   "theorem_title": "The off-diagonal captures the large wave to within one diagonal root",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_CharacterOffDiagonal\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.offDiagonal_sandwich (x : ℝ) (D : ℕ) {q : ℕ} [NeZero q] :\n    EOff x D q ≤ ELarge x D q ∧ ELarge x D q ≤ EOff x D q + diagonalRoot x D q := by sorry",
+   "natural_language_statement": "The off-diagonal captures the large wave to within one diagonal root.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterOffDiagonal.lean#L51-L72",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff_offDiagonalTail",
+   "theorem_title": "EH is equivalent to off-diagonal character tail estimates",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_CharacterOffDiagonal\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.elliottHalberstamConjecture_iff_offDiagonalTail {σ : ℝ} (hσ : σ < 1 / 2) :\n    ElliottHalberstamConjecture ↔\n      ∀ θ : ℝ, 1 / 2 < θ → θ < 1 → ∀ A : ℝ, 0 < A → OffDiagonalTail σ θ A := by sorry",
+   "natural_language_statement": "**Stage 8.** All remaining cancellation is between distinct characters.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterOffDiagonal.lean#L121-L135",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.half_le_E",
+   "theorem_title": "If q is an odd prime with π(x) + 1 < q and 2 ≤ x, then E(x; q) ≥ 1/2",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_Endpoint\n\nopen Finset Real\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.half_le_E {x q : ℕ} (hq : q.Prime) (hx : 2 ≤ x) (hqx : Nat.primeCounting x + 1 < q) :\n    1 / 2 ≤ E x q := by sorry",
+   "natural_language_statement": "If `q` is an odd prime with `π(x) + 1 < q` and `2 ≤ x`, then `E(x; q) ≥ 1/2`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Endpoint.lean#L26-L62",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_E_Icc_ge",
+   "theorem_title": "∑_{q ≤ x} E(x; q) ≥ π(x)/4 - 1 for x ≥ 2",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_Endpoint\n\nopen Finset Real\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.sum_E_Icc_ge {x : ℕ} (hx : 2 ≤ x) :\n    (Nat.primeCounting x : ℝ) / 4 - 1 ≤ ∑ q ∈ Icc 1 x, E x q := by sorry",
+   "natural_language_statement": "`∑_{q ≤ x} E(x; q) ≥ π(x)/4 - 1` for `x ≥ 2`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Endpoint.lean#L64-L99",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primeCounting_ge",
+   "theorem_title": "Chebyshev's lower bound π(n) ≥ n / (2 log n) for n ≥ 18",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_Endpoint\n\nopen Finset Real\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.primeCounting_ge {n : ℕ} (hn : 18 ≤ n) :\n    (n : ℝ) / (2 * Real.log n) ≤ Nat.primeCounting n := by sorry",
+   "natural_language_statement": "Chebyshev's lower bound in a convenient form: `π(n) ≥ n / (2 log n)` for `n ≥ 18`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Endpoint.lean#L101-L119",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.friedlanderGranvilleStatement",
+   "theorem_title": "The Elliott–Halberstam bound fails with the sum over all q ≤ x",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_Endpoint\n\nopen Finset Real\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.friedlanderGranvilleStatement : FriedlanderGranvilleStatement := by sorry",
+   "natural_language_statement": "**The Elliott–Halberstam bound fails with the sum over all `q ≤ x`.** This is the statement recorded as `FriedlanderGranvilleStatement`; in this form it is elementary.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Endpoint.lean#L121-L160",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.FriedlanderGranvilleStrongStatement.weak",
+   "theorem_title": "The strong form implies the weak one (the sum over more moduli is larger)",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_Endpoint\n\nopen Finset Real\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.FriedlanderGranvilleStrongStatement.weak (h : FriedlanderGranvilleStrongStatement) :\n    FriedlanderGranvilleStatement := by sorry",
+   "natural_language_statement": "The strong form implies the weak one (the sum over more moduli is larger).\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Endpoint.lean#L169-L183",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.totient_mul_E_le_four",
+   "theorem_title": "φ(q) · E(x; q) ≤ 4x",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_ExceptionalModuli\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.totient_mul_E_le_four {x q : ℕ} (hq : 1 ≤ q) (hqx : q ≤ x) :\n    (q.totient : ℝ) * E x q ≤ 4 * x := by sorry",
+   "natural_language_statement": "Elementary upper bound on the full maximum.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ExceptionalModuli.lean#L75-L87",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.ordinaryModuli_saving",
+   "theorem_title": "Every nonexceptional modulus is accounted for, uniformly up to θ = 1",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_ExceptionalModuli\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.ordinaryModuli_saving {σ θ A : ℝ} (hθ : θ ≤ 1) {x : ℕ} (hx : 2 < x) :\n    ∑ q ∈ primeWindow σ θ x \\ exceptionalModuli σ θ A x, E x q ≤\n      8 * x / Real.log x ^ A := by sorry",
+   "natural_language_statement": "Every nonexceptional modulus is accounted for, uniformly up to θ = 1.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ExceptionalModuli.lean#L89-L113",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primeWindow_of_exceptional",
+   "theorem_title": "The window estimate follows from control on the exceptional moduli only",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_ExceptionalModuli\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.primeWindow_of_exceptional {σ θ : ℝ} (hθ : θ ≤ 1)\n    (h : ∀ A : ℝ, 0 < A → ∃ C > (0 : ℝ), ∀ x : ℕ, 2 < x →\n      ∑ q ∈ exceptionalModuli σ θ A x, E x q ≤ C * x / Real.log x ^ A) :\n    PrimeWindowBound σ θ := by sorry",
+   "natural_language_statement": "The window estimate follows from control on the exceptional moduli only.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ExceptionalModuli.lean#L115-L125",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.ehLevel_iff_exceptionalWeight",
+   "theorem_title": "EH(θ) is equivalent to a bound on the exceptional weight",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_ExceptionalModuli\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.ehLevel_iff_exceptionalWeight {σ θ : ℝ} (hσ : σ < 1 / 2) (hθ : θ ≤ 1) :\n    EHLevel θ ↔ ExceptionalWeightBound σ θ := by sorry",
+   "natural_language_statement": "For `σ < 1/2` and `θ ≤ 1`, the level-`θ` Elliott–Halberstam estimate `EHLevel θ` holds if and only if `ExceptionalWeightBound σ θ`: the total reciprocal-totient weight of the exceptional moduli in the window above `x^σ` saves every power of `log x`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ExceptionalModuli.lean#L132-L171",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primeWindow_E_le",
+   "theorem_title": "On the window above x^σ, the maximum discrepancy is at most 12 log x times x^(1-σ)",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_Level05005\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.primeWindow_E_le {σ θ : ℝ} (hθ : θ ≤ 1) {x : ℕ} (hx : 2 < x)\n    {q : ℕ} (hq : q ∈ primeWindow σ θ x) :\n    E x q ≤ 12 * Real.log x * (x : ℝ) ^ (1 - σ) := by sorry",
+   "natural_language_statement": "On the window above x^σ, the maximum discrepancy is at most 12 log x times x^(1-σ).\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L15-L39",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exceptionalFourth_baseline",
+   "theorem_title": "An explicit baseline for the exceptional fourth moment",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_Level05005\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.exceptionalFourth_baseline {σ θ : ℝ} (hθ : θ ≤ 1) (A : ℝ) {x : ℕ} (hx : 2 < x) :\n    exceptionalFourth σ θ A x ≤ 55296 * (Real.log x ^ 5 * (x : ℝ) ^ (4 - 3 * σ)) := by sorry",
+   "natural_language_statement": "An explicit baseline for the exceptional fourth moment. It uses no distribution hypothesis. Its exponent falls short for θ ≥ 1/2 when σ < 1/2.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L41-L81",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.baseline_meets_test_iff",
+   "theorem_title": "When the fourth-moment baseline meets the power test",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_Level05005\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.baseline_meets_test_iff (σ θ : ℝ) :\n    4 - 3 * σ < 4 - 3 * θ ↔ θ < σ := by sorry",
+   "natural_language_statement": "`4 − 3σ < 4 − 3θ` holds if and only if `θ < σ`: the explicit baseline for the exceptional fourth moment meets the strict power test only when `θ < σ`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L83-L85",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.referenceLevel_EH",
+   "theorem_title": "Elliott–Halberstam holds at the reference level 0.49999",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_Level05005\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.referenceLevel_EH : EHLevel referenceLevel := by sorry",
+   "natural_language_statement": "`EHLevel` holds at `referenceLevel = 49999/100000`, a consequence of the Bombieri–Vinogradov theorem.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L90-L91",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.level05005_iff_weight",
+   "theorem_title": "EH(0.5005) is equivalent to an exceptional-weight bound",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_Level05005\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.level05005_iff_weight :\n    EHLevel (1001 / 2000) ↔ ExceptionalWeightBound referenceLevel (1001 / 2000) := by sorry",
+   "natural_language_statement": "`EHLevel (1001/2000)` holds if and only if `ExceptionalWeightBound referenceLevel (1001/2000)`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L93-L95",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.level05001_iff_weight",
+   "theorem_title": "EH(0.5001) is equivalent to an exceptional-weight bound",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_Level05005\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.level05001_iff_weight :\n    EHLevel (5001 / 10000) ↔ ExceptionalWeightBound referenceLevel (5001 / 10000) := by sorry",
+   "natural_language_statement": "`EHLevel (5001/10000)` holds if and only if `ExceptionalWeightBound referenceLevel (5001/10000)`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L97-L99",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.level05001_of_level05005",
+   "theorem_title": "EH at level 0.5005 implies EH at level 0.5001",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_Level05005\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.level05001_of_level05005 (h : EHLevel (1001 / 2000)) : EHLevel (5001 / 10000) := by sorry",
+   "natural_language_statement": "If `EHLevel (1001/2000)` holds then so does `EHLevel (5001/10000)` (monotonicity in the level).\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L113-L114",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exceptionalWeight_mul_le_card",
+   "theorem_title": "Exceptional weight is bounded by a cardinality count",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_Level05005\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.exceptionalWeight_mul_le_card {σ θ : ℝ} (hθ : θ ≤ 1) (A : ℝ) {x : ℕ} (hx : 2 < x) :\n    exceptionalWeight σ θ A x * (x : ℝ) ^ σ ≤\n      ((exceptionalModuli σ θ A x).card : ℝ) * (3 * Real.log x) := by sorry",
+   "natural_language_statement": "A cardinality test for the exceptional weight. Every exceptional modulus exceeds x^σ, so its reciprocal totient is at most 3 log x / x^σ.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L116-L135",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.many_exceptional_of_not_ehLevel",
+   "theorem_title": "Failure forces arbitrarily large clusters of exceptional moduli",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_Level05005\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.many_exceptional_of_not_ehLevel {σ θ : ℝ} (hσ : σ < 1 / 2) (hθ : θ ≤ 1)\n    (hf : ¬ EHLevel θ) :\n    ∃ A : ℝ, 0 < A ∧ ∀ N : ℕ, ∀ K > (0 : ℝ), ∃ x : ℕ, N < x ∧ 2 < x ∧\n      K * (x : ℝ) ^ σ / Real.log x ^ (A + 1) < ((exceptionalModuli σ θ A x).card : ℝ) := by sorry",
+   "natural_language_statement": "Failure forces arbitrarily large clusters of exceptional moduli. The exponent A is fixed before the size threshold N and multiplier K.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L137-L166",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.E_le_succ",
+   "theorem_title": "The trivial bound E(n; q) ≤ n + 1",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_PrimeGapsBridge\n\nopen Finset Real\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.E_le_succ (n q : ℕ) : E n q ≤ n + 1 := by sorry",
+   "natural_language_statement": "The trivial bound `E(n; q) ≤ n + 1`.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimeGapsBridge.lean#L62-L83",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primeGapsBombieriVinogradov",
+   "theorem_title": "The Bombieri–Vinogradov hypothesis of PrimeGapsLib holds",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_PrimeGapsBridge\n\nopen Finset Real\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.primeGapsBombieriVinogradov : PrimeGapsChallenge.BombieriVinogradov := by sorry",
+   "natural_language_statement": "**The Bombieri–Vinogradov hypothesis of PrimeGapsLib holds.**\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimeGapsBridge.lean#L85-L175",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.character_wave_parseval",
+   "theorem_title": "Parseval for an arbitrary subset of characters, including the empty set",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_ResidueMeanSquare\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.character_wave_parseval {q : ℕ} [NeZero q] (S : Finset (DirichletCharacter ℂ q))\n    (c : DirichletCharacter ℂ q → ℂ) :\n    ∑ a : (ZMod q)ˣ, ‖∑ χ ∈ S, (starRingEnd ℂ) (χ a) * c χ‖ ^ 2 =\n      q.totient * ∑ χ ∈ S, ‖c χ‖ ^ 2 := by sorry",
+   "natural_language_statement": "Parseval for an arbitrary subset of characters, including the empty set.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ResidueMeanSquare.lean#L33-L56",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.residueRMS_le",
+   "theorem_title": "Transfer to the original residues with a uniform error in each class",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_ResidueMeanSquare\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.residueRMS_le {x : ℝ} (hx : 2 < x) (D : ℕ) {q : ℕ} [NeZero q] (hq : (q : ℝ) ≤ x) :\n    residueRMS x q ≤ 2 * (diagonalRoot x D q +\n      (smallConductorMass x D q + 3 * Real.log x ^ 2)) := by sorry",
+   "natural_language_statement": "Transfer to the original residues with a uniform error in each class.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ResidueMeanSquare.lean#L92-L128",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.residueRMS_saving",
+   "theorem_title": "Unconditional RMS analogue of the ψ statement at every fixed level below 1",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_ResidueMeanSquare\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.residueRMS_saving {θ A : ℝ} (hθ : θ < 1) (hA : 0 < A) :\n    ∃ C > (0 : ℝ), ∀ x : ℝ, 2 < x →\n      ∑ q ∈ Icc 1 ⌊x ^ θ⌋₊, residueRMS x q ≤ C * x / Real.log x ^ A := by sorry",
+   "natural_language_statement": "Unconditional RMS analogue of the ψ statement at every fixed level below 1.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ResidueMeanSquare.lean#L130-L166",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exceptionalResidues_card",
+   "theorem_title": "At each modulus at most a fraction (log x)^(-2B) is discarded",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_ResidueMeanSquare\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.exceptionalResidues_card {x : ℝ} (hx : 2 < x) (B : ℝ) (q : ℕ) [NeZero q] :\n    ((exceptionalResidues x B q).card : ℝ) * (Real.log x ^ B) ^ 2 ≤ q.totient := by sorry",
+   "natural_language_statement": "At each modulus at most a fraction (log x)^(-2B) is discarded.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ResidueMeanSquare.lean#L175-L202",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ElliottHalberstam.trimmedError_saving",
+   "theorem_title": "Unconditional maximum after removing the stated exceptional fraction",
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_ResidueMeanSquare\n\nopen Finset\nopen scoped Classical\nopen ElliottHalberstam\n",
+   "formal_statement": "theorem ElliottHalberstam.trimmedError_saving {θ A B : ℝ} (hθ : θ < 1) (hA : 0 < A) (hB : 0 ≤ B) :\n    ∃ C > (0 : ℝ), ∀ x : ℝ, 2 < x →\n      ∑ q ∈ Icc 1 ⌊x ^ θ⌋₊, trimmedError x B q ≤ C * x / Real.log x ^ A := by sorry",
+   "natural_language_statement": "Unconditional maximum after removing the stated exceptional fraction. The removed classes may depend on both x and q.\n\n_Role:_ part of the structural study of the Elliott–Halberstam conjecture (reformulations and reductions; the conjecture itself is open). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ResidueMeanSquare.lean#L211-L236",
+   "tags": [
+    "elliott-halberstam"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff",
+   "file": "Solutions/Sol_ElliottHalberstam_elliottHalberstamConjecture_iff.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Basic.lean#L91-L97).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.ehLevel_of_nonpos",
+   "file": "Solutions/Sol_ElliottHalberstam_ehLevel_of_nonpos.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Basic.lean#L122-L135). Helper lemmas inlined: `E_one`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.psiMod_eq_sum_characters",
+   "file": "Solutions/Sol_ElliottHalberstam_psiMod_eq_sum_characters.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterExpansion.lean#L42-L48). The proof uses the platform theorems `ElliottHalberstam.totient_mul_psiMod`.",
+   "imports_theorems": [
+    "ElliottHalberstam.totient_mul_psiMod"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.E_le_trivial",
+   "file": "Solutions/Sol_ElliottHalberstam_E_le_trivial.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Equivalence.lean#L91-L117). The proof uses the platform theorems `ElliottHalberstam.card_class_le`. Helper lemmas inlined: `card_class_le_real`, `primeCountingMod_eq`, `primeCounting_eq`.",
+   "imports_theorems": [
+    "ElliottHalberstam.card_class_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff_theta",
+   "file": "Solutions/Sol_ElliottHalberstam_elliottHalberstamConjecture_iff_theta.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Equivalence.lean#L454-L467). The proof uses the platform theorems `ElliottHalberstam.ehLevelTheta_of_ehLevel`, `ElliottHalberstam.ehLevel_of_ehLevelTheta`. Helper lemmas inlined: `mono`, `mono`, `mono`, `EPsi_nonneg`, `ETheta_nonneg`, `E_nonneg`, `sum_EPsi_mono`, `sum_E_mono`.",
+   "imports_theorems": [
+    "ElliottHalberstam.ehLevelTheta_of_ehLevel",
+    "ElliottHalberstam.ehLevel_of_ehLevelTheta"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.vaughan_identity_apply",
+   "file": "Solutions/Sol_ElliottHalberstam_vaughan_identity_apply.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Vaughan.lean#L57-L72). The proof uses the platform theorems `ElliottHalberstam.vaughan_identity`.",
+   "imports_theorems": [
+    "ElliottHalberstam.vaughan_identity"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primitiveWave_error",
+   "file": "Solutions/Sol_ElliottHalberstam_primitiveWave_error.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimitiveCancellation.lean#L31-L78). The proof uses the platform theorems `ElliottHalberstam.norm_psiChar_one_sub_le`, `ElliottHalberstam.sum_vonMangoldt_not_coprime_le_card`, `ElliottHalberstam.norm_psiChar_sub_primitive_le`, `ElliottHalberstam.totient_mul_psiMod`.",
+   "imports_theorems": [
+    "ElliottHalberstam.norm_psiChar_one_sub_le",
+    "ElliottHalberstam.sum_vonMangoldt_not_coprime_le_card",
+    "ElliottHalberstam.norm_psiChar_sub_primitive_le",
+    "ElliottHalberstam.totient_mul_psiMod"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.abs_EPsi_sub_EPrimitive_le",
+   "file": "Solutions/Sol_ElliottHalberstam_abs_EPsi_sub_EPrimitive_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimitiveCancellation.lean#L80-L99). The proof uses the platform theorems `ElliottHalberstam.primitiveWave_error`.",
+   "imports_theorems": [
+    "ElliottHalberstam.primitiveWave_error"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_abs_EPsi_sub_EPrimitive_le",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_abs_EPsi_sub_EPrimitive_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimitiveCancellation.lean#L101-L121). The proof uses the platform theorems `ElliottHalberstam.abs_EPsi_sub_EPrimitive_le`, `ElliottHalberstam.natLog_add_one_le`.",
+   "imports_theorems": [
+    "ElliottHalberstam.abs_EPsi_sub_EPrimitive_le",
+    "ElliottHalberstam.natLog_add_one_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation",
+   "file": "Solutions/Sol_ElliottHalberstam_ehLevelPsi_iff_primitiveCancellation.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimitiveCancellation.lean#L128-L160). The proof uses the platform theorems `ElliottHalberstam.absorb`, `ElliottHalberstam.sum_abs_EPsi_sub_EPrimitive_le`.",
+   "imports_theorems": [
+    "ElliottHalberstam.absorb",
+    "ElliottHalberstam.sum_abs_EPsi_sub_EPrimitive_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff_primitiveCancellation",
+   "file": "Solutions/Sol_ElliottHalberstam_elliottHalberstamConjecture_iff_primitiveCancellation.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimitiveCancellation.lean#L162-L167). The proof uses the platform theorems `ElliottHalberstam.elliottHalberstamConjecture_iff_theta`, `ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta`, `ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation`. Helper lemmas inlined: `elliottHalberstamConjecturePsi_iff_theta`, `elliottHalberstamConjecture_iff_psi`.",
+   "imports_theorems": [
+    "ElliottHalberstam.elliottHalberstamConjecture_iff_theta",
+    "ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta",
+    "ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.smallConductorWave_le",
+   "file": "Solutions/Sol_ElliottHalberstam_smallConductorWave_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L48-L69). The proof uses the platform theorems `ElliottHalberstam.sum_ne_one_le_sum_divisors`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_ne_one_le_sum_divisors"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.abs_EPrimitive_sub_ELarge_le",
+   "file": "Solutions/Sol_ElliottHalberstam_abs_EPrimitive_sub_ELarge_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L71-L91). The proof uses the platform theorems `ElliottHalberstam.smallConductorWave_le`. Helper lemmas inlined: `primitiveWave_split`.",
+   "imports_theorems": [
+    "ElliottHalberstam.smallConductorWave_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_smallConductorMass_le",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_smallConductorMass_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L93-L116). The proof uses the platform theorems `ElliottHalberstam.primSum_small_le`, `ElliottHalberstam.sum_divisors_weight_le`. Helper lemmas inlined: `primSum_nonneg`.",
+   "imports_theorems": [
+    "ElliottHalberstam.primSum_small_le",
+    "ElliottHalberstam.sum_divisors_weight_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.smallConductorMass_saving",
+   "file": "Solutions/Sol_ElliottHalberstam_smallConductorMass_saving.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L118-L149). The proof uses the platform theorems `ElliottHalberstam.sum_inv_totient_le_sq`, `ElliottHalberstam.sum_smallConductorMass_le`, `ElliottHalberstam.siegelWalfisz`. Helper lemmas inlined: `EPsi_nonneg`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_inv_totient_le_sq",
+    "ElliottHalberstam.sum_smallConductorMass_le",
+    "ElliottHalberstam.siegelWalfisz"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_abs_EPrimitive_sub_ELarge_saving",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_abs_EPrimitive_sub_ELarge_saving.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L151-L161). The proof uses the platform theorems `ElliottHalberstam.abs_EPrimitive_sub_ELarge_le`, `ElliottHalberstam.smallConductorMass_saving`.",
+   "imports_theorems": [
+    "ElliottHalberstam.abs_EPrimitive_sub_ELarge_le",
+    "ElliottHalberstam.smallConductorMass_saving"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primitiveBound_iff_largeConductorBound",
+   "file": "Solutions/Sol_ElliottHalberstam_primitiveBound_iff_largeConductorBound.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L168-L194). The proof uses the platform theorems `ElliottHalberstam.sum_abs_EPrimitive_sub_ELarge_saving`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_abs_EPrimitive_sub_ELarge_saving"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff_largeConductor",
+   "file": "Solutions/Sol_ElliottHalberstam_elliottHalberstamConjecture_iff_largeConductor.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L209-L231). The proof uses the platform theorems `ElliottHalberstam.elliottHalberstamConjecture_iff_theta`, `ElliottHalberstam.bombieriVinogradovPsi`, `ElliottHalberstam.primitiveBound_iff_largeConductorBound`, `ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta`, `ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation`. Helper lemmas inlined: `mono`, `EPsi_nonneg`, `ehLevelPsi_iff_largeConductor`, `elliottHalberstamConjecturePsi_iff_theta`, `elliottHalberstamConjecture_iff_psi`, `sum_EPsi_mono`.",
+   "imports_theorems": [
+    "ElliottHalberstam.elliottHalberstamConjecture_iff_theta",
+    "ElliottHalberstam.bombieriVinogradovPsi",
+    "ElliottHalberstam.primitiveBound_iff_largeConductorBound",
+    "ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta",
+    "ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.largeConductorBound_iff_tail",
+   "file": "Solutions/Sol_ElliottHalberstam_largeConductorBound_iff_tail.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L248-L275). The proof uses the platform theorems `ElliottHalberstam.primitiveBound_iff_largeConductorBound`, `ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation`, `ElliottHalberstam.bombieriVinogradovPsi`. Helper lemmas inlined: `ELarge_nonneg`, `ehLevelPsi_iff_largeConductor`, `largeConductor_below_half`.",
+   "imports_theorems": [
+    "ElliottHalberstam.primitiveBound_iff_largeConductorBound",
+    "ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation",
+    "ElliottHalberstam.bombieriVinogradovPsi"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff_largeConductorTail",
+   "file": "Solutions/Sol_ElliottHalberstam_elliottHalberstamConjecture_iff_largeConductorTail.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/LargeConductor.lean#L277-L290). The proof uses the platform theorems `ElliottHalberstam.largeConductorBound_iff_tail`, `ElliottHalberstam.elliottHalberstamConjecture_iff_largeConductor`.",
+   "imports_theorems": [
+    "ElliottHalberstam.largeConductorBound_iff_tail",
+    "ElliottHalberstam.elliottHalberstamConjecture_iff_largeConductor"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primitiveEnergy_sieve",
+   "file": "Solutions/Sol_ElliottHalberstam_primitiveEnergy_sieve.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterDiagonal.lean#L43-L73). The proof uses the platform theorems `ElliottHalberstam.largeSieve_characters`. Helper lemmas inlined: `sum_range_succ_eq_sum_Ioc`.",
+   "imports_theorems": [
+    "ElliottHalberstam.largeSieve_characters"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primitiveEnergy_block",
+   "file": "Solutions/Sol_ElliottHalberstam_primitiveEnergy_block.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterDiagonal.lean#L75-L106). The proof uses the platform theorems `ElliottHalberstam.primitiveEnergy_sieve`. Helper lemmas inlined: `primitiveEnergy_nonneg`.",
+   "imports_theorems": [
+    "ElliottHalberstam.primitiveEnergy_sieve"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primitiveEnergy_tail",
+   "file": "Solutions/Sol_ElliottHalberstam_primitiveEnergy_tail.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterDiagonal.lean#L108-L141). The proof uses the platform theorems `ElliottHalberstam.primitiveEnergy_block`. Helper lemmas inlined: `primitiveEnergy_nonneg`, `sum_dyadic`.",
+   "imports_theorems": [
+    "ElliottHalberstam.primitiveEnergy_block"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_characterDiagonal_le",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_characterDiagonal_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterDiagonal.lean#L143-L177). The proof uses the platform theorems `ElliottHalberstam.sum_ne_one_le_sum_divisors`, `ElliottHalberstam.sum_divisors_weight_le`. Helper lemmas inlined: `primitiveEnergy_nonneg`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_ne_one_le_sum_divisors",
+    "ElliottHalberstam.sum_divisors_weight_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_diagonalRoot_sq_le",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_diagonalRoot_sq_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterDiagonal.lean#L179-L205). The proof uses the platform theorems `ElliottHalberstam.sum_characterDiagonal_le`, `ElliottHalberstam.sum_inv_totient_le_sq`, `ElliottHalberstam.primitiveEnergy_tail`, `ElliottHalberstam.natLog_add_one_le`. Helper lemmas inlined: `characterDiagonal_nonneg`, `diagonalRoot_nonneg`, `primitiveEnergy_nonneg`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_characterDiagonal_le",
+    "ElliottHalberstam.sum_inv_totient_le_sq",
+    "ElliottHalberstam.primitiveEnergy_tail",
+    "ElliottHalberstam.natLog_add_one_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.diagonalRoot_saving",
+   "file": "Solutions/Sol_ElliottHalberstam_diagonalRoot_saving.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterDiagonal.lean#L207-L248). The proof uses the platform theorems `ElliottHalberstam.sum_diagonalRoot_sq_le`, `ElliottHalberstam.absorb`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_diagonalRoot_sq_le",
+    "ElliottHalberstam.absorb"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.offDiagonal_sandwich",
+   "file": "Solutions/Sol_ElliottHalberstam_offDiagonal_sandwich.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterOffDiagonal.lean#L51-L72). Helper lemmas inlined: `characterDiagonal_nonneg`, `largeConductorWave_sq`, `norm_sum_sq_split`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.elliottHalberstamConjecture_iff_offDiagonalTail",
+   "file": "Solutions/Sol_ElliottHalberstam_elliottHalberstamConjecture_iff_offDiagonalTail.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/CharacterOffDiagonal.lean#L121-L135). The proof uses the platform theorems `ElliottHalberstam.largeConductorBound_iff_tail`, `ElliottHalberstam.elliottHalberstamConjecture_iff_theta`, `ElliottHalberstam.diagonalRoot_saving`, `ElliottHalberstam.offDiagonal_sandwich`, `ElliottHalberstam.bombieriVinogradovPsi`, `ElliottHalberstam.primitiveBound_iff_largeConductorBound`, `ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta`, `ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation`. Helper lemmas inlined: `mono`, `EPsi_nonneg`, `diagonalRoot_nonneg`, `ehLevelPsi_iff_offDiagonalTail`, `elliottHalberstamConjecturePsi_iff_theta`, `elliottHalberstamConjecture_iff_psi`, `largeConductorTail_iff_offDiagonalTail`, `sum_EPsi_mono`.",
+   "imports_theorems": [
+    "ElliottHalberstam.largeConductorBound_iff_tail",
+    "ElliottHalberstam.elliottHalberstamConjecture_iff_theta",
+    "ElliottHalberstam.diagonalRoot_saving",
+    "ElliottHalberstam.offDiagonal_sandwich",
+    "ElliottHalberstam.bombieriVinogradovPsi",
+    "ElliottHalberstam.primitiveBound_iff_largeConductorBound",
+    "ElliottHalberstam.ehLevelPsi_iff_ehLevelTheta",
+    "ElliottHalberstam.ehLevelPsi_iff_primitiveCancellation"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.half_le_E",
+   "file": "Solutions/Sol_ElliottHalberstam_half_le_E.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Endpoint.lean#L26-L62).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.sum_E_Icc_ge",
+   "file": "Solutions/Sol_ElliottHalberstam_sum_E_Icc_ge.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Endpoint.lean#L64-L99). The proof uses the platform theorems `ElliottHalberstam.half_le_E`. Helper lemmas inlined: `E_nonneg`.",
+   "imports_theorems": [
+    "ElliottHalberstam.half_le_E"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primeCounting_ge",
+   "file": "Solutions/Sol_ElliottHalberstam_primeCounting_ge.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Endpoint.lean#L101-L119).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.friedlanderGranvilleStatement",
+   "file": "Solutions/Sol_ElliottHalberstam_friedlanderGranvilleStatement.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Endpoint.lean#L121-L160). The proof uses the platform theorems `ElliottHalberstam.primeCounting_ge`, `ElliottHalberstam.sum_E_Icc_ge`.",
+   "imports_theorems": [
+    "ElliottHalberstam.primeCounting_ge",
+    "ElliottHalberstam.sum_E_Icc_ge"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.FriedlanderGranvilleStrongStatement.weak",
+   "file": "Solutions/Sol_ElliottHalberstam_FriedlanderGranvilleStrongStatement_weak.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Endpoint.lean#L169-L183). Helper lemmas inlined: `E_nonneg`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.totient_mul_E_le_four",
+   "file": "Solutions/Sol_ElliottHalberstam_totient_mul_E_le_four.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ExceptionalModuli.lean#L75-L87). The proof uses the platform theorems `ElliottHalberstam.E_le_trivial`.",
+   "imports_theorems": [
+    "ElliottHalberstam.E_le_trivial"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.ordinaryModuli_saving",
+   "file": "Solutions/Sol_ElliottHalberstam_ordinaryModuli_saving.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ExceptionalModuli.lean#L89-L113). The proof uses the platform theorems `ElliottHalberstam.sum_inv_totient_le_sq`. Helper lemmas inlined: `primeCut_le`, `primeWindow_mem`, `primeWindow_subset`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_inv_totient_le_sq"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primeWindow_of_exceptional",
+   "file": "Solutions/Sol_ElliottHalberstam_primeWindow_of_exceptional.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ExceptionalModuli.lean#L115-L125). The proof uses the platform theorems `ElliottHalberstam.ordinaryModuli_saving`.",
+   "imports_theorems": [
+    "ElliottHalberstam.ordinaryModuli_saving"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.ehLevel_iff_exceptionalWeight",
+   "file": "Solutions/Sol_ElliottHalberstam_ehLevel_iff_exceptionalWeight.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ExceptionalModuli.lean#L132-L171). The proof uses the platform theorems `ElliottHalberstam.bombieriVinogradov`, `ElliottHalberstam.totient_mul_E_le_four`, `ElliottHalberstam.primeWindow_of_exceptional`. Helper lemmas inlined: `E_nonneg`, `bombieriVinogradov`, `bombieriVinogradov`, `ehLevel_iff_primeWindow`, `primeCut_le`, `primeWindow_mem`, `primeWindow_subset`.",
+   "imports_theorems": [
+    "ElliottHalberstam.bombieriVinogradov",
+    "ElliottHalberstam.totient_mul_E_le_four",
+    "ElliottHalberstam.primeWindow_of_exceptional"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primeWindow_E_le",
+   "file": "Solutions/Sol_ElliottHalberstam_primeWindow_E_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L15-L39). The proof uses the platform theorems `ElliottHalberstam.totient_mul_E_le_four`, `ElliottHalberstam.le_totient_mul`, `ElliottHalberstam.natLog_add_one_le`. Helper lemmas inlined: `E_nonneg`, `primeCut_le`, `primeWindow_mem`, `primeWindow_subset`.",
+   "imports_theorems": [
+    "ElliottHalberstam.totient_mul_E_le_four",
+    "ElliottHalberstam.le_totient_mul",
+    "ElliottHalberstam.natLog_add_one_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exceptionalFourth_baseline",
+   "file": "Solutions/Sol_ElliottHalberstam_exceptionalFourth_baseline.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L41-L81). The proof uses the platform theorems `ElliottHalberstam.sum_inv_totient_le_sq`, `ElliottHalberstam.totient_mul_E_le_four`, `ElliottHalberstam.primeWindow_E_le`. Helper lemmas inlined: `E_nonneg`, `primeCut_le`, `primeWindow_mem`, `primeWindow_subset`.",
+   "imports_theorems": [
+    "ElliottHalberstam.sum_inv_totient_le_sq",
+    "ElliottHalberstam.totient_mul_E_le_four",
+    "ElliottHalberstam.primeWindow_E_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.baseline_meets_test_iff",
+   "file": "Solutions/Sol_ElliottHalberstam_baseline_meets_test_iff.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L83-L85).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.referenceLevel_EH",
+   "file": "Solutions/Sol_ElliottHalberstam_referenceLevel_EH.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L90-L91). The proof uses the platform theorems `ElliottHalberstam.bombieriVinogradov`. Helper lemmas inlined: `bombieriVinogradov`, `bombieriVinogradov`.",
+   "imports_theorems": [
+    "ElliottHalberstam.bombieriVinogradov"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.level05005_iff_weight",
+   "file": "Solutions/Sol_ElliottHalberstam_level05005_iff_weight.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L93-L95). The proof uses the platform theorems `ElliottHalberstam.ehLevel_iff_exceptionalWeight`.",
+   "imports_theorems": [
+    "ElliottHalberstam.ehLevel_iff_exceptionalWeight"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.level05001_iff_weight",
+   "file": "Solutions/Sol_ElliottHalberstam_level05001_iff_weight.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L97-L99). The proof uses the platform theorems `ElliottHalberstam.ehLevel_iff_exceptionalWeight`.",
+   "imports_theorems": [
+    "ElliottHalberstam.ehLevel_iff_exceptionalWeight"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.level05001_of_level05005",
+   "file": "Solutions/Sol_ElliottHalberstam_level05001_of_level05005.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L113-L114). Helper lemmas inlined: `mono`, `E_nonneg`, `sum_E_mono`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exceptionalWeight_mul_le_card",
+   "file": "Solutions/Sol_ElliottHalberstam_exceptionalWeight_mul_le_card.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L116-L135). The proof uses the platform theorems `ElliottHalberstam.le_totient_mul`, `ElliottHalberstam.natLog_add_one_le`. Helper lemmas inlined: `primeCut_le`, `primeWindow_mem`, `primeWindow_subset`.",
+   "imports_theorems": [
+    "ElliottHalberstam.le_totient_mul",
+    "ElliottHalberstam.natLog_add_one_le"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.many_exceptional_of_not_ehLevel",
+   "file": "Solutions/Sol_ElliottHalberstam_many_exceptional_of_not_ehLevel.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/Level05005.lean#L137-L166). The proof uses the platform theorems `ElliottHalberstam.exceptionalWeight_mul_le_card`, `ElliottHalberstam.ehLevel_iff_exceptionalWeight`.",
+   "imports_theorems": [
+    "ElliottHalberstam.exceptionalWeight_mul_le_card",
+    "ElliottHalberstam.ehLevel_iff_exceptionalWeight"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.E_le_succ",
+   "file": "Solutions/Sol_ElliottHalberstam_E_le_succ.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimeGapsBridge.lean#L62-L83).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.primeGapsBombieriVinogradov",
+   "file": "Solutions/Sol_ElliottHalberstam_primeGapsBombieriVinogradov.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/PrimeGapsBridge.lean#L85-L175). The proof uses the platform theorems `ElliottHalberstam.bombieriVinogradov`, `ElliottHalberstam.E_le_succ`. Helper lemmas inlined: `E_nonneg`, `bombieriVinogradov`, `bombieriVinogradov`, `primeCountingZMod_eq`, `summand_eq`.",
+   "imports_theorems": [
+    "ElliottHalberstam.bombieriVinogradov",
+    "ElliottHalberstam.E_le_succ"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.character_wave_parseval",
+   "file": "Solutions/Sol_ElliottHalberstam_character_wave_parseval.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ResidueMeanSquare.lean#L33-L56). Helper lemmas inlined: `unit_character_inner`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.residueRMS_le",
+   "file": "Solutions/Sol_ElliottHalberstam_residueRMS_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ResidueMeanSquare.lean#L92-L128). The proof uses the platform theorems `ElliottHalberstam.smallConductorWave_le`, `ElliottHalberstam.primitiveWave_error`, `ElliottHalberstam.natLog_add_one_le`, `ElliottHalberstam.character_wave_parseval`. Helper lemmas inlined: `characterDiagonal_nonneg`, `diagonalRoot_nonneg`, `induction_cost_le`, `largeConductor_parseval`, `primSum_nonneg`, `primitiveWave_split`, `smallConductorMass_nonneg`.",
+   "imports_theorems": [
+    "ElliottHalberstam.smallConductorWave_le",
+    "ElliottHalberstam.primitiveWave_error",
+    "ElliottHalberstam.natLog_add_one_le",
+    "ElliottHalberstam.character_wave_parseval"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.residueRMS_saving",
+   "file": "Solutions/Sol_ElliottHalberstam_residueRMS_saving.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ResidueMeanSquare.lean#L130-L166). The proof uses the platform theorems `ElliottHalberstam.smallConductorMass_saving`, `ElliottHalberstam.residueRMS_le`, `ElliottHalberstam.diagonalRoot_saving`, `ElliottHalberstam.absorb`.",
+   "imports_theorems": [
+    "ElliottHalberstam.smallConductorMass_saving",
+    "ElliottHalberstam.residueRMS_le",
+    "ElliottHalberstam.diagonalRoot_saving",
+    "ElliottHalberstam.absorb"
+   ]
+  },
+  {
+   "theorem_name": "ElliottHalberstam.exceptionalResidues_card",
+   "file": "Solutions/Sol_ElliottHalberstam_exceptionalResidues_card.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ResidueMeanSquare.lean#L175-L202).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ElliottHalberstam.trimmedError_saving",
+   "file": "Solutions/Sol_ElliottHalberstam_trimmedError_saving.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9/ElliottHalberstam/ElliottHalberstam/ResidueMeanSquare.lean#L211-L236). The proof uses the platform theorems `ElliottHalberstam.residueRMS_saving`.",
+   "imports_theorems": [
+    "ElliottHalberstam.residueRMS_saving"
+   ]
+  }
+ ]
+}

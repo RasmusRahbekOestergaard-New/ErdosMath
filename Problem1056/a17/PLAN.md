@@ -34,3 +34,11 @@ A prime with 18+ equal factorials is a(17) only when every block below it is don
 The four sessions were started as workers 1, 2, 3, 4 with N = 4. Worker 4 scans k = 4, 8, 12, … (the k ≡ 0 class
 without k = 0), so block 0 = [169916012, 170416012) was scanned separately by the coordinating session
 (`done_w0.txt`, no hits with 17+). Together they cover every block; `status.py` reads all `done_w*.txt` files.
+
+## Restart (15 Dec 2026, 19:00 UTC): keep the sessions active
+The first run made no progress: each worker session started `run_worker.sh` with `nohup` and went idle, and an idle
+cloud container is paused, which killed the process (worker 1's container showed uptime 0 min after 4.5 hours).
+Workers now run `./keepalive.sh W` as a tracked background task (2-hour timeout). It starts or restarts the worker,
+pushes whenever a block finishes, and exits after about 115 minutes with a STATUS line; the session then starts it
+again at once. As long as a keepalive task is running, the session counts as active and the scan continues.
+`run_worker.sh` also accepts `BUDGET=seconds` (stop cleanly before a block that would not fit); not needed with keepalive.

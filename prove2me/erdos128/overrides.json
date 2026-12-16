@@ -1,0 +1,133 @@
+{
+ "theorems": {
+  "Erdos128.statement_iff": {
+   "title": "Unfolding the statement of Erdős Problem 128",
+   "statement": "`Statement` (Erdős Problem 128 in the form used here) holds if and only if every finite graph `G` that is dense on halves (every set of `⌊n/2⌋` vertices spans more than `n²/50` edges; `DenseOnHalves G`) contains a triangle.\n\n_Role:_ the statement of Erdős Problem 128 (erdosproblems.com/128). The precise statement is the Lean statement."
+  },
+  "Erdos128.statement_of_maximal": {
+   "title": "Reduction to maximal triangle-free graphs",
+   "statement": "**Reduction to maximal triangle-free graphs.** Erdős Problem 128 holds as soon as it holds for maximal triangle-free graphs: a triangle-free counterexample can always be completed to a maximal triangle-free counterexample on the same vertex set.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.not_denseOnHalves_of_isIndepSet": {
+   "title": "An independent set of at least ⌊n/2⌋ vertices is a half with no edges, so the graph is not dense on halves",
+   "statement": "An independent set of at least `⌊n/2⌋` vertices is a half with no edges, so the graph is not dense on halves.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.degree_lt_of_denseOnHalves": {
+   "title": "In a triangle-free graph that is dense on halves, every vertex has degree below ⌊n/2⌋",
+   "statement": "In a triangle-free graph that is dense on halves, every vertex has degree below `⌊n/2⌋`: its neighbourhood is an independent set.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.blowup_arith": {
+   "title": "The numerical heart of the argument",
+   "statement": "The numerical heart of the argument: with the class sizes normalised as in the module docstring, `t = ⌊n/2⌋ - (b₁ + b₄)` vertices fit in class 2, and `50·t·b₁ ≤ n²`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.induce_edgeSet_ncard_le_mul": {
+   "title": "If every edge of G inside S joins a vertex of T to a vertex of Y, then S spans at most |T|·|Y| edges",
+   "statement": "If every edge of `G` inside `S` joins a vertex of `T` to a vertex of `Y`, then `S` spans at most `|T|·|Y|` edges.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.not_denseOnHalves_of_hom_normalised": {
+   "title": "The normalised case",
+   "statement": "The normalised case: `a₄ + a₁` is the largest sum `a_{i-1} + a_{i+1}` and `a₁ ≤ a₄`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.not_denseOnHalves_of_hom_rotated": {
+   "title": "Reduce to a₁ ≤ a₄ by reflecting",
+   "statement": "Reduce to `a₁ ≤ a₄` by reflecting.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.not_denseOnHalves_of_hom_cycleGraph": {
+   "title": "The blow-up case of Erdős Problem 128",
+   "statement": "**The blow-up case of Erdős Problem 128.** A graph with a homomorphism to `C₅` (a subgraph of a blow-up of `C₅`, with any class sizes) is never dense on halves: some set of at least `⌊n/2⌋` vertices spans at most `n²/50` edges.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.not_denseOnHalves_of_colorable_two": {
+   "title": "Bipartite graphs (more generally, 2-colourable graphs) are never dense on halves",
+   "statement": "Bipartite graphs (more generally, `2`-colourable graphs) are never dense on halves.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.statement_of_hom_cycleGraph_case": {
+   "title": "Corollary",
+   "statement": "**Corollary.** A counterexample to Erdős Problem 128 admits no homomorphism to `C₅`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.c5_zero": {
+   "title": "The C₅ lemma with the largest non-adjacent pair at positions 0, 2",
+   "statement": "The C₅ lemma with the largest non-adjacent pair at positions `0, 2`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.c5_lemma": {
+   "title": "The C₅ lemma",
+   "statement": "**The C₅ lemma.** If `m i₀ + m (i₀ + 2) ≥ Q` for some `i₀`, the `C₅` blow-up with weights `m` has a half `z` with `e5 z ≤ max 0 (1/50 - 3/20·(Q - 2/5))`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.adj_cases": {
+   "title": "Every edge either folds onto an edge of C₅ or joins U to the outside of C",
+   "statement": "Every edge either folds onto an edge of `C₅` or joins `U` to the outside of `C`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.count_target": {
+   "title": "Each vertex lands in positions i, i+2 for at least 2 targets i, and vertices of U for at least 3",
+   "statement": "Each vertex lands in positions `i, i+2` for at least 2 targets `i`, and vertices of `U` for at least 3.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.exists_good_target": {
+   "title": "Averaging",
+   "statement": "**Averaging.** Some target `i` has `m i + m (i+2) ≥ (2 + ε)/5`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.pullback": {
+   "title": "Pull-back",
+   "statement": "**Pull-back.** A half of the folded `C₅` gives a half of `G` with at most `B` more edge weight.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.exists_half_le": {
+   "title": "The C₅ slab lemma",
+   "statement": "**The C₅ slab lemma.** For a triangle-free `G` with an induced 5-cycle `c` and weights `x`, there is a half `y` with `e(y) ≤ max 0 (1/50 - 3ε/100) + B`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.exists_half_le_of_offCycle_le": {
+   "title": "Corollary",
+   "statement": "**Corollary.** If at most `3/100` of the weight lies outside the induced 5-cycle, there is a half with edge weight at most `1/50`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.exists_pair_ge": {
+   "title": "Some pair of non-adjacent positions carries at least 2/5",
+   "statement": "Some pair of non-adjacent positions carries at least `2/5`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.pullback_gen": {
+   "title": "Pull-back along any fold",
+   "statement": "**Pull-back along any fold.** A half `z` of the folded weights gives a half of `G` whose edge weight exceeds `e5 z` by at most the bad edges inside the support of `z`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.exists_half_fold": {
+   "title": "Fold lemma",
+   "statement": "**Fold lemma.** For any map `f : V → Fin 5` and any position `i₀`, some half has edge weight at most `max 0 (1/50 - 3/20·(m i₀ + m (i₀+2) - 2/5))` plus the weight of the edges that `f` does not send to edges of `C₅`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.exists_half_le_of_hom": {
+   "title": "Homomorphisms to C₅",
+   "statement": "**Homomorphisms to `C₅`** (weighted version). If every edge of `G` folds onto an edge of `C₅`, every weighting has a half with edge weight at most `1/50`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.half_target": {
+   "title": "One of the ten halves",
+   "statement": "One of the ten halves: classes `i`, `i+2` whole, and `1/2 - P_i` from class `i+3` (if `b`) or `i+4` (if not).\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.exists_half_avg": {
+   "title": "Averaging over the ten halves",
+   "statement": "**Averaging over the ten halves.**\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.pos2_mem": {
+   "title": "The fold respects the cycle",
+   "statement": "The fold respects the cycle: every cycle-neighbour sits next to the chosen position.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.pos2_single": {
+   "title": "A single (one cycle-neighbour) never lands in a partial class i+3, i+4",
+   "statement": "A single (one cycle-neighbour) never lands in a partial class `i+3`, `i+4`: it is in a full class or parked in the unused class `i+1`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.exists_half_le_strong": {
+   "title": "Strengthened slab lemma",
+   "statement": "**Strengthened slab lemma.** Let `G` be triangle-free with an induced 5-cycle `c`, choose a lean `σ v` for every vertex, and assume the ten halves built from the folds `lfold G c σ i` are feasible. Then some half has edge weight at most `1/50 - 3ε*/100 - ε*²/50 + Bbar`, where `ε* = x(singles) + 3·x(free)` and `Bbar` is the average weight of bad edges inside the ten halves.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.grotzsch_cliqueFree": {
+   "title": "The Grötzsch graph is triangle-free",
+   "statement": "The Grötzsch graph `grotzsch` (11 vertices: an outer 5-cycle, five inner vertices and an apex) contains no triangle.\n\n_Role:_ part of the Grötzsch-graph case study for Erdős Problem 128 (erdosproblems.com/128). The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.outer_isInducedC5": {
+   "title": "The outer cycle of the Grötzsch graph is an induced 5-cycle",
+   "statement": "The outer five vertices `outer` of the Grötzsch graph form an induced 5-cycle.\n\n_Role:_ part of the Grötzsch-graph case study for Erdős Problem 128 (erdosproblems.com/128). The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.grotzsch_apex_zero": {
+   "title": "Apex weight 0",
+   "statement": "**Apex weight 0.** If the apex carries no weight, some half has edge weight at most `1/50`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  },
+  "Erdos128.Slab.grotzsch_Hstar": {
+   "title": "The half H*",
+   "statement": "**The half `H*`** for D₅-symmetric weights near the balanced outer `C₅`.\n\n_Role:_ part of the partial results on Erdős Problem 128 (erdosproblems.com/128, open): must a graph in which every ⌊n/2⌋ vertices span more than n²/50 edges contain a triangle? Here the conjecture is proved for graphs with a homomorphism to C₅ (blow-ups of C₅), with weighted slab lemmas towards the general case. The precise statement is the Lean statement."
+  }
+ },
+ "definitions": {}
+}

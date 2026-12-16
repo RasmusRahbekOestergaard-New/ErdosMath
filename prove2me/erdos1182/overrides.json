@@ -1,0 +1,53 @@
+{
+ "theorems": {
+  "Erdos1182.greedy_isContained": {
+   "title": "Greedy embedding of a graph with bounded back-degree",
+   "statement": "Let `G` be a graph on `V` with a ranking `rank : V → ℕ` such that adjacent vertices have different ranks and every vertex has at most `b` neighbours of smaller rank, and let `H` be a graph on `W` in which every vertex is non-adjacent to at most `d` other vertices. If `|V| + b·d` does not exceed the number of vertices of `H` (exact hypothesis in the Lean statement), then `G` embeds in `H`, embedding the vertices greedily in order of rank.\n\n_Role:_ the embedding step of Chvátal's argument for Erdős Problem 1182 (erdosproblems.com/1182). The precise statement is the Lean statement."
+  },
+  "Erdos1182.big_nbhd": {
+   "title": "If some vertex x of C has at least n neighbours, then either C has a triangle, or the neighbourhood of x is a clique of Cᶜ and every graph on n vertic",
+   "statement": "If some vertex `x` of `C` has at least `n` neighbours, then either `C` has a triangle, or the neighbourhood of `x` is a clique of `Cᶜ` and every graph on `n` vertices embeds in `Cᶜ`.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement."
+  },
+  "Erdos1182.dichotomy": {
+   "title": "The degree dichotomy",
+   "statement": "The degree dichotomy: either `C` has a triangle, or every graph on `n` vertices lies in `Cᶜ`, or every vertex of `C` has at most `n - 1` neighbours.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement."
+  },
+  "Erdos1182.not_isContained_compl_bip": {
+   "title": "A connected graph on n vertices does not embed in the complement of bip n N when N ≤ 2n - 2",
+   "statement": "A connected graph on `n` vertices does not embed in the complement of `bip n N` when `N ≤ 2n - 2`: the complement is two cliques of size at most `n - 1`.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement."
+  },
+  "Erdos1182.tree_dist_ne_of_adj": {
+   "title": "In a tree, adjacent vertices have different distances from any root",
+   "statement": "In a tree, adjacent vertices have different distances from any root.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement."
+  },
+  "Erdos1182.tree_eq_of_adj_dist_lt": {
+   "title": "In a tree, every vertex has at most one neighbour closer to the root",
+   "statement": "In a tree, every vertex has at most one neighbour closer to the root.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement."
+  },
+  "Erdos1182.tree_mem_ramseySet": {
+   "title": "Chvátal's argument",
+   "statement": "Chvátal's argument: every tree on `n` vertices embeds in the complement of every triangle-free graph on `2n - 1` vertices.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement."
+  },
+  "Erdos1182.F_ge_pred": {
+   "title": "F n ≥ n - 1, from Chvátal's theorem",
+   "statement": "`F n ≥ n - 1`, from Chvátal's theorem.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement."
+  },
+  "Erdos1182.not_good_of_host": {
+   "title": "If a triangle-free graph H on 2n - 1 vertices has no copy of G in its complement, then G is not good",
+   "statement": "If a triangle-free graph `H` on `2n - 1` vertices has no copy of `G` in its complement, then `G` is not good.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement."
+  },
+  "Erdos1182.F_lt_of_not_good": {
+   "title": "A connected graph that is not good bounds F from above",
+   "statement": "A connected graph that is not good bounds `F` from above.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement."
+  },
+  "Erdos1182.complete_not_isContained_compl_cyc": {
+   "title": "An odd cycle C_{2n-1} has no independent set of size n, so Kₙ does not embed in its complement",
+   "statement": "An odd cycle `C_{2n-1}` has no independent set of size `n`, so `Kₙ` does not embed in its complement.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement."
+  },
+  "Erdos1182.F_lt_choose": {
+   "title": "F n < n.choose 2 for n ≥ 3",
+   "statement": "`F n < n.choose 2` for `n ≥ 3`.\n\n_Role:_ part of the partial results on Erdős Problem 1182 (erdosproblems.com/1182) on Ramsey-good sparse graphs: R(K₃, G) ≥ 2n − 1, Chvátal's theorem that trees are good, and bounds on F(n). The precise statement is the Lean statement."
+  }
+ },
+ "definitions": {}
+}

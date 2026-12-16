@@ -1,0 +1,247 @@
+{
+ "definitions": [
+  {
+   "definition_name": "BrownOzawa_BrownOzawa419",
+   "module": "BrownOzawa419",
+   "declarations": [
+    "BrownOzawa41.Regular.Cross",
+    "BrownOzawa41.Regular.K",
+    "BrownOzawa41.Regular.Op",
+    "BrownOzawa41.Regular.StarAction",
+    "BrownOzawa41.Regular.act",
+    "BrownOzawa41.Regular.adjoint",
+    "BrownOzawa41.Regular.block",
+    "BrownOzawa41.Regular.block_embed",
+    "BrownOzawa41.Regular.closedReduced",
+    "BrownOzawa41.Regular.concrete",
+    "BrownOzawa41.Regular.continuous_block",
+    "BrownOzawa41.Regular.crossOrder",
+    "BrownOzawa41.Regular.crossStarOrder",
+    "BrownOzawa41.Regular.dense",
+    "BrownOzawa41.Regular.diagonal",
+    "BrownOzawa41.Regular.embed",
+    "BrownOzawa41.Regular.expectation",
+    "BrownOzawa41.Regular.fourier",
+    "BrownOzawa41.Regular.fourier_embed",
+    "BrownOzawa41.Regular.in_range",
+    "BrownOzawa41.Regular.incl",
+    "BrownOzawa41.Regular.integrated",
+    "BrownOzawa41.Regular.iso",
+    "BrownOzawa41.Regular.monomial",
+    "BrownOzawa41.Regular.polynomials",
+    "BrownOzawa41.Regular.reduced",
+    "BrownOzawa41.Regular.shift",
+    "BrownOzawa41.Regular.unitaryAt"
+   ],
+   "imports_definitions": [
+    "BrownOzawa_BrownOzawa41"
+   ],
+   "lines": [
+    230,
+    108,
+    109,
+    103,
+    111,
+    199,
+    243,
+    250,
+    227,
+    342,
+    247,
+    423,
+    424,
+    237,
+    144,
+    233,
+    388,
+    290,
+    305,
+    283,
+    369,
+    185,
+    280,
+    192,
+    218,
+    224,
+    119,
+    381
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "BrownOzawa41.MatrixTest.amplify",
+   "slug": "BrownOzawa41_MatrixTest_amplify",
+   "module": "BrownOzawa419",
+   "source_lines": [
+    78,
+    92
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "_private.BrownOzawa419.0.BrownOzawa41.MatrixTest.diag",
+    "_private.BrownOzawa419.0.BrownOzawa41.MatrixTest.factor",
+    "_private.BrownOzawa419.0.BrownOzawa41.MatrixTest.test",
+    "_private.BrownOzawa419.0.BrownOzawa41.MatrixTest.vanish"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.separates",
+   "slug": "BrownOzawa41_Regular_separates",
+   "module": "BrownOzawa419",
+   "source_lines": [
+    331,
+    340
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa419"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "BrownOzawa41.Regular.blocks"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.faithful",
+   "slug": "BrownOzawa41_Regular_faithful",
+   "module": "BrownOzawa419",
+   "source_lines": [
+    351,
+    355
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa41",
+    "BrownOzawa_BrownOzawa419"
+   ],
+   "proof_imports_theorems": [
+    "BrownOzawa41.FourierModel.faithful_iff",
+    "BrownOzawa41.Regular.separates",
+    "BrownOzawa41.faithful"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.expectation_star",
+   "slug": "BrownOzawa41_Regular_expectation_star",
+   "module": "BrownOzawa419",
+   "source_lines": [
+    393,
+    401
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa419"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "BrownOzawa41.Regular.expectation_embed"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.equivariant",
+   "slug": "BrownOzawa41_Regular_equivariant",
+   "module": "BrownOzawa419",
+   "source_lines": [
+    403,
+    412
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa419"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "BrownOzawa41.Regular.expectation_embed",
+    "BrownOzawa41.Regular.star_unitaryAt"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.recovery",
+   "slug": "BrownOzawa41_Regular_recovery",
+   "module": "BrownOzawa419",
+   "source_lines": [
+    414,
+    420
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa419"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "BrownOzawa41.Regular.expectation_embed",
+    "BrownOzawa41.Regular.star_unitaryAt"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa41.Regular.proposition419",
+   "slug": "BrownOzawa41_Regular_proposition419",
+   "module": "BrownOzawa419",
+   "source_lines": [
+    437,
+    454
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Proposition 4.1.9 in the regular representation of a unital system.\nThe formula on finite Fourier sums determines the extension uniquely. "
+   ],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa419"
+   ],
+   "proof_imports_theorems": [
+    "BrownOzawa41.FourierModel.bimodular",
+    "BrownOzawa41.MatrixTest.amplify",
+    "BrownOzawa41.Regular.faithful",
+    "BrownOzawa41.FourierModel.unital",
+    "BrownOzawa41.Regular.expectation_star",
+    "BrownOzawa41.FourierModel.norm_coeff_le",
+    "BrownOzawa41.Regular.equivariant",
+    "BrownOzawa41.FourierModel.positive"
+   ],
+   "inlined_helpers": [
+    "BrownOzawa41.Regular.cpExpectation",
+    "BrownOzawa41.Regular.expectation_embed"
+   ]
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [
+  "BrownOzawa_BrownOzawa41"
+ ],
+ "published_theorems_used": [
+  "BrownOzawa41.FourierModel.bimodular",
+  "BrownOzawa41.FourierModel.faithful_iff",
+  "BrownOzawa41.FourierModel.norm_coeff_le",
+  "BrownOzawa41.FourierModel.positive",
+  "BrownOzawa41.FourierModel.unital",
+  "BrownOzawa41.faithful"
+ ],
+ "published_decls_used": [
+  "BrownOzawa41.FourierModel",
+  "BrownOzawa41.FourierModel.E",
+  "BrownOzawa41.FourierModel.eval",
+  "BrownOzawa41.FourierModel.retract",
+  "BrownOzawa41.adj",
+  "BrownOzawa41.adj_add",
+  "BrownOzawa41.adj_coeff",
+  "BrownOzawa41.adj_single",
+  "BrownOzawa41.expect"
+ ]
+}

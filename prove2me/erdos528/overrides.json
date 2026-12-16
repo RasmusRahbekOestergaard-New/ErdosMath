@@ -1,0 +1,37 @@
+{
+ "theorems": {
+  "Erdos528.f_succ_succ_le": {
+   "title": "Each self-avoiding walk of n + 1 steps extends in at most 2k - 1 ways",
+   "statement": "Each self-avoiding walk of `n + 1` steps extends in at most `2k - 1` ways.\n\n_Role:_ part of the known results on Erdős Problem 528 (erdosproblems.com/528, open): the connective constant C_k of self-avoiding walks in ℤ^k exists and k ≤ C_k ≤ 2k − 1 (Hammersley–Morton), with rigorous upper bounds from exact walk counts and lower bounds from bridge counts. The precise statement is the Lean statement."
+  },
+  "Erdos528.f_le_two_mul": {
+   "title": "A crude form used for the limit",
+   "statement": "A crude form used for the limit: `f(n, k) ≤ 2 (2k - 1)ⁿ` when `k ≥ 1`.\n\n_Role:_ part of the known results on Erdős Problem 528 (erdosproblems.com/528, open): the connective constant C_k of self-avoiding walks in ℤ^k exists and k ≤ C_k ≤ 2k − 1 (Hammersley–Morton), with rigorous upper bounds from exact walk counts and lower bounds from bridge counts. The precise statement is the Lean statement."
+  },
+  "Erdos528.connectiveConstant_le_root": {
+   "title": "C_k is the infimum of f(n, k)^{1/n}",
+   "statement": "`C_k` is the infimum of `f(n, k)^{1/n}`: every exact count gives a rigorous upper bound.\n\n_Role:_ part of the known results on Erdős Problem 528 (erdosproblems.com/528, open): the connective constant C_k of self-avoiding walks in ℤ^k exists and k ≤ C_k ≤ 2k − 1 (Hammersley–Morton), with rigorous upper bounds from exact walk counts and lower bounds from bridge counts. The precise statement is the Lean statement."
+  },
+  "Erdos528.connectiveConstant_le": {
+   "title": "The trivial upper bound C_k ≤ 2k - 1",
+   "statement": "The trivial upper bound `C_k ≤ 2k - 1`.\n\n_Role:_ part of the known results on Erdős Problem 528 (erdosproblems.com/528, open): the connective constant C_k of self-avoiding walks in ℤ^k exists and k ≤ C_k ≤ 2k − 1 (Hammersley–Morton), with rigorous upper bounds from exact walk counts and lower bounds from bridge counts. The precise statement is the Lean statement."
+  },
+  "Erdos528.IsBridge.append": {
+   "title": "Concatenating two bridges gives a bridge",
+   "statement": "Concatenating two bridges gives a bridge.\n\n_Role:_ part of the known results on Erdős Problem 528 (erdosproblems.com/528, open): the connective constant C_k of self-avoiding walks in ℤ^k exists and k ≤ C_k ≤ 2k − 1 (Hammersley–Morton), with rigorous upper bounds from exact walk counts and lower bounds from bridge counts. The precise statement is the Lean statement."
+  },
+  "Erdos528.b_supermul": {
+   "title": "Bridges are supermultiplicative",
+   "statement": "Bridges are supermultiplicative: `b(m) b(n) ≤ b(m + n)`.\n\n_Role:_ part of the known results on Erdős Problem 528 (erdosproblems.com/528, open): the connective constant C_k of self-avoiding walks in ℤ^k exists and k ≤ C_k ≤ 2k − 1 (Hammersley–Morton), with rigorous upper bounds from exact walk counts and lower bounds from bridge counts. The precise statement is the Lean statement."
+  },
+  "Erdos528.root_b_le_connectiveConstant": {
+   "title": "Bridge lower bound",
+   "statement": "**Bridge lower bound.** `b(n)^{1/n} ≤ C_k` for every `n`: every exact count of bridges gives a rigorous lower bound on the connective constant.\n\n_Role:_ part of the known results on Erdős Problem 528 (erdosproblems.com/528, open): the connective constant C_k of self-avoiding walks in ℤ^k exists and k ≤ C_k ≤ 2k − 1 (Hammersley–Morton), with rigorous upper bounds from exact walk counts and lower bounds from bridge counts. The precise statement is the Lean statement."
+  },
+  "Erdos528.erdos_528_known": {
+   "title": "Erdős Problem 528",
+   "statement": "**Erdős Problem 528** (open): determine `C_k`. What is known and proved here: the limit exists and `k ≤ C_k ≤ 2k - 1`.\n\n_Role:_ part of the known results on Erdős Problem 528 (erdosproblems.com/528, open): the connective constant C_k of self-avoiding walks in ℤ^k exists and k ≤ C_k ≤ 2k − 1 (Hammersley–Morton), with rigorous upper bounds from exact walk counts and lower bounds from bridge counts. The precise statement is the Lean statement."
+  }
+ },
+ "definitions": {}
+}

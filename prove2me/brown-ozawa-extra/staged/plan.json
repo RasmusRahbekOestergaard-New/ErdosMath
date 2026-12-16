@@ -1,0 +1,439 @@
+{
+ "definitions": [
+  {
+   "definition_name": "BrownOzawa_BrownOzawa268",
+   "module": "BrownOzawa268",
+   "declarations": [
+    "BrownOzawa268.Folner",
+    "BrownOzawa268.PositiveDefinite",
+    "BrownOzawa268.overlap",
+    "BrownOzawa268.tr"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    23,
+    29,
+    32,
+    18
+   ]
+  },
+  {
+   "definition_name": "BrownOzawa_BrownOzawa337",
+   "module": "BrownOzawa337",
+   "declarations": [
+    "BrownOzawa337.IsMaxCompletion",
+    "BrownOzawa337.values"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    27,
+    23
+   ]
+  },
+  {
+   "definition_name": "BrownOzawa_BrownOzawa41",
+   "module": "BrownOzawa41",
+   "declarations": [
+    "BrownOzawa41.FourierModel",
+    "BrownOzawa41.FourierModel.E",
+    "BrownOzawa41.FourierModel.eval",
+    "BrownOzawa41.FourierModel.retract",
+    "BrownOzawa41.adj",
+    "BrownOzawa41.adj_add",
+    "BrownOzawa41.adj_coeff",
+    "BrownOzawa41.adj_single",
+    "BrownOzawa41.expect"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    92,
+    105,
+    107,
+    109,
+    16,
+    32,
+    21,
+    36,
+    19
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "BrownOzawa268.positive",
+   "slug": "BrownOzawa268_positive",
+   "module": "BrownOzawa268",
+   "source_lines": [
+    57,
+    80
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Gram matrix of the indicators of all translates in the chosen tuple. "
+   ],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa268"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "BrownOzawa268.mem_tr",
+    "BrownOzawa268.translate_card"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa268.approximate",
+   "slug": "BrownOzawa268_approximate",
+   "module": "BrownOzawa268",
+   "source_lines": [
+    93,
+    100
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Quantitative approximation on any prescribed finite set, without countability. "
+   ],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa268"
+   ],
+   "proof_imports_theorems": [
+    "BrownOzawa268.positive"
+   ],
+   "inlined_helpers": [
+    "BrownOzawa268.error_formula",
+    "BrownOzawa268.finite_support",
+    "BrownOzawa268.mem_tr",
+    "BrownOzawa268.normalized"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa268.folner_to_positive_definite",
+   "slug": "BrownOzawa268_folner_to_positive_definite",
+   "module": "BrownOzawa268",
+   "source_lines": [
+    102,
+    116
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " The sequence form for a countable discrete group. "
+   ],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa268"
+   ],
+   "proof_imports_theorems": [
+    "BrownOzawa268.approximate"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "BrownOzawa268.folner_to_net",
+   "slug": "BrownOzawa268_folner_to_net",
+   "module": "BrownOzawa268",
+   "source_lines": [
+    118,
+    134
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " For an arbitrary group, direct the approximations by finite subsets\nand accuracy indices, ordered coordinatewise. "
+   ],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa268"
+   ],
+   "proof_imports_theorems": [
+    "BrownOzawa268.approximate"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "BrownOzawa337.universal",
+   "slug": "BrownOzawa337_universal",
+   "module": "BrownOzawa337",
+   "source_lines": [
+    54,
+    77
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Every algebraic star homomorphism has exactly one star homomorphic extension. "
+   ],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa337"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "BrownOzawa337.contractive",
+    "_private.BrownOzawa337.0.BrownOzawa337.extend_fn"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa337.characterization",
+   "slug": "BrownOzawa337_characterization",
+   "module": "BrownOzawa337",
+   "source_lines": [
+    80,
+    89
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " The extension property also forces the maximal norm formula. "
+   ],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa337"
+   ],
+   "proof_imports_theorems": [
+    "BrownOzawa337.universal"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "BrownOzawa337.commuting",
+   "slug": "BrownOzawa337_commuting",
+   "module": "BrownOzawa337",
+   "source_lines": [
+    125,
+    135
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Commuting star homomorphisms induce a unique map on the completion. "
+   ],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa337"
+   ],
+   "proof_imports_theorems": [
+    "BrownOzawa337.universal"
+   ],
+   "inlined_helpers": [
+    "BrownOzawa337.productMap"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa41.involution",
+   "slug": "BrownOzawa41_involution",
+   "module": "BrownOzawa41",
+   "source_lines": [
+    40,
+    43
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa41"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.reverse_mul",
+   "slug": "BrownOzawa41_reverse_mul",
+   "module": "BrownOzawa41",
+   "source_lines": [
+    45,
+    52
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa41"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.bimodule",
+   "slug": "BrownOzawa41_bimodule",
+   "module": "BrownOzawa41",
+   "source_lines": [
+    54,
+    56
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa41"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.recover",
+   "slug": "BrownOzawa41_recover",
+   "module": "BrownOzawa41",
+   "source_lines": [
+    58,
+    59
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa41"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.parseval",
+   "slug": "BrownOzawa41_parseval",
+   "module": "BrownOzawa41",
+   "source_lines": [
+    61,
+    64
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " The diagonal Fourier coefficient of x y* is the sum of coefficient products. "
+   ],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa41"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.faithful",
+   "slug": "BrownOzawa41_faithful",
+   "module": "BrownOzawa41",
+   "source_lines": [
+    79,
+    86
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa41"
+   ],
+   "proof_imports_theorems": [
+    "BrownOzawa41.parseval"
+   ],
+   "inlined_helpers": [
+    "BrownOzawa41.coefficient_bound"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa41.FourierModel.bimodular",
+   "slug": "BrownOzawa41_FourierModel_bimodular",
+   "module": "BrownOzawa41",
+   "source_lines": [
+    112,
+    119
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa41"
+   ],
+   "proof_imports_theorems": [
+    "BrownOzawa41.bimodule"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.FourierModel.faithful_iff",
+   "slug": "BrownOzawa41_FourierModel_faithful_iff",
+   "module": "BrownOzawa41",
+   "source_lines": [
+    131,
+    163
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Faithfulness is equivalent to uniqueness of Fourier coefficients. "
+   ],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa41"
+   ],
+   "proof_imports_theorems": [
+    "BrownOzawa41.parseval"
+   ],
+   "inlined_helpers": [
+    "BrownOzawa41.FourierModel.bound",
+    "BrownOzawa41.coefficient_bound"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa41.FourierModel.positive",
+   "slug": "BrownOzawa41_FourierModel_positive",
+   "module": "BrownOzawa41",
+   "source_lines": [
+    166,
+    168
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa41"
+   ],
+   "proof_imports_theorems": [
+    "BrownOzawa41.parseval"
+   ],
+   "inlined_helpers": [
+    "BrownOzawa41.FourierModel.bound",
+    "BrownOzawa41.coefficient_bound"
+   ]
+  },
+  {
+   "theorem_name": "BrownOzawa41.FourierModel.unital",
+   "slug": "BrownOzawa41_FourierModel_unital",
+   "module": "BrownOzawa41",
+   "source_lines": [
+    171,
+    172
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa41"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "BrownOzawa41.FourierModel.norm_coeff_le",
+   "slug": "BrownOzawa41_FourierModel_norm_coeff_le",
+   "module": "BrownOzawa41",
+   "source_lines": [
+    174,
+    190
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Each Fourier coefficient, including the expectation, is contractive. "
+   ],
+   "statement_definitions": [
+    "BrownOzawa_BrownOzawa41"
+   ],
+   "proof_imports_theorems": [
+    "BrownOzawa41.parseval",
+    "BrownOzawa41.FourierModel.unital",
+    "BrownOzawa41.FourierModel.positive"
+   ],
+   "inlined_helpers": [
+    "BrownOzawa41.FourierModel.bound",
+    "BrownOzawa41.coefficient_bound"
+   ]
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [],
+ "published_theorems_used": [],
+ "published_decls_used": []
+}

@@ -1,0 +1,40 @@
+{
+ "project_dir": "../../BrownOzawaExtra",
+ "prefix": "BrownOzawa419",
+ "prefixes": {
+  "BrownOzawa41": "../../BrownOzawaExtra"
+ },
+ "source_rels": {
+  "BrownOzawa419": "BrownOzawaExtra",
+  "BrownOzawa41": "BrownOzawaExtra"
+ },
+ "roots": [
+  "BrownOzawa41.Regular.proposition419",
+  "BrownOzawa41.Regular.faithful",
+  "BrownOzawa41.Regular.separates",
+  "BrownOzawa41.Regular.equivariant",
+  "BrownOzawa41.Regular.recovery",
+  "BrownOzawa41.Regular.expectation_star",
+  "BrownOzawa41.MatrixTest.amplify"
+ ],
+ "def_prefix": "BrownOzawa",
+ "bundle_full_module": true,
+ "source_rel": "BrownOzawaExtra",
+ "tag": "brown-ozawa",
+ "auto_ascii": true,
+ "project_title": "Brown and Ozawa, Proposition 4.1.9 (the canonical expectation on the reduced crossed product)",
+ "graph": "graph.jsonl",
+ "out_dir": "staged",
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "force_inline": [],
+ "root_module": "BrownOzawaExtra",
+ "source_sha": "SHA",
+ "published": [
+  "../brown-ozawa-extra"
+ ]
+}

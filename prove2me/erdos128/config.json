@@ -1,0 +1,35 @@
+{
+ "project_dir": "../../Problem128",
+ "prefix": "Erdos128",
+ "roots": [
+  "Erdos128.Slab.exists_half_le_of_hom",
+  "Erdos128.Slab.exists_half_le_of_offCycle_le",
+  "Erdos128.Slab.exists_half_le_strong",
+  "Erdos128.Slab.grotzsch_Hstar",
+  "Erdos128.Slab.grotzsch_apex_zero",
+  "Erdos128.Slab.grotzsch_cliqueFree",
+  "Erdos128.Slab.outer_isInducedC5",
+  "Erdos128.Slab.pos2_mem",
+  "Erdos128.Slab.pos2_single",
+  "Erdos128.degree_lt_of_denseOnHalves",
+  "Erdos128.not_denseOnHalves_of_colorable_two",
+  "Erdos128.statement_iff",
+  "Erdos128.statement_of_hom_cycleGraph_case",
+  "Erdos128.statement_of_maximal"
+ ],
+ "def_prefix": "E128",
+ "bundle_full_module": false,
+ "source_rel": "Problem128",
+ "tag": "erdos-128",
+ "auto_ascii": true,
+ "project_title": "Erdos Problem 128",
+ "graph": "graph.jsonl",
+ "out_dir": "staged",
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "source_sha": "5700d4418ce6c88fe01de4c2b3ab259c57c3ebc9",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ }
+}

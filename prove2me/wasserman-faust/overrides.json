@@ -1,0 +1,141 @@
+{
+ "theorems": {
+  "HollandLeinhardt.integral_H_mul_H": {
+   "title": "Second moment of subgraph counts",
+   "statement": "For subgraph counts `H k cls u` and `H k cls v` (the number of `k`-subsets whose induced subgraph is in class `u`, resp. `v`) under a probability measure `μ`, the expectation of the product is the sum, over ordered pairs `(K, L)` of `k`-subsets, of the joint probabilities `P2 μ cls K L u v` that `K` is in class `u` and `L` in class `v`.\n\n_Role:_ a step towards the variance formulas for homogeneous independent subgraphs (Wasserman and Faust, *Social Network Analysis*, 1994). The precise statement is the Lean statement."
+  },
+  "WassermanFaust.SignedGraph.sgn_add_self": {
+   "title": "Signs add to zero in characteristic two",
+   "statement": "For a signed graph `S` and any line `e`, `S.sgn e + S.sgn e = 0` (signs take values in `ZMod 2`).\n\n_Role:_ a basic lemma for the balance theorems of Wasserman and Faust, *Social Network Analysis* (1994), Chapter 6. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.SignedGraph.cast_negCount_bypass": {
+   "title": "If every cycle is positive, removing the closed detours of a walk (Walk.bypass) does not change the parity of its number of negative lines",
+   "statement": "If every cycle is positive, removing the closed detours of a walk (`Walk.bypass`) does not change the parity of its number of negative lines.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.SignedGraph.isBalanced_iff_forall_closedWalk": {
+   "title": "Balance via closed walks",
+   "statement": "**Balance via closed walks.** A signed graph is balanced (every cycle positive) if and only if every closed walk is positive.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.SignedGraph.cast_negCount_of_bipartition": {
+   "title": "Along any walk, the parity of the number of negative lines is the change of side, when positive lines stay inside A or its complement and negative lin",
+   "statement": "Along any walk, the parity of the number of negative lines is the change of side, when positive lines stay inside `A` or its complement and negative lines cross.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.SignedGraph.isBalanced_iff_exists_bipartition": {
+   "title": "The structure theorem",
+   "statement": "**The structure theorem** (Cartwright and Harary 1956; Wasserman–Faust, Chapter 6). A signed graph is balanced if and only if its nodes can be partitioned into two subsets, `A` and its complement (either may be empty), such that every positive line joins two nodes of the same subset and every negative line joins nodes of different subsets.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.SignedGraph.cluster_of_negCount": {
+   "title": "In a clusterable signed graph, a walk with no negative line stays inside one cluster, and a walk with exactly one negative line ends in a different cl",
+   "statement": "In a clusterable signed graph, a walk with no negative line stays inside one cluster, and a walk with exactly one negative line ends in a different cluster from where it started.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.SignedGraph.isClusterable_iff": {
+   "title": "Davis's clusterability theorem",
+   "statement": "**Davis's clusterability theorem** (Davis 1967; Wasserman–Faust Theorem 6.1). A signed graph is clusterable if and only if it has no cycle containing exactly one negative line.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.SignedGraph.IsBalanced.isClusterable": {
+   "title": "A balanced signed graph is clusterable (with at most two clusters)",
+   "statement": "A balanced signed graph is clusterable (with at most two clusters).\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.SignedGraph.theorem_6_1": {
+   "title": "Theorem 6.1",
+   "statement": "**Theorem 6.1** (Davis 1967), in the book's form with finitely many clusters: a signed graph on a finite node set has a clustering if and only if it contains no cycle with exactly one negative line.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.SignedGraph.triangle": {
+   "title": "In a complete signed graph, u → v → w → u is a cycle of length 3",
+   "statement": "In a complete signed graph, `u → v → w → u` is a cycle of length 3.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.SignedGraph.theorem_6_2": {
+   "title": "Theorem 6.2",
+   "statement": "**Theorem 6.2** (Davis 1967). For a complete signed graph the following four statements are equivalent: 1. the graph is clusterable; 2. the graph has a unique clustering; 3. the graph has no cycle (of any length) with exactly one negative line; 4. the graph has no cycle of length 3 with exactly one negative line.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.SignedGraph.isBalanced_iff_triangles": {
+   "title": "Flament's theorem",
+   "statement": "**Flament's theorem** (1963; Wasserman–Faust p. 237). A complete signed graph is balanced if and only if every cycle of length 3 is positive.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.SignedDigraph.isBalanced_iff_exists_bipartition": {
+   "title": "The structure theorem for signed digraphs",
+   "statement": "**The structure theorem for signed digraphs** (Cartwright and Harary). If reciprocated arcs carry the same sign, a signed digraph is balanced if and only if its nodes split into two subsets with every positive arc inside a subset and every negative arc between the subsets.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.sum_pairs_of_indep": {
+   "title": "Splitting the pair sum for independent subgraphs",
+   "statement": "If the classes of distinct `k`-subsets `K ≠ L` are independent with `P2 μ cls K L u v = q u · q v`, then the sum of `P2 μ cls K L u v` over all ordered pairs of `k`-subsets equals the diagonal sum over `K = L` plus `C(g, k)·(C(g, k) − 1)·q(u)·q(v)`, where `g` is the number of nodes.\n\n_Role:_ a step towards the variance formulas for homogeneous independent subgraphs (Wasserman and Faust, *Social Network Analysis*, 1994). The precise statement is the Lean statement."
+  },
+  "WassermanFaust.variance_H_of_indep": {
+   "title": "Homogeneous, independent subgraphs: variance",
+   "statement": "**Homogeneous, independent subgraphs: variance.** If every `k`-subgraph is in class `u` with probability `q u`, and the classes of distinct subgraphs are independent, then `Var(H_u) = C(g,k) q(u)(1 - q(u))`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.covariance_H_of_indep": {
+   "title": "Homogeneous, independent subgraphs: covariance",
+   "statement": "**Homogeneous, independent subgraphs: covariance.** Under the same hypotheses, `Cov(H_u, H_v) = -C(g,k) q(u) q(v)` for different classes `u ≠ v`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.subgraphClass_pair": {
+   "title": "The dyad on {a, b} has the type given by the arcs a → b and b → a",
+   "statement": "The dyad on `{a, b}` has the type given by the arcs `a → b` and `b → a`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.IsBernoulli.prob_dyad": {
+   "title": "Each dyad has type u with probability dyadProb p u",
+   "statement": "Each dyad has type `u` with probability `dyadProb p u`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.IsBernoulli.P2_eq": {
+   "title": "Distinct dyads use disjoint sets of arcs, so they are independent",
+   "statement": "Distinct dyads use disjoint sets of arcs, so they are independent.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.IsBernoulli.mean_mutual": {
+   "title": "Mutual dyads",
+   "statement": "Mutual dyads: `E(M) = C(g,2) p²`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.IsBernoulli.variance_mutual": {
+   "title": "Mutual dyads",
+   "statement": "Mutual dyads: `Var(M) = C(g,2) p²(1 - p²)`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.IsBernoulli.mean_asym": {
+   "title": "Asymmetric dyads",
+   "statement": "Asymmetric dyads: `E(A) = C(g,2) 2p(1-p)`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.IsBernoulli.variance_asym": {
+   "title": "Asymmetric dyads",
+   "statement": "Asymmetric dyads: `Var(A) = C(g,2) 2p(1-p)(1 - 2p(1-p))`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.IsBernoulli.mean_null": {
+   "title": "Null dyads",
+   "statement": "Null dyads: `E(N) = C(g,2) (1-p)²`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.IsBernoulli.variance_null": {
+   "title": "Null dyads",
+   "statement": "Null dyads: `Var(N) = C(g,2) (1-p)²(1 - (1-p)²)`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.IsBernoulli.covariance_mutual_asym": {
+   "title": "Cov(M, A) = -C(g,2) p² · 2p(1-p)",
+   "statement": "`Cov(M, A) = -C(g,2) p² · 2p(1-p)`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.IsBernoulli.covariance_mutual_null": {
+   "title": "Cov(M, N) = -C(g,2) p² (1-p)²",
+   "statement": "`Cov(M, N) = -C(g,2) p² (1-p)²`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.IsBernoulli.covariance_asym_null": {
+   "title": "Cov(A, N) = -C(g,2) 2p(1-p) (1-p)²",
+   "statement": "`Cov(A, N) = -C(g,2) 2p(1-p) (1-p)²`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.sum_maxDegree_sub_degree_le": {
+   "title": "Freeman's bound",
+   "statement": "**Freeman's bound**: `∑ᵢ [d(n*) - d(nᵢ)] ≤ (g - 1)(g - 2)`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.eq_starGraph_of_sum_eq": {
+   "title": "Only the star attains Freeman's bound",
+   "statement": "**Only the star attains Freeman's bound** (for `g ≥ 3`).\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.degreeCentralization_le_one": {
+   "title": "C_D ≤ 1",
+   "statement": "`C_D ≤ 1`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.degreeCentralization_nonneg": {
+   "title": "0 ≤ C_D",
+   "statement": "`0 ≤ C_D`.\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  },
+  "WassermanFaust.degreeCentralization_eq_one_iff": {
+   "title": "C_D = 1 exactly for the star",
+   "statement": "**`C_D = 1` exactly for the star** (for `g ≥ 3`).\n\n_Role:_ part of a Lean formalisation of results from S. Wasserman and K. Faust, Social Network Analysis: Methods and Applications (1994): Davis's clustering theorems 6.1–6.2, the Cartwright–Harary structure theorem, Flament's triangle criterion, Freeman's degree centralization bound, and the dyad census moments of the Bernoulli random digraph. The precise statement is the Lean statement."
+  }
+ },
+ "definitions": {}
+}

@@ -1,0 +1,41 @@
+{
+ "theorems": {
+  "Plasma.chromaticCardinal_eq": {
+   "title": "The two chromatic cardinals are the same",
+   "statement": "The two chromatic cardinals are the same.\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement."
+  },
+  "Erdos111Bridge.bipartizationNumber_le": {
+   "title": "Deleting edges inside H can only be cheaper than deleting edges inside the induced graph on its vertex set",
+   "statement": "Deleting edges inside `H` can only be cheaper than deleting edges inside the induced graph on its vertex set.\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement."
+  },
+  "Erdos111Bridge.bddAbove_hG_set": {
+   "title": "For n ≥ 1 the set defining hG G n is bounded above (by n * n)",
+   "statement": "For `n ≥ 1` the set defining `hG G n` is bounded above (by `n * n`).\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement."
+  },
+  "Erdos111Bridge.finite_edgeSet_induce": {
+   "title": "The edges of the induced subgraph (⊤ ",
+   "statement": "The edges of the induced subgraph `(⊤ : G.Subgraph).induce S` with `S` finite form a finite set.\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement."
+  },
+  "Erdos111Bridge.bipartiteDistance_le": {
+   "title": "Conversely, the induced graph on a finite set S costs at most what its induced subgraph costs",
+   "statement": "Conversely, the induced graph on a finite set `S` costs at most what its induced subgraph costs.\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement."
+  },
+  "Erdos111Bridge.hG_le_h": {
+   "title": "formal-conjectures' hG G n is at most Plasma's h G n, for n ≥ 1",
+   "statement": "formal-conjectures' `hG G n` is at most Plasma's `h G n`, for `n ≥ 1`.\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement."
+  },
+  "Erdos111Bridge.h_le_hG": {
+   "title": "Plasma's h G n is at most formal-conjectures' hG G n, for n ≥ 1",
+   "statement": "Plasma's `h G n` is at most formal-conjectures' `hG G n`, for `n ≥ 1`.\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement."
+  },
+  "Erdos111Bridge.fc_erdos_111_of_plasma": {
+   "title": "Bridge",
+   "statement": "**Bridge.** Plasma's `erdos_111` (the statement its Lean proof is checked against) implies the `erdos_111` of formal-conjectures.\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement."
+  },
+  "Erdos111Bridge.plasma_erdos_111_of_fc": {
+   "title": "The converse bridge",
+   "statement": "The converse bridge: the formal-conjectures statement implies Plasma's (for `Type`). So the two Lean statements of Erdős Problem 111 are equivalent.\n\n_Role:_ part of a Lean bridge showing that two Lean statements of Erdős Problem 111 (erdosproblems.com/111) are equivalent: the formal-conjectures statement (namespace FC) and the statement of Plasma AI's Lean proof (namespace Plasma, github.com/plasma-ai/erdos-111). The definitions are copied from both (Apache 2.0); Plasma's proof itself is not included. The precise statement is the Lean statement."
+  }
+ },
+ "definitions": {}
+}

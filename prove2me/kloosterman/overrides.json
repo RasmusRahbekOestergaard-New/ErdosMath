@@ -1,0 +1,49 @@
+{
+ "theorems": {
+  "Kloosterman.kloosterman_unit_eq": {
+   "title": "K(u, b) = K(1, b u) for a unit u",
+   "statement": "`K(u, b) = K(1, b u)` for a unit `u`.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement."
+  },
+  "Kloosterman.kloosterman_im": {
+   "title": "Kloosterman sums are real",
+   "statement": "Kloosterman sums are real: the imaginary part vanishes.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement."
+  },
+  "Kloosterman.norm_kloosterman_le": {
+   "title": "The trivial bound |K(a, b; q)| ≤ φ(q)",
+   "statement": "The trivial bound `|K(a, b; q)| ≤ φ(q)`.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement."
+  },
+  "Kloosterman.kloosterman_zero_zero": {
+   "title": "K(0, 0; q) = φ(q)",
+   "statement": "`K(0, 0; q) = φ(q)`.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement."
+  },
+  "Kloosterman.kloosterman_zero_right": {
+   "title": "For a prime modulus and a ≠ 0, K(a, 0; p) = −1 (a Ramanujan sum)",
+   "statement": "For a prime modulus and `a ≠ 0`, `K(a, 0; p) = −1` (a Ramanujan sum).\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement."
+  },
+  "Kloosterman.sum_norm_sq_addChar": {
+   "title": "Parseval in two variables",
+   "statement": "**Parseval in two variables.** For points `(u s, w s)` of `(ℤ/q)²`, `∑_{a, b} |∑_s e((a u_s + b w_s)/q)|² = q² · #{(s, t) : u_s = u_t and w_s = w_t}`.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement."
+  },
+  "Kloosterman.sum_norm_sq_kloosterman": {
+   "title": "The second moment",
+   "statement": "The second moment: `∑_{a, b mod q} |K(a, b; q)|² = q² φ(q)`.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement."
+  },
+  "Kloosterman.totient_mul_norm_pow_four_le": {
+   "title": "If a is a unit then φ(q) |K(a, b; q)|⁴ ≤ q² N(q)",
+   "statement": "If `a` is a unit then `φ(q) |K(a, b; q)|⁴ ≤ q² N(q)`: the `φ(q)` pairs `(a u, b u⁻¹)` all have the same Kloosterman sum.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement."
+  },
+  "Kloosterman.fourCount_le": {
+   "title": "For a prime p, the solutions counted by N(p) have {y₁, y₂} = {x₁, x₂} or x₁ + x₂ = y₁ + y₂ = 0, so N(p) ≤ 3 (p − 1)²",
+   "statement": "For a prime `p`, the solutions counted by `N(p)` have `{y₁, y₂} = {x₁, x₂}` or `x₁ + x₂ = y₁ + y₂ = 0`, so `N(p) ≤ 3 (p − 1)²`.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement."
+  },
+  "Kloosterman.norm_kloosterman_pow_four_le_of_unit": {
+   "title": "Kloosterman's bound",
+   "statement": "**Kloosterman's bound**, fourth-power form, for a unit `a`: `|K(a, b; p)|⁴ ≤ 3 p³`.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement."
+  },
+  "Kloosterman.norm_kloosterman_le_rpow": {
+   "title": "Kloosterman's bound",
+   "statement": "**Kloosterman's bound**: for a prime `p` and `(a, b) ≠ (0, 0)`, `|K(a, b; p)| ≤ 2 p^{3/4}`.\n\n_Role:_ part of a Lean development of Kloosterman sums K(a, b; q) = Σ_{x ∈ (ℤ/q)ˣ} e((ax + bx⁻¹)/q): elementary properties, the second and fourth moments, and Kloosterman's 1926 bound |K(a, b; p)| ≤ 2p^{3/4} (Weil's bound 2√p is not proved). The precise statement is the Lean statement."
+  }
+ },
+ "definitions": {}
+}
