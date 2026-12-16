@@ -1,0 +1,58 @@
+{
+ "tag": "oeis-a248802",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [],
+ "theorems": [
+  {
+   "theorem_name": "WuSeven.exact_minFac",
+   "theorem_title": "Least prime factor of $2^{2^{300n+68}+2}+3$: 1399 if $n \\equiv 19 \\pmod{29}$, else 2251",
+   "preamble": "import Mathlib.Data.Nat.Prime.Basic\n\n",
+   "formal_statement": "theorem WuSeven.exact_minFac (n : ℕ) :\n    (2 ^ (2 ^ (300 * n + 68) + 2) + 3 : ℕ).minFac = if n % 29 = 19 then 1399 else 2251 := by sorry",
+   "natural_language_statement": "For $k \\ge 0$ let $a(k)$ be the least prime factor of $2^{2^k+2}+3$ (OEIS A248802). For every integer $n \\ge 0$,\n\n$$a(300n+68) = \\begin{cases} 1399 & \\text{if } n \\equiv 19 \\pmod{29},\\\\ 2251 & \\text{otherwise.} \\end{cases}$$\n\nThis settles Wu's Conjecture 7 and also gives the value on the residue class the conjecture excludes. The value $1399$ there is consistent with Wu's Conjecture 4 ($a(58m+26) = 1399$ outside the classes of Conjectures 1 to 3), since $300n+68 \\equiv 26 \\pmod{58}$ when $n \\equiv 19 \\pmod{29}$.\n\n**Formalization Note** The least prime factor is `Nat.minFac`, which for a number at least 2 is its smallest prime divisor.\n\nSource: OEIS [A248802](https://oeis.org/A248802), $a(k)$ = least prime factor of $2^{2^k+2}+3$; Conjecture 7 there (Chai Wah Wu, 13 July 2026) reads: if $n \\not\\equiv 19 \\pmod{29}$, then $a(300n+68) = 2251$. Proof by Rasmus Østergaard, with assistance from ChatGPT: a finite certificate over every divisor $2 \\le d \\le 2251$, evaluated by the Lean kernel (`decide +kernel`, no `native_decide`). This is not the first proof of Conjecture 7: D. Bhattacharjee's preprint (preprints.org 202612.0981, December 2026) proves it on paper, and the GitHub repository anaxia-research/a248802-least-prime-factors gives a Lean proof.",
+   "source": "Chai Wah Wu, Conjecture 7 in OEIS A248802 (Jul 13 2026), https://oeis.org/A248802",
+   "tags": [
+    "oeis-a248802"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "WuSeven.conjecture_seven",
+   "theorem_title": "Wu's Conjecture 7 for OEIS A248802",
+   "preamble": "import Mathlib.Data.Nat.Prime.Basic\n\n",
+   "formal_statement": "theorem WuSeven.conjecture_seven (n : ℕ) (hn : n % 29 ≠ 19) :\n    (2 ^ (2 ^ (300 * n + 68) + 2) + 3 : ℕ).minFac = 2251 := by sorry",
+   "natural_language_statement": "Wu's Conjecture 7 for OEIS A248802. For $k \\ge 0$ let $a(k)$ be the least prime factor of $2^{2^k+2}+3$. If $n \\ge 0$ and $n \\not\\equiv 19 \\pmod{29}$, then\n\n$$a(300n+68) = 2251.$$\n\nThe excluded class is exactly where $1399$ divides $2^{2^{300n+68}+2}+3$; see `WuSeven.exact_minFac`.\n\n**Formalization Note** The least prime factor is `Nat.minFac`.\n\nSource: OEIS [A248802](https://oeis.org/A248802), $a(k)$ = least prime factor of $2^{2^k+2}+3$; Conjecture 7 there (Chai Wah Wu, 13 July 2026) reads: if $n \\not\\equiv 19 \\pmod{29}$, then $a(300n+68) = 2251$. Proof by Rasmus Østergaard, with assistance from ChatGPT: a finite certificate over every divisor $2 \\le d \\le 2251$, evaluated by the Lean kernel (`decide +kernel`, no `native_decide`). This is not the first proof of Conjecture 7: D. Bhattacharjee's preprint (preprints.org 202612.0981, December 2026) proves it on paper, and the GitHub repository anaxia-research/a248802-least-prime-factors gives a Lean proof.",
+   "source": "Chai Wah Wu, Conjecture 7 in OEIS A248802 (Jul 13 2026), https://oeis.org/A248802",
+   "tags": [
+    "oeis-a248802"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "WuSeven.exact_minFac",
+   "file": "Solutions/Sol_WuSeven_exact_minFac.lean",
+   "proof_type": "prove",
+   "explanation": "For each $d$ from 2 to 2251, the residues $x_k = 2^{2^k} \\bmod d$ satisfy $x_{k+1} = x_k^2 \\bmod d$, and $d$ divides $2^{2^k+2}+3$ exactly when $4x_k + 3 \\equiv 0 \\pmod d$. Starting from $k = 68$, a proposed return time $L$ is found and the scan checks that the orbit really returns after $L$ squarings, so $x_{68+i}$ depends only on $i \\bmod L$. Along one period the scan checks, at every step $i$ divisible by $\\gcd(300, L)$, that $d$ divides the term iff $d = 2251$; for $d = 1399$ it checks $L = 29$ and that 1399 divides exactly when $i \\equiv 16 \\pmod{29}$, which for $i = 300n$ means $n \\equiv 19 \\pmod{29}$. The whole table (2250 moduli) is evaluated by the Lean kernel with `decide +kernel` (about 40 s locally). Since 2251 always divides the term, the least prime factor is 2251, or 1399 on the exceptional class. Proof by Rasmus Østergaard, with assistance from ChatGPT. Uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "WuSeven.conjecture_seven",
+   "file": "Solutions/Sol_WuSeven_conjecture_seven.lean",
+   "proof_type": "prove",
+   "explanation": "Immediate from `WuSeven.exact_minFac`: when $n \\not\\equiv 19 \\pmod{29}$ the case split gives 2251. Proof by Rasmus Østergaard, with assistance from ChatGPT.",
+   "imports_theorems": [
+    "WuSeven.exact_minFac"
+   ]
+  }
+ ]
+}
