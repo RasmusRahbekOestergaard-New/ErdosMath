@@ -31,3 +31,4 @@ import Young.Hybrid.SInfty
 import Young.Hybrid.CharDetect
 import Young.Hybrid.ZSeries
 import Young.Hybrid.Separation
+import Young.Hybrid.ContourShift

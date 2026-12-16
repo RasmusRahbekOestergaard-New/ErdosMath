@@ -142,6 +142,9 @@ and primitive-character forms) is the starting point. Stages:
      whose derivatives up to order 4 are ≪ (1 + |s|)⁴ uniformly in M, V (`exists_bound_fSep`).
      Fourier inversion on ℂ ≅ ℝ² then separates it, with (1 + ‖w‖)⁴ |𝓕f(w)| ≤ C (1 + |s|)⁴
      (`separation`).
+   - [`Hybrid/ContourShift.lean`](Young/Hybrid/ContourShift.lean): blueprint stage 6. If f = G + c/(s − s₀)
+     with G holomorphic on the strip a ≤ Re s ≤ b, f integrable on both edges and f → 0 uniformly
+     as |Im s| → ∞, then ∫_(b) f − ∫_(a) f = 2πc (`contour_shift`).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
