@@ -4,6 +4,7 @@ Copyright 2026 Rasmus Rahbek Østergaard and contributors. Licensed under the Ap
 import Young.Hybrid.MainDiag
 import Young.Hybrid.SInftyNear
 import Young.Hybrid.Prop53Final
+import Young.Hybrid.Divisor
 
 /-!
 # The error sum `𝒟` as separated bilinear forms (blueprint, Section 5.5)
@@ -532,5 +533,90 @@ theorem exists_D_dr_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
       have hY3 : Y ^ (3 * ε) = Y ^ ε * Y ^ (2 * ε) := by
         rw [← Real.rpow_add hY0]; ring_nf
       rw [hY3]; ring
+
+open scoped Classical in
+/-- **The `𝒟` bilinear bound** for fixed `g`:
+`|Σ_{u,v} A_u \bar A_v R_𝒟(g; u₁v₂, v₁u₂)| ≪ B_w (YkgN)^{10ε} (D₀/Y) ‖A‖²`. -/
+theorem exists_D_form_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (w : YWeight) (T Bw : ℝ), 2 ≤ T → (∀ x, w.w x ≤ Bw) →
+    ∀ (Y : ℝ) (k g : ℕ), 1 ≤ Y → 1 ≤ k → 1 ≤ g →
+    ∀ (N : ℝ) (A : ℕ × ℕ → ℂ) (B : ℕ) (D₀ Kc : ℝ), 1 ≤ N → ⌊Y⌋₊ ≤ B → 0 ≤ D₀ →
+    8 * Y ^ 2 * k * T ≤ Kc →
+    (∀ (X R U : ℝ) (ℓ : ℕ), 1 ≤ X → 1 ≤ R → 1 ≤ U → 1 ≤ ℓ → X ≤ g → X * R ^ 2 * ℓ * U ≤ Kc →
+      YoungBound allΘ R ℓ U N (D₀ / X)) →
+    ‖∑ u ∈ pairs N, ∑ v ∈ pairs N, A u * conj (A v) * RD w T Y k B g (u.1 * v.2) (v.1 * u.2)‖ ≤
+      C * Bw * (Y * k * g * N) ^ (10 * ε) * (D₀ / Y) * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
+  obtain ⟨C₁, hC₁, hdr⟩ := exists_D_dr_le hε hε1
+  obtain ⟨Cs, hCs, hsm⟩ := card_smooth_filter_le hε
+  obtain ⟨Cd, hCd, hdiv⟩ := card_divisors_le_rpow hε
+  refine ⟨Cd * Cs * C₁, by positivity, ?_⟩
+  intro w T Bw hT hB Y k g hY hk hg N A B D₀ Kc hN hYB hD₀ hKc hΔ
+  have hBw : 0 ≤ Bw := (w.nonneg 0).trans (hB 0)
+  have hY0 : (0 : ℝ) < Y := by linarith
+  have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have hg' : (1 : ℝ) ≤ g := by exact_mod_cast hg
+  set Z : ℝ := Y * k * g * N with hZ
+  set G : ℝ := C₁ * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) * (k * g * N) ^ (3 * ε) * (D₀ / Y) *
+    ∑ u ∈ pairs N, ‖A u‖ ^ 2 with hG
+  have hG0 : 0 ≤ G := by positivity
+  rw [RD_form_sep w (by omega) (by omega) A]
+  refine (norm_sum_le _ _).trans ?_
+  have hd : ∀ d ∈ g.divisors, ‖∑ r ∈ Icc 1 B, ∑ S ∈ (primeBox (k * g) N).powerset,
+      (μ d : ℂ) * (if ∀ p, p.Prime → p ∣ r → p ∣ k * g then 1 else 0) * (∏ p ∈ S, sepF 1 p) *
+        ∑ x ∈ allPrim B, kapD Y k g d r x.1 *
+          formD w T N (d * k * r) (sepCoeff A (k * g) S 1) (sepCoeff' A (k * g) S 1) x‖ ≤
+      Cs * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * G := by
+    intro d hd
+    have hdg : d ∣ g := Nat.dvd_of_mem_divisors hd
+    refine (norm_sum_le _ _).trans ?_
+    refine (sum_le_sum fun r hr ↦ hdr w T Bw hT hB Y k g d r hY hk hdg hg (mem_Icc.1 hr).1 N A B
+      D₀ Kc hN hYB hD₀ hKc hΔ).trans ?_
+    rw [← sum_filter]
+    rw [sum_const, nsmul_eq_mul]
+    have hY1 : 1 ≤ ⌊Y⌋₊ := Nat.le_floor (by simpa using hY)
+    have hc := hsm (k * g) ⌊Y⌋₊ (by positivity) hY1
+    have hsub : (Icc 1 B).filter (fun r ↦ (∀ p, p.Prime → p ∣ r → p ∣ k * g) ∧ (r : ℝ) ≤ Y) ⊆
+        (Icc 1 ⌊Y⌋₊).filter (fun r ↦ ∀ p, p.Prime → p ∣ r → p ∣ k * g) := by
+      intro r hr
+      simp only [mem_filter, mem_Icc] at hr ⊢
+      exact ⟨⟨hr.1.1, Nat.le_floor hr.2.2⟩, hr.2.1⟩
+    have hcard := card_le_card hsub
+    have e : (G = C₁ * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) * (k * g * N) ^ (3 * ε) * (D₀ / Y) *
+      ∑ u ∈ pairs N, ‖A u‖ ^ 2) := hG
+    rw [← e]
+    calc (#((Icc 1 B).filter (fun r ↦ (∀ p, p.Prime → p ∣ r → p ∣ k * g) ∧ (r : ℝ) ≤ Y)) : ℝ) * G
+        ≤ (#((Icc 1 ⌊Y⌋₊).filter (fun r ↦ ∀ p, p.Prime → p ∣ r → p ∣ k * g)) : ℝ) * G := by
+          gcongr
+      _ ≤ (Cs * (⌊Y⌋₊ : ℝ) ^ ε * ((k * g : ℕ) : ℝ) ^ ε) * G := by gcongr
+      _ ≤ Cs * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * G := by
+          gcongr; exact Nat.floor_le hY0.le
+  refine (sum_le_sum hd).trans ?_
+  rw [sum_const, nsmul_eq_mul]
+  have hD := hdiv g (by omega)
+  have hZ1 : (1 : ℝ) ≤ Z := by
+    rw [hZ]; have : (1 : ℝ) ≤ Y * k := by nlinarith
+    have : (1 : ℝ) ≤ Y * k * g := by nlinarith
+    nlinarith
+  have hYk : (1 : ℝ) ≤ Y * k := by nlinarith
+  have hYkg : (1 : ℝ) ≤ Y * k * g := by nlinarith
+  have b1 : (g : ℝ) ≤ Z := by rw [hZ]; nlinarith
+  have b2 : Y ≤ Z := by rw [hZ]; nlinarith
+  have b3 : ((k * g : ℕ) : ℝ) ≤ Z := by rw [hZ]; push_cast; nlinarith
+  have b4 : (g : ℝ) * k * Y ≤ Z := by rw [hZ]; nlinarith
+  have b5 : (k : ℝ) * g * N ≤ Z := by rw [hZ]; nlinarith
+  have hSA : 0 ≤ ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by positivity
+  have hZe : Z ^ (10 * ε) = Z ^ ε * Z ^ ε * Z ^ ε * Z ^ ε * Z ^ (3 * ε) * Z ^ (3 * ε) := by
+    rw [← Real.rpow_add (by linarith), ← Real.rpow_add (by linarith), ← Real.rpow_add (by linarith),
+      ← Real.rpow_add (by linarith), ← Real.rpow_add (by linarith)]
+    ring_nf
+  calc (#g.divisors : ℝ) * (Cs * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * G)
+      ≤ (Cd * (g : ℝ) ^ ε) * (Cs * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * G) := by gcongr
+    _ = Cd * Cs * C₁ * Bw * ((g : ℝ) ^ ε * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * (g * k * Y) ^ ε *
+          Y ^ (3 * ε) * (k * g * N) ^ (3 * ε)) * (D₀ / Y) * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
+        rw [hG]; ring
+    _ ≤ Cd * Cs * C₁ * Bw * (Z ^ ε * Z ^ ε * Z ^ ε * Z ^ ε * Z ^ (3 * ε) * Z ^ (3 * ε)) *
+          (D₀ / Y) * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
+        gcongr
+    _ = _ := by rw [hZe]
 
 end Young.Hybrid
