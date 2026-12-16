@@ -1,0 +1,166 @@
+{
+ "tag": "oeis-a227244",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [],
+ "theorems": [
+  {
+   "theorem_name": "A227244.divisor_table",
+   "theorem_title": "Odd divisors up to 149 of $(2^{2^k}+1)2^{2^{2^k}}-1$",
+   "preamble": "import Mathlib.Data.Nat.Prime.Basic\n\n",
+   "formal_statement": "theorem A227244.divisor_table (k d : ℕ) (hk : 8 ≤ k) (lo : 1 < d) (hi : d ≤ 149) (odd : d % 2 = 1) :\n    d ∣ ((2 ^ (2 ^ (k)) + 1) * 2 ^ (2 ^ (2 ^ (k))) - 1 : ℕ) ↔\n      (d = 11 ∧ k % 4 = 1) ∨ (d = 23 ∧ k % 20 = 5) ∨\n      (d = 47 ∧ (k % 110 = 8 ∨ k % 110 = 11)) ∨\n      (d = 59 ∧ (k % 84 = 21 ∨ k % 84 = 43)) ∨\n      (d = 101 ∧ k % 20 = 16) ∨ (d = 107 ∧ k % 156 = 43) ∨\n      (d = 139 ∧ k % 110 = 7) ∨ (d = 149 ∧ k % 36 = 32) := by sorry",
+   "natural_language_statement": "For $k \\ge 0$ let $G_k = (2^{2^k}+1)\\,2^{2^{2^k}}-1$ and let $a(k)$ be its least prime factor (OEIS A227244). For $k \\ge 8$ and odd $1 < d \\le 149$, $d \\mid G_k$ holds exactly when $d = 11, k \\equiv 1 \\ (4)$; $d = 23, k \\equiv 5 \\ (20)$; $d = 47, k \\equiv 8, 11 \\ (110)$; $d = 59, k \\equiv 21, 43 \\ (84)$; $d = 101, k \\equiv 16 \\ (20)$; $d = 107, k \\equiv 43 \\ (156)$; $d = 139, k \\equiv 7 \\ (110)$; or $d = 149, k \\equiv 32 \\ (36)$.\n\nSource: OEIS [A227244](https://oeis.org/A227244), $a(k)$ = smallest prime factor of $G_k = (2^{2^k}+1)\\,2^{2^{2^k}}-1$; Conjectures 1 to 4 there (Chai Wah Wu, 10 July 2026) state $a(20n+16) = 101$, $a(220n+8) = 47$, $a(72n+32) = 149$ when $72n+32$ is not covered by Conjectures 1 and 2, and $a(168n+43) = 59$ when $n \\not\\equiv 26 \\pmod{55}$. Proof by Rasmus Østergaard, with assistance from ChatGPT: a finite certificate over every odd divisor $3 \\le d \\le 149$, evaluated by the Lean kernel (`decide +kernel`, no `native_decide`). This is not the first proof: H. Ma and W. Zhang's preprint (Zenodo, doi:10.5281/zenodo.24410622, November 2026) gives the same exact values, including the excluded classes.",
+   "source": "Chai Wah Wu, Conjectures 1-4 in OEIS A227244 (Jul 10 2026), https://oeis.org/A227244",
+   "tags": [
+    "oeis-a227244"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "A227244.conjecture1",
+   "theorem_title": "Wu's Conjecture 1 for OEIS A227244: $a(20n+16) = 101$",
+   "preamble": "import Mathlib.Data.Nat.Prime.Basic\n\n",
+   "formal_statement": "theorem A227244.conjecture1 (n : ℕ) :\n    ((2 ^ (2 ^ (20 * n + 16)) + 1) * 2 ^ (2 ^ (2 ^ (20 * n + 16))) - 1 : ℕ).minFac = 101 := by sorry",
+   "natural_language_statement": "For $k \\ge 0$ let $G_k = (2^{2^k}+1)\\,2^{2^{2^k}}-1$ and let $a(k)$ be its least prime factor (OEIS A227244). For every $n \\ge 0$, $a(20n+16) = 101$.\n\n**Formalization Note** The least prime factor is `Nat.minFac`, which for a number at least 2 is its smallest prime divisor.\n\nSource: OEIS [A227244](https://oeis.org/A227244), $a(k)$ = smallest prime factor of $G_k = (2^{2^k}+1)\\,2^{2^{2^k}}-1$; Conjectures 1 to 4 there (Chai Wah Wu, 10 July 2026) state $a(20n+16) = 101$, $a(220n+8) = 47$, $a(72n+32) = 149$ when $72n+32$ is not covered by Conjectures 1 and 2, and $a(168n+43) = 59$ when $n \\not\\equiv 26 \\pmod{55}$. Proof by Rasmus Østergaard, with assistance from ChatGPT: a finite certificate over every odd divisor $3 \\le d \\le 149$, evaluated by the Lean kernel (`decide +kernel`, no `native_decide`). This is not the first proof: H. Ma and W. Zhang's preprint (Zenodo, doi:10.5281/zenodo.24410622, November 2026) gives the same exact values, including the excluded classes.",
+   "source": "Chai Wah Wu, Conjectures 1-4 in OEIS A227244 (Jul 10 2026), https://oeis.org/A227244",
+   "tags": [
+    "oeis-a227244"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "A227244.conjecture2",
+   "theorem_title": "Wu's Conjecture 2 for OEIS A227244: $a(220n+8) = 47$",
+   "preamble": "import Mathlib.Data.Nat.Prime.Basic\n\n",
+   "formal_statement": "theorem A227244.conjecture2 (n : ℕ) :\n    ((2 ^ (2 ^ (220 * n + 8)) + 1) * 2 ^ (2 ^ (2 ^ (220 * n + 8))) - 1 : ℕ).minFac = 47 := by sorry",
+   "natural_language_statement": "For $k \\ge 0$ let $G_k = (2^{2^k}+1)\\,2^{2^{2^k}}-1$ and let $a(k)$ be its least prime factor (OEIS A227244). For every $n \\ge 0$, $a(220n+8) = 47$.\n\n**Formalization Note** The least prime factor is `Nat.minFac`, which for a number at least 2 is its smallest prime divisor.\n\nSource: OEIS [A227244](https://oeis.org/A227244), $a(k)$ = smallest prime factor of $G_k = (2^{2^k}+1)\\,2^{2^{2^k}}-1$; Conjectures 1 to 4 there (Chai Wah Wu, 10 July 2026) state $a(20n+16) = 101$, $a(220n+8) = 47$, $a(72n+32) = 149$ when $72n+32$ is not covered by Conjectures 1 and 2, and $a(168n+43) = 59$ when $n \\not\\equiv 26 \\pmod{55}$. Proof by Rasmus Østergaard, with assistance from ChatGPT: a finite certificate over every odd divisor $3 \\le d \\le 149$, evaluated by the Lean kernel (`decide +kernel`, no `native_decide`). This is not the first proof: H. Ma and W. Zhang's preprint (Zenodo, doi:10.5281/zenodo.24410622, November 2026) gives the same exact values, including the excluded classes.",
+   "source": "Chai Wah Wu, Conjectures 1-4 in OEIS A227244 (Jul 10 2026), https://oeis.org/A227244",
+   "tags": [
+    "oeis-a227244"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "A227244.conjecture3",
+   "theorem_title": "Wu's Conjecture 3 for OEIS A227244: $a(72n+32) = 149$ outside Conjectures 1 and 2",
+   "preamble": "import Mathlib.Data.Nat.Prime.Basic\n\n",
+   "formal_statement": "theorem A227244.conjecture3 (n : ℕ)\n    (h1 : ∀ j : ℕ, 72 * n + 32 ≠ 20 * j + 16)\n    (h2 : ∀ j : ℕ, 72 * n + 32 ≠ 220 * j + 8) :\n    ((2 ^ (2 ^ (72 * n + 32)) + 1) * 2 ^ (2 ^ (2 ^ (72 * n + 32))) - 1 : ℕ).minFac = 149 := by sorry",
+   "natural_language_statement": "For $k \\ge 0$ let $G_k = (2^{2^k}+1)\\,2^{2^{2^k}}-1$ and let $a(k)$ be its least prime factor (OEIS A227244). If $n \\ge 0$ and $72n+32$ lies in neither progression $20j+16$ nor $220j+8$ (the indices covered by Conjectures 1 and 2), then $a(72n+32) = 149$. Wu's wording is that $a(72n+32) = 149$ when $a(72n+32)$ is not covered by Conjectures 1 and 2; this formalizes it as the index lying outside both progressions. See `A227244.third_complete` for the value on every $n$.\n\n**Formalization Note** The least prime factor is `Nat.minFac`, which for a number at least 2 is its smallest prime divisor.\n\nSource: OEIS [A227244](https://oeis.org/A227244), $a(k)$ = smallest prime factor of $G_k = (2^{2^k}+1)\\,2^{2^{2^k}}-1$; Conjectures 1 to 4 there (Chai Wah Wu, 10 July 2026) state $a(20n+16) = 101$, $a(220n+8) = 47$, $a(72n+32) = 149$ when $72n+32$ is not covered by Conjectures 1 and 2, and $a(168n+43) = 59$ when $n \\not\\equiv 26 \\pmod{55}$. Proof by Rasmus Østergaard, with assistance from ChatGPT: a finite certificate over every odd divisor $3 \\le d \\le 149$, evaluated by the Lean kernel (`decide +kernel`, no `native_decide`). This is not the first proof: H. Ma and W. Zhang's preprint (Zenodo, doi:10.5281/zenodo.24410622, November 2026) gives the same exact values, including the excluded classes.",
+   "source": "Chai Wah Wu, Conjectures 1-4 in OEIS A227244 (Jul 10 2026), https://oeis.org/A227244",
+   "tags": [
+    "oeis-a227244"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "A227244.conjecture4",
+   "theorem_title": "Wu's Conjecture 4 for OEIS A227244: $a(168n+43) = 59$ for $n \\not\\equiv 26 \\pmod{55}$",
+   "preamble": "import Mathlib.Data.Nat.Prime.Basic\n\n",
+   "formal_statement": "theorem A227244.conjecture4 (n : ℕ) (hn : n % 55 ≠ 26) :\n    ((2 ^ (2 ^ (168 * n + 43)) + 1) * 2 ^ (2 ^ (2 ^ (168 * n + 43))) - 1 : ℕ).minFac = 59 := by sorry",
+   "natural_language_statement": "For $k \\ge 0$ let $G_k = (2^{2^k}+1)\\,2^{2^{2^k}}-1$ and let $a(k)$ be its least prime factor (OEIS A227244). If $n \\ge 0$ and $n \\not\\equiv 26 \\pmod{55}$, then $a(168n+43) = 59$. See `A227244.fourth_complete` for the excluded class.\n\n**Formalization Note** The least prime factor is `Nat.minFac`, which for a number at least 2 is its smallest prime divisor.\n\nSource: OEIS [A227244](https://oeis.org/A227244), $a(k)$ = smallest prime factor of $G_k = (2^{2^k}+1)\\,2^{2^{2^k}}-1$; Conjectures 1 to 4 there (Chai Wah Wu, 10 July 2026) state $a(20n+16) = 101$, $a(220n+8) = 47$, $a(72n+32) = 149$ when $72n+32$ is not covered by Conjectures 1 and 2, and $a(168n+43) = 59$ when $n \\not\\equiv 26 \\pmod{55}$. Proof by Rasmus Østergaard, with assistance from ChatGPT: a finite certificate over every odd divisor $3 \\le d \\le 149$, evaluated by the Lean kernel (`decide +kernel`, no `native_decide`). This is not the first proof: H. Ma and W. Zhang's preprint (Zenodo, doi:10.5281/zenodo.24410622, November 2026) gives the same exact values, including the excluded classes.",
+   "source": "Chai Wah Wu, Conjectures 1-4 in OEIS A227244 (Jul 10 2026), https://oeis.org/A227244",
+   "tags": [
+    "oeis-a227244"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "A227244.third_complete",
+   "theorem_title": "Least prime factor of $G_{72n+32}$ for every $n$: 101, 47 or 149",
+   "preamble": "import Mathlib.Data.Nat.Prime.Basic\n\n",
+   "formal_statement": "theorem A227244.third_complete (n : ℕ) :\n    ((2 ^ (2 ^ (72 * n + 32)) + 1) * 2 ^ (2 ^ (2 ^ (72 * n + 32))) - 1 : ℕ).minFac =\n      if n % 5 = 2 then 101 else if n % 55 = 18 then 47 else 149 := by sorry",
+   "natural_language_statement": "For $k \\ge 0$ let $G_k = (2^{2^k}+1)\\,2^{2^{2^k}}-1$ and let $a(k)$ be its least prime factor (OEIS A227244). For every $n \\ge 0$, $a(72n+32) = 101$ if $n \\equiv 2 \\pmod 5$, $47$ if $n \\equiv 18 \\pmod{55}$, and $149$ otherwise. This settles Wu's Conjecture 3 together with both classes it excludes.\n\n**Formalization Note** The least prime factor is `Nat.minFac`, which for a number at least 2 is its smallest prime divisor.\n\nSource: OEIS [A227244](https://oeis.org/A227244), $a(k)$ = smallest prime factor of $G_k = (2^{2^k}+1)\\,2^{2^{2^k}}-1$; Conjectures 1 to 4 there (Chai Wah Wu, 10 July 2026) state $a(20n+16) = 101$, $a(220n+8) = 47$, $a(72n+32) = 149$ when $72n+32$ is not covered by Conjectures 1 and 2, and $a(168n+43) = 59$ when $n \\not\\equiv 26 \\pmod{55}$. Proof by Rasmus Østergaard, with assistance from ChatGPT: a finite certificate over every odd divisor $3 \\le d \\le 149$, evaluated by the Lean kernel (`decide +kernel`, no `native_decide`). This is not the first proof: H. Ma and W. Zhang's preprint (Zenodo, doi:10.5281/zenodo.24410622, November 2026) gives the same exact values, including the excluded classes.",
+   "source": "Chai Wah Wu, Conjectures 1-4 in OEIS A227244 (Jul 10 2026), https://oeis.org/A227244",
+   "tags": [
+    "oeis-a227244"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "A227244.fourth_complete",
+   "theorem_title": "Least prime factor of $G_{168n+43}$ for every $n$: 47 or 59",
+   "preamble": "import Mathlib.Data.Nat.Prime.Basic\n\n",
+   "formal_statement": "theorem A227244.fourth_complete (n : ℕ) :\n    ((2 ^ (2 ^ (168 * n + 43)) + 1) * 2 ^ (2 ^ (2 ^ (168 * n + 43))) - 1 : ℕ).minFac = if n % 55 = 26 then 47 else 59 := by sorry",
+   "natural_language_statement": "For $k \\ge 0$ let $G_k = (2^{2^k}+1)\\,2^{2^{2^k}}-1$ and let $a(k)$ be its least prime factor (OEIS A227244). For every $n \\ge 0$, $a(168n+43) = 47$ if $n \\equiv 26 \\pmod{55}$ and $59$ otherwise. This settles Wu's Conjecture 4 together with the class it excludes.\n\n**Formalization Note** The least prime factor is `Nat.minFac`, which for a number at least 2 is its smallest prime divisor.\n\nSource: OEIS [A227244](https://oeis.org/A227244), $a(k)$ = smallest prime factor of $G_k = (2^{2^k}+1)\\,2^{2^{2^k}}-1$; Conjectures 1 to 4 there (Chai Wah Wu, 10 July 2026) state $a(20n+16) = 101$, $a(220n+8) = 47$, $a(72n+32) = 149$ when $72n+32$ is not covered by Conjectures 1 and 2, and $a(168n+43) = 59$ when $n \\not\\equiv 26 \\pmod{55}$. Proof by Rasmus Østergaard, with assistance from ChatGPT: a finite certificate over every odd divisor $3 \\le d \\le 149$, evaluated by the Lean kernel (`decide +kernel`, no `native_decide`). This is not the first proof: H. Ma and W. Zhang's preprint (Zenodo, doi:10.5281/zenodo.24410622, November 2026) gives the same exact values, including the excluded classes.",
+   "source": "Chai Wah Wu, Conjectures 1-4 in OEIS A227244 (Jul 10 2026), https://oeis.org/A227244",
+   "tags": [
+    "oeis-a227244"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "A227244.divisor_table",
+   "file": "Solutions/Sol_A227244_divisor_table.lean",
+   "proof_type": "prove",
+   "explanation": "Every $G_k$ is odd. For an odd modulus $d$ and a proposed exponent period $t$ with $2^t \\equiv 1 \\pmod d$, $d \\mid G_k$ iff $(x+1)\\,2^{y} \\equiv 1 \\pmod d$, where $x = 2^{2^k} \\bmod d$ and $y = 2^{2^k} \\bmod t$; both coordinates advance by squaring. From $k = 8$ the pair is followed for a proposed return time $L$, and the certificate checks $2^t \\bmod d = 1$, that both coordinates really return after $L$ squarings, and, along one period, exactly which steps give a divisor. This is done for every odd $d \\le 149$ and evaluated by the Lean kernel with `decide +kernel` (a few seconds). The result is the table in `A227244.divisor_table`: for $k \\ge 8$ the only odd $d \\le 149$ dividing $G_k$ are 11, 23, 47, 59, 101, 107, 139, 149, each on stated residue classes.  Proof by Rasmus Østergaard, with assistance from ChatGPT. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "A227244.conjecture1",
+   "file": "Solutions/Sol_A227244_conjecture1.lean",
+   "proof_type": "prove",
+   "explanation": "Every $G_k$ is odd. For an odd modulus $d$ and a proposed exponent period $t$ with $2^t \\equiv 1 \\pmod d$, $d \\mid G_k$ iff $(x+1)\\,2^{y} \\equiv 1 \\pmod d$, where $x = 2^{2^k} \\bmod d$ and $y = 2^{2^k} \\bmod t$; both coordinates advance by squaring. From $k = 8$ the pair is followed for a proposed return time $L$, and the certificate checks $2^t \\bmod d = 1$, that both coordinates really return after $L$ squarings, and, along one period, exactly which steps give a divisor. This is done for every odd $d \\le 149$ and evaluated by the Lean kernel with `decide +kernel` (a few seconds). The result is the table in `A227244.divisor_table`: for $k \\ge 8$ the only odd $d \\le 149$ dividing $G_k$ are 11, 23, 47, 59, 101, 107, 139, 149, each on stated residue classes. For $k = 20n+16$ the 101 row always applies, and $k \\equiv 0 \\pmod 4$, $k \\equiv 6 \\pmod{10}$ rule out the rows of 11, 23, 47, 59. Proof by Rasmus Østergaard, with assistance from ChatGPT. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "A227244.conjecture2",
+   "file": "Solutions/Sol_A227244_conjecture2.lean",
+   "proof_type": "prove",
+   "explanation": "Every $G_k$ is odd. For an odd modulus $d$ and a proposed exponent period $t$ with $2^t \\equiv 1 \\pmod d$, $d \\mid G_k$ iff $(x+1)\\,2^{y} \\equiv 1 \\pmod d$, where $x = 2^{2^k} \\bmod d$ and $y = 2^{2^k} \\bmod t$; both coordinates advance by squaring. From $k = 8$ the pair is followed for a proposed return time $L$, and the certificate checks $2^t \\bmod d = 1$, that both coordinates really return after $L$ squarings, and, along one period, exactly which steps give a divisor. This is done for every odd $d \\le 149$ and evaluated by the Lean kernel with `decide +kernel` (a few seconds). The result is the table in `A227244.divisor_table`: for $k \\ge 8$ the only odd $d \\le 149$ dividing $G_k$ are 11, 23, 47, 59, 101, 107, 139, 149, each on stated residue classes. For $k = 220n+8$ the 47 row applies ($k \\equiv 8 \\pmod{110}$) and $k \\equiv 0 \\pmod 4$ rules out 11 and 23. Proof by Rasmus Østergaard, with assistance from ChatGPT. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "A227244.conjecture3",
+   "file": "Solutions/Sol_A227244_conjecture3.lean",
+   "proof_type": "prove",
+   "explanation": "Every $G_k$ is odd. For an odd modulus $d$ and a proposed exponent period $t$ with $2^t \\equiv 1 \\pmod d$, $d \\mid G_k$ iff $(x+1)\\,2^{y} \\equiv 1 \\pmod d$, where $x = 2^{2^k} \\bmod d$ and $y = 2^{2^k} \\bmod t$; both coordinates advance by squaring. From $k = 8$ the pair is followed for a proposed return time $L$, and the certificate checks $2^t \\bmod d = 1$, that both coordinates really return after $L$ squarings, and, along one period, exactly which steps give a divisor. This is done for every odd $d \\le 149$ and evaluated by the Lean kernel with `decide +kernel` (a few seconds). The result is the table in `A227244.divisor_table`: for $k \\ge 8$ the only odd $d \\le 149$ dividing $G_k$ are 11, 23, 47, 59, 101, 107, 139, 149, each on stated residue classes. For $k = 72n+32$ the 149 row always applies; $k \\equiv 0 \\pmod 4$ leaves only the 47 and 101 rows below 149, and these happen exactly when $k$ is in the progression $220j+8$ or $20j+16$. Proof by Rasmus Østergaard, with assistance from ChatGPT. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "A227244.conjecture4",
+   "file": "Solutions/Sol_A227244_conjecture4.lean",
+   "proof_type": "prove",
+   "explanation": "Every $G_k$ is odd. For an odd modulus $d$ and a proposed exponent period $t$ with $2^t \\equiv 1 \\pmod d$, $d \\mid G_k$ iff $(x+1)\\,2^{y} \\equiv 1 \\pmod d$, where $x = 2^{2^k} \\bmod d$ and $y = 2^{2^k} \\bmod t$; both coordinates advance by squaring. From $k = 8$ the pair is followed for a proposed return time $L$, and the certificate checks $2^t \\bmod d = 1$, that both coordinates really return after $L$ squarings, and, along one period, exactly which steps give a divisor. This is done for every odd $d \\le 149$ and evaluated by the Lean kernel with `decide +kernel` (a few seconds). The result is the table in `A227244.divisor_table`: for $k \\ge 8$ the only odd $d \\le 149$ dividing $G_k$ are 11, 23, 47, 59, 101, 107, 139, 149, each on stated residue classes. For $k = 168n+43$ the 59 row always applies ($k \\equiv 43 \\pmod{84}$), $k \\equiv 3 \\pmod 4$ rules out 11 and 23, and the 47 row needs $k \\equiv 11 \\pmod{110}$, i.e. $n \\equiv 26 \\pmod{55}$. Proof by Rasmus Østergaard, with assistance from ChatGPT. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "A227244.third_complete",
+   "file": "Solutions/Sol_A227244_third_complete.lean",
+   "proof_type": "prove",
+   "explanation": "Every $G_k$ is odd. For an odd modulus $d$ and a proposed exponent period $t$ with $2^t \\equiv 1 \\pmod d$, $d \\mid G_k$ iff $(x+1)\\,2^{y} \\equiv 1 \\pmod d$, where $x = 2^{2^k} \\bmod d$ and $y = 2^{2^k} \\bmod t$; both coordinates advance by squaring. From $k = 8$ the pair is followed for a proposed return time $L$, and the certificate checks $2^t \\bmod d = 1$, that both coordinates really return after $L$ squarings, and, along one period, exactly which steps give a divisor. This is done for every odd $d \\le 149$ and evaluated by the Lean kernel with `decide +kernel` (a few seconds). The result is the table in `A227244.divisor_table`: for $k \\ge 8$ the only odd $d \\le 149$ dividing $G_k$ are 11, 23, 47, 59, 101, 107, 139, 149, each on stated residue classes. If $n \\equiv 2 \\pmod 5$ then $72n+32 = 20(18\\lfloor n/5\\rfloor+8)+16$ and Conjecture 1 applies; if $n \\equiv 18 \\pmod{55}$ then $72n+32 = 220(18\\lfloor n/55\\rfloor+6)+8$ and Conjecture 2 applies; otherwise Conjecture 3 applies. Proof by Rasmus Østergaard, with assistance from ChatGPT. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "A227244.fourth_complete",
+   "file": "Solutions/Sol_A227244_fourth_complete.lean",
+   "proof_type": "prove",
+   "explanation": "Every $G_k$ is odd. For an odd modulus $d$ and a proposed exponent period $t$ with $2^t \\equiv 1 \\pmod d$, $d \\mid G_k$ iff $(x+1)\\,2^{y} \\equiv 1 \\pmod d$, where $x = 2^{2^k} \\bmod d$ and $y = 2^{2^k} \\bmod t$; both coordinates advance by squaring. From $k = 8$ the pair is followed for a proposed return time $L$, and the certificate checks $2^t \\bmod d = 1$, that both coordinates really return after $L$ squarings, and, along one period, exactly which steps give a divisor. This is done for every odd $d \\le 149$ and evaluated by the Lean kernel with `decide +kernel` (a few seconds). The result is the table in `A227244.divisor_table`: for $k \\ge 8$ the only odd $d \\le 149$ dividing $G_k$ are 11, 23, 47, 59, 101, 107, 139, 149, each on stated residue classes. On $n \\equiv 26 \\pmod{55}$ one has $168n+43 \\equiv 11 \\pmod{110}$, so 47 divides, and $k \\equiv 3 \\pmod 4$ rules out 11 and 23; otherwise Conjecture 4 applies. Proof by Rasmus Østergaard, with assistance from ChatGPT. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  }
+ ]
+}
