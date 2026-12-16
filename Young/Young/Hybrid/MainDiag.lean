@@ -137,4 +137,96 @@ theorem sum_kap0_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
           _ ≤ Cs * Y ^ ε * (m : ℝ) ^ ε := by gcongr
     _ = _ := by rw [hM, hYe]; ring
 
+open scoped Classical in
+/-- **The diagonal of `S^{(0)}_{≤Y}`**, per pair. -/
+theorem norm_aSmall_self_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q Y : ℝ) (k : ℕ) (x : ℕ × ℕ), k ≠ 0 → 1 ≤ Y → x.1 ≠ 0 → x.2 ≠ 0 →
+      ‖aSmall Q Y k x x‖ ≤
+        C * Y ^ (1 + 2 * ε) * (k : ℝ) ^ ε * ((k * (x.1 * x.2 * x.1 * x.2) : ℕ) : ℝ) ^ ε := by
+  obtain ⟨C, hC, h⟩ := sum_kap0_le hε hε1
+  refine ⟨C, hC, fun Q Y k x hk hY hx1 hx2 ↦ ?_⟩
+  have hK : k * (x.1 * x.2 * x.1 * x.2) ≠ 0 := by positivity
+  refine le_trans ?_ (h ⌊2 * Q⌋₊ k _ Y hk hK hY)
+  unfold aSmall moduliW
+  refine (norm_sum_le _ _).trans ?_
+  rw [sum_comm]
+  refine sum_le_sum fun χ _ ↦ (norm_sum_le _ _).trans (sum_le_sum fun r _ ↦ ?_)
+  split_ifs with h1 h2
+  · have hc : ‖(χ.2 x.1 * conj (χ.2 x.2)) * conj (χ.2 x.1 * conj (χ.2 x.2))‖ ≤ 1 := by
+      rw [norm_mul, RCLike.norm_conj, norm_mul, RCLike.norm_conj]
+      have a := DirichletCharacter.norm_le_one χ.2 x.1
+      have b := DirichletCharacter.norm_le_one χ.2 x.2
+      have a0 := norm_nonneg (χ.2 x.1)
+      have b0 := norm_nonneg (χ.2 x.2)
+      calc ‖χ.2 x.1‖ * ‖χ.2 x.2‖ * (‖χ.2 x.1‖ * ‖χ.2 x.2‖) ≤ 1 * 1 * (1 * 1) := by gcongr
+        _ = 1 := by ring
+    rw [norm_mul]
+    exact mul_le_of_le_one_right (norm_nonneg _) hc
+  · exact absurd ⟨h1.2.2.2, h1.1⟩ h2
+  · rw [norm_zero]; exact norm_nonneg _
+  · rw [norm_zero]
+
+open scoped Classical in
+/-- **Crude bound for the `𝒟` weight**, used on the diagonal. -/
+theorem norm_wGen_hDw_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q Y : ℝ) (k B : ℕ) (J₀ : ℕ → ℕ) (g m₁ m₂ : ℕ), k ≠ 0 → g ≠ 0 →
+      k * g * (m₁ * m₂) ≠ 0 → 1 ≤ Y → Ycut Q k J₀ g ≤ Y →
+      ‖wGen B k g m₁ m₂ (hDw Q Y k J₀ g)‖ ≤
+        #g.divisors * (2 * (C * Y ^ (1 + 2 * ε) * ((k * g : ℕ) : ℝ) ^ ε *
+          ((k * g * (m₁ * m₂) : ℕ) : ℝ) ^ ε)) := by
+  obtain ⟨C, hC, h⟩ := sum_kap0_le hε hε1
+  refine ⟨C, hC, fun Q Y k B J₀ g m₁ m₂ hk hg hK hY hYc ↦ ?_⟩
+  have hkg : k * g ≠ 0 := mul_ne_zero hk hg
+  have hS := h B (k * g) (k * g * (m₁ * m₂)) Y hkg hK hY
+  unfold wGen
+  refine (norm_sum_le _ _).trans ?_
+  rw [← nsmul_eq_mul, ← sum_const]
+  refine sum_le_sum fun d hd ↦ ?_
+  have hd1 : 1 ≤ d := Nat.pos_of_mem_divisors hd
+  rw [norm_mul]
+  have hμ : ‖(μ d : ℂ)‖ ≤ 1 := by
+    rw [Complex.norm_intCast]
+    exact_mod_cast ArithmeticFunction.abs_moebius_le_one
+  refine (mul_le_of_le_one_left (norm_nonneg _) hμ).trans ?_
+  refine (norm_sum_le _ _).trans ?_
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left hS (by norm_num : (0 : ℝ) ≤ 2))
+  rw [mul_sum]
+  refine sum_le_sum fun r _ ↦ (norm_sum_le _ _).trans ?_
+  rw [mul_sum]
+  refine sum_le_sum fun x hx ↦ ?_
+  have hc1 : 1 ≤ x.1 := (mem_allPrim.1 hx).1.1
+  split_ifs with h1 h2
+  · have e1 : ‖indC m₁ m₂ (d * k * r)‖ ≤ 1 := by unfold indC; split_ifs <;> simp
+    have e2 : ‖x.2 m₁ * conj (x.2 m₂)‖ ≤ 1 := by
+      rw [norm_mul, RCLike.norm_conj]
+      exact mul_le_one₀ (DirichletCharacter.norm_le_one _ _) (norm_nonneg _)
+        (DirichletCharacter.norm_le_one _ _)
+    have e3 : ‖hDw Q Y k J₀ g d r x.1‖ ≤ 2 := by
+      unfold hDw
+      refine (norm_sub_le _ _).trans ?_
+      have a : ‖(if ((x.1 * (d * r) : ℕ) : ℝ) ≤ Y then (1 : ℂ) else 0)‖ ≤ 1 := by
+        split_ifs <;> simp
+      have b : ‖(if ((r * x.1 : ℕ) : ℝ) ≤ Ycut Q k J₀ g then (1 : ℂ) else 0)‖ ≤ 1 := by
+        split_ifs <;> simp
+      linarith
+    rw [norm_mul, norm_mul, norm_mul]
+    calc ‖indC m₁ m₂ (d * k * r)‖ * ‖x.2 m₁ * conj (x.2 m₂)‖ * ‖kap0 x.1 (k * g * (m₁ * m₂))‖ *
+          ‖hDw Q Y k J₀ g d r x.1‖ ≤ 1 * 1 * ‖kap0 x.1 (k * g * (m₁ * m₂))‖ * 2 := by gcongr
+      _ = 2 * ‖kap0 x.1 (k * g * (m₁ * m₂))‖ := by ring
+  · -- `c r > Y`: the weight vanishes
+    have hlt : Y < ((x.1 * r : ℕ) : ℝ) := not_le.1 fun h' ↦ h2 ⟨h1.1, h'⟩
+    have e3 : hDw Q Y k J₀ g d r x.1 = 0 := by
+      unfold hDw
+      have a : ¬ ((x.1 * (d * r) : ℕ) : ℝ) ≤ Y := by
+        intro h'
+        have : ((x.1 * r : ℕ) : ℝ) ≤ ((x.1 * (d * r) : ℕ) : ℝ) := by
+          exact_mod_cast Nat.mul_le_mul_left _ (Nat.le_mul_of_pos_left _ hd1)
+        linarith
+      have b : ¬ ((r * x.1 : ℕ) : ℝ) ≤ Ycut Q k J₀ g := by
+        rw [mul_comm]; intro h'; linarith
+      rw [if_neg a, if_neg b, sub_zero]
+    rw [e3, mul_zero, norm_zero]; simp
+  · rw [norm_zero]; positivity
+  · rw [norm_zero]; positivity
+
 end Young.Hybrid
