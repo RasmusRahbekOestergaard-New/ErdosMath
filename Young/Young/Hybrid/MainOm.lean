@@ -584,4 +584,47 @@ theorem exists_Om_piece_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     rw [hE', show 4 * (U / U'') * D₀ = D₀ / (U'' / (4 * U)) by field_simp]
     exact h
 
+open scoped Classical in
+/-- An `Ω` piece vanishes when `2M ≤ n₁n₂`: then `m₂ ≥ n₁n₂ ≥ 2M` on the support. -/
+theorem formK_eq_zero_of_small (w : YWeight) (T N : ℝ) (ℓ : ℕ) {Mk V : ℝ} (hMk : 0 < Mk)
+    (hV : 0 < V) {A : ℕ × ℕ → ℂ} {n₁ n₂ : ℝ} (hn₁ : 0 < n₁) (hn₂ : 0 < n₂) (hA : BoxSupp A n₁ n₂)
+    (hM : 2 * Mk ≤ n₁ * n₂) (K : ℕ) (S : Finset ℕ) (s : ℂ) (x : Σ j : ℕ, DirichletCharacter ℂ j) :
+    formK w T N ℓ Mk V (sepCoeff A K S s) (sepCoeff' A K S s) x = 0 := by
+  unfold formK
+  refine sum_eq_zero fun u hu ↦ sum_eq_zero fun v hv ↦ ?_
+  split_ifs
+  swap
+  · rfl
+  by_cases hAu : A u = 0
+  · have : sepCoeff A K S s u = 0 := by unfold sepCoeff; split_ifs <;> simp [hAu]
+    simp [twist, this]
+  by_cases hAv : A v = 0
+  · have : sepCoeff' A K S s v = 0 := by unfold sepCoeff'; split_ifs <;> simp [hAv]
+    simp [twist, this]
+  obtain ⟨hu1, hu2, -⟩ := mem_pairs hu
+  obtain ⟨hv1, hv2, -⟩ := mem_pairs hv
+  have hm2 := (box_prod hn₁.le hn₂.le hA hAv hAu).1
+  have hm₁ : (0 : ℝ) < ((u.1 * v.2 : ℕ) : ℝ) := by exact_mod_cast Nat.mul_pos hu1 hv2
+  have hm₂ : (0 : ℝ) < ((v.1 * u.2 : ℕ) : ℝ) := by exact_mod_cast Nat.mul_pos hv1 hu2
+  rw [fSep_ptSep omega0 omega0 1 hMk hV hm₁ hm₂]
+  have h0 : omega0 (((v.1 * u.2 : ℕ) : ℝ) / Mk) = 0 := by
+    refine omega0_eq_zero fun h ↦ ?_
+    have h2 := h.2
+    rw [div_lt_iff₀ hMk] at h2
+    linarith
+  rw [h0]; simp
+
+open scoped Classical in
+theorem kapOm_eq_zero_of_lt {Q Y : ℝ} {k g r j c : ℕ} (hg : 1 ≤ g) (hc : 1 ≤ c) (hr : Y < r) :
+    kapOm Q Y k g r j c = 0 := by
+  by_contra h
+  have h2 := (kapOm_ne_zero h).2.2
+  push_cast at h2
+  have hg' : (1 : ℝ) ≤ g := by exact_mod_cast hg
+  have hc' : (1 : ℝ) ≤ c := by exact_mod_cast hc
+  have h3 : (r : ℝ) * c * g ≤ Y := by rwa [le_div_iff₀ (by linarith)] at h2
+  have h4 : (r : ℝ) ≤ r * c := le_mul_of_one_le_right (by positivity) hc'
+  have h5 : (r : ℝ) * c ≤ r * c * g := le_mul_of_one_le_right (by positivity) hg'
+  linarith
+
 end Young.Hybrid
