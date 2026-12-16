@@ -1,0 +1,144 @@
+{
+ "tag": "oeis-a111869",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [],
+ "theorems": [
+  {
+   "theorem_name": "A111869.odd_prime_power_threshold",
+   "theorem_title": "Least $k$ with $p^r \\mid \\binom{2k}{k}$ for an odd prime $p$: $(p^r+1)/2$",
+   "preamble": "import Mathlib.Data.Nat.Choose.Central\nimport Mathlib.Data.Nat.Prime.Basic\n\n",
+   "formal_statement": "theorem A111869.odd_prime_power_threshold (p r : ℕ) (hp : p.Prime) (ho : p ≠ 2) :\n    IsLeast {k : ℕ | 0 < k ∧ p ^ r ∣ k.centralBinom} (p ^ r / 2 + 1) := by sorry",
+   "natural_language_statement": "For an odd prime $p$ and $r \\ge 0$, the least $k \\ge 1$ with $p^r \\mid \\binom{2k}{k}$ is $\\lfloor p^r/2 \\rfloor + 1 = (p^r+1)/2$.\n\nSource: OEIS [A111869](https://oeis.org/A111869), $a(n)$ = least $k \\ge 1$ with $n^2 \\mid \\binom{2k}{k}$. David A. Corneth (15 August 2025) conjectured there that $a(p) = (p^2+1)/2$ for odd primes $p$ (Conjecture 1), a lower bound for $a(n)$ from the largest prime factor of $n$ (Conjecture 2), and $a(2^r) = 4^r - 1$ (Conjecture 3). Proof by Rasmus Østergaard, with assistance from ChatGPT, from mathlib's Kummer formula `Nat.factorization_choose`. Conjecture 1 was proved in Lean before, by KoaOkano (Left to Solve, open-math-agents PR 14572).",
+   "source": "David A. Corneth, conjectures in OEIS A111869 (Aug 15 2025), https://oeis.org/A111869",
+   "tags": [
+    "oeis-a111869"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "A111869.binary_threshold",
+   "theorem_title": "Least $k$ with $2^r \\mid \\binom{2k}{k}$: $2^r - 1$",
+   "preamble": "import Mathlib.Data.Nat.Choose.Central\nimport Mathlib.Data.Nat.Prime.Basic\n\n",
+   "formal_statement": "theorem A111869.binary_threshold (r : ℕ) (hr : 0 < r) :\n    IsLeast {k : ℕ | 0 < k ∧ 2 ^ r ∣ k.centralBinom} (2 ^ r - 1) := by sorry",
+   "natural_language_statement": "For $r \\ge 1$, the least $k \\ge 1$ with $2^r \\mid \\binom{2k}{k}$ is $2^r - 1$.\n\nSource: OEIS [A111869](https://oeis.org/A111869), $a(n)$ = least $k \\ge 1$ with $n^2 \\mid \\binom{2k}{k}$. David A. Corneth (15 August 2025) conjectured there that $a(p) = (p^2+1)/2$ for odd primes $p$ (Conjecture 1), a lower bound for $a(n)$ from the largest prime factor of $n$ (Conjecture 2), and $a(2^r) = 4^r - 1$ (Conjecture 3). Proof by Rasmus Østergaard, with assistance from ChatGPT, from mathlib's Kummer formula `Nat.factorization_choose`. Conjecture 1 was proved in Lean before, by KoaOkano (Left to Solve, open-math-agents PR 14572).",
+   "source": "David A. Corneth, conjectures in OEIS A111869 (Aug 15 2025), https://oeis.org/A111869",
+   "tags": [
+    "oeis-a111869"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "A111869.conjecture1",
+   "theorem_title": "Corneth's Conjecture 1 for OEIS A111869: $a(p) = (p^2+1)/2$",
+   "preamble": "import Mathlib.Data.Nat.Choose.Central\nimport Mathlib.Data.Nat.Prime.Basic\n\n",
+   "formal_statement": "theorem A111869.conjecture1 (p : ℕ) (hp : p.Prime) (ho : p ≠ 2) :\n    IsLeast {k : ℕ | 0 < k ∧ p ^ 2 ∣ k.centralBinom} ((p ^ 2 - 1) / 2 + 1) := by sorry",
+   "natural_language_statement": "For every odd prime $p$, $a(p) = (p^2+1)/2$: the least $k \\ge 1$ with $p^2 \\mid \\binom{2k}{k}$ is $(p^2-1)/2 + 1$.\n\nSource: OEIS [A111869](https://oeis.org/A111869), $a(n)$ = least $k \\ge 1$ with $n^2 \\mid \\binom{2k}{k}$. David A. Corneth (15 August 2025) conjectured there that $a(p) = (p^2+1)/2$ for odd primes $p$ (Conjecture 1), a lower bound for $a(n)$ from the largest prime factor of $n$ (Conjecture 2), and $a(2^r) = 4^r - 1$ (Conjecture 3). Proof by Rasmus Østergaard, with assistance from ChatGPT, from mathlib's Kummer formula `Nat.factorization_choose`. Conjecture 1 was proved in Lean before, by KoaOkano (Left to Solve, open-math-agents PR 14572).",
+   "source": "David A. Corneth, conjectures in OEIS A111869 (Aug 15 2025), https://oeis.org/A111869",
+   "tags": [
+    "oeis-a111869"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "A111869.conjecture2",
+   "theorem_title": "Prime-power lower bound for OEIS A111869 (Corneth's Conjecture 2)",
+   "preamble": "import Mathlib.Data.Nat.Choose.Central\nimport Mathlib.Data.Nat.Prime.Basic\n\n",
+   "formal_statement": "theorem A111869.conjecture2 (n p r k : ℕ) (hn : 0 < n) (hp : p.Prime) (hd : p ^ r ∣ n) (hk : 0 < k)\n    (h : n ^ 2 ∣ k.centralBinom) :\n    (p ^ (2 * r) - 1) / 2 + 1 ≤ k := by sorry",
+   "natural_language_statement": "If $p$ is a prime, $p^r \\mid n$ with $n \\ge 1$, and $k \\ge 1$ has $n^2 \\mid \\binom{2k}{k}$, then $k \\ge (p^{2r}-1)/2 + 1$. Hence $a(n) \\ge (p^{2r}-1)/2 + 1$ for every prime power $p^r$ dividing $n$; with $p$ the largest prime factor of $n$ and $r = 1$ this is the bound $a(n) \\ge (p^2+1)/2$.\n\nSource: OEIS [A111869](https://oeis.org/A111869), $a(n)$ = least $k \\ge 1$ with $n^2 \\mid \\binom{2k}{k}$. David A. Corneth (15 August 2025) conjectured there that $a(p) = (p^2+1)/2$ for odd primes $p$ (Conjecture 1), a lower bound for $a(n)$ from the largest prime factor of $n$ (Conjecture 2), and $a(2^r) = 4^r - 1$ (Conjecture 3). Proof by Rasmus Østergaard, with assistance from ChatGPT, from mathlib's Kummer formula `Nat.factorization_choose`. Conjecture 1 was proved in Lean before, by KoaOkano (Left to Solve, open-math-agents PR 14572).",
+   "source": "David A. Corneth, conjectures in OEIS A111869 (Aug 15 2025), https://oeis.org/A111869",
+   "tags": [
+    "oeis-a111869"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "A111869.conjecture3",
+   "theorem_title": "Corneth's Conjecture 3 for OEIS A111869: $a(2^r) = 4^r - 1$",
+   "preamble": "import Mathlib.Data.Nat.Choose.Central\nimport Mathlib.Data.Nat.Prime.Basic\n\n",
+   "formal_statement": "theorem A111869.conjecture3 (r : ℕ) (hr : 0 < r) :\n    IsLeast {k : ℕ | 0 < k ∧ (2 ^ r) ^ 2 ∣ k.centralBinom} (4 ^ r - 1) := by sorry",
+   "natural_language_statement": "For every $r \\ge 1$, $a(2^r) = 4^r - 1$: the least $k \\ge 1$ with $4^r \\mid \\binom{2k}{k}$ is $4^r - 1$.\n\nSource: OEIS [A111869](https://oeis.org/A111869), $a(n)$ = least $k \\ge 1$ with $n^2 \\mid \\binom{2k}{k}$. David A. Corneth (15 August 2025) conjectured there that $a(p) = (p^2+1)/2$ for odd primes $p$ (Conjecture 1), a lower bound for $a(n)$ from the largest prime factor of $n$ (Conjecture 2), and $a(2^r) = 4^r - 1$ (Conjecture 3). Proof by Rasmus Østergaard, with assistance from ChatGPT, from mathlib's Kummer formula `Nat.factorization_choose`. Conjecture 1 was proved in Lean before, by KoaOkano (Left to Solve, open-math-agents PR 14572).",
+   "source": "David A. Corneth, conjectures in OEIS A111869 (Aug 15 2025), https://oeis.org/A111869",
+   "tags": [
+    "oeis-a111869"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "A111869.example96",
+   "theorem_title": "$a(96) = 1023$ in OEIS A111869",
+   "preamble": "import Mathlib.Data.Nat.Choose.Central\nimport Mathlib.Data.Nat.Prime.Basic\n\n",
+   "formal_statement": "theorem A111869.example96 : IsLeast {k : ℕ | 0 < k ∧ 96 ^ 2 ∣ k.centralBinom} 1023 := by sorry",
+   "natural_language_statement": "The least $k \\ge 1$ with $96^2 \\mid \\binom{2k}{k}$ is $1023$.\n\nSource: OEIS [A111869](https://oeis.org/A111869), $a(n)$ = least $k \\ge 1$ with $n^2 \\mid \\binom{2k}{k}$. David A. Corneth (15 August 2025) conjectured there that $a(p) = (p^2+1)/2$ for odd primes $p$ (Conjecture 1), a lower bound for $a(n)$ from the largest prime factor of $n$ (Conjecture 2), and $a(2^r) = 4^r - 1$ (Conjecture 3). Proof by Rasmus Østergaard, with assistance from ChatGPT, from mathlib's Kummer formula `Nat.factorization_choose`. Conjecture 1 was proved in Lean before, by KoaOkano (Left to Solve, open-math-agents PR 14572).",
+   "source": "David A. Corneth, conjectures in OEIS A111869 (Aug 15 2025), https://oeis.org/A111869",
+   "tags": [
+    "oeis-a111869"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "A111869.odd_prime_power_threshold",
+   "file": "Solutions/Sol_A111869_odd_prime_power_threshold.lean",
+   "proof_type": "prove",
+   "explanation": "By Kummer's theorem (mathlib's `Nat.factorization_choose`) the exponent of a prime $p$ in $\\binom{2k}{k}$ is the number of $i \\ge 1$ with $2(k \\bmod p^i) \\ge p^i$, and these $i$ satisfy $p^i \\le 2k$. So $p^r \\mid \\binom{2k}{k}$ forces $p^r \\le 2k$. Conversely, if $p^r \\mid m$ then $k = m - 1$ has $k \\bmod p^i = p^i - 1$ for $i \\le r$, so every such $m$ has a witness. For odd $p$, $k = (p^r+1)/2$ gives $2(k \\bmod p^i) = p^i + 1$ for $1 \\le i \\le r$, so all $r$ carries occur and the lower bound $2k \\ge p^r$ is attained.  Proof by Rasmus Østergaard, with assistance from ChatGPT. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "A111869.binary_threshold",
+   "file": "Solutions/Sol_A111869_binary_threshold.lean",
+   "proof_type": "prove",
+   "explanation": "By Kummer's theorem (mathlib's `Nat.factorization_choose`) the exponent of a prime $p$ in $\\binom{2k}{k}$ is the number of $i \\ge 1$ with $2(k \\bmod p^i) \\ge p^i$, and these $i$ satisfy $p^i \\le 2k$. So $p^r \\mid \\binom{2k}{k}$ forces $p^r \\le 2k$. Conversely, if $p^r \\mid m$ then $k = m - 1$ has $k \\bmod p^i = p^i - 1$ for $i \\le r$, so every such $m$ has a witness. For $p = 2$ and $k < 2^r$, Kummer's count forces the first $r$ binary digits of $k$ to be 1, so $k \\ge 2^r - 1$; and $k = 2^r - 1$ works.  Proof by Rasmus Østergaard, with assistance from ChatGPT. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "A111869.conjecture1",
+   "file": "Solutions/Sol_A111869_conjecture1.lean",
+   "proof_type": "prove",
+   "explanation": "By Kummer's theorem (mathlib's `Nat.factorization_choose`) the exponent of a prime $p$ in $\\binom{2k}{k}$ is the number of $i \\ge 1$ with $2(k \\bmod p^i) \\ge p^i$, and these $i$ satisfy $p^i \\le 2k$. So $p^r \\mid \\binom{2k}{k}$ forces $p^r \\le 2k$. Conversely, if $p^r \\mid m$ then $k = m - 1$ has $k \\bmod p^i = p^i - 1$ for $i \\le r$, so every such $m$ has a witness. For odd $p$, $k = (p^r+1)/2$ gives $2(k \\bmod p^i) = p^i + 1$ for $1 \\le i \\le r$, so all $r$ carries occur and the lower bound $2k \\ge p^r$ is attained. Take $r = 2$. Proof by Rasmus Østergaard, with assistance from ChatGPT. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "A111869.conjecture2",
+   "file": "Solutions/Sol_A111869_conjecture2.lean",
+   "proof_type": "prove",
+   "explanation": "By Kummer's theorem (mathlib's `Nat.factorization_choose`) the exponent of a prime $p$ in $\\binom{2k}{k}$ is the number of $i \\ge 1$ with $2(k \\bmod p^i) \\ge p^i$, and these $i$ satisfy $p^i \\le 2k$. So $p^r \\mid \\binom{2k}{k}$ forces $p^r \\le 2k$. Conversely, if $p^r \\mid m$ then $k = m - 1$ has $k \\bmod p^i = p^i - 1$ for $i \\le r$, so every such $m$ has a witness. Since $p^{2r} \\mid n^2 \\mid \\binom{2k}{k}$, $p^{2r} \\le 2k$, which is the claim. Proof by Rasmus Østergaard, with assistance from ChatGPT. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "A111869.conjecture3",
+   "file": "Solutions/Sol_A111869_conjecture3.lean",
+   "proof_type": "prove",
+   "explanation": "By Kummer's theorem (mathlib's `Nat.factorization_choose`) the exponent of a prime $p$ in $\\binom{2k}{k}$ is the number of $i \\ge 1$ with $2(k \\bmod p^i) \\ge p^i$, and these $i$ satisfy $p^i \\le 2k$. So $p^r \\mid \\binom{2k}{k}$ forces $p^r \\le 2k$. Conversely, if $p^r \\mid m$ then $k = m - 1$ has $k \\bmod p^i = p^i - 1$ for $i \\le r$, so every such $m$ has a witness. For $p = 2$ and $k < 2^r$, Kummer's count forces the first $r$ binary digits of $k$ to be 1, so $k \\ge 2^r - 1$; and $k = 2^r - 1$ works. Apply this with $2r$ in place of $r$. Proof by Rasmus Østergaard, with assistance from ChatGPT. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "A111869.example96",
+   "file": "Solutions/Sol_A111869_example96.lean",
+   "proof_type": "prove",
+   "explanation": "By Kummer's theorem (mathlib's `Nat.factorization_choose`) the exponent of a prime $p$ in $\\binom{2k}{k}$ is the number of $i \\ge 1$ with $2(k \\bmod p^i) \\ge p^i$, and these $i$ satisfy $p^i \\le 2k$. So $p^r \\mid \\binom{2k}{k}$ forces $p^r \\le 2k$. Conversely, if $p^r \\mid m$ then $k = m - 1$ has $k \\bmod p^i = p^i - 1$ for $i \\le r$, so every such $m$ has a witness. Since $2^5 \\mid 96$, the binary threshold gives $a(96) \\ge 4^5 - 1 = 1023$. At $k = 1023$ the ten low binary digits are 1, so $2^{10}$ divides, and $3^3 \\mid \\binom{2046}{1023}$ by Kummer's count (checked by `decide`), so $96^2 = 2^{10} \\cdot 3^2$ divides. Proof by Rasmus Østergaard, with assistance from ChatGPT. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  }
+ ]
+}
