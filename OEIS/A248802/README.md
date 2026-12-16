@@ -52,3 +52,7 @@ Mathlib `0df444a` (Prove2Me's default environment); the kernel `decide` takes ab
 lake exe cache get && lake env lean A248802.lean
 python3 verify_A248802.py
 ```
+
+The result is also on Prove2Me, proved, as the [`a248802`](../../prove2me/a248802) package
+([exact value](https://prove2.me/theorems/ad6119c1-a2c0-5cc7-8fa5-79cf3bc490d7),
+[Conjecture 7](https://prove2.me/theorems/c2acbd6d-7b87-56c0-95ab-e18a220d0e3a)).
