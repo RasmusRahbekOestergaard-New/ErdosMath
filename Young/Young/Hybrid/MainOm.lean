@@ -213,4 +213,66 @@ theorem om_form_sep (w : YWeight) {Q T Y N : ℝ} {k B g : ℕ} (J₀ : ℕ → 
   refine sum_congr rfl fun u _ ↦ ?_
   rw [mul_sum, mul_sum]
 
+open scoped Classical in
+/-- **Dyadic kernel-family bound with block-dependent constants** (the analogue of
+`norm_dyadic_form_le` for the separated kernel). -/
+theorem exists_dyadic_kernel_le : ∃ C : ℝ, 0 ≤ C ∧ ∀ (w : YWeight) (T Bw : ℝ), 0 < T →
+    (∀ x, w.w x ≤ Bw) → ∀ (ℓ : ℕ), 1 ≤ ℓ → ∀ (N : ℝ) (κ : ℕ → ℂ) (M B₀ : ℕ), M ≤ B₀ →
+    (∀ c, κ c ≠ 0 → c ≤ M ∧ Nat.Coprime c ℓ) → ∀ (A A' : ℕ × ℕ → ℂ) (Mk V : ℝ), 0 < Mk → 0 < V →
+    ∀ (sb E : ℝ), 0 ≤ E → 4 * T ≤ sb → 2 * Real.pi / min (V / Mk) 1 ≤ sb →
+    (∀ b < Nat.clog 2 M + 1, (∃ c : ℕ, (2 : ℝ) ^ b / 2 < c ∧ (c : ℝ) ≤ 2 ^ b ∧ κ c ≠ 0) →
+      ∃ K D : ℝ, (∀ c : ℕ, (2 : ℝ) ^ b / 2 < c → (c : ℝ) ≤ 2 ^ b → ‖κ c‖ ≤ K) ∧ K * D ≤ E ∧
+        YoungBound allΘ (2 ^ b) ℓ (2 * sb) N D) →
+    (ℓ.totient : ℝ) * ‖∑ x ∈ allPrim B₀, κ x.1 * formK w T N ℓ Mk V A A' x‖ ≤
+      (Nat.clog 2 M + 1 : ℕ) * (C * Bw * (T * min (V / Mk) 1) * E *
+        (∑ u ∈ pairs N, ‖A u‖ ^ 2 + ∑ u ∈ pairs N, ‖A' u‖ ^ 2)) := by
+  obtain ⟨C, hC, hfam⟩ := exists_family_kernel_bound
+  refine ⟨C * 16, by positivity, ?_⟩
+  intro w T Bw hT hB ℓ hℓ N κ M B₀ hMB hκs A A' Mk V hMk hV sb E hE hs4 hsc hblk
+  have hBw : 0 ≤ Bw := (w.nonneg 0).trans (hB 0)
+  have hL : 0 < min (V / Mk) 1 := lt_min (div_pos hV hMk) one_pos
+  set SA := ∑ u ∈ pairs N, ‖A u‖ ^ 2 + ∑ u ∈ pairs N, ‖A' u‖ ^ 2 with hSA
+  have hSA0 : 0 ≤ SA := by positivity
+  rw [sum_allPrim_dyadic (ℓ := ℓ) hMB _ fun x hx ↦ hκs x.1 (left_ne_zero_of_mul hx)]
+  refine (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (Nat.cast_nonneg _)).trans ?_
+  rw [mul_sum]
+  refine (sum_le_sum fun b hb ↦ ?_).trans (le_of_eq (by rw [sum_const, card_range, nsmul_eq_mul]))
+  by_cases hne : ∃ c : ℕ, (2 : ℝ) ^ b / 2 < c ∧ (c : ℝ) ≤ 2 ^ b ∧ κ c ≠ 0
+  swap
+  · push_neg at hne
+    rw [sum_eq_zero fun x hx ↦ ?_, norm_zero, mul_zero]
+    · positivity
+    · obtain ⟨⟨h1, h2, h3, h4⟩, -⟩ := mem_primFam.1 hx
+      have h2' : (x.1 : ℝ) ≤ 2 ^ b :=
+        (Nat.cast_le.2 h2).trans (Nat.floor_le (by positivity))
+      rw [hne x.1 h3 h2', zero_mul]
+  obtain ⟨K, D, hK, hKD, hY⟩ := hblk b (mem_range.1 hb) hne
+  obtain ⟨c₀, hc₀1, hc₀2, -⟩ := hne
+  have hK0 : 0 ≤ K := (norm_nonneg _).trans (hK c₀ hc₀1 hc₀2)
+  set κ' : ℕ → ℂ := fun c ↦ if (2 : ℝ) ^ b / 2 < c ∧ (c : ℝ) ≤ 2 ^ b then κ c else 0 with hκ'
+  have hκ'b : ∀ c, ‖κ' c‖ ≤ K := fun c ↦ by
+    simp only [hκ']
+    split_ifs with h
+    · exact hK c h.1 h.2
+    · simpa using hK0
+  have hsum : ∑ x ∈ primFam (2 ^ b) ℓ, κ x.1 * formK w T N ℓ Mk V A A' x =
+      ∑ x ∈ primFam (2 ^ b) ℓ, κ' x.1 * formK w T N ℓ Mk V A A' x := by
+    refine sum_congr rfl fun x hx ↦ ?_
+    obtain ⟨⟨h1, h2, h3, h4⟩, -⟩ := mem_primFam.1 hx
+    have h2' : (x.1 : ℝ) ≤ 2 ^ b :=
+      (Nat.cast_le.2 h2).trans (Nat.floor_le (by positivity))
+    simp only [hκ', if_pos (And.intro h3 h2')]
+  rw [hsum]
+  have h := hfam w T Bw hT hB ℓ hℓ (2 ^ b) N κ' K hκ'b A A' 1 (by norm_num) (by norm_num) Mk V hMk hV
+    sb D hs4 hsc hY
+  unfold formK
+  refine h.trans ?_
+  have hn : (1 + ‖(1 : ℂ)‖) ^ 4 = 16 := by norm_num
+  rw [hn]
+  have hD0 : K * D ≤ E := hKD
+  calc K * (C * 16 * Bw * (T * min (V / Mk) 1) * (D * SA))
+      = (C * 16 * Bw * (T * min (V / Mk) 1) * SA) * (K * D) := by ring
+    _ ≤ (C * 16 * Bw * (T * min (V / Mk) 1) * SA) * E := by gcongr
+    _ = _ := by ring
+
 end Young.Hybrid
