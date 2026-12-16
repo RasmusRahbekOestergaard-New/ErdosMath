@@ -46,3 +46,6 @@ import Young.Hybrid.WHatDecay
 import Young.Hybrid.SInftyTrunc
 import Young.Hybrid.SInftyGcd
 import Young.Hybrid.SInftyDetect
+import Young.Hybrid.SInftyDual
+import Young.Hybrid.SInftyPrim
+import Young.Hybrid.DyadicPartition

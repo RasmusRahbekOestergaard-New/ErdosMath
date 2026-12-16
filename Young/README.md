@@ -184,6 +184,13 @@ and primitive-character forms) is the starting point. Stages:
    - [`Hybrid/SInftyDetect.lean`](Young/Hybrid/SInftyDetect.lean): exact character detection
      1[ℓ ∣ m₁ − m₂] = φ(ℓ)⁻¹ Σ_χ χ(m₁) χ̄(m₂) for coprime m₁ > m₂ (`dvd_sub_detect`), and O₊ with the
      gcds freed and the divisibility dkr ∣ D detected by characters (`sum_offPlus_detect`).
+   - [`Hybrid/SInftyDual.lean`](Young/Hybrid/SInftyDual.lean): the dual weight w♯(t) = w(1/(2t))/t²,
+     again admissible, with w(a/n)·a/n² = w♯(n/(2a))/(4a) (`w_div_mul_eq_dual`).
+   - [`Hybrid/SInftyPrim.lean`](Young/Hybrid/SInftyPrim.lean): the detected r-sum after the
+     primitive reduction, as Z_{c,KM} series with the dual weight (`sum_r_prim_eq`), and its Mellin
+     shift (`tsum_dual_eq`), whose residue term does not depend on D.
+   - [`Hybrid/DyadicPartition.lean`](Young/Hybrid/DyadicPartition.lean): a smooth dyadic partition
+     of unity ω₀ with tsupport in [1/2, 2] (`sum_omega0_eq_one`).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
