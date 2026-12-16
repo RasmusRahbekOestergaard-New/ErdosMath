@@ -216,4 +216,86 @@ theorem norm_kappaInf_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     _ = 32 * K₁ * K₂ * (Q ^ 2 * (k : ℝ) ^ 2 * r₀) * V ^ (3 * ε - 1) := by
         rw [← e4]; ring
 
+
+open scoped Classical in
+/-- The `c`-weighted inner term of a piece (the `x`-summand without the `ŵ`-factor). -/
+noncomputable def pieceTerm (Q ε : ℝ) (k g d r₀ : ℕ) (j : ℕ) (t : ℝ)
+    (x : Σ j : ℕ, DirichletCharacter ℂ j) (u v : ℕ × ℕ) : ℂ :=
+  if (∀ p, p.Prime → p ∣ r₀ → p ∣ k * g) ∧
+      Nat.Coprime x.1 (k * g * ((u.1 * v.2) * (v.1 * u.2))) ∧
+      ((r₀ * x.1 : ℕ) : ℝ) ≤ 4 * 2 ^ j / (k * Q) then
+    indC (u.1 * v.2) (v.1 * u.2) (d * k * r₀) *
+      (x.2 (u.1 * v.2 : ℕ) * conj (x.2 (v.1 * u.2 : ℕ))) *
+      (omega0 (2 * ((u.1 * v.2 - v.1 * u.2 : ℕ) : ℝ) / 2 ^ j) : ℂ) *
+      ((x.1.totient : ℂ)⁻¹ * ((Q * k / 2 : ℝ) : ℂ)) *
+      lineInf (2 * (((u.1 * v.2 - v.1 * u.2 : ℕ) : ℝ) / (k * r₀ * x.1 * Q))) ε x.1
+        (k * g * ((u.1 * v.2) * (v.1 * u.2))) t
+  else 0
+
+theorem pieceP_eq_term (w : YWeight) (Q T ε : ℝ) (k g d r₀ : ℕ) (A : ℕ × ℕ → ℂ) (N : ℝ)
+    (B₀ i j : ℕ) (t : ℝ) :
+    pieceP w Q T ε k g d r₀ A N B₀ i j t =
+      ∑ x ∈ allPrim B₀, ∑ u ∈ pairs N, ∑ v ∈ pairs N,
+        A u * conj (A v) *
+          ((if v.1 * u.2 < u.1 * v.2 then
+              wHat w T (Real.log ((u.1 * v.2 : ℕ) : ℝ) - Real.log ((v.1 * u.2 : ℕ) : ℝ)) else 0) *
+            pieceTerm Q ε k g d r₀ j t x u v) * (omega0 (2 * ((v.1 * u.2 : ℕ) : ℝ) / 2 ^ i) : ℂ) :=
+  rfl
+
+theorem pieceTerm_eq_zero_of {Q ε : ℝ} {k g d r₀ j : ℕ} {t : ℝ} {x} {u v : ℕ × ℕ}
+    (h : omega0 (2 * ((u.1 * v.2 - v.1 * u.2 : ℕ) : ℝ) / 2 ^ j) = 0) :
+    pieceTerm Q ε k g d r₀ j t x u v = 0 := by
+  unfold pieceTerm; split_ifs <;> simp [h]
+
+/-- **Far pieces**: if every contributing pair has `|log(m₁/m₂)| > Lam`, the piece is small. -/
+theorem norm_pieceP_far (w : YWeight) (n : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q T ε : ℝ) (k g d r₀ : ℕ) (A : ℕ × ℕ → ℂ) (N : ℝ) (B₀ i j : ℕ)
+      (t Lam Kt : ℝ), 0 < T → 0 < Lam → 0 ≤ Kt →
+      (∀ x ∈ allPrim B₀, ∀ u v, ‖pieceTerm Q ε k g d r₀ j t x u v‖ ≤ Kt) →
+      (∀ u v : ℕ × ℕ, v.1 * u.2 < u.1 * v.2 →
+        omega0 (2 * ((u.1 * v.2 - v.1 * u.2 : ℕ) : ℝ) / 2 ^ j) ≠ 0 →
+        omega0 (2 * ((v.1 * u.2 : ℕ) : ℝ) / 2 ^ i) ≠ 0 → Lam < |logRatio u v|) →
+      ‖pieceP w Q T ε k g d r₀ A N B₀ i j t‖ ≤
+        (#(allPrim B₀) * Kt) * (C * T / T ^ n / Lam ^ n) *
+          (#(pairs N) * ∑ u ∈ pairs N, ‖A u‖ ^ 2) := by
+  obtain ⟨C, hC, hb⟩ := norm_sum_far_le w n
+  refine ⟨C, hC, fun Q T ε k g d r₀ A N B₀ i j t Lam Kt hT hLam hKt hterm hfar ↦ ?_⟩
+  set c : ℕ × ℕ → ℕ × ℕ → ℂ := fun u v ↦ if v.1 * u.2 < u.1 * v.2 then
+    ∑ x ∈ allPrim B₀, pieceTerm Q ε k g d r₀ j t x u v *
+      (omega0 (2 * ((v.1 * u.2 : ℕ) : ℝ) / 2 ^ i) : ℂ) else 0 with hc
+  have hcb : ∀ u v, ‖c u v‖ ≤ #(allPrim B₀) * Kt := by
+    intro u v
+    simp only [hc]
+    split_ifs
+    · refine (norm_sum_le _ _).trans ?_
+      rw [← smul_eq_mul, ← Finset.sum_const]
+      refine Finset.sum_le_sum fun x hx ↦ ?_
+      rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
+      calc _ ≤ Kt * 1 := mul_le_mul (hterm x hx u v) (abs_omega0_le _) (abs_nonneg _) hKt
+        _ = Kt := mul_one _
+    · simpa using mul_nonneg (Nat.cast_nonneg _) hKt
+  have heq : pieceP w Q T ε k g d r₀ A N B₀ i j t =
+      ∑ u ∈ pairs N, ∑ v ∈ pairs N, if Lam < |logRatio u v| then
+        c u v * A u * conj (A v) * wHat w T (logRatio u v) else 0 := by
+    rw [pieceP_eq_term, Finset.sum_comm]
+    refine Finset.sum_congr rfl fun u _ ↦ ?_
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun v _ ↦ ?_
+    simp only [hc]
+    by_cases hlt : v.1 * u.2 < u.1 * v.2
+    · simp only [hlt, if_true]
+      split_ifs with hLm
+      · rw [Finset.sum_mul, Finset.sum_mul, Finset.sum_mul]
+        refine Finset.sum_congr rfl fun x _ ↦ ?_
+        unfold logRatio; ring
+      · refine Finset.sum_eq_zero fun x _ ↦ ?_
+        by_cases h1 : omega0 (2 * ((u.1 * v.2 - v.1 * u.2 : ℕ) : ℝ) / 2 ^ j) = 0
+        · rw [pieceTerm_eq_zero_of h1]; ring
+        by_cases h2 : omega0 (2 * ((v.1 * u.2 : ℕ) : ℝ) / 2 ^ i) = 0
+        · rw [h2]; push_cast; ring
+        exact absurd (hfar u v hlt h1 h2) hLm
+    · simp [hlt]
+  rw [heq]
+  exact hb T Lam N _ A c hT hLam hcb
+
 end Young.Hybrid
