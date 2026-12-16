@@ -124,4 +124,76 @@ theorem sum_norm_redCoeff_sq {N : ℝ} (α : ℕ × ℕ → ℂ) {g₁ g₂ : �
     exact h.symm
   exact_mod_cast h2
 
+
+theorem sum_Icc_dvd_le (M a : ℕ) (ha : a ≠ 0) :
+    (∑ n ∈ Icc 1 M, if n ∣ a then (1 : ℝ) else 0) ≤ #a.divisors := by
+  classical
+  rw [Finset.sum_boole]
+  exact_mod_cast card_le_card fun n hn ↦ by
+    rw [mem_filter] at hn; exact Nat.mem_divisors.2 ⟨hn.2, ha⟩
+
+open scoped Classical in
+/-- **Multiplicity of the gcd parameters**: `Σ_{g, e} ‖A^{g,e}‖² ≪ N^ε ‖α‖²`. -/
+theorem sum_gcd_mult_le {ε : ℝ} (hε : 0 < ε) :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ (N : ℝ) (α : ℕ × ℕ → ℂ), 0 ≤ N →
+      ∑ g₁ ∈ Icc 1 ⌊N⌋₊, ∑ g₂ ∈ Icc 1 ⌊N⌋₊, ∑ e₁ ∈ Icc 1 ⌊N⌋₊, ∑ e₂ ∈ Icc 1 ⌊N⌋₊,
+        ∑ x ∈ pairs N, (if g₁ * e₁ ∣ x.1 ∧ g₂ * e₂ ∣ x.2 then ‖α x‖ ^ 2 else 0) ≤
+        C * N ^ ε * ∑ x ∈ pairs N, ‖α x‖ ^ 2 := by
+  obtain ⟨Cd, hCd, hd⟩ := card_divisors_le_rpow (ε := ε / 2) (by positivity)
+  refine ⟨Cd ^ 4, one_le_pow₀ hCd, fun N α hN ↦ ?_⟩
+  set M := ⌊N⌋₊
+  -- bring `x` outside
+  have hswap : ∑ g₁ ∈ Icc 1 M, ∑ g₂ ∈ Icc 1 M, ∑ e₁ ∈ Icc 1 M, ∑ e₂ ∈ Icc 1 M,
+      ∑ x ∈ pairs N, (if g₁ * e₁ ∣ x.1 ∧ g₂ * e₂ ∣ x.2 then ‖α x‖ ^ 2 else 0) =
+      ∑ x ∈ pairs N, ‖α x‖ ^ 2 * ∑ g₁ ∈ Icc 1 M, ∑ g₂ ∈ Icc 1 M, ∑ e₁ ∈ Icc 1 M, ∑ e₂ ∈ Icc 1 M,
+        (if g₁ * e₁ ∣ x.1 ∧ g₂ * e₂ ∣ x.2 then (1 : ℝ) else 0) := by
+    symm
+    simp_rw [mul_sum, mul_ite, mul_one, mul_zero]
+    rw [Finset.sum_comm (s := pairs N)]; refine sum_congr rfl fun g₁ _ ↦ ?_
+    rw [Finset.sum_comm (s := pairs N)]; refine sum_congr rfl fun g₂ _ ↦ ?_
+    rw [Finset.sum_comm (s := pairs N)]; refine sum_congr rfl fun e₁ _ ↦ ?_
+    rw [Finset.sum_comm (s := pairs N)]
+  rw [hswap, mul_sum]
+  refine sum_le_sum fun x hx ↦ ?_
+  obtain ⟨h1, h2, h12⟩ := mem_pairs hx
+  have ha : x.1 ≠ 0 := by omega
+  have hb : x.2 ≠ 0 := by omega
+  rw [mul_comm]
+  refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+  set fa : ℕ → ℝ := fun n ↦ if n ∣ x.1 then 1 else 0
+  set fb : ℕ → ℝ := fun n ↦ if n ∣ x.2 then 1 else 0
+  have hpt : ∀ g₁ g₂ e₁ e₂ : ℕ, (if g₁ * e₁ ∣ x.1 ∧ g₂ * e₂ ∣ x.2 then (1 : ℝ) else 0) ≤
+      fa g₁ * fb g₂ * (fa e₁ * fb e₂) := by
+    intro g₁ g₂ e₁ e₂
+    split_ifs with h
+    · have : g₁ ∣ x.1 := (Dvd.intro e₁ rfl).trans h.1
+      have : e₁ ∣ x.1 := (Dvd.intro_left g₁ rfl).trans h.1
+      have : g₂ ∣ x.2 := (Dvd.intro e₂ rfl).trans h.2
+      have : e₂ ∣ x.2 := (Dvd.intro_left g₂ rfl).trans h.2
+      simp [fa, fb, *]
+    · simp only [fa, fb]; split_ifs <;> norm_num
+  have hA := sum_Icc_dvd_le M x.1 ha
+  have hB := sum_Icc_dvd_le M x.2 hb
+  have hfa : 0 ≤ ∑ n ∈ Icc 1 M, fa n := sum_nonneg fun n _ ↦ by simp only [fa]; split_ifs <;> norm_num
+  have hfb : 0 ≤ ∑ n ∈ Icc 1 M, fb n := sum_nonneg fun n _ ↦ by simp only [fb]; split_ifs <;> norm_num
+  calc ∑ g₁ ∈ Icc 1 M, ∑ g₂ ∈ Icc 1 M, ∑ e₁ ∈ Icc 1 M, ∑ e₂ ∈ Icc 1 M,
+        (if g₁ * e₁ ∣ x.1 ∧ g₂ * e₂ ∣ x.2 then (1 : ℝ) else 0)
+      ≤ ∑ g₁ ∈ Icc 1 M, ∑ g₂ ∈ Icc 1 M, ∑ e₁ ∈ Icc 1 M, ∑ e₂ ∈ Icc 1 M,
+        fa g₁ * fb g₂ * (fa e₁ * fb e₂) :=
+        sum_le_sum fun _ _ ↦ sum_le_sum fun _ _ ↦ sum_le_sum fun _ _ ↦ sum_le_sum fun _ _ ↦
+          hpt _ _ _ _
+    _ = (∑ n ∈ Icc 1 M, fa n) ^ 2 * (∑ n ∈ Icc 1 M, fb n) ^ 2 := by
+        simp_rw [← mul_sum, ← sum_mul]; rw [← sum_mul_sum]; ring
+    _ ≤ (#x.1.divisors : ℝ) ^ 2 * (#x.2.divisors : ℝ) ^ 2 := by gcongr
+    _ ≤ (Cd * (x.1 : ℝ) ^ (ε / 2)) ^ 2 * (Cd * (x.2 : ℝ) ^ (ε / 2)) ^ 2 := by
+        gcongr
+        · exact hd _ ha
+        · exact hd _ hb
+    _ = Cd ^ 4 * ((x.1 : ℝ) * x.2) ^ ε := by
+        rw [Real.mul_rpow (by positivity) (by positivity), mul_pow, mul_pow,
+          ← Real.rpow_natCast ((x.1 : ℝ) ^ (ε / 2)), ← Real.rpow_natCast ((x.2 : ℝ) ^ (ε / 2)),
+          ← Real.rpow_mul (by positivity), ← Real.rpow_mul (by positivity)]
+        push_cast; ring_nf
+    _ ≤ Cd ^ 4 * N ^ ε := by gcongr
+
 end Young.Hybrid
