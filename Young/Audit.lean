@@ -48,3 +48,6 @@ import Young
 #print axioms Young.Hybrid.psiSep_eq_cpow
 #print axioms Young.Hybrid.contour_shift
 #print axioms Young.Hybrid.tendsto_integral_inv_line
+#print axioms Young.Hybrid.mellin_shift
+#print axioms Young.Hybrid.mellin_shift_zCont
+#print axioms Young.Hybrid.norm_mellinW_le
