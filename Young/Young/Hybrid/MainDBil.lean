@@ -392,4 +392,145 @@ theorem exists_D_piece_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
         _ = 8 * Y ^ 2 * k * T := by ring
         _ ≤ Kc := hKc
 
+open scoped Classical in
+theorem kapD_eq_zero_of_lt {Y : ℝ} {k g d r c : ℕ} (hd : 1 ≤ d) (hdg : d ≤ g) (hg : 0 < g)
+    (hc : 1 ≤ c) (hr : Y < r) : kapD Y k g d r c = 0 := by
+  by_contra h
+  unfold kapD at h
+  split_ifs at h with hcop
+  · have hne : hDw Y g d r c ≠ 0 := fun h' ↦ h (by rw [h', mul_zero])
+    have := ((hDw_facts (Y := Y) (r := r) (c := c) hdg hg).1 hne).1
+    push_cast at this
+    have h1 : (1 : ℝ) ≤ c := by exact_mod_cast hc
+    have h2 : (1 : ℝ) ≤ d := by exact_mod_cast hd
+    have h3 : (0 : ℝ) ≤ r := Nat.cast_nonneg _
+    have h4 : (1 : ℝ) ≤ c * d := by nlinarith
+    have h5 : (r : ℝ) ≤ c * d * r := le_mul_of_one_le_left h3 h4
+    have h6 : (c : ℝ) * (d * r) = c * d * r := by ring
+    linarith
+  · exact h rfl
+
+open scoped Classical in
+/-- **One `(d, r₀)` block of the `𝒟` form**, summed over `S`. -/
+theorem exists_D_dr_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (w : YWeight) (T Bw : ℝ), 2 ≤ T → (∀ x, w.w x ≤ Bw) →
+    ∀ (Y : ℝ) (k g d r : ℕ), 1 ≤ Y → 1 ≤ k → d ∣ g → 1 ≤ g → 1 ≤ r →
+    ∀ (N : ℝ) (A : ℕ × ℕ → ℂ) (B₀ : ℕ) (D₀ Kc : ℝ), 1 ≤ N → ⌊Y⌋₊ ≤ B₀ → 0 ≤ D₀ →
+    8 * Y ^ 2 * k * T ≤ Kc →
+    (∀ (X R U : ℝ) (ℓ : ℕ), 1 ≤ X → 1 ≤ R → 1 ≤ U → 1 ≤ ℓ → X ≤ g → X * R ^ 2 * ℓ * U ≤ Kc →
+      YoungBound allΘ R ℓ U N (D₀ / X)) →
+    ‖∑ S ∈ (primeBox (k * g) N).powerset,
+        (μ d : ℂ) * (if ∀ p, p.Prime → p ∣ r → p ∣ k * g then 1 else 0) * (∏ p ∈ S, sepF 1 p) *
+          ∑ x ∈ allPrim B₀, kapD Y k g d r x.1 *
+            formD w T N (d * k * r) (sepCoeff A (k * g) S 1) (sepCoeff' A (k * g) S 1) x‖ ≤
+      if (∀ p, p.Prime → p ∣ r → p ∣ k * g) ∧ (r : ℝ) ≤ Y then
+        C * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) * (k * g * N) ^ (3 * ε) * (D₀ / Y) *
+          ∑ u ∈ pairs N, ‖A u‖ ^ 2
+      else 0 := by
+  obtain ⟨Kp, hKp, hpiece⟩ := exists_D_piece_le hε hε1
+  obtain ⟨K₁, hK₁, h₁⟩ := div_totient_le_rpow hε hε1
+  obtain ⟨K₄, hK₄, h₄⟩ := clog_add_one_le hε
+  obtain ⟨K₃, hK₃, h₃⟩ := sum_sepCoeff_le hε
+  refine ⟨3 * Kp * K₁ * K₄ * K₃, by positivity, ?_⟩
+  intro w T Bw hT hB Y k g d r hY hk hd hg hr N A B₀ D₀ Kc hN hYB hD₀ hKc hΔ
+  have hN0 : (0 : ℝ) ≤ N := by linarith
+  have hBw : 0 ≤ Bw := (w.nonneg 0).trans (hB 0)
+  have hd0 : d ≠ 0 := by rintro rfl; rw [zero_dvd_iff] at hd; omega
+  have hd1 : 1 ≤ d := Nat.one_le_iff_ne_zero.2 hd0
+  have hdg : d ≤ g := Nat.le_of_dvd (by omega) hd
+  have hY0 : (0 : ℝ) < Y := by linarith
+  have hSA0 : 0 ≤ ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by positivity
+  have hRHS0 : 0 ≤ 3 * Kp * K₁ * K₄ * K₃ * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) *
+      (k * g * N) ^ (3 * ε) * (D₀ / Y) * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by positivity
+  by_cases hsm : ∀ p, p.Prime → p ∣ r → p ∣ k * g
+  swap
+  · rw [sum_eq_zero fun S _ ↦ by rw [if_neg hsm]; ring, norm_zero]
+    split_ifs <;> simp [hRHS0]
+  by_cases hrY : (r : ℝ) ≤ Y
+  swap
+  · rw [sum_eq_zero fun S _ ↦ ?_, norm_zero]
+    · split_ifs <;> simp [hRHS0]
+    rw [sum_eq_zero fun x hx ↦ ?_, mul_zero]
+    rw [kapD_eq_zero_of_lt hd1 hdg (by omega) (mem_allPrim.1 hx).1.1 (lt_of_not_ge hrY), zero_mul]
+  rw [if_pos (And.intro hsm hrY)]
+  have hkg : k * g ≠ 0 := by positivity
+  set P : ℝ := K₁ * (g * k * Y) ^ ε * (K₄ * Y ^ ε) * (Bw * 3 * Kp * Y ^ (2 * ε) * D₀ / Y) with hP
+  have hP0 : 0 ≤ P := by positivity
+  have hS : ∀ S ∈ (primeBox (k * g) N).powerset,
+      ‖(μ d : ℂ) * (if ∀ p, p.Prime → p ∣ r → p ∣ k * g then 1 else 0) * (∏ p ∈ S, sepF 1 p) *
+          ∑ x ∈ allPrim B₀, kapD Y k g d r x.1 *
+            formD w T N (d * k * r) (sepCoeff A (k * g) S 1) (sepCoeff' A (k * g) S 1) x‖ ≤
+        P * (‖∏ p ∈ S, sepF 1 p‖ * ∑ u ∈ pairs N,
+          (‖sepCoeff A (k * g) S 1 u‖ ^ 2 + ‖sepCoeff' A (k * g) S 1 u‖ ^ 2)) := by
+    intro S _
+    set SS := ∑ u ∈ pairs N, (‖sepCoeff A (k * g) S 1 u‖ ^ 2 + ‖sepCoeff' A (k * g) S 1 u‖ ^ 2)
+    have hSS : SS = ∑ u ∈ pairs N, ‖sepCoeff A (k * g) S 1 u‖ ^ 2 +
+        ∑ u ∈ pairs N, ‖sepCoeff' A (k * g) S 1 u‖ ^ 2 := sum_add_distrib
+    have hp := hpiece w T Bw hT hB Y k g d r hY hk hd hg hr hsm N (sepCoeff A (k * g) S 1)
+      (sepCoeff' A (k * g) S 1) B₀ D₀ Kc hYB hD₀ hKc hΔ
+    rw [← hSS] at hp
+    set Z := ‖∑ x ∈ allPrim B₀, kapD Y k g d r x.1 *
+      formD w T N (d * k * r) (sepCoeff A (k * g) S 1) (sepCoeff' A (k * g) S 1) x‖ with hZ
+    have hℓ0 : d * k * r ≠ 0 := by positivity
+    have hφ : (0 : ℝ) < (d * k * r).totient := Nat.cast_pos.2 (Nat.totient_pos.2 (by omega))
+    have hSS0 : 0 ≤ SS := by positivity
+    have hrd : (r : ℝ) * d / (d * k * r).totient ≤ K₁ * (g * k * Y) ^ ε := by
+      have a := h₁ _ hℓ0
+      have b : (r : ℝ) * d ≤ ((d * k * r : ℕ) : ℝ) := by
+        push_cast
+        have : (1 : ℝ) ≤ k := by exact_mod_cast hk
+        have : (0 : ℝ) ≤ r * d := by positivity
+        nlinarith
+      have c : ((d * k * r : ℕ) : ℝ) ≤ g * k * Y := by
+        push_cast
+        have : (d : ℝ) ≤ g := by exact_mod_cast hdg
+        have : (d : ℝ) * k ≤ g * k := by gcongr
+        calc (d : ℝ) * k * r ≤ g * k * r := by gcongr
+          _ ≤ g * k * Y := by gcongr
+      calc (r : ℝ) * d / (d * k * r).totient ≤ ((d * k * r : ℕ) : ℝ) / (d * k * r).totient := by
+            gcongr
+        _ ≤ K₁ * ((d * k * r : ℕ) : ℝ) ^ ε := a
+        _ ≤ K₁ * (g * k * Y) ^ ε := by gcongr
+    have hcl : ((Nat.clog 2 ⌊Y / (d * r)⌋₊ + 1 : ℕ) : ℝ) ≤ K₄ * Y ^ ε := by
+      have hY1 : 1 ≤ ⌊Y⌋₊ := Nat.le_floor (by simpa using hY)
+      have m : Nat.clog 2 ⌊Y / (d * r)⌋₊ ≤ Nat.clog 2 ⌊Y⌋₊ := by
+        refine Nat.clog_mono_right 2 (Nat.floor_mono (div_le_self hY0.le ?_))
+        have : (1 : ℝ) ≤ d := by exact_mod_cast hd1
+        have : (1 : ℝ) ≤ r := by exact_mod_cast hr
+        nlinarith
+      calc ((Nat.clog 2 ⌊Y / (d * r)⌋₊ + 1 : ℕ) : ℝ) ≤ ((Nat.clog 2 ⌊Y⌋₊ + 1 : ℕ) : ℝ) := by
+            exact_mod_cast Nat.succ_le_succ m
+        _ ≤ K₄ * (⌊Y⌋₊ : ℝ) ^ ε := h₄ _ hY1
+        _ ≤ K₄ * Y ^ ε := by gcongr; exact Nat.floor_le hY0.le
+    have hZb : Z ≤ (r * d / (d * k * r).totient) * ((Nat.clog 2 ⌊Y / (d * r)⌋₊ + 1 : ℕ) : ℝ) *
+        (Bw * 3 * Kp * Y ^ (2 * ε) * D₀ / Y) * SS := by
+      calc Z = ((d * k * r).totient : ℝ)⁻¹ * (((d * k * r).totient : ℝ) * Z) := by field_simp
+        _ ≤ ((d * k * r).totient : ℝ)⁻¹ * (((Nat.clog 2 ⌊Y / (d * r)⌋₊ + 1 : ℕ) : ℝ) *
+            (Bw * (3 / 2 * (2 * Kp * Y ^ (2 * ε) * D₀ * r * d / Y) * SS))) := by gcongr
+        _ = _ := by field_simp
+    have hZ' : Z ≤ P * SS := by
+      refine hZb.trans ?_
+      rw [hP]
+      have : 0 ≤ Bw * 3 * Kp * Y ^ (2 * ε) * D₀ / Y := by positivity
+      have : 0 ≤ (r : ℝ) * d / (d * k * r).totient := by positivity
+      gcongr
+    have hμ : ‖(μ d : ℂ)‖ ≤ 1 := by
+      rw [Complex.norm_intCast]; exact_mod_cast abs_moebius_le_one
+    rw [if_pos hsm, mul_one, norm_mul, norm_mul]
+    calc ‖(μ d : ℂ)‖ * ‖∏ p ∈ S, sepF 1 p‖ * Z ≤ 1 * ‖∏ p ∈ S, sepF 1 p‖ * (P * SS) := by gcongr
+      _ = P * (‖∏ p ∈ S, sepF 1 p‖ * SS) := by ring
+  refine (norm_sum_le _ _).trans ((sum_le_sum hS).trans ?_)
+  rw [← mul_sum]
+  have h3 := h₃ A (k * g) hkg N 1 (by simpa using hε1)
+  have e : ((k * g : ℕ) : ℝ) * N = k * g * N := by push_cast; ring
+  rw [e] at h3
+  calc P * ∑ S ∈ (primeBox (k * g) N).powerset, ‖∏ p ∈ S, sepF 1 p‖ * ∑ u ∈ pairs N,
+        (‖sepCoeff A (k * g) S 1 u‖ ^ 2 + ‖sepCoeff' A (k * g) S 1 u‖ ^ 2)
+      ≤ P * (K₃ * (k * g * N) ^ (3 * ε) * ∑ u ∈ pairs N, ‖A u‖ ^ 2) := by gcongr
+    _ = _ := by
+      rw [hP]
+      have hY3 : Y ^ (3 * ε) = Y ^ ε * Y ^ (2 * ε) := by
+        rw [← Real.rpow_add hY0]; ring_nf
+      rw [hY3]; ring
+
 end Young.Hybrid
