@@ -780,4 +780,111 @@ theorem exists_Om_S_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
         rw [← Real.rpow_add hY0]; ring_nf
       rw [hY3]; ring
 
+set_option maxHeartbeats 800000 in
+open scoped Classical in
+/-- **The `Ω` bilinear bound** for fixed `g`. -/
+theorem exists_Om_form_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (w : YWeight) (T Bw : ℝ), 2 ≤ T → (∀ x, w.w x ≤ Bw) →
+    ∀ (Q Y : ℝ) (k g : ℕ) (J₀ : ℕ → ℕ), 0 < Q → 1 ≤ Y → 1 ≤ k → 1 ≤ g →
+    ∀ (N : ℝ) (A : ℕ × ℕ → ℂ) (B : ℕ) (D₀ Kc n₁ n₂ : ℝ), 1 ≤ N → 0 < n₁ → 0 < n₂ →
+    BoxSupp A n₁ n₂ → ⌊Y⌋₊ ≤ B → 0 ≤ D₀ →
+    4 * Y ^ 2 * k * T * (T * k * Q * Y / (g * (n₁ * n₂)) + 7) ≤ Kc →
+    (∀ (X R U : ℝ) (ℓ : ℕ), 1 ≤ X → 1 ≤ R → 1 ≤ U → 1 ≤ ℓ → X ≤ g → X * R ^ 2 * ℓ * U ≤ Kc →
+      YoungBound allΘ R ℓ U N (D₀ / X)) →
+    ‖∑ u ∈ pairs N, ∑ v ∈ pairs N, A u * conj (A v) * ROm w Q T Y k B J₀ g (u.1 * v.2) (v.1 * u.2)‖ ≤
+      ((Nat.clog 2 (⌊N⌋₊ * ⌊N⌋₊) + 2 : ℕ) : ℝ) * ((J₀ g + 2 : ℕ) : ℝ) *
+        (C * Bw * (Y * k * g * N) ^ (10 * ε) * (D₀ / Y) *
+          max 1 (Y * T * k * Q / (4 * g * (n₁ * n₂))) * ∑ u ∈ pairs N, ‖A u‖ ^ 2) := by
+  obtain ⟨C₁, hC₁, hS⟩ := exists_Om_S_le hε hε1
+  obtain ⟨Cs, hCs, hsm⟩ := card_smooth_filter_le hε
+  obtain ⟨Cd, hCd, hdiv⟩ := card_divisors_le_rpow hε
+  refine ⟨Cd * Cs * C₁, by positivity, ?_⟩
+  intro w T Bw hT hB Q Y k g J₀ hQ hY hk hg N A B D₀ Kc n₁ n₂ hN hn₁ hn₂ hA hYB hD₀ hKc hΔ
+  have hBw : 0 ≤ Bw := (w.nonneg 0).trans (hB 0)
+  have hY0 : (0 : ℝ) < Y := by linarith
+  have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have hg' : (1 : ℝ) ≤ g := by exact_mod_cast hg
+  set W₀ : ℝ := max 1 (Y * T * k * Q / (4 * g * (n₁ * n₂))) with hW₀
+  have hW₀1 : 1 ≤ W₀ := le_max_left _ _
+  set Z : ℝ := Y * k * g * N with hZ
+  set G : ℝ := C₁ * Bw * (g * k * Y) ^ ε * Y ^ (3 * ε) * (k * g * N) ^ (3 * ε) * (D₀ / Y) * W₀ *
+    ∑ u ∈ pairs N, ‖A u‖ ^ 2 with hG
+  have hG0 : 0 ≤ G := by
+    have : (0 : ℝ) ≤ N := by linarith
+    positivity
+  set I := Nat.clog 2 (⌊N⌋₊ * ⌊N⌋₊) with hI
+  have hIb : ((⌊N⌋₊ * ⌊N⌋₊ : ℕ) : ℝ) ≤ 2 ^ I := by
+    exact_mod_cast Nat.le_pow_clog (by norm_num) _
+  rw [om_form_sep w J₀ (by omega) (by omega) A hIb]
+  -- each `(d, r)` column
+  have hdr : ∀ d ∈ g.divisors, ∑ r ∈ Icc 1 B,
+      (if (∀ p, p.Prime → p ∣ r → p ∣ k * g) ∧ (r : ℝ) ≤ Y then G else 0) ≤
+        Cs * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * G := by
+    intro d _
+    rw [← sum_filter, sum_const, nsmul_eq_mul]
+    have hY1 : 1 ≤ ⌊Y⌋₊ := Nat.le_floor (by simpa using hY)
+    have hc := hsm (k * g) ⌊Y⌋₊ (by positivity) hY1
+    have hsub : (Icc 1 B).filter (fun r ↦ (∀ p, p.Prime → p ∣ r → p ∣ k * g) ∧ (r : ℝ) ≤ Y) ⊆
+        (Icc 1 ⌊Y⌋₊).filter (fun r ↦ ∀ p, p.Prime → p ∣ r → p ∣ k * g) := by
+      intro r hr
+      simp only [mem_filter, mem_Icc] at hr ⊢
+      exact ⟨⟨hr.1.1, Nat.le_floor hr.2.2⟩, hr.2.1⟩
+    have hcard := card_le_card hsub
+    calc (#((Icc 1 B).filter (fun r ↦ (∀ p, p.Prime → p ∣ r → p ∣ k * g) ∧ (r : ℝ) ≤ Y)) : ℝ) * G
+        ≤ (#((Icc 1 ⌊Y⌋₊).filter (fun r ↦ ∀ p, p.Prime → p ∣ r → p ∣ k * g)) : ℝ) * G := by
+          gcongr
+      _ ≤ (Cs * (⌊Y⌋₊ : ℝ) ^ ε * ((k * g : ℕ) : ℝ) ^ ε) * G := by gcongr
+      _ ≤ Cs * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * G := by
+          gcongr; exact Nat.floor_le hY0.le
+  have hcol : ∑ d ∈ g.divisors, Cs * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * G ≤
+      Cd * Cs * C₁ * Bw * Z ^ (10 * ε) * (D₀ / Y) * W₀ * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
+    rw [sum_const, nsmul_eq_mul]
+    have hD := hdiv g (by omega)
+    have hYk : (1 : ℝ) ≤ Y * k := by nlinarith
+    have hYkg : (1 : ℝ) ≤ Y * k * g := by nlinarith
+    have hZ1 : (1 : ℝ) ≤ Z := by rw [hZ]; nlinarith
+    have b1 : (g : ℝ) ≤ Z := by rw [hZ]; nlinarith
+    have b2 : Y ≤ Z := by rw [hZ]; nlinarith
+    have b3 : ((k * g : ℕ) : ℝ) ≤ Z := by rw [hZ]; push_cast; nlinarith
+    have b4 : (g : ℝ) * k * Y ≤ Z := by rw [hZ]; nlinarith
+    have b5 : (k : ℝ) * g * N ≤ Z := by rw [hZ]; nlinarith
+    have hSA : 0 ≤ ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by positivity
+    have hZe : Z ^ (10 * ε) = Z ^ ε * Z ^ ε * Z ^ ε * Z ^ ε * Z ^ (3 * ε) * Z ^ (3 * ε) := by
+      rw [← Real.rpow_add (by linarith), ← Real.rpow_add (by linarith), ← Real.rpow_add (by linarith),
+        ← Real.rpow_add (by linarith), ← Real.rpow_add (by linarith)]
+      ring_nf
+    calc (#g.divisors : ℝ) * (Cs * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * G)
+        ≤ (Cd * (g : ℝ) ^ ε) * (Cs * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * G) := by gcongr
+      _ = Cd * Cs * C₁ * Bw * ((g : ℝ) ^ ε * Y ^ ε * ((k * g : ℕ) : ℝ) ^ ε * (g * k * Y) ^ ε *
+            Y ^ (3 * ε) * (k * g * N) ^ (3 * ε)) * (D₀ / Y) * W₀ * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
+          rw [hG]; ring
+      _ ≤ Cd * Cs * C₁ * Bw * (Z ^ ε * Z ^ ε * Z ^ ε * Z ^ ε * Z ^ (3 * ε) * Z ^ (3 * ε)) *
+            (D₀ / Y) * W₀ * ∑ u ∈ pairs N, ‖A u‖ ^ 2 := by
+          gcongr
+      _ = _ := by rw [hZe]
+  refine (norm_sum_le _ _).trans ?_
+  calc ∑ i ∈ range (I + 2), ‖∑ d ∈ g.divisors, ∑ r ∈ Icc 1 B, ∑ j ∈ range (J₀ g + 2),
+        ∑ S ∈ (primeBox (k * g) N).powerset,
+          (μ d : ℂ) * (if ∀ p, p.Prime → p ∣ r → p ∣ k * g then 1 else 0) * (∏ p ∈ S, sepF 1 p) *
+            ∑ x ∈ allPrim B, kapOm Q Y k g r j x.1 *
+              formK w T N (d * k * r) (2 ^ i / 2) (2 ^ j / 2) (sepCoeff A (k * g) S 1)
+                (sepCoeff' A (k * g) S 1) x‖
+      ≤ ∑ i ∈ range (I + 2), ∑ d ∈ g.divisors, ∑ r ∈ Icc 1 B, ∑ j ∈ range (J₀ g + 2),
+          (if (∀ p, p.Prime → p ∣ r → p ∣ k * g) ∧ (r : ℝ) ≤ Y then G else 0) := by
+        refine sum_le_sum fun i _ ↦ (norm_sum_le _ _).trans (sum_le_sum fun d hd ↦
+          (norm_sum_le _ _).trans (sum_le_sum fun r hr ↦ (norm_sum_le _ _).trans
+            (sum_le_sum fun j _ ↦ ?_)))
+        exact hS w T Bw hT hB Q Y k g d r i j hQ hY hk (Nat.dvd_of_mem_divisors hd) hg
+          (mem_Icc.1 hr).1 N A B D₀ Kc n₁ n₂ hN hn₁ hn₂ hA hYB hD₀ hKc hΔ
+    _ = ((I + 2 : ℕ) : ℝ) * ((J₀ g + 2 : ℕ) : ℝ) * ∑ d ∈ g.divisors, ∑ r ∈ Icc 1 B,
+          (if (∀ p, p.Prime → p ∣ r → p ∣ k * g) ∧ (r : ℝ) ≤ Y then G else 0) := by
+        rw [sum_const, card_range, nsmul_eq_mul]
+        simp only [sum_const, card_range, nsmul_eq_mul, ← mul_sum]
+        ring
+    _ ≤ ((I + 2 : ℕ) : ℝ) * ((J₀ g + 2 : ℕ) : ℝ) *
+          (Cd * Cs * C₁ * Bw * Z ^ (10 * ε) * (D₀ / Y) * W₀ * ∑ u ∈ pairs N, ‖A u‖ ^ 2) := by
+        gcongr
+        exact (sum_le_sum hdr).trans hcol
+    _ = _ := by ring
+
 end Young.Hybrid
