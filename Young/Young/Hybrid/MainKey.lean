@@ -430,11 +430,11 @@ theorem aSmall_eq_wGen {N Q Y : ℝ} {x y : ℕ × ℕ} (hx : x ∈ pairs N) (hy
       rw [if_neg (fun h ↦ hC h.2), mul_zero]
   rw [hL, hR]
 
-/-- The small-`V` weight `∑_{j ≤ J₀+1} ω₀(2D/2^j) [4·2^j/(kQ) < n ≤ 4·2^{J₀+1}/(kQ)]`
+/-- The small-`V` weight `∑_{j ≤ J₀+1} ω₀(2D/2^j) [4·2^j/(kQ) < n ≤ Y_c]`
 (the part `S^{(0)}_{∞,2}`). -/
-noncomputable def hOm (Q : ℝ) (k J₀ D n : ℕ) : ℂ :=
+noncomputable def hOm (Q : ℝ) (k J₀ D : ℕ) (Yc : ℝ) (n : ℕ) : ℂ :=
   ∑ j ∈ range (J₀ + 2), if 4 * 2 ^ j / (k * Q) < ((n : ℕ) : ℝ) ∧
-      ((n : ℕ) : ℝ) ≤ 4 * 2 ^ (J₀ + 1) / (k * Q) then (omega0 (2 * (D : ℝ) / 2 ^ j) : ℂ) else 0
+      ((n : ℕ) : ℝ) ≤ Yc then (omega0 (2 * (D : ℝ) / 2 ^ j) : ℂ) else 0
 
 theorem omega0_dyadic_eq_zero {D : ℝ} {J₀ j : ℕ} (hD : D ≤ 2 ^ J₀) (hj : J₀ + 2 ≤ j) :
     omega0 (2 * D / 2 ^ j) = 0 := by
@@ -448,12 +448,10 @@ theorem omega0_dyadic_eq_zero {D : ℝ} {J₀ j : ℕ} (hD : D ≤ 2 ^ J₀) (hj
   have : (2 : ℝ) ^ J₀ * 4 ≤ 2 ^ j := by rw [hp]; nlinarith [pow_pos (two_pos (α := ℝ)) J₀]
   nlinarith [pow_pos (two_pos (α := ℝ)) J₀]
 
-/-- **`1[n ≤ Y_c] − h_J = h_Ω`** for `1 ≤ D ≤ 2^{J₀}`, `J₀ ≤ J`, with
-`Y_c = 4·2^{J₀+1}/(kQ)`. -/
-theorem hYc_sub_hJ {Q : ℝ} (hQ : 0 < Q) {k : ℕ} (hk : k ≠ 0) {J J₀ D : ℕ} (hD1 : 1 ≤ D)
-    (hDJ : (D : ℝ) ≤ 2 ^ J₀) (hJJ : J₀ ≤ J) (n : ℕ) :
-    (if ((n : ℕ) : ℝ) ≤ 4 * 2 ^ (J₀ + 1) / (k * Q) then (1 : ℂ) else 0) - hJ Q k J D n =
-      hOm Q k J₀ D n := by
+/-- **`1[n ≤ Y_c] − h_J = h_Ω`** for `1 ≤ D ≤ 2^{J₀}`, `J₀ ≤ J` and `4·2^{J₀+1}/(kQ) ≤ Y_c`. -/
+theorem hYc_sub_hJ {Q : ℝ} (hQ : 0 < Q) {k : ℕ} (hk : k ≠ 0) {J J₀ D : ℕ} {Yc : ℝ} (hD1 : 1 ≤ D)
+    (hDJ : (D : ℝ) ≤ 2 ^ J₀) (hJJ : J₀ ≤ J) (hYc : 4 * 2 ^ (J₀ + 1) / (k * Q) ≤ Yc) (n : ℕ) :
+    (if ((n : ℕ) : ℝ) ≤ Yc then (1 : ℂ) else 0) - hJ Q k J D n = hOm Q k J₀ D Yc n := by
   have hJ' : hJ Q k J D n = ∑ j ∈ range (J₀ + 2), if ((n : ℕ) : ℝ) ≤ 4 * 2 ^ j / (k * Q) then
       (omega0 (2 * (D : ℝ) / 2 ^ j) : ℂ) else 0 := by
     unfold hJ
@@ -468,9 +466,10 @@ theorem hYc_sub_hJ {Q : ℝ} (hQ : 0 < Q) {k : ℕ} (hk : k ≠ 0) {J J₀ D : �
     rw [← Complex.ofReal_sum, sum_omega0_eq_one hD' hDJ]
     simp
   have hk' : (0 : ℝ) < k := by exact_mod_cast Nat.pos_of_ne_zero hk
-  have hmono : ∀ j ∈ range (J₀ + 2), 4 * (2 : ℝ) ^ j / (k * Q) ≤ 4 * 2 ^ (J₀ + 1) / (k * Q) := by
+  have hmono : ∀ j ∈ range (J₀ + 2), 4 * (2 : ℝ) ^ j / (k * Q) ≤ Yc := by
     intro j hj
     rw [mem_range] at hj
+    refine le_trans ?_ hYc
     gcongr
     · norm_num
     · omega

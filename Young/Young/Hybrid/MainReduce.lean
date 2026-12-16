@@ -117,40 +117,37 @@ theorem wGen_swap (B k g m₁ m₂ : ℕ) {h : ℕ → ℕ → ℕ → ℂ} (hh 
     ring
   · simp
 
-/-- `Y_c(g) = 4·2^{J₀(g)+1}/(kQ)`, the conductor cut of `S^{(0)}_{∞,1}` for the gcd `g`. -/
-noncomputable def Ycut (Q : ℝ) (k : ℕ) (J₀ : ℕ → ℕ) (g : ℕ) : ℝ := 4 * 2 ^ (J₀ g + 1) / (k * Q)
-
-/-- The weight of `𝒟`: `1[c d r₀ ≤ Y] − 1[r₀ c ≤ Y_c]`. -/
-noncomputable def hDw (Q Y : ℝ) (k : ℕ) (J₀ : ℕ → ℕ) (g d r c : ℕ) : ℂ :=
+/-- The weight of `𝒟`: `1[c d r₀ ≤ Y] − 1[r₀ c ≤ Y/g]` (the cut of `S^{(0)}_{∞,1}` is `Y/g`). -/
+noncomputable def hDw (Y : ℝ) (g d r c : ℕ) : ℂ :=
   (if ((c * (d * r) : ℕ) : ℝ) ≤ Y then 1 else 0) -
-    (if ((r * c : ℕ) : ℝ) ≤ Ycut Q k J₀ g then 1 else 0)
+    (if ((r * c : ℕ) : ℝ) ≤ Y / g then 1 else 0)
 
 /-- The `𝒟` weight `R_𝒟(g; m₁, m₂) = W(log m₁ − log m₂) 𝒲[h_𝒟]`. -/
-noncomputable def RD (w : YWeight) (Q T Y : ℝ) (k B : ℕ) (J₀ : ℕ → ℕ) (g m₁ m₂ : ℕ) : ℂ :=
-  wHat w T (Real.log m₁ - Real.log m₂) * wGen B k g m₁ m₂ (hDw Q Y k J₀ g)
+noncomputable def RD (w : YWeight) (T Y : ℝ) (k B : ℕ) (g m₁ m₂ : ℕ) : ℂ :=
+  wHat w T (Real.log m₁ - Real.log m₂) * wGen B k g m₁ m₂ (hDw Y g)
 
 /-- The `S^{(0)}_{∞,2}` weight. -/
-noncomputable def ROm (w : YWeight) (Q T : ℝ) (k B : ℕ) (J₀ : ℕ → ℕ) (g m₁ m₂ : ℕ) : ℂ :=
+noncomputable def ROm (w : YWeight) (Q T Y : ℝ) (k B : ℕ) (J₀ : ℕ → ℕ) (g m₁ m₂ : ℕ) : ℂ :=
   if m₂ < m₁ then
     wHat w T (Real.log m₁ - Real.log m₂) *
-      wGen B k g m₁ m₂ (fun _ r c ↦ hOm Q k (J₀ g) (m₁ - m₂) (r * c))
+      wGen B k g m₁ m₂ (fun _ r c ↦ hOm Q k (J₀ g) (m₁ - m₂) (Y / g) (r * c))
   else 0
 
 /-- The far weight (zero unless `m₁ − m₂ > 2^{J₀(g)}`). -/
-noncomputable def Rfar (w : YWeight) (Q T : ℝ) (k B J : ℕ) (J₀ : ℕ → ℕ) (g m₁ m₂ : ℕ) : ℂ :=
+noncomputable def Rfar (w : YWeight) (Q T Y : ℝ) (k B J : ℕ) (J₀ : ℕ → ℕ) (g m₁ m₂ : ℕ) : ℂ :=
   if m₂ < m₁ then
     wHat w T (Real.log m₁ - Real.log m₂) *
-      wGen B k g m₁ m₂ (fun _ r c ↦ (if ((r * c : ℕ) : ℝ) ≤ Ycut Q k J₀ g then 1 else 0) -
-        hJ Q k J (m₁ - m₂) (r * c) - hOm Q k (J₀ g) (m₁ - m₂) (r * c))
+      wGen B k g m₁ m₂ (fun _ r c ↦ (if ((r * c : ℕ) : ℝ) ≤ Y / g then 1 else 0) -
+        hJ Q k J (m₁ - m₂) (r * c) - hOm Q k (J₀ g) (m₁ - m₂) (Y / g) (r * c))
   else 0
 
 /-- The symmetrised non-`𝒟` weight. -/
-noncomputable def Rsym (w : YWeight) (Q T : ℝ) (k B J : ℕ) (J₀ : ℕ → ℕ) (g m₁ m₂ : ℕ) : ℂ :=
-  ROm w Q T k B J₀ g m₁ m₂ + Rfar w Q T k B J J₀ g m₁ m₂ +
-    conj (ROm w Q T k B J₀ g m₂ m₁ + Rfar w Q T k B J J₀ g m₂ m₁)
+noncomputable def Rsym (w : YWeight) (Q T Y : ℝ) (k B J : ℕ) (J₀ : ℕ → ℕ) (g m₁ m₂ : ℕ) : ℂ :=
+  ROm w Q T Y k B J₀ g m₁ m₂ + Rfar w Q T Y k B J J₀ g m₁ m₂ +
+    conj (ROm w Q T Y k B J₀ g m₂ m₁ + Rfar w Q T Y k B J J₀ g m₂ m₁)
 
-theorem RD_swap (w : YWeight) (Q T Y : ℝ) (k B : ℕ) (J₀ : ℕ → ℕ) (g m₁ m₂ : ℕ) :
-    RD w Q T Y k B J₀ g m₂ m₁ = conj (RD w Q T Y k B J₀ g m₁ m₂) := by
+theorem RD_swap (w : YWeight) (T Y : ℝ) (k B : ℕ) (g m₁ m₂ : ℕ) :
+    RD w T Y k B g m₂ m₁ = conj (RD w T Y k B g m₁ m₂) := by
   unfold RD
   rw [map_mul, ← wHat_neg, neg_sub, wGen_swap]
   intro d r c
@@ -164,11 +161,11 @@ theorem pair_decomp (w : YWeight) {N Q T Y : ℝ} {k B J : ℕ} (J₀ : ℕ → 
     (hx : x ∈ pairs N) (hy : y ∈ pairs N) (hlt : y.1 * x.2 < x.1 * y.2) (hk : k ≠ 0)
     (hxk : Nat.Coprime (x.1 * x.2) k) (hY : Y ≤ 2 * Q) (hB : ⌊2 * Q⌋₊ ≤ B) (hDB : x.1 * y.2 ≤ B) :
     wHat w T (logRatio x y) * (aSmall Q Y k x y - aInf Q k B J x y) =
-      RD w Q T Y k B J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
+      RD w T Y k B (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
           (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) +
-        ROm w Q T k B J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
+        ROm w Q T Y k B J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
           (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) +
-        Rfar w Q T k B J J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
+        Rfar w Q T Y k B J J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
           (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) := by
   obtain ⟨h1, h2, hG⟩ := pair_facts hx hy
   have hm : mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y < mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y := by
@@ -184,13 +181,13 @@ theorem pair_decomp (w : YWeight) {N Q T Y : ℝ} {k B J : ℕ} (J₀ : ℕ → 
 theorem mOne_swap (g₁ g₂ : ℕ) (x y : ℕ × ℕ) : mOne g₁ g₂ y x = mTwo g₁ g₂ x y := rfl
 theorem mTwo_swap (g₁ g₂ : ℕ) (x y : ℕ × ℕ) : mTwo g₁ g₂ y x = mOne g₁ g₂ x y := rfl
 
-theorem Rsym_self (w : YWeight) (Q T : ℝ) (k B J : ℕ) (J₀ : ℕ → ℕ) (g m : ℕ) :
-    Rsym w Q T k B J J₀ g m m = 0 := by
+theorem Rsym_self (w : YWeight) (Q T Y : ℝ) (k B J : ℕ) (J₀ : ℕ → ℕ) (g m : ℕ) :
+    Rsym w Q T Y k B J J₀ g m m = 0 := by
   unfold Rsym ROm Rfar
   simp
 
-theorem Rsym_swap (w : YWeight) (Q T : ℝ) (k B J : ℕ) (J₀ : ℕ → ℕ) (g m₁ m₂ : ℕ) :
-    Rsym w Q T k B J J₀ g m₂ m₁ = conj (Rsym w Q T k B J J₀ g m₁ m₂) := by
+theorem Rsym_swap (w : YWeight) (Q T Y : ℝ) (k B J : ℕ) (J₀ : ℕ → ℕ) (g m₁ m₂ : ℕ) :
+    Rsym w Q T Y k B J J₀ g m₂ m₁ = conj (Rsym w Q T Y k B J J₀ g m₁ m₂) := by
   unfold Rsym
   simp only [map_add, Complex.conj_conj]
   ring
@@ -202,21 +199,21 @@ theorem offD_add_conj_eq (w : YWeight) {N Q T Y : ℝ} {k B J : ℕ} (J₀ : ℕ
     (hB : ⌊2 * Q⌋₊ ≤ B) (hNB : ⌊N⌋₊ * ⌊N⌋₊ ≤ B) :
     offD w Q T N Y k B J α + conj (offD w Q T N Y k B J α) =
       (∑ x ∈ pairs N, ∑ y ∈ pairs N, α x * conj (α y) *
-        (RD w Q T Y k B J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
+        (RD w T Y k B (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
             (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y)
             (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) +
-          Rsym w Q T k B J J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
+          Rsym w Q T Y k B J J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
             (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y)
             (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y))) -
       ∑ x ∈ pairs N, α x * conj (α x) *
-        RD w Q T Y k B J₀ (Nat.gcd x.1 x.1 * Nat.gcd x.2 x.2)
+        RD w T Y k B (Nat.gcd x.1 x.1 * Nat.gcd x.2 x.2)
           (mOne (Nat.gcd x.1 x.1) (Nat.gcd x.2 x.2) x x)
           (mTwo (Nat.gcd x.1 x.1) (Nat.gcd x.2 x.2) x x) := by
   set G : ℕ × ℕ → ℕ × ℕ → ℕ := fun x y ↦ Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2 with hGd
   set M1 : ℕ × ℕ → ℕ × ℕ → ℕ := fun x y ↦ mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y with hM1
   set M2 : ℕ × ℕ → ℕ × ℕ → ℕ := fun x y ↦ mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y with hM2
   set tF : ℕ × ℕ → ℕ × ℕ → ℂ := fun x y ↦ α x * conj (α y) *
-    (RD w Q T Y k B J₀ (G x y) (M1 x y) (M2 x y) + Rsym w Q T k B J J₀ (G x y) (M1 x y) (M2 x y))
+    (RD w T Y k B (G x y) (M1 x y) (M2 x y) + Rsym w Q T Y k B J J₀ (G x y) (M1 x y) (M2 x y))
     with htF
   have hGs : ∀ x y, G y x = G x y := fun x y ↦ by simp only [hGd, Nat.gcd_comm]
   have hM1s : ∀ x y, M1 y x = M2 x y := fun x y ↦ by simp only [hM1, hM2, Nat.gcd_comm]; rfl
@@ -247,9 +244,9 @@ theorem offD_add_conj_eq (w : YWeight) {N Q T Y : ℝ} {k B J : ℕ} (J₀ : ℕ
     simp only [htF]
     congr 1
     unfold Rsym
-    have e1 : ROm w Q T k B J₀ (G x y) (M2 x y) (M1 x y) = 0 := by
+    have e1 : ROm w Q T Y k B J₀ (G x y) (M2 x y) (M1 x y) = 0 := by
       unfold ROm; rw [if_neg (not_lt.2 hm.le)]
-    have e2 : Rfar w Q T k B J J₀ (G x y) (M2 x y) (M1 x y) = 0 := by
+    have e2 : Rfar w Q T Y k B J J₀ (G x y) (M2 x y) (M1 x y) = 0 := by
       unfold Rfar; rw [if_neg (not_lt.2 hm.le)]
     rw [e1, e2]; simp only [add_zero, _root_.map_zero]
     exact (add_assoc _ _ _).symm
@@ -264,7 +261,7 @@ theorem offD_add_conj_eq (w : YWeight) {N Q T Y : ℝ} {k B J : ℕ} (J₀ : ℕ
     · simp [h, h.ne', not_lt.2 h.le]
   have hdiag : ∑ x ∈ pairs N, ∑ y ∈ pairs N,
       (if x.1 * y.2 = y.1 * x.2 then tF x y else 0) =
-      ∑ x ∈ pairs N, α x * conj (α x) * RD w Q T Y k B J₀ (G x x) (M1 x x) (M2 x x) := by
+      ∑ x ∈ pairs N, α x * conj (α x) * RD w T Y k B (G x x) (M1 x x) (M2 x x) := by
     refine sum_congr rfl fun x hx ↦ ?_
     rw [sum_eq_single x]
     · rw [if_pos rfl]
@@ -292,10 +289,10 @@ theorem offD_add_conj_eq (w : YWeight) {N Q T Y : ℝ} {k B J : ℕ} (J₀ : ℕ
     · exact tFs y x
     · simp
   rw [show (∑ x ∈ pairs N, ∑ y ∈ pairs N, α x * conj (α y) *
-        (RD w Q T Y k B J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
+        (RD w T Y k B (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
             (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y)
             (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) +
-          Rsym w Q T k B J J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
+          Rsym w Q T Y k B J J₀ (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
             (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y)
             (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y))) =
       ∑ x ∈ pairs N, ∑ y ∈ pairs N, tF x y from rfl]

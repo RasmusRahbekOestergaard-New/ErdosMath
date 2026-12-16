@@ -169,13 +169,15 @@ theorem norm_aSmall_self_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
 open scoped Classical in
 /-- **Crude bound for the `𝒟` weight**, used on the diagonal. -/
 theorem norm_wGen_hDw_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q Y : ℝ) (k B : ℕ) (J₀ : ℕ → ℕ) (g m₁ m₂ : ℕ), k ≠ 0 → g ≠ 0 →
-      k * g * (m₁ * m₂) ≠ 0 → 1 ≤ Y → Ycut Q k J₀ g ≤ Y →
-      ‖wGen B k g m₁ m₂ (hDw Q Y k J₀ g)‖ ≤
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (Y : ℝ) (k B : ℕ) (g m₁ m₂ : ℕ), k ≠ 0 → g ≠ 0 →
+      k * g * (m₁ * m₂) ≠ 0 → 1 ≤ Y →
+      ‖wGen B k g m₁ m₂ (hDw Y g)‖ ≤
         #g.divisors * (2 * (C * Y ^ (1 + 2 * ε) * ((k * g : ℕ) : ℝ) ^ ε *
           ((k * g * (m₁ * m₂) : ℕ) : ℝ) ^ ε)) := by
   obtain ⟨C, hC, h⟩ := sum_kap0_le hε hε1
-  refine ⟨C, hC, fun Q Y k B J₀ g m₁ m₂ hk hg hK hY hYc ↦ ?_⟩
+  refine ⟨C, hC, fun Y k B g m₁ m₂ hk hg hK hY ↦ ?_⟩
+  have hYc : Y / (g : ℝ) ≤ Y :=
+    div_le_self (by linarith) (by exact_mod_cast Nat.one_le_iff_ne_zero.2 hg)
   have hkg : k * g ≠ 0 := mul_ne_zero hk hg
   have hS := h B (k * g) (k * g * (m₁ * m₂)) Y hkg hK hY
   unfold wGen
@@ -201,28 +203,28 @@ theorem norm_wGen_hDw_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
       rw [norm_mul, RCLike.norm_conj]
       exact mul_le_one₀ (DirichletCharacter.norm_le_one _ _) (norm_nonneg _)
         (DirichletCharacter.norm_le_one _ _)
-    have e3 : ‖hDw Q Y k J₀ g d r x.1‖ ≤ 2 := by
+    have e3 : ‖hDw Y g d r x.1‖ ≤ 2 := by
       unfold hDw
       refine (norm_sub_le _ _).trans ?_
       have a : ‖(if ((x.1 * (d * r) : ℕ) : ℝ) ≤ Y then (1 : ℂ) else 0)‖ ≤ 1 := by
         split_ifs <;> simp
-      have b : ‖(if ((r * x.1 : ℕ) : ℝ) ≤ Ycut Q k J₀ g then (1 : ℂ) else 0)‖ ≤ 1 := by
+      have b : ‖(if ((r * x.1 : ℕ) : ℝ) ≤ Y / g then (1 : ℂ) else 0)‖ ≤ 1 := by
         split_ifs <;> simp
       linarith
     rw [norm_mul, norm_mul, norm_mul]
     calc ‖indC m₁ m₂ (d * k * r)‖ * ‖x.2 m₁ * conj (x.2 m₂)‖ * ‖kap0 x.1 (k * g * (m₁ * m₂))‖ *
-          ‖hDw Q Y k J₀ g d r x.1‖ ≤ 1 * 1 * ‖kap0 x.1 (k * g * (m₁ * m₂))‖ * 2 := by gcongr
+          ‖hDw Y g d r x.1‖ ≤ 1 * 1 * ‖kap0 x.1 (k * g * (m₁ * m₂))‖ * 2 := by gcongr
       _ = 2 * ‖kap0 x.1 (k * g * (m₁ * m₂))‖ := by ring
   · -- `c r > Y`: the weight vanishes
     have hlt : Y < ((x.1 * r : ℕ) : ℝ) := not_le.1 fun h' ↦ h2 ⟨h1.1, h'⟩
-    have e3 : hDw Q Y k J₀ g d r x.1 = 0 := by
+    have e3 : hDw Y g d r x.1 = 0 := by
       unfold hDw
       have a : ¬ ((x.1 * (d * r) : ℕ) : ℝ) ≤ Y := by
         intro h'
         have : ((x.1 * r : ℕ) : ℝ) ≤ ((x.1 * (d * r) : ℕ) : ℝ) := by
           exact_mod_cast Nat.mul_le_mul_left _ (Nat.le_mul_of_pos_left _ hd1)
         linarith
-      have b : ¬ ((r * x.1 : ℕ) : ℝ) ≤ Ycut Q k J₀ g := by
+      have b : ¬ ((r * x.1 : ℕ) : ℝ) ≤ Y / g := by
         rw [mul_comm]; intro h'; linarith
       rw [if_neg a, if_neg b, sub_zero]
     rw [e3, mul_zero, norm_zero]; simp
