@@ -184,4 +184,36 @@ theorem norm_dyadic_form_le (w : YWeight) {T Bw : ℝ} (hT : 0 < T) (hB : ∀ x,
     _ = Bw * (3 / 2 * (K * D) * SA) := by ring
     _ ≤ Bw * (3 / 2 * E * SA) := by gcongr
 
+theorem sum_swap3 {α β γ M : Type*} [AddCommMonoid M] (s : Finset α) (t : Finset β) (r : Finset γ)
+    (G : α → β → γ → M) :
+    ∑ a ∈ s, ∑ b ∈ t, ∑ c ∈ r, G a b c = ∑ c ∈ r, ∑ a ∈ s, ∑ b ∈ t, G a b c := by
+  calc _ = ∑ a ∈ s, ∑ c ∈ r, ∑ b ∈ t, G a b c := sum_congr rfl fun a _ ↦ Finset.sum_comm
+    _ = _ := Finset.sum_comm
+
+open scoped Classical in
+/-- **The `𝒟` bilinear form, separated.** -/
+theorem RD_form_sep (w : YWeight) {T Y N : ℝ} {k B g : ℕ} (hk : k ≠ 0) (hg : g ≠ 0)
+    (A : ℕ × ℕ → ℂ) :
+    ∑ u ∈ pairs N, ∑ v ∈ pairs N, A u * conj (A v) * RD w T Y k B g (u.1 * v.2) (v.1 * u.2) =
+      ∑ d ∈ g.divisors, ∑ r ∈ Icc 1 B, ∑ S ∈ (primeBox (k * g) N).powerset,
+        (μ d : ℂ) * (if ∀ p, p.Prime → p ∣ r → p ∣ k * g then 1 else 0) * (∏ p ∈ S, sepF 1 p) *
+          ∑ x ∈ allPrim B, kapD Y k g d r x.1 *
+            formD w T N (d * k * r) (sepCoeff A (k * g) S 1) (sepCoeff' A (k * g) S 1) x := by
+  rw [sum_congr rfl fun u hu ↦ sum_congr rfl fun v hv ↦ RD_term_sep w (Y := Y) (B := B) hk hg A hu hv]
+  conv_lhs => rw [sum_swap3]
+  refine sum_congr rfl fun d _ ↦ ?_
+  conv_lhs => rw [sum_swap3]
+  refine sum_congr rfl fun r _ ↦ ?_
+  conv_lhs => rw [sum_swap3]
+  refine sum_congr rfl fun S _ ↦ ?_
+  conv_lhs => rw [sum_swap3]
+  rw [mul_sum]
+  refine sum_congr rfl fun x _ ↦ ?_
+  unfold formD
+  rw [mul_sum, mul_sum]
+  refine sum_congr rfl fun u _ ↦ ?_
+  rw [mul_sum, mul_sum]
+  refine sum_congr rfl fun v _ ↦ ?_
+  ring
+
 end Young.Hybrid
