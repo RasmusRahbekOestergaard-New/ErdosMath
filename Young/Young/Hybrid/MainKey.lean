@@ -317,4 +317,117 @@ theorem aSmall_term_eq {N Y : ℝ} {x y : ℕ × ℕ} (hx : x ∈ pairs N) (hy :
       _ = _ := by rw [hu, one_mul]
   · rfl
 
+open scoped Classical in
+/-- **`a_small` in the common form**: by the key identity,
+`a_small(x, y) = W[(d, r₀, c) ↦ 1[c d r₀ ≤ Y]]`. -/
+theorem aSmall_eq_wGen {N Q Y : ℝ} {x y : ℕ × ℕ} (hx : x ∈ pairs N) (hy : y ∈ pairs N)
+    (hlt : y.1 * x.2 < x.1 * y.2) {k B : ℕ} (hk : k ≠ 0) (hxk : Nat.Coprime (x.1 * x.2) k)
+    (hY : Y ≤ 2 * Q) (hB : ⌊2 * Q⌋₊ ≤ B) (hDB : x.1 * y.2 ≤ B) :
+    aSmall Q Y k x y = wGen B k (Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2)
+      (mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y) (mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y)
+      (fun d r₀ c ↦ if ((c * (d * r₀) : ℕ) : ℝ) ≤ Y then 1 else 0) := by
+  obtain ⟨h1, h2, hG⟩ := pair_facts hx hy
+  have hgk := coprime_gcd_k (y := y) hxk
+  set G := Nat.gcd x.1 y.1 * Nat.gcd x.2 y.2 with hGdef
+  set m₁ := mOne (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y with hm₁
+  set m₂ := mTwo (Nat.gcd x.1 y.1) (Nat.gcd x.2 y.2) x y with hm₂
+  have hm : m₂ < m₁ := by
+    rw [h1, h2] at hlt; exact Nat.lt_of_mul_lt_mul_left hlt
+  have hcm := coprime_mOne_mTwo hx hy
+  have hD0 : m₁ - m₂ ≠ 0 := by omega
+  have hDB' : m₁ - m₂ ≤ B := by
+    have : m₁ ≤ x.1 * y.2 := by rw [h1]; exact Nat.le_mul_of_pos_left _ hG
+    omega
+  set K := k * G * (m₁ * m₂)
+  set Φ : (Σ j : ℕ, DirichletCharacter ℂ j) → ℂ := fun χ ↦
+    if Nat.Coprime χ.1 K then
+      kap0 χ.1 K * (χ.2 m₁ * conj (χ.2 m₂)) *
+        ∑ r ∈ Icc 1 B, if (∀ p, p.Prime → p ∣ r → p ∣ k) ∧ k * r ∣ m₁ - m₂ then
+          (if ((χ.1 * r : ℕ) : ℝ) ≤ Y then (1 : ℂ) else 0) else 0
+    else 0 with hΦ
+  -- the left side
+  have hL : aSmall Q Y k x y = ∑ χ ∈ allPrim B, Φ χ := by
+    unfold aSmall moduliW
+    have e1 : ∀ χ ∈ allPrim ⌊2 * Q⌋₊, ∀ r ∈ Icc 1 ⌊2 * Q⌋₊,
+        (if smallCond Y k r χ x y then
+          kap0 χ.1 (k * (x.1 * x.2 * y.1 * y.2)) *
+            ((χ.2 x.1 * conj (χ.2 x.2)) * conj (χ.2 y.1 * conj (χ.2 y.2))) else 0) =
+        if ((χ.1 * r : ℕ) : ℝ) ≤ Y ∧ (∀ p, p.Prime → p ∣ r → p ∣ k) ∧ Nat.Coprime χ.1 K ∧
+            k * r ∣ m₁ - m₂ then kap0 χ.1 K * (χ.2 m₁ * conj (χ.2 m₂)) else 0 := by
+      intro χ _ r hr
+      exact aSmall_term_eq hx hy hlt hk hxk χ (by rw [mem_Icc] at hr; omega)
+    rw [sum_congr rfl fun χ hχ ↦ sum_congr rfl fun r hr ↦ e1 χ hχ r hr]
+    -- extend the ranges to `B`
+    have hsmall : ∀ χ : Σ j : ℕ, DirichletCharacter ℂ j, ∀ r : ℕ, 1 ≤ χ.1 → 1 ≤ r →
+        ((χ.1 * r : ℕ) : ℝ) ≤ Y → χ.1 ≤ ⌊2 * Q⌋₊ ∧ r ≤ ⌊2 * Q⌋₊ := by
+      intro χ r hc hr h
+      have hc' : (1 : ℝ) ≤ χ.1 := by exact_mod_cast hc
+      have hr' : (1 : ℝ) ≤ r := by exact_mod_cast hr
+      push_cast at h
+      constructor <;> refine Nat.le_floor ?_ <;> nlinarith
+    have hsub1 : allPrim ⌊2 * Q⌋₊ ⊆ allPrim B := by
+      intro χ hχ; rw [mem_allPrim] at hχ ⊢; exact ⟨⟨hχ.1.1, hχ.1.2.trans hB⟩, hχ.2⟩
+    rw [sum_subset hsub1]
+    · refine sum_congr rfl fun χ hχ ↦ ?_
+      have hc1 := ((mem_allPrim.1 hχ).1).1
+      rw [sum_subset (Icc_subset_Icc_right hB)]
+      · rw [hΦ]
+        simp only
+        split_ifs with hC
+        · rw [mul_sum]
+          refine sum_congr rfl fun r _ ↦ ?_
+          by_cases hA : ((χ.1 * r : ℕ) : ℝ) ≤ Y
+          · by_cases hS : (∀ p, p.Prime → p ∣ r → p ∣ k) ∧ k * r ∣ m₁ - m₂
+            · rw [if_pos (And.intro hA (And.intro hS.1 (And.intro hC hS.2))), if_pos hS, if_pos hA,
+                mul_one]
+            · rw [if_neg (fun h ↦ hS (And.intro h.2.1 h.2.2.2)), if_neg hS, mul_zero]
+          · rw [if_neg (fun h ↦ hA h.1), if_neg hA]; simp
+        · refine sum_eq_zero fun r _ ↦ ?_
+          rw [if_neg (fun h ↦ hC h.2.2.1)]
+      · intro r hr hr'
+        rw [if_neg]
+        intro h
+        rw [mem_Icc] at hr hr'
+        exact hr' ⟨hr.1, (hsmall χ r hc1 hr.1 h.1).2⟩
+    · intro χ hχ hχ'
+      refine sum_eq_zero fun r hr ↦ ?_
+      rw [if_neg]
+      intro h
+      rw [mem_allPrim] at hχ hχ'
+      rw [mem_Icc] at hr
+      exact hχ' ⟨⟨hχ.1.1, (hsmall χ r hχ.1.1 hr.1 h.1).1⟩, hχ.2⟩
+  -- the right side
+  have hR : wGen B k G m₁ m₂ (fun d r₀ c ↦ if ((c * (d * r₀) : ℕ) : ℝ) ≤ Y then 1 else 0) =
+      ∑ χ ∈ allPrim B, Φ χ := by
+    unfold wGen
+    simp only [mul_sum]
+    conv_lhs => enter [2, d]; rw [sum_comm]
+    rw [sum_comm]
+    refine sum_congr rfl fun χ _ ↦ ?_
+    rw [hΦ]
+    simp only
+    split_ifs with hC
+    · rw [← sum_moebius_smooth_kg hk hG.ne' hD0 hgk hDB', mul_sum]
+      refine sum_congr rfl fun d hd ↦ ?_
+      rw [mul_sum, mul_sum]
+      refine sum_congr rfl fun r₀ hr₀ ↦ ?_
+      have hd0 : d ≠ 0 := Nat.ne_of_gt (Nat.pos_of_mem_divisors hd)
+      have hr0 : r₀ ≠ 0 := by rw [mem_Icc] at hr₀; omega
+      rw [indC_eq_dvd hcm hm (mul_ne_zero (mul_ne_zero hd0 hk) hr0)]
+      by_cases hS : ∀ p, p.Prime → p ∣ r₀ → p ∣ k * G
+      · by_cases hdv : d * k * r₀ ∣ m₁ - m₂
+        · rw [if_pos (And.intro hS hC), if_pos hdv, if_pos (And.intro hS hdv)]
+          ring
+        · rw [if_pos (And.intro hS hC), if_neg hdv,
+            if_neg (show ¬((∀ p, p.Prime → p ∣ r₀ → p ∣ k * G) ∧ d * k * r₀ ∣ m₁ - m₂) from
+              fun h ↦ hdv h.2)]
+          ring
+      · rw [if_neg (fun h ↦ hS h.1),
+          if_neg (show ¬((∀ p, p.Prime → p ∣ r₀ → p ∣ k * G) ∧ d * k * r₀ ∣ m₁ - m₂) from
+            fun h ↦ hS h.1)]
+        ring
+    · refine sum_eq_zero fun d _ ↦ sum_eq_zero fun r₀ _ ↦ ?_
+      rw [if_neg (fun h ↦ hC h.2), mul_zero]
+  rw [hL, hR]
+
 end Young.Hybrid
