@@ -268,12 +268,13 @@ theorem norm_pieceP_far (w : YWeight) (n : ℕ) :
     simp only [hc]
     split_ifs with huv
     · refine (norm_sum_le _ _).trans ?_
-      rw [← smul_eq_mul, ← Finset.sum_const]
-      refine Finset.sum_le_sum fun x hx ↦ ?_
-      rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
-      calc _ ≤ Kt * 1 := mul_le_mul (hterm x hx u huv.1 v huv.2.1) (abs_omega0_le _)
-            (abs_nonneg _) hKt
-        _ = Kt := mul_one _
+      calc _ ≤ ∑ x ∈ allPrim B₀, Kt := by
+            refine Finset.sum_le_sum fun x hx ↦ ?_
+            rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
+            calc _ ≤ Kt * 1 := mul_le_mul (hterm x hx u huv.1 v huv.2.1) (abs_omega0_le _)
+                  (abs_nonneg _) hKt
+              _ = Kt := mul_one _
+        _ = #(allPrim B₀) * Kt := by rw [Finset.sum_const, nsmul_eq_mul]
     · simpa using mul_nonneg (Nat.cast_nonneg _) hKt
   have heq : pieceP w Q T ε k g d r₀ A N B₀ i j t =
       ∑ u ∈ pairs N, ∑ v ∈ pairs N, if Lam < |logRatio u v| then
@@ -308,14 +309,14 @@ theorem pieceP_eq_zero_of_not_smooth (w : YWeight) (Q T ε : ℝ) {k g r₀ : �
     pieceP w Q T ε k g d r₀ A N B₀ i j t = 0 := by
   unfold pieceP
   refine sum_eq_zero fun x _ ↦ sum_eq_zero fun u _ ↦ sum_eq_zero fun v _ ↦ ?_
-  rw [if_neg (fun h' ↦ h h'.1)]; ring
+  simp [h]
 
 open scoped Classical in
 /-- **The near piece bound, with the sizes of `κ` and of the separated coefficients inserted.** -/
 theorem exists_near_piece_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (w : YWeight) (T Bw : ℝ), 0 < T → (∀ x, w.w x ≤ Bw) →
     ∀ (Q : ℝ) (k g d r₀ : ℕ), 1 ≤ Q → 1 ≤ k → d ∣ g → g ≠ 0 → 1 ≤ r₀ →
-    ∀ (A : ℕ × ℕ → ℂ) (N : ℝ) (B₀ i j Mc : ℕ) (t : ℝ), Mc ≤ B₀ →
+    ∀ (A : ℕ × ℕ → ℂ) (N : ℝ) (B₀ i j Mc : ℕ) (t : ℝ), 0 ≤ N → Mc ≤ B₀ →
     (∀ c : ℕ, ((r₀ * c : ℕ) : ℝ) ≤ 4 * 2 ^ j / (k * Q) → c ≤ Mc) →
     ∀ sb D : ℝ, 0 ≤ D → 4 * T ≤ sb → 2 * Real.pi / min ((2 ^ j / 2) / (2 ^ i / 2)) 1 ≤ sb →
     (∀ b : ℕ, b < Nat.clog 2 Mc + 1 → YoungBound allΘ (2 ^ b) (d * k * r₀) (2 * sb) N D) →
@@ -328,7 +329,7 @@ theorem exists_near_piece_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
   obtain ⟨Kκ, hKκ, hκ⟩ := norm_kappaInf_le hε hε1
   obtain ⟨K₃, hK₃, h₃⟩ := sum_sepCoeff_le hε
   refine ⟨Kκ * C₁ * K₃, by positivity, ?_⟩
-  intro w T Bw hT hB Q k g d r₀ hQ hk hd hg hr₀ A N B₀ i j Mc t hMc hMc' sb D hD hs4 hsc hY
+  intro w T Bw hT hB Q k g d r₀ hQ hk hd hg hr₀ A N B₀ i j Mc t hN0 hMc hMc' sb D hD hs4 hsc hY
   have hk0 : k ≠ 0 := by omega
   have hd0 : d ≠ 0 := by rintro rfl; exact hg (zero_dvd_iff.1 hd)
   by_cases hsm : ∀ p, p.Prime → p ∣ r₀ → p ∣ k * g
@@ -336,6 +337,11 @@ theorem exists_near_piece_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
   · rw [pieceP_eq_zero_of_not_smooth w Q T ε d hsm, norm_zero]
     have hBw : 0 ≤ Bw := (w.nonneg 0).trans (hB 0)
     have : (0 : ℝ) ≤ min ((2 : ℝ) ^ j / 2 / (2 ^ i / 2)) 1 := le_min (by positivity) zero_le_one
+    lift T to NNReal using hT.le
+    lift D to NNReal using hD
+    lift Bw to NNReal using hBw
+    lift C₁ to NNReal using hC₁
+    lift N to NNReal using hN0
     positivity
   have hℓ : 0 < d * k * r₀ := by positivity
   have hQ0 : (0 : ℝ) < Q := by linarith
@@ -404,20 +410,26 @@ theorem norm_pieceTerm_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
       abs_of_pos (by positivity)]
     calc (x.1.totient : ℝ)⁻¹ * (Q * k / 2) ≤ 1 * (Q * k / 2) :=
           mul_le_mul_of_nonneg_right (inv_le_one_of_one_le₀ ht) (by positivity)
-      _ ≤ Q * k := by nlinarith
+      _ ≤ Q * k := by
+          have : 0 ≤ Q * k := mul_nonneg (by linarith) (by linarith)
+          linarith
   -- the line factor
   set X : ℝ := 2 * ((D : ℝ) / (k * r₀ * x.1 * Q)) with hX
   have hX0 : 0 < X := by positivity
   have hm1 : ((u.1 * v.2 : ℕ) : ℝ) ≤ N ^ 2 := by
     push_cast
-    have : (u.1 : ℝ) ≤ N := by nlinarith [(by exact_mod_cast hu2 : (1 : ℝ) ≤ u.2)]
-    have : (v.2 : ℝ) ≤ N := by nlinarith [(by exact_mod_cast hv1 : (1 : ℝ) ≤ v.1)]
-    nlinarith
+    have h1 : (u.1 : ℝ) ≤ N := (le_mul_of_one_le_right (by positivity)
+      (by exact_mod_cast hu2)).trans hu3
+    have h2 : (v.2 : ℝ) ≤ N := (le_mul_of_one_le_left (by positivity)
+      (by exact_mod_cast hv1)).trans hv3
+    rw [sq]; exact mul_le_mul h1 h2 (by positivity) (by linarith)
   have hm2 : ((v.1 * u.2 : ℕ) : ℝ) ≤ N ^ 2 := by
     push_cast
-    have : (v.1 : ℝ) ≤ N := by nlinarith [(by exact_mod_cast hv2 : (1 : ℝ) ≤ v.2)]
-    have : (u.2 : ℝ) ≤ N := by nlinarith [(by exact_mod_cast hu1 : (1 : ℝ) ≤ u.1)]
-    nlinarith
+    have h1 : (v.1 : ℝ) ≤ N := (le_mul_of_one_le_right (by positivity)
+      (by exact_mod_cast hv2)).trans hv3
+    have h2 : (u.2 : ℝ) ≤ N := (le_mul_of_one_le_left (by positivity)
+      (by exact_mod_cast hu1)).trans hu3
+    rw [sq]; exact mul_le_mul h1 h2 (by positivity) (by linarith)
   have hline : ‖lineInf X ε x.1 (k * g * ((u.1 * v.2) * (v.1 * u.2))) t‖ ≤
       K * ((1 + k * r₀ * B₀ * Q) * B₀ * (k * g * N ^ 4)) := by
     have hd0 : k * g * ((u.1 * v.2) * (v.1 * u.2)) ≠ 0 := by
@@ -433,7 +445,9 @@ theorem norm_pieceTerm_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
         rw [show (k : ℝ) * r₀ * B₀ * Q * (2 * (D / (k * r₀ * x.1 * Q))) =
           2 * D * (B₀ / x.1) by field_simp]
         have : (1 : ℝ) ≤ B₀ / x.1 := by rw [le_div_iff₀ (by positivity)]; linarith
-        nlinarith
+        rw [mul_assoc]
+        exact one_le_mul_of_one_le_of_one_le (by linarith)
+          (one_le_mul_of_one_le_of_one_le hD1 this)
       linarith
     have e2 : (x.1 : ℝ) ^ ε ≤ B₀ := by
       calc (x.1 : ℝ) ^ ε ≤ (x.1 : ℝ) ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le hx1' hε1
