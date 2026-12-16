@@ -129,6 +129,13 @@ and primitive-character forms) is the starting point. Stages:
      m₁ ≡ m₂ (mod r) is detected through primitive characters (`sum_primitive_mul_conj`). For
      r₁ = q′t, with s₁ the q′-smooth part of t and s₂ the rest, φ(q′t) = φ(q′)s₁φ(s₂)
      (`totient_split`), and χ(m) = χ*(m)·1[(m, s₂) = 1] (`liftChar_apply_eq`).
+   - [`Hybrid/ZSeries.lean`](Young/Hybrid/ZSeries.lean): Lemma 5.1 (blueprint stage 4). The
+     series Z_{c,d}(s) = ∑_{m∣c^∞} ∑_{(n,cd)=1} (n/φ(n)) (mn)^{-s} equals ζ(s)P(s)ν_c(s)δ_d(s) for
+     Re s > 1, with P(s) = ∏_p (1 + p^{-s}/(p−1)) (`zSeries_hasSum`). The right side is holomorphic
+     on Re s > 0 except at s = 1 (`differentiableAt_zCont`), with residue P(1)ν_c(1)δ_d(1)
+     (`tendsto_zCont_residue`), and P(1) = ζ(2)ζ(3)/ζ(6) (`eProd_one`). On the strip,
+     ζ(s) = 1/(s−1) + 1 − s∫_1^∞ {t} t^{-s-1} dt (`riemannZeta_eq_zetaTail`), which gives
+     |Z| ≪_ε (1/|s−1| + 1 + |s|) c^ε d^ε on Re s ≥ ε (`norm_zCont_le`).
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.

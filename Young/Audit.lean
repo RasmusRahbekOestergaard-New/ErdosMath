@@ -37,3 +37,9 @@ import Young
 #print axioms Young.Hybrid.sum_primitive_mul_conj
 #print axioms Young.Hybrid.totient_split
 #print axioms Young.Hybrid.liftChar_apply_eq
+#print axioms Young.Hybrid.zSeries_hasSum
+#print axioms Young.Hybrid.differentiableAt_zCont
+#print axioms Young.Hybrid.tendsto_zCont_residue
+#print axioms Young.Hybrid.eProd_one
+#print axioms Young.Hybrid.riemannZeta_eq_zetaTail
+#print axioms Young.Hybrid.norm_zCont_le
