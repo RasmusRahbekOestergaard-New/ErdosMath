@@ -81,7 +81,7 @@ typedef struct {
     uint16_t *buf, *staging;
     uint32_t *pos;
     uint8_t *cnt;
-    uint32_t parts;
+    uint32_t parts, *candidates, nc, maxc;
     int overflow;
 } Workspace;
 static Workspace setup(uint32_t high) {
@@ -90,11 +90,13 @@ static Workspace setup(uint32_t high) {
     w.buf=alloc_space(parts*CAP*sizeof(uint16_t));
     w.pos=alloc_space(parts*4);
     w.cnt=alloc_space(WIDTH);
+    w.maxc=high/4096+128;
+    w.candidates=alloc_space((size_t)w.maxc*4);
     w.staging=alloc_space(parts*WC*2);
     return w;
 }
 static void release(Workspace w) {
-    free(w.buf); free(w.pos); free(w.cnt); free(w.staging);
+    free(w.buf); free(w.pos); free(w.cnt); free(w.staging); free(w.candidates);
 }
 static inline __attribute__((always_inline)) void put(Workspace *w,uint32_t code) {
     uint32_t part=code>>16;
@@ -122,7 +124,11 @@ static void flush(Workspace *w) {
         memcpy(w->buf+(size_t)j*CAP+(n&~(WC-1)),w->staging+j*WC,(n&(WC-1))*2);
     }
 }
-static int pack(Workspace *w, uint32_t h) {
+static int pack(Workspace *w, uint32_t h, uint32_t report) {
+    // At report >=16, collect only H>=report-10 or either parity >=6.
+    // Cap threshold at 8. Overflow of the list requests the full scan.
+    w->nc=0;
+    unsigned cut=report>=18?8:report>=16?report-10:6;
     uint8_t *cnt=w->cnt;
     uint64_t seen=0;
     for(uint32_t j=0;j<w->parts;++j) {
@@ -139,6 +145,16 @@ static int pack(Workspace *w, uint32_t h) {
             __m512i v=_mm512_load_si512(cnt+i);
             mx=_mm512_max_epu8(mx,v);
             sum=_mm512_add_epi64(sum,_mm512_sad_epu8(v,_mm512_setzero_si512()));
+            if(report>=16 && w->nc<w->maxc) {
+                __m512i totals=_mm512_maddubs_epi16(v,_mm512_set1_epi16(0x101));
+                __m512i hi=_mm512_max_epu8(v,_mm512_srli_epi16(v,8));
+                uint32_t bits=_mm512_cmpge_epu16_mask(totals,_mm512_set1_epi16(cut)) |
+                    _mm512_cmpge_epu16_mask(_mm512_and_si512(hi,_mm512_set1_epi16(255)),_mm512_set1_epi16(6));
+                while(bits && w->nc<w->maxc){
+                    w->candidates[w->nc++]=j*HALF+i/2+__builtin_ctz(bits);
+                    bits&=bits-1;
+                }
+            }
             __m512i pairs=_mm512_maddubs_epi16(v,_mm512_set1_epi16(0x1001));
             _mm256_store_si256((__m256i*)(out+i/2),_mm512_cvtepi16_epi8(pairs));
         }
@@ -149,6 +165,8 @@ static int pack(Workspace *w, uint32_t h) {
         for(uint32_t i=0;i<HALF;i++) {
             unsigned e=cnt[2*i],o=cnt[2*i+1];
             if((e|o)>15)return 0;
+            if(report>=16 && (e+o>=cut || e>=6 || o>=6) && w->nc<w->maxc)
+                w->candidates[w->nc++]=j*HALF+i;
             out[i]=e|(o<<4);
             seen+=e+o;
         }
@@ -181,6 +199,17 @@ static inline void consider(const Workspace *w, uint32_t p, uint32_t mid,
 static Result search(const Workspace *w, uint32_t p, uint32_t mid, uint32_t report) {
     Result best={0,0};
     consider(w,p,mid,p-1,p-1,&best);
+    if(report>=16 && w->nc<w->maxc){
+        for(uint32_t k=0;k<w->nc;k++){
+            uint32_t r=w->candidates[k];
+            if(!r || r>=p)fail("bad candidate");
+            uint32_t iv=inverse(r,p);
+            consider(w,p,mid,r,iv,&best);
+            consider(w,p,mid,iv,r,&best);
+            consider(w,p,mid,p-iv,p-r,&best);
+        }
+        return best;
+    }
     // If all three contributing bins have total < t then c(r) <= 3*(t-1)
     // for every r except p-1. Scan additional levels only for low report values.
     unsigned t=(report+2)/3;
@@ -241,14 +270,27 @@ static uint32_t emit(Workspace *w,uint32_t p) {
     __m512i m[NV],v[NV];
     for(int j=0;j<NV;j++) v[j]=_mm512_set1_epi64(1);
     const uint32_t chunk=1u<<20;
-    for(uint32_t t0=0;t0<L;t0+=chunk){
-        for(uint32_t i=0;i<S;i++) u[i]=((1+i*L+t0)*rho)%p;
-        for(int j=0;j<NV;j++) m[j]=_mm512_cvtepu32_epi64(_mm256_load_si256((__m256i*)(u+8*j)));
-        uint32_t last=L-t0<chunk?L:t0+chunk;
-        for(uint32_t t=t0;t<last;t++)
+    // First pass only: consume two indices per multiply. The encoded
+    // pair polynomial F(x)=x*(x+1)*R has differences (4*x+6)*R and
+    // 8*R for step 2. Rebase every 1024 pairs so m remains below 2^50.
+    __m512i diff[NV], dd=_mm512_set1_epi64((8*rho)%p);
+    uint32_t du[S] __attribute__((aligned(64)));
+    for(uint32_t t0=0;t0<L;t0+=2048){
+        for(uint32_t i=0;i<S;i++){
+            uint64_t x=1+i*L+t0;
+            u[i]=((x*(x+1)%p)*rho)%p;
+            du[i]=((4*x+6)*rho)%p;
+        }
+        for(int j=0;j<NV;j++){
+            m[j]=_mm512_cvtepu32_epi64(_mm256_load_si256((__m256i*)(u+8*j)));
+            diff[j]=_mm512_cvtepu32_epi64(_mm256_load_si256((__m256i*)(du+8*j)));
+        }
+        uint32_t last=L-t0<2048?L:t0+2048;
+        for(uint32_t t=t0;t<last;t+=2)
             for(int j=0;j<NV;j++){
                 v[j]=mm52(v[j],m[j],P,inv);
-                m[j]=_mm512_add_epi64(m[j],one);
+                m[j]=_mm512_add_epi64(m[j],diff[j]);
+                diff[j]=_mm512_add_epi64(diff[j],dd);
             }
     }
     uint32_t prod[S] __attribute__((aligned(64)));
@@ -349,8 +391,34 @@ static inline uint32_t reduce(uint64_t a,uint32_t p,uint64_t recip) {
 }
 static uint32_t emit(Workspace *w,uint32_t p) {
     const uint32_t h=(p-1)/2;
-    uint64_t f=1, recip=UINT64_MAX/p;
-    for(uint32_t i=1;i<=h;i++){
+    const uint64_t recip=UINT64_MAX/p;
+    uint64_t f=1;
+    // Independent chains hide the multiply-high latency on scalar CPUs.
+    // Product pass uses two reduction lanes per segment.
+    enum { M=6 };
+    const uint32_t L=(h/M)&~1u;
+    uint64_t lo[M],hi[M],v[M],end[M];
+    for(int j=0;j<M;j++) lo[j]=hi[j]=1;
+    for(uint32_t t=1;t<=L;t+=2) {
+        #pragma GCC unroll 6
+        for(int j=0;j<M;j++){
+            lo[j]=reduce(lo[j]*(t+j*L),p,recip);
+            hi[j]=reduce(hi[j]*(t+j*L+1),p,recip);
+        }
+    }
+    for(int j=0;j<M;j++){
+        v[j]=f;
+        f=reduce(reduce(lo[j]*hi[j],p,recip)*f,p,recip);
+        end[j]=f;
+    }
+    for(uint32_t t=1;t<=L;t++){
+        #pragma GCC unroll 6
+        for(int j=0;j<M;j++)v[j]=reduce(v[j]*(t+j*L),p,recip);
+        #pragma GCC unroll 6
+        for(int j=0;j<M;j++)put(w,(v[j]<<1)|(t&1));
+    }
+    for(int j=0;j<M;j++)if(v[j]!=end[j])fail("segment endpoint check failed");
+    for(uint32_t i=M*L+1;i<=h;i++){
         f=reduce(f*i,p,recip);
         put(w,(f<<1)|(i&1));
     }
@@ -366,7 +434,7 @@ static Result fast(Workspace *w,uint32_t p,int prof,uint32_t report){
     double t=prof?omp_get_wtime():0;
     uint32_t mid=emit(w,p);flush(w);
     double tc=prof?omp_get_wtime():0;
-    Result r=w->overflow||!pack(w,(p-1)/2)?(Result){0,0}:search(w,p,mid,report);
+    Result r=w->overflow||!pack(w,(p-1)/2,report)?(Result){0,0}:search(w,p,mid,report);
     if(!r.count){
         fprintf(stderr,"Exact scalar fallback at p=%u\n",p);
         r=scalar(p);

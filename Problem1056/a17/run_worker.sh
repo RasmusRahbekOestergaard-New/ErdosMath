@@ -15,9 +15,7 @@ BUDGET=${BUDGET:-0}               # seconds; 0 = run until done. With a budget, 
 T0=$(date +%s); LAST=${FIRST_EST:-1800}   # first estimate: 30 min per block
 cd "$(dirname "$0")"
 BIN=../wilson/a060427
-if [ ! -x "$BIN" ]; then
-  ( cd ../wilson && make -s ) || exit 1     # native build: picks AVX-512 IFMA, AVX-512 FMA or portable code
-fi
+( cd ../wilson && make -s ) || exit 1       # (re)build if the source is newer; picks AVX-512 IFMA, FMA or portable code
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-$(nproc)}
 # self-test on known terms before starting
 $BIN 34614960 34614962 16 2>/dev/null | grep -q "p=34614961 count=16 value=33919633" || { echo "SELF-TEST a(15) FAILED"; exit 1; }

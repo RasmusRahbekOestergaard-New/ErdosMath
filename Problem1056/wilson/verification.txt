@@ -33,3 +33,16 @@ First block at threshold 18, independently checked by trial division for 271 pri
 backend=AVX-512 IFMA workers=4 range=[169916011,169921011) report=18
 primes=271 steps=46047922904 sieve=0.000063 scan=20.901048 total=20.901111 ns/step=0.4539
 Finished [169916011,169921011) without a hit at threshold 18.
+
+## Version 2 (17 Dec 2026): pair products in the first pass, candidates collected while counting
+Changes: (1) IFMA first pass multiplies by x(x+1) per step (second pass and endpoint check unchanged);
+(2) at report >= 16, pack() collects residues with E+O >= report-10 (max 8) or E >= 6 or O >= 6; any residue
+not collected has count <= report-1, so search() only examines these; list overflow falls back to the full scan;
+(3) faster portable backend (6 independent chains).
+Checks against version 1 on this machine (AVX-512 IFMA, 4 cores):
+- self-tests a(15), a(16): pass on IFMA, FMA and portable builds
+- stress build (candidate path at thresholds cut=report-2, parity>=2, unlimited list) at report 5,6,7,8 on all
+  13393 primes in [3000000,3200000): identical count and value, IFMA and portable
+- all 84 primes in [1073740000, 2^30): identical (report 1)
+- the 9 known primes with 16 equal factorials (a(15) and data/a16_hits.txt): all found with the right value
+Speed, 1030 primes in [232416012,232436012), report 17: v1 0.451/0.448 ns/step, v2 0.419/0.432 ns/step (about 5%).
