@@ -122,3 +122,4 @@ import Young.Hybrid.E2Help
 import Young.Hybrid.E2Fam
 import Young.Hybrid.E1Fam
 import Young.Hybrid.BilTriv
+import Young.Hybrid.Tail
