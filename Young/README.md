@@ -221,4 +221,19 @@ and primitive-character forms) is the starting point. Stages:
      (`DeltaPrimeWin`). Hence `theorem11_of_theorem15' : Theorem15' primΘ → Theorem11`.
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
-   contour shifts. The largest stage.
+   contour shifts. The largest stage. **In progress.** Done so far (all axiom-clean):
+   - Per-pair functional equation and the split of a pair kernel into main term, polar terms,
+     shifted-line terms and tail (`FEPair`, `DualTail`, `PairSplit`, `Tail`: `pairKernel_split'`).
+   - Separation of variables and the bilinear bounds for families of pairs (`SepCore`, `SepPair`,
+     `SepLine`, `SepE2`, `E1Fam`, `E2Fam`: `e1_family_bound`, `e2_family_bound`, also for pairs
+     whose moduli share primes).
+   - The S-layer: side sieves under phases and shifts (`SidePhase`), the dual bound from a side
+     sieve on `dyadic T` (`DualLimit`: `dualBound_of_sideSieve`), `S ≤ S_∞ − S_{≤Y}` (`SInf`,
+     `STrunc`: `trunc_le`), and the elementary main term matched with the pair main terms
+     (`SElem`: `elemMain_eq`, `bilForm_mainPair`).
+   - Lemma 4.11 glue: all pairs of characters bounded through the outer tuples and the
+     configuration kernels, which need only agree on primitive pairs (`PairAvgBound`, `Glue411`,
+     `GlueSum`: `pairs_bound_total`).
+   - Remaining: the per-pair kernels and the configuration bound (Möbius for `(a, b) = 1`, side
+     sieves from `Δ'`), the tail and diagonal terms, parity, and the final assembly of
+     `Theorem15' primΘ`.
