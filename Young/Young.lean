@@ -117,3 +117,4 @@ import Young.Hybrid.SepCore
 import Young.Hybrid.SepPair
 import Young.Hybrid.SepLine
 import Young.Hybrid.SepE2
+import Young.Hybrid.E2Int
