@@ -168,4 +168,33 @@ theorem normSq_sum_char_eq {k : ℕ} [NeZero k] (b : DirichletCharacter ℂ k �
   rw [map_mul, this]
   ring
 
+/-- The `r'`-term of the pair decomposition: `|G_{r'}|⁻¹ Σ_γ Σ_u c_{r'}(u) Σ_{ψ₁, ψ₂} ψ₁⁻¹(u) ψ₂(u)
+H(γψ₁, γψ₂)`. -/
+noncomputable def pairAvg {R : ℕ} [NeZero R]
+    (H : DirichletCharacter ℂ R → DirichletCharacter ℂ R → ℂ) (r' : ℕ) (hr : r' ∣ R) : ℂ :=
+  haveI := neZero_of_dvd hr
+  (Fintype.card (DirichletCharacter ℂ r') : ℂ)⁻¹ *
+    ∑ γ : DirichletCharacter ℂ R, ∑ u : (ZMod r')ˣ, cPrim r' u *
+      ∑ ψ₁ : DirichletCharacter ℂ r', ∑ ψ₂ : DirichletCharacter ℂ r',
+        ψ₁⁻¹ u * ψ₂ u * H (γ * changeLevel hr ψ₁) (γ * changeLevel hr ψ₂)
+
+/-- **Pairs of characters mod `R`, by the conductor `r'` of `χ₁⁻¹χ₂`** (Lemma 4.9 for a general
+kernel): `Σ_{χ₁, χ₂} H(χ₁, χ₂) = Σ_{r' ∣ R} pairAvg H r'`. -/
+theorem sum_pairs_decomp {R : ℕ} [NeZero R]
+    (H : DirichletCharacter ℂ R → DirichletCharacter ℂ R → ℂ) :
+    ∑ χ₁, ∑ χ₂, H χ₁ χ₂ =
+      ∑ r' ∈ R.divisors.attach, pairAvg H r' (Nat.dvd_of_mem_divisors r'.2) := by
+  classical
+  have hfib : ∀ χ₁ : DirichletCharacter ℂ R, ∑ χ₂, H χ₁ χ₂ =
+      ∑ r' ∈ R.divisors, ∑ χ₂ ∈ univ.filter (fun χ₂ ↦ (χ₁⁻¹ * χ₂).conductor = r'), H χ₁ χ₂ := by
+    intro χ₁
+    rw [sum_fiberwise_of_maps_to (g := fun χ₂ ↦ (χ₁⁻¹ * χ₂).conductor)]
+    intro χ₂ _
+    exact Nat.mem_divisors.2 ⟨conductor_dvd_level _, NeZero.ne R⟩
+  rw [sum_congr rfl fun χ₁ _ ↦ hfib χ₁, sum_comm, ← sum_attach]
+  refine sum_congr rfl fun r' _ ↦ ?_
+  have hr := Nat.dvd_of_mem_divisors r'.2
+  haveI := neZero_of_dvd hr
+  rw [sum_pairs_conductor_eq hr H, pairAvg]
+
 end Young.Hybrid
