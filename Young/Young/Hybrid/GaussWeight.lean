@@ -6,12 +6,12 @@ import Young.Hybrid.Gaussian
 /-!
 # The Gaussian-log weight and its Mellin inversion (Theorem 1.5, stage A3)
 
-`w(x) = c·exp(-(log x)²)` with `c = exp((log 2)²)`, so `w ≥ 1` on `[1/2, 1]` (`one_le_gw`).
+`w(x) = c·exp(-(log x)²)` with `c = exp((log 2)²)`, so `w ≥ 1` on `[1/2, 1]` (`one_le_lgw`).
 Its Mellin transform is `w̃(s) = c√π·exp(s²/4)`, with `|w̃(σ + it)| = c√π·exp((σ² - t²)/4)`
-(`norm_gwM`), and Mellin inversion holds on every vertical line (`gw_inversion`):
+(`norm_gwM`), and Mellin inversion holds on every vertical line (`lgw_inversion`):
 `w(y) = (1/2π) ∫ w̃(σ + it) y^{-(σ + it)} dt` for `y > 0`. The proof is a Gaussian integral
 (`integral_kernel_exp`) after `y = e^v`. Summing over `n` with `Σ |a_n| n^{-σ} < ∞` gives
-`Σ a_n w(n/X) = (1/2π) ∫ w̃(σ + it) X^{σ + it} Σ a_n n^{-(σ + it)} dt` (`gw_sum_inversion`).
+`Σ a_n w(n/X) = (1/2π) ∫ w̃(σ + it) X^{σ + it} Σ a_n n^{-(σ + it)} dt` (`lgw_sum_inversion`).
 -/
 
 open Complex MeasureTheory
@@ -22,22 +22,22 @@ namespace Young.Hybrid
 noncomputable def gwC : ℝ := Real.exp (Real.log 2 ^ 2)
 
 /-- The weight `w(x) = c·exp(-(log x)²)`. -/
-noncomputable def gw (x : ℝ) : ℝ := gwC * Real.exp (-(Real.log x ^ 2))
+noncomputable def lgw (x : ℝ) : ℝ := gwC * Real.exp (-(Real.log x ^ 2))
 
 /-- Its Mellin transform `w̃(s) = c√π·exp(s²/4)`. -/
 noncomputable def gwM (s : ℂ) : ℂ := gwC * Real.sqrt Real.pi * cexp (s ^ 2 / 4)
 
 theorem gwC_pos : 0 < gwC := Real.exp_pos _
 
-theorem gw_pos (x : ℝ) : 0 < gw x := mul_pos gwC_pos (Real.exp_pos _)
+theorem lgw_pos (x : ℝ) : 0 < lgw x := mul_pos gwC_pos (Real.exp_pos _)
 
-theorem gw_le (x : ℝ) : gw x ≤ gwC := by
-  unfold gw
+theorem lgw_le (x : ℝ) : lgw x ≤ gwC := by
+  unfold lgw
   have : Real.exp (-(Real.log x ^ 2)) ≤ 1 := Real.exp_le_one_iff.mpr (by nlinarith [sq_nonneg (Real.log x)])
   nlinarith [gwC_pos]
 
-theorem one_le_gw {x : ℝ} (h1 : 1 / 2 ≤ x) (h2 : x ≤ 1) : 1 ≤ gw x := by
-  unfold gw gwC
+theorem one_le_lgw {x : ℝ} (h1 : 1 / 2 ≤ x) (h2 : x ≤ 1) : 1 ≤ lgw x := by
+  unfold lgw gwC
   rw [← Real.exp_add]
   have hx : 0 < x := by linarith
   have hl1 : Real.log x ≤ 0 := Real.log_nonpos hx.le h2
@@ -67,8 +67,8 @@ theorem integrable_gwM_line (σ : ℝ) : Integrable fun t : ℝ ↦ gwM (σ + t 
 
 /-- **Mellin inversion for the Gaussian-log weight**: for `y > 0` and every `σ`,
 `w(y) = (1/2π) ∫ w̃(σ + it) y^{-(σ + it)} dt`. -/
-theorem gw_inversion {y : ℝ} (hy : 0 < y) (σ : ℝ) :
-    (gw y : ℂ) = 1 / (2 * Real.pi) * ∫ t : ℝ, gwM (σ + t * I) * (y : ℂ) ^ (-(σ + t * I)) := by
+theorem lgw_inversion {y : ℝ} (hy : 0 < y) (σ : ℝ) :
+    (lgw y : ℂ) = 1 / (2 * Real.pi) * ∫ t : ℝ, gwM (σ + t * I) * (y : ℂ) ^ (-(σ + t * I)) := by
   set v := Real.log y
   set T := 2 * Real.sqrt Real.pi with hTdef
   have hT : 0 < T := by positivity
@@ -94,7 +94,7 @@ theorem gw_inversion {y : ℝ} (hy : 0 < y) (σ : ℝ) :
   have hu : ((T ^ 2 * u ^ 2 / (4 * Real.pi) : ℝ) : ℂ) = ((u ^ 2 : ℝ) : ℂ) := by
     congr 1; rw [hTdef, mul_pow, Real.sq_sqrt Real.pi_pos.le]; field_simp; ring
   rw [hu]
-  simp only [gw, K, u, v]
+  simp only [lgw, K, u, v]
   have hs : (Real.sqrt Real.pi : ℂ) * (Real.sqrt Real.pi : ℂ) = Real.pi := by
     rw [← ofReal_mul, Real.mul_self_sqrt Real.pi_pos.le]
   have hπ : (Real.pi : ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero
@@ -120,16 +120,16 @@ theorem cpow_div_eq {x X : ℝ} (hx : 0 < x) (hX : 0 < X) (s : ℂ) :
 
 /-- **Mellin inversion for series**: if `Σ |a_i| m_i^{-σ} < ∞` (all `m_i > 0`) and `X > 0`, then
 `Σ a_i w(m_i/X) = (1/2π) ∫ w̃(σ + it) X^{σ + it} Σ a_i m_i^{-(σ + it)} dt`. -/
-theorem gw_sum_inversion {ι : Type*} [Countable ι] (a : ι → ℂ) (m : ι → ℝ) (hm : ∀ i, 0 < m i)
+theorem lgw_sum_inversion {ι : Type*} [Countable ι] (a : ι → ℂ) (m : ι → ℝ) (hm : ∀ i, 0 < m i)
     {X σ : ℝ} (hX : 0 < X) (hs : Summable fun i ↦ ‖a i‖ * m i ^ (-σ)) :
-    ∑' i, a i * gw (m i / X) = 1 / (2 * Real.pi) *
+    ∑' i, a i * lgw (m i / X) = 1 / (2 * Real.pi) *
       ∫ t : ℝ, gwM (σ + t * I) * (X : ℂ) ^ (σ + t * I) *
         ∑' i, a i * (m i : ℂ) ^ (-(σ + t * I)) := by
   set F : ι → ℝ → ℂ := fun i t ↦
     gwM (σ + t * I) * (X : ℂ) ^ (σ + t * I) * (a i * (m i : ℂ) ^ (-(σ + t * I)))
-  have hF : ∀ i, a i * gw (m i / X) = 1 / (2 * Real.pi) * ∫ t, F i t := by
+  have hF : ∀ i, a i * lgw (m i / X) = 1 / (2 * Real.pi) * ∫ t, F i t := by
     intro i
-    rw [gw_inversion (div_pos (hm i) hX) σ, ← integral_const_mul, ← integral_const_mul,
+    rw [lgw_inversion (div_pos (hm i) hX) σ, ← integral_const_mul, ← integral_const_mul,
       ← integral_const_mul]
     congr 1; ext t
     simp only [F]
