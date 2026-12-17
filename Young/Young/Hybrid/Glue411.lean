@@ -169,4 +169,132 @@ theorem config_bound {R k : ℕ} [NeZero R] [NeZero k]
       rw [e1, e2]
       exact this
 
+section pairs
+
+variable {k : ℕ}
+
+theorem pull2 {M δ ρ κ : Type*} [AddCommMonoid M] (D : Finset δ) (Rs : Finset ρ) (Ks : Finset κ)
+    (f : δ → ρ → κ → M) :
+    ∑ d ∈ D, ∑ r ∈ Rs, ∑ k ∈ Ks, f d r k = ∑ r ∈ Rs, ∑ k ∈ Ks, ∑ d ∈ D, f d r k :=
+  sum_comm.trans (sum_congr rfl fun _ _ ↦ sum_comm)
+
+/-- The admissible inner pairs `(a, b)` of an outer tuple. -/
+noncomputable def validSet (Qs : Finset ℕ) (o : ℕ × ℕ × ℕ × ℕ × ℕ) : Finset (ℕ × ℕ) := by
+  classical
+  exact (Icc 1 (Qs.sup id) ×ˢ Icc 1 (Qs.sup id)).filter (validInner Qs Qs o)
+
+/-- The kernel of an outer tuple, the inner data summed. -/
+noncomputable def cfgH (Qs : Finset ℕ) (o : ℕ × ℕ × ℕ × ℕ × ℕ)
+    (F : (q₁ : ℕ) → DirichletCharacter ℂ q₁ → DirichletCharacter ℂ k →
+      (q₂ : ℕ) → DirichletCharacter ℂ q₂ → DirichletCharacter ℂ k → ℂ)
+    (ν₁ : DirichletCharacter ℂ o.2.2.2.2) (θ₁ : DirichletCharacter ℂ k)
+    (ν₂ : DirichletCharacter ℂ o.2.2.2.2) (θ₂ : DirichletCharacter ℂ k) : ℂ :=
+  ∑ x ∈ validSet Qs o, ∑ χ₁' : DirichletCharacter ℂ x.1,
+    ∑ ζ₁ : DirichletCharacter ℂ (o.1 * o.2.1), ∑ χ₂' : DirichletCharacter ℂ x.2,
+      ∑ ζ₂ : DirichletCharacter ℂ (o.2.2.1 * o.2.2.2.1),
+        F (x.1 * oX₁ o) (prodChar χ₁' (prodChar ζ₁ ν₁)) θ₁
+          (x.2 * oX₂ o) (prodChar χ₂' (prodChar ζ₂ ν₂)) θ₂
+
+/-- The side-1 norms of an outer tuple. -/
+noncomputable def cfgN₁ (Qs : Finset ℕ) (o : ℕ × ℕ × ℕ × ℕ × ℕ)
+    (nrm : (q : ℕ) → DirichletCharacter ℂ q → DirichletCharacter ℂ k → ℝ)
+    (ν : DirichletCharacter ℂ o.2.2.2.2) (θ : DirichletCharacter ℂ k) : ℝ :=
+  ∑ a ∈ (validSet Qs o).image Prod.fst, ∑ χ₁' : DirichletCharacter ℂ a,
+    ∑ ζ₁ : DirichletCharacter ℂ (o.1 * o.2.1),
+      nrm (a * oX₁ o) (prodChar χ₁' (prodChar ζ₁ ν)) θ ^ 2
+
+/-- The side-2 norms of an outer tuple. -/
+noncomputable def cfgN₂ (Qs : Finset ℕ) (o : ℕ × ℕ × ℕ × ℕ × ℕ)
+    (nrm : (q : ℕ) → DirichletCharacter ℂ q → DirichletCharacter ℂ k → ℝ)
+    (ν : DirichletCharacter ℂ o.2.2.2.2) (θ : DirichletCharacter ℂ k) : ℝ :=
+  ∑ b ∈ (validSet Qs o).image Prod.snd, ∑ χ₂' : DirichletCharacter ℂ b,
+    ∑ ζ₂ : DirichletCharacter ℂ (o.2.2.1 * o.2.2.2.1),
+      nrm (b * oX₂ o) (prodChar χ₂' (prodChar ζ₂ ν)) θ ^ 2
+
+theorem cfgN₁_nonneg (Qs : Finset ℕ) (o : ℕ × ℕ × ℕ × ℕ × ℕ)
+    (nrm : (q : ℕ) → DirichletCharacter ℂ q → DirichletCharacter ℂ k → ℝ) (ν θ) :
+    0 ≤ cfgN₁ Qs o nrm ν θ :=
+  sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ sq_nonneg _
+
+theorem cfgN₂_nonneg (Qs : Finset ℕ) (o : ℕ × ℕ × ℕ × ℕ × ℕ)
+    (nrm : (q : ℕ) → DirichletCharacter ℂ q → DirichletCharacter ℂ k → ℝ) (ν θ) :
+    0 ≤ cfgN₂ Qs o nrm ν θ :=
+  sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ sq_nonneg _
+
+/-- The twisted bilinear bound asked of the configurations of an outer tuple. -/
+def CfgBound (Qs : Finset ℕ) (o : ℕ × ℕ × ℕ × ℕ × ℕ)
+    (F : (q₁ : ℕ) → DirichletCharacter ℂ q₁ → DirichletCharacter ℂ k →
+      (q₂ : ℕ) → DirichletCharacter ℂ q₂ → DirichletCharacter ℂ k → ℂ)
+    (nrm : (q : ℕ) → DirichletCharacter ℂ q → DirichletCharacter ℂ k → ℝ)
+    (Bc : ℕ → ℕ → ℝ) : Prop :=
+  ∀ r' (hr : r' ∈ o.2.2.2.2.divisors) k' (hk : k' ∈ k.divisors),
+    haveI : NeZero r' := ⟨(Nat.pos_of_mem_divisors hr).ne'⟩
+    haveI : NeZero k' := ⟨(Nat.pos_of_mem_divisors hk).ne'⟩
+    0 ≤ Bc r' k' ∧
+    ∀ (γ : DirichletCharacter ℂ o.2.2.2.2) (γk : DirichletCharacter ℂ k)
+      (w₁ w₂ : DirichletCharacter ℂ r' → ℂ) (v₁ v₂ : DirichletCharacter ℂ k' → ℂ),
+      (∀ ψ, ‖w₁ ψ‖ ≤ 1) → (∀ ψ, ‖w₂ ψ‖ ≤ 1) → (∀ φ, ‖v₁ φ‖ ≤ 1) → (∀ φ, ‖v₂ φ‖ ≤ 1) →
+      ‖∑ φ₁, ∑ φ₂, conj (v₁ φ₁) * v₂ φ₂ * ∑ ψ₁, ∑ ψ₂, conj (w₁ ψ₁) * w₂ ψ₂ *
+        cfgH Qs o F (γ * changeLevel (Nat.dvd_of_mem_divisors hr) ψ₁)
+          (γk * changeLevel (Nat.dvd_of_mem_divisors hk) φ₁)
+          (γ * changeLevel (Nat.dvd_of_mem_divisors hr) ψ₂)
+          (γk * changeLevel (Nat.dvd_of_mem_divisors hk) φ₂)‖ ≤
+      Bc r' k' *
+        Real.sqrt (∑ φ, ∑ ψ, cfgN₁ Qs o nrm (γ * changeLevel (Nat.dvd_of_mem_divisors hr) ψ)
+          (γk * changeLevel (Nat.dvd_of_mem_divisors hk) φ)) *
+        Real.sqrt (∑ φ, ∑ ψ, cfgN₂ Qs o nrm (γ * changeLevel (Nat.dvd_of_mem_divisors hr) ψ)
+          (γk * changeLevel (Nat.dvd_of_mem_divisors hk) φ))
+
+open scoped Classical in
+/-- **All pairs, by outer tuples.** -/
+theorem pairs_bound (hk : k ≠ 0) (Qs : Finset ℕ) (h0 : 0 ∉ Qs)
+    (F : (q₁ : ℕ) → DirichletCharacter ℂ q₁ → DirichletCharacter ℂ k →
+      (q₂ : ℕ) → DirichletCharacter ℂ q₂ → DirichletCharacter ℂ k → ℂ)
+    (nrm : (q : ℕ) → DirichletCharacter ℂ q → DirichletCharacter ℂ k → ℝ)
+    (Bc : ℕ × ℕ × ℕ × ℕ × ℕ → ℕ → ℕ → ℝ)
+    (hB : ∀ o ∈ (Qs ×ˢ Qs).image (fun x ↦ outer x.1 x.2), CfgBound Qs o F nrm (Bc o)) :
+    ‖∑ q₁ ∈ Qs, ∑ χ₁ : DirichletCharacter ℂ q₁, ∑ θ₁ : DirichletCharacter ℂ k,
+      ∑ q₂ ∈ Qs, ∑ χ₂ : DirichletCharacter ℂ q₂, ∑ θ₂ : DirichletCharacter ℂ k,
+        F q₁ χ₁ θ₁ q₂ χ₂ θ₂‖ ≤
+      ∑ o ∈ (Qs ×ˢ Qs).image (fun x ↦ outer x.1 x.2), ∑ r' ∈ o.2.2.2.2.divisors,
+        ∑ k' ∈ k.divisors, (#r'.divisors : ℝ) * (#k'.divisors : ℝ) * Bc o r' k' *
+          Real.sqrt (∑ ν, ∑ θ, cfgN₁ Qs o nrm ν θ) * Real.sqrt (∑ ν, ∑ θ, cfgN₂ Qs o nrm ν θ) := by
+  haveI : NeZero k := ⟨hk⟩
+  rw [sum_pairs_lemma411 k hk Qs h0 F]
+  refine (norm_sum_le _ _).trans (sum_le_sum fun o ho ↦ ?_)
+  obtain ⟨⟨q₁, q₂⟩, hq, rfl⟩ := mem_image.1 ho
+  haveI : NeZero (outer q₁ q₂).2.2.2.2 := ⟨qR_ne_zero q₁ q₂⟩
+  -- move the inner sums inside the averages
+  have e : (∑ x ∈ (Icc 1 (Qs.sup id) ×ˢ Icc 1 (Qs.sup id)).filter (validInner Qs Qs (outer q₁ q₂)),
+      ∑ χ₁' : DirichletCharacter ℂ x.1,
+        ∑ ζ₁ : DirichletCharacter ℂ ((outer q₁ q₂).1 * (outer q₁ q₂).2.1),
+          ∑ χ₂' : DirichletCharacter ℂ x.2,
+            ∑ ζ₂ : DirichletCharacter ℂ ((outer q₁ q₂).2.2.1 * (outer q₁ q₂).2.2.2.1),
+              ∑ r' ∈ (outer q₁ q₂).2.2.2.2.divisors.attach,
+                pairAvgD (outer q₁ q₂).2.2.2.2 (fun ν₁ ν₂ ↦
+                  ∑ k' ∈ k.divisors.attach, pairAvgD k (fun θ₁ θ₂ ↦
+                    F (x.1 * oX₁ (outer q₁ q₂)) (prodChar χ₁' (prodChar ζ₁ ν₁)) θ₁
+                      (x.2 * oX₂ (outer q₁ q₂)) (prodChar χ₂' (prodChar ζ₂ ν₂)) θ₂) k' k'.2)
+                  r' r'.2) =
+      ∑ r' ∈ (outer q₁ q₂).2.2.2.2.divisors.attach, pairAvgD (outer q₁ q₂).2.2.2.2
+        (fun ν₁ ν₂ ↦ ∑ k' ∈ k.divisors.attach, pairAvgD k
+          (fun θ₁ θ₂ ↦ cfgH Qs (outer q₁ q₂) F ν₁ θ₁ ν₂ θ₂) k' k'.2) r' r'.2 := by
+    unfold cfgH validSet
+    simp only [pairAvgD_sum]
+    refine (sum_congr rfl fun x _ ↦ sum_congr rfl fun a _ ↦ sum_congr rfl fun b _ ↦
+      sum_congr rfl fun c _ ↦ pull2 _ _ _ _).trans ?_
+    refine (sum_congr rfl fun x _ ↦ sum_congr rfl fun a _ ↦ sum_congr rfl fun b _ ↦
+      pull2 _ _ _ _).trans ?_
+    refine (sum_congr rfl fun x _ ↦ sum_congr rfl fun a _ ↦ pull2 _ _ _ _).trans ?_
+    refine (sum_congr rfl fun x _ ↦ pull2 _ _ _ _).trans ?_
+    exact pull2 _ _ _ _
+  rw [e]
+  have hB' := hB _ ho
+  refine (config_bound (cfgH Qs (outer q₁ q₂) F) (cfgN₁ Qs (outer q₁ q₂) nrm)
+    (cfgN₂ Qs (outer q₁ q₂) nrm) (cfgN₁_nonneg _ _ _) (cfgN₂_nonneg _ _ _) (Bc (outer q₁ q₂))
+    (fun r' hr k' hk ↦ (hB' r' hr k' hk).1) fun r' hr k' hk ↦ (hB' r' hr k' hk).2).trans ?_
+  exact le_rfl
+
+end pairs
+
 end Young.Hybrid
