@@ -6,7 +6,7 @@ import Mathlib
 /-!
 # A calculus of bilinear bounds (Theorem 1.5, stage E2)
 
-For finite index sets `J₁, J₂` and a kernel `K(j₁, t₁, j₂, t₂)`, `BilBound J₁ J₂ K B` says
+For finite index sets `J₁, J₂` and a kernel `K(j₁, t₁, j₂, t₂)`, `BilBound J₁ J₂ S₁ S₂ K B` says
 `|Σ_{j₁, j₂} ∫∫ \bar β₁(j₁, t₁) β₂(j₂, t₂) K(j₁, t₁, j₂, t₂)| ≤ B ‖β₁‖ ‖β₂‖` for all continuous,
 compactly supported `β₁, β₂`. The error terms of the functional-equation side are built from a base
 kernel `Σ_c f(c) \bar Λ₁ Λ₂` (bounded by the large sieve, `bilBound_base`) by multiplying with side
@@ -23,6 +23,9 @@ variable {ι ι₁ ι₂ : Type*}
 
 /-- Admissible coefficients: continuous with compact support. -/
 def BetaOK (β : ι → ℝ → ℂ) : Prop := ∀ j, Continuous (β j) ∧ HasCompactSupport (β j)
+
+/-- Admissible coefficients supported in `S`. -/
+def BetaIn (S : Set ℝ) (β : ι → ℝ → ℂ) : Prop := BetaOK β ∧ ∀ j t, t ∉ S → β j t = 0
 
 /-- `‖β‖ = (Σ_j ∫ |β_j|²)^{1/2}`. -/
 noncomputable def bnrm (J : Finset ι) (β : ι → ℝ → ℂ) : ℝ := Real.sqrt (∑ j ∈ J, ∫ t, ‖β j t‖ ^ 2)
@@ -70,20 +73,21 @@ noncomputable def bilForm (J₁ : Finset ι₁) (J₂ : Finset ι₂) (K : ι₁
   ∑ j₁ ∈ J₁, ∑ j₂ ∈ J₂, ∫ t₁, ∫ t₂, conj (β₁ j₁ t₁) * β₂ j₂ t₂ * K j₁ t₁ j₂ t₂
 
 /-- **Bilinear bound.** -/
-def BilBound (J₁ : Finset ι₁) (J₂ : Finset ι₂) (K : ι₁ → ℝ → ι₂ → ℝ → ℂ) (B : ℝ) : Prop :=
-  ∀ β₁ β₂, BetaOK β₁ → BetaOK β₂ → ‖bilForm J₁ J₂ K β₁ β₂‖ ≤ B * bnrm J₁ β₁ * bnrm J₂ β₂
+def BilBound (J₁ : Finset ι₁) (J₂ : Finset ι₂) (S₁ S₂ : Set ℝ) (K : ι₁ → ℝ → ι₂ → ℝ → ℂ)
+    (B : ℝ) : Prop :=
+  ∀ β₁ β₂, BetaIn S₁ β₁ → BetaIn S₂ β₂ → ‖bilForm J₁ J₂ K β₁ β₂‖ ≤ B * bnrm J₁ β₁ * bnrm J₂ β₂
 
-variable {J₁ : Finset ι₁} {J₂ : Finset ι₂}
+variable {J₁ : Finset ι₁} {J₂ : Finset ι₂} {S₁ S₂ : Set ℝ}
 
-theorem BilBound.mono {K : ι₁ → ℝ → ι₂ → ℝ → ℂ} {B B' : ℝ} (h : BilBound J₁ J₂ K B)
-    (hB : B ≤ B') : BilBound J₁ J₂ K B' := fun β₁ β₂ h₁ h₂ ↦
+theorem BilBound.mono {K : ι₁ → ℝ → ι₂ → ℝ → ℂ} {B B' : ℝ} (h : BilBound J₁ J₂ S₁ S₂ K B)
+    (hB : B ≤ B') : BilBound J₁ J₂ S₁ S₂ K B' := fun β₁ β₂ h₁ h₂ ↦
   (h β₁ β₂ h₁ h₂).trans (by
     gcongr
     · exact bnrm_nonneg _ _
     · exact (bnrm_nonneg _ _))
 
-theorem BilBound.congr {K K' : ι₁ → ℝ → ι₂ → ℝ → ℂ} {B : ℝ} (h : BilBound J₁ J₂ K B)
-    (hK : ∀ j₁ t₁ j₂ t₂, K j₁ t₁ j₂ t₂ = K' j₁ t₁ j₂ t₂) : BilBound J₁ J₂ K' B := by
+theorem BilBound.congr {K K' : ι₁ → ℝ → ι₂ → ℝ → ℂ} {B : ℝ} (h : BilBound J₁ J₂ S₁ S₂ K B)
+    (hK : ∀ j₁ t₁ j₂ t₂, K j₁ t₁ j₂ t₂ = K' j₁ t₁ j₂ t₂) : BilBound J₁ J₂ S₁ S₂ K' B := by
   intro β₁ β₂ h₁ h₂
   have e : bilForm J₁ J₂ K' β₁ β₂ = bilForm J₁ J₂ K β₁ β₂ := by simp only [bilForm, hK]
   rw [e]; exact h β₁ β₂ h₁ h₂
@@ -145,13 +149,15 @@ def KCont (K : ι₁ → ℝ → ι₂ → ℝ → ℂ) : Prop :=
   ∀ j₁ j₂, Continuous fun p : ℝ × ℝ ↦ K j₁ p.1 j₂ p.2
 
 theorem bilBound_add {K K' : ι₁ → ℝ → ι₂ → ℝ → ℂ} {B B' : ℝ} (hK : KCont K) (hK' : KCont K')
-    (h : BilBound J₁ J₂ K B) (h' : BilBound J₁ J₂ K' B') :
-    BilBound J₁ J₂ (fun j₁ t₁ j₂ t₂ ↦ K j₁ t₁ j₂ t₂ + K' j₁ t₁ j₂ t₂) (B + B') := by
-  intro β₁ β₂ h₁ h₂
+    (h : BilBound J₁ J₂ S₁ S₂ K B) (h' : BilBound J₁ J₂ S₁ S₂ K' B') :
+    BilBound J₁ J₂ S₁ S₂ (fun j₁ t₁ j₂ t₂ ↦ K j₁ t₁ j₂ t₂ + K' j₁ t₁ j₂ t₂) (B + B') := by
+  intro β₁ β₂ h₁' h₂'
+  have h₁ := h₁'.1
+  have h₂ := h₂'.1
   rw [bilForm_add K K' h₁ h₂ hK hK']
   refine (norm_add_le _ _).trans ?_
-  have := h β₁ β₂ h₁ h₂
-  have := h' β₁ β₂ h₁ h₂
+  have := h β₁ β₂ h₁' h₂'
+  have := h' β₁ β₂ h₁' h₂'
   nlinarith
 
 theorem KCont.add {K K' : ι₁ → ℝ → ι₂ → ℝ → ℂ} (hK : KCont K) (hK' : KCont K') :
@@ -162,13 +168,13 @@ theorem KCont.sum {α : Type*} (s : Finset α) {K : α → ι₁ → ℝ → ι�
     (hK : ∀ a ∈ s, KCont (K a)) : KCont fun j₁ t₁ j₂ t₂ ↦ ∑ a ∈ s, K a j₁ t₁ j₂ t₂ :=
   fun j₁ j₂ ↦ continuous_finsetSum _ fun a ha ↦ hK a ha j₁ j₂
 
-theorem bilBound_zero : BilBound J₁ J₂ (fun _ _ _ _ ↦ (0 : ℂ)) 0 := by
+theorem bilBound_zero : BilBound J₁ J₂ S₁ S₂ (fun _ _ _ _ ↦ (0 : ℂ)) 0 := by
   intro β₁ β₂ _ _
   simp [bilForm]
 
 theorem bilBound_sum {α : Type*} (s : Finset α) {K : α → ι₁ → ℝ → ι₂ → ℝ → ℂ} {B : α → ℝ}
-    (hK : ∀ a ∈ s, KCont (K a)) (h : ∀ a ∈ s, BilBound J₁ J₂ (K a) (B a)) :
-    BilBound J₁ J₂ (fun j₁ t₁ j₂ t₂ ↦ ∑ a ∈ s, K a j₁ t₁ j₂ t₂) (∑ a ∈ s, B a) := by
+    (hK : ∀ a ∈ s, KCont (K a)) (h : ∀ a ∈ s, BilBound J₁ J₂ S₁ S₂ (K a) (B a)) :
+    BilBound J₁ J₂ S₁ S₂ (fun j₁ t₁ j₂ t₂ ↦ ∑ a ∈ s, K a j₁ t₁ j₂ t₂) (∑ a ∈ s, B a) := by
   classical
   induction s using Finset.induction_on with
   | empty => simpa using bilBound_zero
@@ -178,9 +184,11 @@ theorem bilBound_sum {α : Type*} (s : Finset α) {K : α → ι₁ → ℝ → 
       (h a (mem_insert_self a s)) (ih (fun b hb ↦ hK b (mem_insert_of_mem hb))
         fun b hb ↦ h b (mem_insert_of_mem hb))
 
-theorem bilBound_smul {K : ι₁ → ℝ → ι₂ → ℝ → ℂ} {B : ℝ} (z : ℂ) (h : BilBound J₁ J₂ K B) :
-    BilBound J₁ J₂ (fun j₁ t₁ j₂ t₂ ↦ z * K j₁ t₁ j₂ t₂) (‖z‖ * B) := by
-  intro β₁ β₂ h₁ h₂
+theorem bilBound_smul {K : ι₁ → ℝ → ι₂ → ℝ → ℂ} {B : ℝ} (z : ℂ) (h : BilBound J₁ J₂ S₁ S₂ K B) :
+    BilBound J₁ J₂ S₁ S₂ (fun j₁ t₁ j₂ t₂ ↦ z * K j₁ t₁ j₂ t₂) (‖z‖ * B) := by
+  intro β₁ β₂ h₁' h₂'
+  have h₁ := h₁'.1
+  have h₂ := h₂'.1
   have e : bilForm J₁ J₂ (fun j₁ t₁ j₂ t₂ ↦ z * K j₁ t₁ j₂ t₂) β₁ β₂ = z * bilForm J₁ J₂ K β₁ β₂ := by
     unfold bilForm
     rw [mul_sum]
@@ -194,17 +202,20 @@ theorem bilBound_smul {K : ι₁ → ℝ → ι₂ → ℝ → ℂ} {B : ℝ} (z
     exact integral_congr_ae (Filter.Eventually.of_forall fun t₂ ↦ by simp only; ring)
   rw [e, norm_mul, mul_assoc, mul_assoc]
   refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg z)
-  have := h β₁ β₂ h₁ h₂
+  have := h β₁ β₂ h₁' h₂'
   linarith
 
 /-- **Side factors**: `\bar ρ₁(j₁, t₁) ρ₂(j₂, t₂) K` with `|ρᵢ| ≤ Rᵢ`. -/
-theorem bilBound_side {K : ι₁ → ℝ → ι₂ → ℝ → ℂ} {B : ℝ} (h : BilBound J₁ J₂ K B) (hB : 0 ≤ B)
+theorem bilBound_side {K : ι₁ → ℝ → ι₂ → ℝ → ℂ} {B : ℝ} (h : BilBound J₁ J₂ S₁ S₂ K B) (hB : 0 ≤ B)
     {ρ₁ : ι₁ → ℝ → ℂ} {ρ₂ : ι₂ → ℝ → ℂ} (hc₁ : ∀ j, Continuous (ρ₁ j))
     (hc₂ : ∀ j, Continuous (ρ₂ j)) {R₁ R₂ : ℝ} (hR₁ : 0 ≤ R₁) (hR₂ : 0 ≤ R₂)
-    (hρ₁ : ∀ j t, ‖ρ₁ j t‖ ≤ R₁) (hρ₂ : ∀ j t, ‖ρ₂ j t‖ ≤ R₂) :
-    BilBound J₁ J₂ (fun j₁ t₁ j₂ t₂ ↦ conj (ρ₁ j₁ t₁) * ρ₂ j₂ t₂ * K j₁ t₁ j₂ t₂)
+    (hρ₁ : ∀ j t, ‖ρ₁ j t‖ ≤ R₁) (hρ₂ : ∀ j t, ‖ρ₂ j t‖ ≤ R₂) {T₁ T₂ : Set ℝ}
+    (hS₁ : ∀ j t, t ∉ S₁ → t ∈ T₁ → ρ₁ j t = 0) (hS₂ : ∀ j t, t ∉ S₂ → t ∈ T₂ → ρ₂ j t = 0) :
+    BilBound J₁ J₂ T₁ T₂ (fun j₁ t₁ j₂ t₂ ↦ conj (ρ₁ j₁ t₁) * ρ₂ j₂ t₂ * K j₁ t₁ j₂ t₂)
       (R₁ * R₂ * B) := by
-  intro β₁ β₂ h₁ h₂
+  intro β₁ β₂ h₁' h₂'
+  have h₁ := h₁'.1
+  have h₂ := h₂'.1
   have e : bilForm J₁ J₂ (fun j₁ t₁ j₂ t₂ ↦ conj (ρ₁ j₁ t₁) * ρ₂ j₂ t₂ * K j₁ t₁ j₂ t₂) β₁ β₂ =
       bilForm J₁ J₂ K (fun j t ↦ β₁ j t * ρ₁ j t) (fun j t ↦ β₂ j t * ρ₂ j t) := by
     unfold bilForm
@@ -213,7 +224,17 @@ theorem bilBound_side {K : ι₁ → ℝ → ι₂ → ℝ → ℂ} {B : ℝ} (h
     refine integral_congr_ae (Filter.Eventually.of_forall fun t₂ ↦ ?_)
     simp only [map_mul]; ring
   rw [e]
-  refine (h _ _ (h₁.mul hc₁) (h₂.mul hc₂)).trans ?_
+  have m₁ : BetaIn S₁ fun j t ↦ β₁ j t * ρ₁ j t := ⟨h₁.mul hc₁, fun j t ht ↦ by
+    show β₁ j t * ρ₁ j t = 0
+    by_cases hT : t ∈ T₁
+    · rw [hS₁ j t ht hT, mul_zero]
+    · rw [h₁'.2 j t hT, zero_mul]⟩
+  have m₂ : BetaIn S₂ fun j t ↦ β₂ j t * ρ₂ j t := ⟨h₂.mul hc₂, fun j t ht ↦ by
+    show β₂ j t * ρ₂ j t = 0
+    by_cases hT : t ∈ T₂
+    · rw [hS₂ j t ht hT, mul_zero]
+    · rw [h₂'.2 j t hT, zero_mul]⟩
+  refine (h _ _ m₁ m₂).trans ?_
   have n₁ := bnrm_mul_le (J := J₁) h₁ hR₁ hρ₁
   have n₂ := bnrm_mul_le (J := J₂) h₂ hR₂ hρ₂
   have p₁ := bnrm_nonneg J₁ (fun j t ↦ β₁ j t * ρ₁ j t)
@@ -230,8 +251,9 @@ noncomputable def sideSum {κ : Type*} (J : Finset ι) (β : ι → ℝ → ℂ)
   ∑ j ∈ J, ∫ t, β j t * Λ j t c
 
 /-- **The side large sieve**: `Σ_{c ∈ P} |Σ_j ∫ β_j Λ_j(·, c)|² ≤ D ‖β‖²`. -/
-def SideSieve {κ : Type*} (J : Finset ι) (Λ : ι → ℝ → κ → ℂ) (P : Finset κ) (D : ℝ) : Prop :=
-  ∀ β, BetaOK β → ∑ c ∈ P, ‖sideSum J β Λ c‖ ^ 2 ≤ D * bnrm J β ^ 2
+def SideSieve {κ : Type*} (J : Finset ι) (S : Set ℝ) (Λ : ι → ℝ → κ → ℂ) (P : Finset κ) (D : ℝ) :
+    Prop :=
+  ∀ β, BetaIn S β → ∑ c ∈ P, ‖sideSum J β Λ c‖ ^ 2 ≤ D * bnrm J β ^ 2
 
 theorem bilForm_base {κ : Type*} (P : Finset κ) (f : κ → ℂ) {Λ₁ : ι₁ → ℝ → κ → ℂ}
     {Λ₂ : ι₂ → ℝ → κ → ℂ} (hΛ₁ : ∀ j c, Continuous fun t ↦ Λ₁ j t c)
@@ -284,11 +306,13 @@ theorem bilForm_base {κ : Type*} (P : Finset κ) (f : κ → ℂ) {Λ₁ : ι�
 theorem bilBound_base {κ : Type*} (P : Finset κ) (f : κ → ℂ) {F : ℝ} (hF0 : 0 ≤ F)
     (hF : ∀ c ∈ P, ‖f c‖ ≤ F)
     {Λ₁ : ι₁ → ℝ → κ → ℂ} {Λ₂ : ι₂ → ℝ → κ → ℂ} (hΛ₁ : ∀ j c, Continuous fun t ↦ Λ₁ j t c)
-    (hΛ₂ : ∀ j c, Continuous fun t ↦ Λ₂ j t c) {D₁ D₂ : ℝ} (s₁ : SideSieve J₁ Λ₁ P D₁)
-    (s₂ : SideSieve J₂ Λ₂ P D₂) :
-    BilBound J₁ J₂ (fun j₁ t₁ j₂ t₂ ↦ ∑ c ∈ P, f c * (conj (Λ₁ j₁ t₁ c) * Λ₂ j₂ t₂ c))
+    (hΛ₂ : ∀ j c, Continuous fun t ↦ Λ₂ j t c) {D₁ D₂ : ℝ} (s₁ : SideSieve J₁ S₁ Λ₁ P D₁)
+    (s₂ : SideSieve J₂ S₂ Λ₂ P D₂) :
+    BilBound J₁ J₂ S₁ S₂ (fun j₁ t₁ j₂ t₂ ↦ ∑ c ∈ P, f c * (conj (Λ₁ j₁ t₁ c) * Λ₂ j₂ t₂ c))
       (F * Real.sqrt D₁ * Real.sqrt D₂) := by
-  intro β₁ β₂ h₁ h₂
+  intro β₁ β₂ h₁' h₂'
+  have h₁ := h₁'.1
+  have h₂ := h₂'.1
   rw [bilForm_base P f hΛ₁ hΛ₂ h₁ h₂]
   set A₁ := sideSum J₁ β₁ Λ₁
   set A₂ := sideSum J₂ β₂ Λ₂
@@ -301,8 +325,8 @@ theorem bilBound_base {κ : Type*} (P : Finset κ) (f : κ → ℂ) {F : ℝ} (h
         mul_le_mul_of_nonneg_left (Real.sum_mul_le_sqrt_mul_sqrt _ _ _) hF0
     _ ≤ F * (Real.sqrt (D₁ * bnrm J₁ β₁ ^ 2) * Real.sqrt (D₂ * bnrm J₂ β₂ ^ 2)) := by
         gcongr
-        · exact s₁ β₁ h₁
-        · exact s₂ β₂ h₂
+        · exact s₁ β₁ h₁'
+        · exact s₂ β₂ h₂'
     _ = _ := by
         rw [Real.sqrt_mul' _ (sq_nonneg _), Real.sqrt_mul' _ (sq_nonneg _),
           Real.sqrt_sq (bnrm_nonneg _ _), Real.sqrt_sq (bnrm_nonneg _ _)]
@@ -365,9 +389,11 @@ theorem bilBound_integral (Ky : ℝ → ι₁ → ℝ → ι₂ → ℝ → ℂ)
     (hK : ∀ j₁ t₁ j₂ t₂, K j₁ t₁ j₂ t₂ = ∫ y, Ky y j₁ t₁ j₂ t₂)
     (hc : ∀ j₁ j₂, Continuous fun p : ℝ × ℝ × ℝ ↦ Ky p.1 j₁ p.2.1 j₂ p.2.2) {G : ℝ → ℝ}
     (hG : Integrable G) (hb : ∀ y j₁ t₁ j₂ t₂, ‖Ky y j₁ t₁ j₂ t₂‖ ≤ G y) {B : ℝ → ℝ}
-    (hB : Integrable B) (h : ∀ y, BilBound J₁ J₂ (Ky y) (B y)) :
-    BilBound J₁ J₂ K (∫ y, B y) := by
-  intro β₁ β₂ h₁ h₂
+    (hB : Integrable B) (h : ∀ y, BilBound J₁ J₂ S₁ S₂ (Ky y) (B y)) :
+    BilBound J₁ J₂ S₁ S₂ K (∫ y, B y) := by
+  intro β₁ β₂ h₁' h₂'
+  have h₁ := h₁'.1
+  have h₂ := h₂'.1
   have hs := fun j₁ j₂ ↦ integral_pair_swap h₁ h₂ Ky j₁ j₂ (hc j₁ j₂) hG (hb · j₁ · j₂ ·)
   have e : bilForm J₁ J₂ K β₁ β₂ = ∫ y, bilForm J₁ J₂ (Ky y) β₁ β₂ := by
     unfold bilForm
@@ -378,7 +404,7 @@ theorem bilBound_integral (Ky : ℝ → ι₁ → ℝ → ι₂ → ℝ → ℂ)
     exact sum_congr rfl fun j₂ _ ↦ (hs j₁ j₂).2.2
   rw [e]
   have hn : ∀ y, ‖bilForm J₁ J₂ (Ky y) β₁ β₂‖ ≤ B y * (bnrm J₁ β₁ * bnrm J₂ β₂) := fun y ↦ by
-    rw [← mul_assoc]; exact h y β₁ β₂ h₁ h₂
+    rw [← mul_assoc]; exact h y β₁ β₂ h₁' h₂'
   refine (norm_integral_le_of_norm_le (hB.mul_const _) (Filter.Eventually.of_forall hn)).trans ?_
   rw [integral_mul_const, mul_assoc]
 
@@ -398,10 +424,12 @@ theorem integrable_outer_pair {β₁ : ι₁ → ℝ → ℂ} {β₂ : ι₂ →
 /-- **Sum layer**: a kernel `K = Σ'_d K_d` with `BilBound (K_d) (B d)`. -/
 theorem bilBound_tsum {α : Type*} [Countable α] (Kd : α → ι₁ → ℝ → ι₂ → ℝ → ℂ)
     {K : ι₁ → ℝ → ι₂ → ℝ → ℂ} (hK : ∀ j₁ t₁ j₂ t₂, K j₁ t₁ j₂ t₂ = ∑' d, Kd d j₁ t₁ j₂ t₂)
-    (hc : ∀ d, KCont (Kd d)) {G : α → ℝ} (hG : Summable G) (hG0 : ∀ d, 0 ≤ G d)
+    (hc : ∀ d, KCont (Kd d)) {G : α → ℝ} (hG : Summable G)
     (hb : ∀ d j₁ t₁ j₂ t₂, ‖Kd d j₁ t₁ j₂ t₂‖ ≤ G d) {B : α → ℝ} (hB : Summable B)
-    (h : ∀ d, BilBound J₁ J₂ (Kd d) (B d)) : BilBound J₁ J₂ K (∑' d, B d) := by
-  intro β₁ β₂ h₁ h₂
+    (h : ∀ d, BilBound J₁ J₂ S₁ S₂ (Kd d) (B d)) : BilBound J₁ J₂ S₁ S₂ K (∑' d, B d) := by
+  intro β₁ β₂ h₁' h₂'
+  have h₁ := h₁'.1
+  have h₂ := h₂'.1
   set I₁ : ι₁ → ℝ := fun j ↦ ∫ t, ‖β₁ j t‖
   set I₂ : ι₂ → ℝ := fun j ↦ ∫ t, ‖β₂ j t‖
   have hI₁ : ∀ j, 0 ≤ I₁ j := fun j ↦ integral_nonneg fun _ ↦ norm_nonneg _
@@ -468,7 +496,7 @@ theorem bilBound_tsum {α : Type*} [Countable α] (Kd : α → ι₁ → ℝ →
     exact (Summable.tsum_finsetSum fun j₁ _ ↦ summable_sum fun j₂ _ ↦ hsum j₁ j₂).symm
   rw [e]
   have := tsum_of_norm_bounded (hB.mul_right (bnrm J₁ β₁ * bnrm J₂ β₂)).hasSum fun d ↦ by
-    rw [← mul_assoc]; exact h d β₁ β₂ h₁ h₂
+    rw [← mul_assoc]; exact h d β₁ β₂ h₁' h₂'
   rw [tsum_mul_right, ← mul_assoc] at this
   exact this
 
