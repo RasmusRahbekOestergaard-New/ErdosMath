@@ -462,4 +462,199 @@ theorem norm_digamma_sub_log_le {z : ℂ} (hz : 0 < z.re) :
         norm_trapErr_le (by simp; linarith [(Nat.cast_nonneg j : (0 : ℝ) ≤ j)])
     _ ≤ _ := sum_norm_inv_cube_le hz n
 
+
+/-! ### Regularity of `Γ` and `ψ` on `Re s > 0` -/
+
+/-- The right half-plane. -/
+def rhp : Set ℂ := {s : ℂ | 0 < s.re}
+
+theorem isOpen_rhp : IsOpen rhp := isOpen_lt continuous_const Complex.continuous_re
+
+theorem not_neg_nat_of_re_pos {s : ℂ} (hs : 0 < s.re) : ∀ m : ℕ, s ≠ -m := by
+  intro m h
+  have := congrArg Complex.re h
+  simp at this
+  linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
+
+theorem differentiableOn_Gamma_rhp : DifferentiableOn ℂ Complex.Gamma rhp := fun s hs ↦
+  (Complex.differentiableAt_Gamma s (not_neg_nat_of_re_pos hs)).differentiableWithinAt
+
+theorem differentiableOn_digamma_rhp : DifferentiableOn ℂ Complex.digamma rhp := by
+  rw [Complex.digamma_def]
+  exact (differentiableOn_Gamma_rhp.deriv isOpen_rhp).div differentiableOn_Gamma_rhp
+    fun s hs ↦ Complex.Gamma_ne_zero_of_re_pos hs
+
+theorem hasDerivAt_Gamma_rhp {s : ℂ} (hs : 0 < s.re) :
+    HasDerivAt Complex.Gamma (Complex.digamma s * Complex.Gamma s) s := by
+  have h := (Complex.differentiableAt_Gamma s (not_neg_nat_of_re_pos hs)).hasDerivAt
+  convert h using 1
+  rw [Complex.digamma_def, logDeriv_apply]
+  field_simp [Complex.Gamma_ne_zero_of_re_pos hs]
+
+theorem continuous_digamma_horiz (b : ℝ) {a₀ : ℝ} (ha₀ : 0 < a₀) :
+    ContinuousOn (fun x : ℝ ↦ Complex.digamma (x + b * Complex.I)) (Set.Ici a₀) := by
+  refine (differentiableOn_digamma_rhp.continuousOn).comp (by fun_prop) fun x hx ↦ ?_
+  show 0 < ((x : ℂ) + b * Complex.I).re
+  simp only [Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.ofReal_im,
+    Complex.I_re, Complex.I_im]
+  simp only [mul_zero, zero_mul, sub_zero, add_zero]
+  exact ha₀.trans_le hx
+
+/-- `Γ` along a horizontal segment: `Γ(a + ib) = Γ(a' + ib) exp(∫_{a'}^{a} ψ(x + ib) dx)`. -/
+theorem Gamma_horiz (b : ℝ) {a a' : ℝ} (ha' : 0 < a') (haa : a' ≤ a) :
+    Complex.Gamma (a + b * Complex.I) = Complex.Gamma (a' + b * Complex.I) *
+      Complex.exp (∫ x in a'..a, Complex.digamma (x + b * Complex.I)) := by
+  set F : ℝ → ℂ := fun x ↦ Complex.digamma (x + b * Complex.I) with hF
+  have hre : ∀ x : ℝ, ((x : ℂ) + b * Complex.I).re = x := by intro x; simp
+  have hFc : ContinuousOn F (Set.Ici a') := continuous_digamma_horiz b ha'
+  set G : ℝ → ℂ := fun x ↦ Complex.Gamma (x + b * Complex.I) * Complex.exp (-∫ t in a'..x, F t)
+  have hint : ∀ x ∈ Set.Ici a', HasDerivAt (fun u ↦ ∫ t in a'..u, F t) (F x) x := by
+    intro x hx
+    have hx' : 0 < x := ha'.trans_le hx
+    refine intervalIntegral.integral_hasDerivAt_right ?_ ?_ ?_
+    · refine (hFc.mono ?_).intervalIntegrable
+      intro t ht
+      rcases le_total a' x with h | h
+      · rw [Set.uIcc_of_le h] at ht; exact ht.1
+      · rw [Set.uIcc_of_ge h] at ht; exact hx.trans ht.1
+    · refine (ContinuousOn.stronglyMeasurableAtFilter (s := Set.Ioi 0) isOpen_Ioi ?_ x hx')
+      refine (differentiableOn_digamma_rhp.continuousOn).comp (by fun_prop) fun t ht ↦ ?_
+      show 0 < ((t : ℂ) + b * Complex.I).re
+      rw [hre]; exact ht
+    · refine ((differentiableOn_digamma_rhp.continuousOn).continuousAt
+        (isOpen_rhp.mem_nhds ?_)).comp (by fun_prop)
+      show 0 < ((x : ℂ) + b * Complex.I).re
+      rw [hre]; exact hx'
+  have hG : ∀ x ∈ Set.Ici a', HasDerivAt G 0 x := by
+    intro x hx
+    have hx' : 0 < x := ha'.trans_le hx
+    have h1 : HasDerivAt (fun u : ℝ ↦ Complex.Gamma (u + b * Complex.I))
+        (Complex.digamma (x + b * Complex.I) * Complex.Gamma (x + b * Complex.I)) x := by
+      have := (hasDerivAt_Gamma_rhp (s := (x : ℂ) + b * Complex.I) (by rw [hre]; exact hx')).comp
+        (x : ℂ) ((hasDerivAt_id (x : ℂ)).add_const (b * Complex.I))
+      simpa using this.comp_ofReal
+    have h2 := ((hint x hx).neg).cexp
+    convert h1.mul h2 using 1
+    simp only [hF]
+    ring
+  have hconst := constant_of_has_deriv_right_zero (f := G) (a := a') (b := a)
+    (fun x hx ↦ (hG x hx.1).continuousAt.continuousWithinAt)
+    (fun x hx ↦ (hG x hx.1).hasDerivWithinAt) a ⟨haa, le_rfl⟩
+  simp only [G, intervalIntegral.integral_same, neg_zero, Complex.exp_zero, mul_one] at hconst
+  rw [← hconst, mul_assoc, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero, mul_one]
+
+theorem norm_Gamma_horiz (b : ℝ) {a a' : ℝ} (ha' : 0 < a') (haa : a' ≤ a) :
+    ‖Complex.Gamma (a + b * Complex.I)‖ = ‖Complex.Gamma (a' + b * Complex.I)‖ *
+      Real.exp (∫ x in a'..a, (Complex.digamma (x + b * Complex.I)).re) := by
+  rw [Gamma_horiz b ha' haa, norm_mul, Complex.norm_exp]
+  congr 2
+  have hi : IntervalIntegrable (fun x : ℝ ↦ Complex.digamma (x + b * Complex.I)) volume a' a := by
+    refine ((continuous_digamma_horiz b ha').mono ?_).intervalIntegrable
+    intro t ht
+    rw [Set.uIcc_of_le haa] at ht
+    exact ht.1
+  exact (intervalIntegral.intervalIntegral_re hi).symm
+
+/-! ### `Re ψ(x + ib) = log(1 + |b|) + O(1)` on a strip -/
+
+theorem abs_re_digamma_sub_log_le {δ A : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) {x b : ℝ}
+    (hx : δ ≤ x) (hxA : x ≤ A) :
+    |(Complex.digamma (x + b * Complex.I)).re - Real.log (1 + |b|)| ≤
+      1 / (2 * δ) + (1 / δ ^ 3 + 1 / δ ^ 2) / 3 + Real.log (A + 1) + Real.log (2 / δ) := by
+  set z : ℂ := x + b * Complex.I with hz
+  have hzre : z.re = x := by simp [hz]
+  have hzim : z.im = b := by simp [hz]
+  have hzpos : 0 < z.re := by rw [hzre]; linarith
+  have hz0 : z ≠ 0 := fun h ↦ by rw [h] at hzpos; simp at hzpos
+  have hnz : δ ≤ ‖z‖ := (hzre ▸ hx).trans (Complex.re_le_norm z)
+  have hnz' : |b| ≤ ‖z‖ := hzim ▸ Complex.abs_im_le_norm z
+  have hnzA : ‖z‖ ≤ A + |b| := by
+    calc ‖z‖ ≤ |z.re| + |z.im| := Complex.norm_le_abs_re_add_abs_im z
+      _ = x + |b| := by rw [hzre, hzim, abs_of_pos (by linarith)]
+      _ ≤ A + |b| := by linarith
+  have hE := norm_digamma_sub_log_le hzpos
+  -- `|Re ψ - log |z|| ≤ 1/(2δ) + (δ⁻³ + δ⁻²)/3`
+  have h1 : |(Complex.digamma z).re - Real.log ‖z‖| ≤
+      1 / (2 * δ) + (1 / δ ^ 3 + 1 / δ ^ 2) / 3 := by
+    have hre : (Complex.digamma z).re - Real.log ‖z‖ =
+        (Complex.digamma z - Complex.log z + 1 / (2 * z)).re - (1 / (2 * z)).re := by
+      simp [Complex.log_re]
+    rw [hre]
+    have hzp : 0 < ‖z‖ := norm_pos_iff.mpr hz0
+    have e1 : |(Complex.digamma z - Complex.log z + 1 / (2 * z)).re| ≤
+        (1 / δ ^ 3 + 1 / δ ^ 2) / 3 := by
+      refine (Complex.abs_re_le_norm _).trans (hE.trans ?_)
+      gcongr
+    have e2 : |(1 / (2 * z)).re| ≤ 1 / (2 * δ) := by
+      refine (Complex.abs_re_le_norm _).trans ?_
+      rw [norm_div, norm_one, norm_mul, Complex.norm_two]
+      gcongr
+    have := abs_sub (Complex.digamma z - Complex.log z + 1 / (2 * z)).re (1 / (2 * z)).re
+    linarith
+  -- `|log |z| - log(1 + |b|)| ≤ log(A + 1) + log(2/δ)`
+  have h2 : |Real.log ‖z‖ - Real.log (1 + |b|)| ≤ Real.log (A + 1) + Real.log (2 / δ) := by
+    have hA1 : 1 ≤ A + 1 := by linarith
+    have hb1 : 0 < 1 + |b| := by positivity
+    have hzpos' : 0 < ‖z‖ := norm_pos_iff.mpr hz0
+    have hup : ‖z‖ ≤ (A + 1) * (1 + |b|) := by nlinarith [abs_nonneg b]
+    have hlo : (δ / 2) * (1 + |b|) ≤ ‖z‖ := by nlinarith [abs_nonneg b]
+    have hla : 0 ≤ Real.log (A + 1) := Real.log_nonneg hA1
+    have hld : 0 ≤ Real.log (2 / δ) := Real.log_nonneg (by rw [le_div_iff₀ hδ]; linarith)
+    rw [abs_le]
+    constructor
+    · have := Real.log_le_log (by positivity) hlo
+      rw [Real.log_mul (by positivity) hb1.ne', Real.log_div hδ.ne' (by norm_num : (2:ℝ) ≠ 0)
+        ] at this
+      rw [Real.log_div (by norm_num) hδ.ne'] at hld ⊢
+      linarith
+    · have := Real.log_le_log hzpos' hup
+      rw [Real.log_mul (by positivity) hb1.ne'] at this
+      linarith
+  have := abs_sub_le (Complex.digamma z).re (Real.log ‖z‖) (Real.log (1 + |b|))
+  linarith
+
+/-! ### The ratio `|Γ(a + ib)/Γ(a' + ib)| ≍ (1 + |b|)^{a - a'}` -/
+
+/-- Two-sided bound for `log |Γ(a + ib)| - log |Γ(a' + ib)|` on a strip `δ ≤ a' ≤ a ≤ A`. -/
+theorem norm_Gamma_ratio_bounds {δ A : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) {a a' b : ℝ}
+    (ha' : δ ≤ a') (haa : a' ≤ a) (haA : a ≤ A) :
+    let K := 1 / (2 * δ) + (1 / δ ^ 3 + 1 / δ ^ 2) / 3 + Real.log (A + 1) + Real.log (2 / δ)
+    ‖Complex.Gamma (a' + b * Complex.I)‖ * (Real.exp (-(K * (a - a'))) *
+        (1 + |b|) ^ (a - a')) ≤ ‖Complex.Gamma (a + b * Complex.I)‖ ∧
+      ‖Complex.Gamma (a + b * Complex.I)‖ ≤
+        ‖Complex.Gamma (a' + b * Complex.I)‖ * (Real.exp (K * (a - a')) * (1 + |b|) ^ (a - a')) := by
+  intro K
+  have ha'0 : 0 < a' := hδ.trans_le ha'
+  rw [norm_Gamma_horiz b ha'0 haa]
+  set I := ∫ x in a'..a, (Complex.digamma (x + b * Complex.I)).re with hI
+  have hL : (a - a') * Real.log (1 + |b|) = ∫ x in a'..a, Real.log (1 + |b|) := by
+    rw [intervalIntegral.integral_const, smul_eq_mul]
+  have hi : IntervalIntegrable (fun x : ℝ ↦ (Complex.digamma (x + b * Complex.I)).re) volume a' a := by
+    refine ((Complex.continuous_re.comp_continuousOn (continuous_digamma_horiz b ha'0)).mono
+      ?_).intervalIntegrable
+    intro t ht
+    rw [Set.uIcc_of_le haa] at ht
+    exact ht.1
+  have hdiff : |I - (a - a') * Real.log (1 + |b|)| ≤ K * (a - a') := by
+    rw [hL, hI, ← intervalIntegral.integral_sub hi intervalIntegrable_const]
+    have := intervalIntegral.norm_integral_le_of_norm_le_const (a := a') (b := a) (C := K)
+      (f := fun x ↦ (Complex.digamma (x + b * Complex.I)).re - Real.log (1 + |b|))
+      (fun x hx ↦ by
+        rw [Set.uIoc_of_le haa] at hx
+        rw [Real.norm_eq_abs]
+        exact abs_re_digamma_sub_log_le hδ hδ1 (ha'.trans hx.1.le) (hx.2.trans haA))
+    rw [Real.norm_eq_abs, abs_of_nonneg (by linarith : 0 ≤ a - a')] at this
+    linarith [this]
+  have hpow : (1 + |b|) ^ (a - a') = Real.exp ((a - a') * Real.log (1 + |b|)) := by
+    rw [Real.rpow_def_of_pos (by positivity), mul_comm]
+  rw [abs_le] at hdiff
+  have hG0 := norm_nonneg (Complex.Gamma (a' + b * Complex.I))
+  constructor
+  · refine mul_le_mul_of_nonneg_left ?_ hG0
+    rw [hpow, ← Real.exp_add]
+    exact Real.exp_le_exp.mpr (by linarith)
+  · refine mul_le_mul_of_nonneg_left ?_ hG0
+    rw [hpow, ← Real.exp_add]
+    exact Real.exp_le_exp.mpr (by linarith)
+
 end Young.Hybrid
