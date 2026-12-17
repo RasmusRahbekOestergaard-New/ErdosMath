@@ -99,3 +99,15 @@ import Young
 #print axioms Young.Hybrid.smallPart_main_eq
 #print axioms Young.Hybrid.mainInf_eq
 #print axioms Young.Hybrid.aSmall_swap
+#print axioms Young.Hybrid.offD_add_conj_eq
+#print axioms Young.Hybrid.exists_far_main_le
+#print axioms Young.Hybrid.exists_D_total_le
+#print axioms Young.Hybrid.exists_Om_total_le
+#print axioms Young.Hybrid.exists_main_diag_le
+#print axioms Young.Hybrid.youngBound_shift_T_up
+#print axioms Young.Hybrid.exists_main_part_le
+#print axioms Young.Hybrid.shiftBound_le
+#print axioms Young.Hybrid.exists_box_le
+#print axioms Young.Hybrid.exists_smooth_core
+#print axioms Young.Hybrid.theorem16''_prim
+#print axioms Young.Hybrid.theorem11_of_theorem15'
