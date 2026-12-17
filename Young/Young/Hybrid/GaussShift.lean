@@ -20,7 +20,7 @@ open MeasureTheory Set Complex Filter Topology
 namespace Young.Hybrid
 
 open MeasureTheory Filter Set in
-private theorem integrable_of_decay_g {g : ℝ → ℂ} (hg : Continuous g) {K : ℝ} {p : ℕ} (hp : 2 ≤ p)
+theorem integrable_of_decay_g {g : ℝ → ℂ} (hg : Continuous g) {K : ℝ} {p : ℕ} (hp : 2 ≤ p)
     (h : ∀ y, ‖g y‖ * (1 + |y|) ^ p ≤ K) : Integrable g := by
   have hint : Integrable fun y : ℝ ↦ K * (1 + ‖y‖) ^ (-(p : ℝ)) := by
     refine (integrable_one_add_norm ?_).const_mul K
@@ -33,7 +33,7 @@ private theorem integrable_of_decay_g {g : ℝ → ℂ} (hg : Continuous g) {K :
   exact h y
 
 open MeasureTheory Filter Set in
-private theorem integrable_of_decay_g' {g : ℝ → ℂ} (hg : Continuous g) {K : ℝ} {p : ℕ} (hp : 2 ≤ p)
+theorem integrable_of_decay_g' {g : ℝ → ℂ} (hg : Continuous g) {K : ℝ} {p : ℕ} (hp : 2 ≤ p)
     (h : ∀ y, 1 ≤ |y| → ‖g y‖ * (1 + |y|) ^ p ≤ K) : Integrable g := by
   obtain ⟨B, hB⟩ := isCompact_Icc.exists_bound_of_continuousOn (s := Icc (-1 : ℝ) 1)
     (f := fun y ↦ ‖g y‖ * (1 + |y|) ^ p) (by fun_prop)
