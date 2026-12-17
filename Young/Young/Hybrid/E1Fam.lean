@@ -99,9 +99,9 @@ theorem e1Line_sep [NeZero q] [NeZero M] (hqM : q ∣ M) {ξ : DirichletCharacte
     {Φ₁ Φ₂ : ℕ → ℂ} (hξ : ∀ n : ℕ, ξ n = conj (Φ₁ n) * Φ₂ n) (hE : EulerSupp M L₀ ξ)
     {s₁ s₂ : Finset ℕ} (h₁ : s₁ ⊆ L₀.primeFactors) (h₂ : s₂ ⊆ L₀.primeFactors) (N' : ℝ)
     {a b M₀ : ℕ} (hMpf : M.primeFactors = a.primeFactors ∪ (b.primeFactors ∪ M₀.primeFactors))
-    (hd₁ : Disjoint a.primeFactors (b.primeFactors ∪ M₀.primeFactors))
+    (ha : a ≠ 0) (hb : b ≠ 0) (hd₁ : Disjoint a.primeFactors M₀.primeFactors)
     (hd₂ : Disjoint b.primeFactors M₀.primeFactors) (C : Finset CopPair) (t₁ t₂ : ℝ) :
-    e1Line q M hqM ξ (t₂ - t₁) N' s₁ s₂ C =
+    sideP (Nat.gcd a b) * e1Line q M hqM ξ (t₂ - t₁) N' s₁ s₂ C =
       (gwM ((1 / 2 : ℝ) : ℂ) / 2 * sideP M₀ * (-1) ^ (s₁.card + s₂.card)) *
         (sideP a * sideP b) *
         (∑' d, eD (1 / 2) d * (conj (rhoD Φ₁ (primeProd s₁) (primeProd s₂) (L := L₀) d t₁) *
@@ -119,8 +119,16 @@ theorem e1Line_sep [NeZero q] [NeZero M] (hqM : q ∣ M) {ξ : DirichletCharacte
     ring
   rw [e, hsep]
   unfold sideP
-  rw [hMpf, prod_union hd₁, prod_union hd₂]
-  ring
+  rw [hMpf, ← union_assoc, prod_union (disjoint_union_left.2 ⟨hd₁, hd₂⟩),
+    Nat.primeFactors_gcd ha hb]
+  have hu := prod_union_inter (s₁ := a.primeFactors) (s₂ := b.primeFactors)
+    (f := fun p : ℕ ↦ (1 - (p : ℂ)⁻¹))
+  linear_combination (gwM ((1 / 2 : ℝ) : ℂ) / 2 * (∏ p ∈ M₀.primeFactors, (1 - (p : ℂ)⁻¹)) *
+      (-1) ^ (s₁.card + s₂.card) *
+      (∑' d, eD (1 / 2) d * (conj (rhoD Φ₁ (primeProd s₁) (primeProd s₂) (L := L₀) d t₁) *
+        rhoD Φ₂ (primeProd s₁) (primeProd s₂) d t₂)) *
+      ∑ c ∈ C.filter (fun c ↦ Nat.Coprime (xc c) L₀),
+        wHalf N' c * (conj (lamC Φ₁ t₁ c) * lamC Φ₂ t₂ c)) * hu
 
 
 theorem lineS_half : lineS (1 / 2) 0 = 1 / 2 := by unfold lineS; push_cast; ring
@@ -149,8 +157,8 @@ theorem e1_family_bound :
       ∀ (a : ι₁ → ℕ) (b : ι₂ → ℕ) (M₀ : ℕ),
       (∀ j₁ j₂, (M j₁ j₂).primeFactors =
         (a j₁).primeFactors ∪ ((b j₂).primeFactors ∪ M₀.primeFactors)) →
-      (∀ j₁ j₂, Disjoint (a j₁).primeFactors ((b j₂).primeFactors ∪ M₀.primeFactors)) →
-      (∀ j₂, Disjoint (b j₂).primeFactors M₀.primeFactors) →
+      (∀ j₁, a j₁ ≠ 0 ∧ Disjoint (a j₁).primeFactors M₀.primeFactors) →
+      (∀ j₂, b j₂ ≠ 0 ∧ Disjoint (b j₂).primeFactors M₀.primeFactors) →
       ∀ {s₁ s₂ : Finset ℕ}, s₁ ⊆ L₀.primeFactors → s₂ ⊆ L₀.primeFactors →
       ∀ {N' T' Mφ : ℝ} {φ : ℝ → ℝ}, 1 ≤ T' → ContDiff ℝ ∞ φ →
       (∀ x, |φ x| ≤ Mφ ∧ |deriv φ x| ≤ Mφ ∧ |deriv (deriv φ) x| ≤ Mφ) →
@@ -161,8 +169,8 @@ theorem e1_family_bound :
       (∀ m : ℤ, SideSieve J₂ (blk T' m) (fun j t c ↦ lamC (Φ₂ j) t c)
         (C.filter fun c ↦ Nat.Coprime (xc c) L₀) D₂) →
       ∀ S₁ S₂ : Set ℝ, BilBound J₁ J₂ S₁ S₂
-        (fun j₁ t₁ j₂ t₂ ↦ (φ ((t₂ - t₁) / T') : ℂ) *
-          e1Line (q j₁ j₂) (M j₁ j₂) (hqM j₁ j₂) (ξ j₁ j₂) (t₂ - t₁) N' s₁ s₂ C)
+        (fun j₁ t₁ j₂ t₂ ↦ (φ ((t₂ - t₁) / T') : ℂ) * (sideP (Nat.gcd (a j₁) (b j₂)) *
+          e1Line (q j₁ j₂) (M j₁ j₂) (hqM j₁ j₂) (ξ j₁ j₂) (t₂ - t₁) N' s₁ s₂ C))
         (K₀ * Mφ * (∏ p ∈ L₀.primeFactors, (1 - (p : ℝ) ^ (-(1 / 2 : ℝ)))⁻¹) ^ 2 * Fc *
           Real.sqrt D₁ * Real.sqrt D₂) := by
   obtain ⟨CA, hCA, hA⟩ := archSep (σ₀ := 1 / 2) (by norm_num) le_rfl
@@ -180,7 +188,8 @@ theorem e1_family_bound :
   set Kc := G * CA * Mφ * SE * (Fc * Real.sqrt D₁ * Real.sqrt D₂) with hKc
   have hKc0 : 0 ≤ Kc := by positivity
   set K : ι₁ → ℝ → ι₂ → ℝ → ℂ := fun j₁ t₁ j₂ t₂ ↦ (φ ((t₂ - t₁) / T') : ℂ) *
-    e1Line (q j₁ j₂) (M j₁ j₂) (hqM j₁ j₂) (ξ j₁ j₂) (t₂ - t₁) N' s₁ s₂ C with hKdef
+    (sideP (Nat.gcd (a j₁) (b j₂)) *
+      e1Line (q j₁ j₂) (M j₁ j₂) (hqM j₁ j₂) (ξ j₁ j₂) (t₂ - t₁) N' s₁ s₂ C) with hKdef
   have hsM₁ : ∀ j₁ j₂, s₁ ⊆ (M j₁ j₂).primeFactors := fun j₁ j₂ ↦ h₁.trans (hE j₁ j₂).sub
   have hsM₂ : ∀ j₁ j₂, s₂ ⊆ (M j₁ j₂).primeFactors := fun j₁ j₂ ↦ h₂.trans (hE j₁ j₂).sub
   have hφc : Continuous fun t : ℝ ↦ (φ (t / T') : ℂ) :=
@@ -214,7 +223,8 @@ theorem e1_family_bound :
       hside
     refine (hz.congr fun j₁ t₁ j₂ t₂ ↦ ?_).mono ?_
     · simp only [hKdef]
-      rw [e1Line_sep (hqM j₁ j₂) (hξ j₁ j₂) (hE j₁ j₂) h₁ h₂ N' (hMpf j₁ j₂) (hd₁ j₁ j₂) (hd₂ j₂)
+      rw [e1Line_sep (hqM j₁ j₂) (hξ j₁ j₂) (hE j₁ j₂) h₁ h₂ N' (hMpf j₁ j₂) (hd₁ j₁).1 (hd₂ j₂).1
+        (hd₁ j₁).2 (hd₂ j₂).2
         C t₁ t₂, ← hP, ← lineS_half, ← hinv (t₂ - t₁), Complex.conj_conj]
       unfold gfLoc
       rw [gammaFac_half', tsum_mul_right]
@@ -239,9 +249,9 @@ theorem e1_family_bound :
   have hfin : BilBound J₁ J₂ S₁ S₂ K (9 * Kc) := by
     refine bilBound_of_blocks (fun j₁ j₂ ↦ ?_) hT0 (fun j₁ t₁ j₂ t₂ ht ↦ ?_) hKc0
       (fun m₁ m₂ _ ↦ hblk m₁ m₂) S₁ S₂
-    · exact (hφc.comp (continuous_snd.sub continuous_fst)).mul
+    · exact (hφc.comp (continuous_snd.sub continuous_fst)).mul (continuous_const.mul
         ((continuous_e1Line (hqM j₁ j₂) (ξ j₁ j₂) N' (hsM₁ j₁ j₂) (hsM₂ j₁ j₂) C).comp
-          (continuous_snd.sub continuous_fst))
+          (continuous_snd.sub continuous_fst)))
     · simp only [hKdef]
       have : φ ((t₂ - t₁) / T') = 0 := by
         refine image_eq_zero_of_notMem_tsupport fun hm ↦ ?_

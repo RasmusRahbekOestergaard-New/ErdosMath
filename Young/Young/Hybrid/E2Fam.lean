@@ -25,15 +25,31 @@ noncomputable def zFac (N' ε : ℝ) (q₀ M₀ : ℕ) (k : ℕ) (y : ℝ) : ℂ
     (∏ p ∈ M₀.primeFactors, (1 - (p : ℂ) ^ (-(2 * (1 - lineS ε y))))) *
       riemannZeta (2 * (1 - lineS ε y)) * (-1) ^ k
 
-/-- **The separated form of `e2Int`** with the side factors split off. -/
+/-- The Euler factor `∏_{p | G} (1 - p^{-2(1-s)})` on the line `s = 1 - ε + iy`. -/
+noncomputable def eulX (G : ℕ) (ε y : ℝ) : ℂ :=
+  ∏ p ∈ G.primeFactors, (1 - (p : ℂ) ^ (-(2 * (1 - lineS ε y))))
+
+theorem continuous_eulX (G : ℕ) (ε : ℝ) : Continuous fun y ↦ eulX G ε y := by
+  unfold eulX
+  refine continuous_finsetProd _ fun p hp ↦ continuous_const.sub ?_
+  have hp0 : (p : ℂ) ≠ 0 := by exact_mod_cast (Nat.prime_of_mem_primeFactors hp).ne_zero
+  exact Continuous.const_cpow (by unfold lineS; fun_prop) (Or.inl hp0)
+
+theorem norm_eulX_le (G : ℕ) {ε : ℝ} (hε : 0 < ε) (y : ℝ) :
+    ‖eulX G ε y‖ ≤ 2 ^ G.primeFactors.card := norm_prod_one_sub_le G hε y
+
+theorem eulX_one (ε y : ℝ) : eulX 1 ε y = 1 := by simp [eulX]
+
+/-- **The separated form of `e2Int`** with the side factors split off; the common primes of `a`
+and `b` are counted twice through `eulX (gcd a b)`. -/
 theorem e2Int_sep {q M L₀ : ℕ} [NeZero q] [NeZero M] (hqM : q ∣ M) {ξ : DirichletCharacter ℂ q}
     {Φ₁ Φ₂ : ℕ → ℂ} (hξ : ∀ n : ℕ, ξ n = conj (Φ₁ n) * Φ₂ n) (hE : EulerSupp M L₀ ξ)
     {s₁ s₂ : Finset ℕ} (h₁ : s₁ ⊆ L₀.primeFactors) (h₂ : s₂ ⊆ L₀.primeFactors) (N' : ℝ)
     {ε : ℝ} (hε : 0 < ε) (hε2 : ε < 1 / 2) {a b q₀ M₀ : ℕ} (hq : q = a * b * q₀)
     (hMpf : M.primeFactors = a.primeFactors ∪ (b.primeFactors ∪ M₀.primeFactors))
-    (hd₁ : Disjoint a.primeFactors (b.primeFactors ∪ M₀.primeFactors))
+    (ha : a ≠ 0) (hb : b ≠ 0) (hd₁ : Disjoint a.primeFactors M₀.primeFactors)
     (hd₂ : Disjoint b.primeFactors M₀.primeFactors) (C : Finset CopPair) (t₁ t₂ y : ℝ) :
-    e2Int q M hqM ξ (t₂ - t₁) N' ε s₁ s₂ C y =
+    e2Int q M hqM ξ (t₂ - t₁) N' ε s₁ s₂ C y * eulX (Nat.gcd a b) ε y =
       zFac N' ε q₀ M₀ (s₁.card + s₂.card) y * (sideA a ε y * sideA b ε y) *
         gammaFac (1 - lineS ε y) (t₂ - t₁) *
         (∑' d, eD (lineS ε y) d * (conj (rhoD Φ₁ (primeProd s₁) (primeProd s₂) (L := L₀) d t₁) *
@@ -45,11 +61,26 @@ theorem e2Int_sep {q M L₀ : ℕ} [NeZero q] [NeZero M] (hqM : q ∣ M) {ξ : D
   unfold e2Int
   rw [hsep]
   have hw : 2 * (1 - lineS ε y) ≠ 1 := LFunctionTrivChar_line_ne_one hε2 y
-  rw [DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta hw, hMpf,
-    prod_union hd₁, prod_union hd₂, hq, Nat.cast_mul, natCast_mul_natCast_cpow, Nat.cast_mul,
-    natCast_mul_natCast_cpow]
-  unfold zFac sideA
-  ring
+  have key : (∏ p ∈ a.primeFactors ∪ (b.primeFactors ∪ M₀.primeFactors),
+        (1 - (p : ℂ) ^ (-(2 * (1 - lineS ε y))))) *
+      ∏ p ∈ (Nat.gcd a b).primeFactors, (1 - (p : ℂ) ^ (-(2 * (1 - lineS ε y)))) =
+      (∏ p ∈ M₀.primeFactors, (1 - (p : ℂ) ^ (-(2 * (1 - lineS ε y))))) *
+        ((∏ p ∈ a.primeFactors, (1 - (p : ℂ) ^ (-(2 * (1 - lineS ε y))))) *
+          ∏ p ∈ b.primeFactors, (1 - (p : ℂ) ^ (-(2 * (1 - lineS ε y))))) := by
+    rw [← union_assoc, prod_union (disjoint_union_left.2 ⟨hd₁, hd₂⟩), Nat.primeFactors_gcd ha hb,
+      ← prod_union_inter (s₁ := a.primeFactors) (s₂ := b.primeFactors)]
+    ring
+  rw [DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta hw, hMpf, hq, Nat.cast_mul,
+    natCast_mul_natCast_cpow, Nat.cast_mul, natCast_mul_natCast_cpow]
+  unfold zFac sideA eulX
+  linear_combination (1 / (2 * Real.pi) * gwM (lineS ε y) * (N' : ℂ) ^ lineS ε y *
+    (a : ℂ) ^ (1 - 2 * lineS ε y) * (b : ℂ) ^ (1 - 2 * lineS ε y) *
+    (q₀ : ℂ) ^ (1 - 2 * lineS ε y) * riemannZeta (2 * (1 - lineS ε y)) *
+    (-1) ^ (s₁.card + s₂.card) * gammaFac (1 - lineS ε y) (t₂ - t₁) *
+    (∑' d, eD (lineS ε y) d * (conj (rhoD Φ₁ (primeProd s₁) (primeProd s₂) (L := L₀) d t₁) *
+      rhoD Φ₂ (primeProd s₁) (primeProd s₂) d t₂)) *
+    ∑ c ∈ C.filter (fun c ↦ Nat.Coprime (xc c) L₀),
+      ((xc c : ℕ) : ℂ) ^ (-(1 - lineS ε y)) * (conj (lamC Φ₁ t₁ c) * lamC Φ₂ t₂ c)) * key
 
 /-- `e2Line` is continuous in `u`. -/
 theorem continuous_e2Line {q M : ℕ} [NeZero q] [NeZero M] (hqM : q ∣ M)
@@ -68,6 +99,47 @@ theorem continuous_e2Line {q M : ℕ} [NeZero q] [NeZero M] (hqM : q ∣ M)
       Continuous.comp (g := fun p : ℝ × ℝ ↦ e2Int q M hqM ξ p.2 N' ε s₁ s₂ C p.1) hc
         (f := fun u : ℝ ↦ (y, u)) (by fun_prop))
 
+
+/-- `e2Line` with the Euler factor of extra primes `G` inside the `y`-integral. -/
+noncomputable def e2LineG (q M : ℕ) [NeZero M] (hqM : q ∣ M) (ξ : DirichletCharacter ℂ q)
+    (u N' ε : ℝ) (s₁ s₂ : Finset ℕ) (C : Finset CopPair) (G : ℕ) : ℂ :=
+  ∫ y, e2Int q M hqM ξ u N' ε s₁ s₂ C y * eulX G ε y
+
+theorem e2LineG_one {q M : ℕ} [NeZero q] [NeZero M] (hqM : q ∣ M)
+    (ξ : DirichletCharacter ℂ q) (u : ℝ) {N' : ℝ} (hN : 0 < N') {ε : ℝ} (hε : 0 < ε)
+    (hε2 : ε < 1 / 2) (s₁ s₂ : Finset ℕ) (C : Finset CopPair) :
+    e2LineG q M hqM ξ u N' ε s₁ s₂ C 1 = e2Line q M hqM ξ u N' ε s₁ s₂ C := by
+  unfold e2LineG
+  simp only [eulX_one, mul_one]
+  rw [e2Line_eq_integral hqM ξ u hN hε hε2]
+
+theorem continuous_e2LineG {q M : ℕ} [NeZero q] [NeZero M] (hqM : q ∣ M)
+    (ξ : DirichletCharacter ℂ q) {N' : ℝ} (hN : 0 < N') {ε : ℝ} (hε : 0 < ε) (hε2 : ε < 1 / 2)
+    {s₁ s₂ : Finset ℕ} (h₁ : s₁ ⊆ M.primeFactors) (h₂ : s₂ ⊆ M.primeFactors) (C : Finset CopPair)
+    (G : ℕ) : Continuous fun u ↦ e2LineG q M hqM ξ u N' ε s₁ s₂ C G := by
+  obtain ⟨K, hK, hb⟩ := norm_e2Int_le hqM ξ hN hε hε2 h₁ h₂ C
+  unfold e2LineG
+  have hc : Continuous fun p : ℝ × ℝ ↦ e2Int q M hqM ξ p.2 N' ε s₁ s₂ C p.1 * eulX G ε p.1 :=
+    (continuous_e2Int hqM ξ hN hε hε2 h₁ h₂ C).mul
+      ((continuous_eulX G ε).comp continuous_fst)
+  refine continuous_of_dominated
+    (bound := fun y ↦ K * 2 ^ G.primeFactors.card * (‖gwM (lineS ε y)‖ * (1 + |y|) ^ 3))
+    (fun u ↦ (Continuous.comp (g := fun p : ℝ × ℝ ↦
+      e2Int q M hqM ξ p.2 N' ε s₁ s₂ C p.1 * eulX G ε p.1) hc
+      (f := fun y : ℝ ↦ (y, u)) (by fun_prop)).aestronglyMeasurable)
+    (fun u ↦ Filter.Eventually.of_forall fun y ↦ ?_)
+    ((integrable_norm_gwM_pow ε 3).const_mul _)
+    (Filter.Eventually.of_forall fun y ↦
+      Continuous.comp (g := fun p : ℝ × ℝ ↦
+        e2Int q M hqM ξ p.2 N' ε s₁ s₂ C p.1 * eulX G ε p.1) hc
+        (f := fun u : ℝ ↦ (y, u)) (by fun_prop))
+  rw [norm_mul]
+  have h1 := hb u y
+  have h2 := norm_eulX_le G hε y
+  calc ‖e2Int q M hqM ξ u N' ε s₁ s₂ C y‖ * ‖eulX G ε y‖
+      ≤ (K * (‖gwM (lineS ε y)‖ * (1 + |y|) ^ 3)) * 2 ^ G.primeFactors.card := by
+        gcongr
+    _ = _ := by ring
 
 /-! ### Side factors -/
 
@@ -142,7 +214,7 @@ theorem e2_family_bound {ε : ℝ} (hε : 0 < ε) (hε2 : ε < 1 / 2) :
       (∀ j₁ j₂, q j₁ j₂ = a j₁ * b j₂ * q₀) →
       (∀ j₁ j₂, (M j₁ j₂).primeFactors =
         (a j₁).primeFactors ∪ ((b j₂).primeFactors ∪ M₀.primeFactors)) →
-      (∀ j₁ j₂, Disjoint (a j₁).primeFactors ((b j₂).primeFactors ∪ M₀.primeFactors)) →
+      (∀ j₁, Disjoint (a j₁).primeFactors M₀.primeFactors) →
       (∀ j₂, Disjoint (b j₂).primeFactors M₀.primeFactors) →
       ∀ {Ra Rb : ℝ}, 0 ≤ Ra → 0 ≤ Rb →
       (∀ j, a j ≠ 0 ∧ (a j : ℝ) ^ (2 * ε - 1) * 2 ^ (a j).primeFactors.card ≤ Ra) →
@@ -158,7 +230,8 @@ theorem e2_family_bound {ε : ℝ} (hε : 0 < ε) (hε2 : ε < 1 / 2) :
         (C.filter fun c ↦ Nat.Coprime (xc c) L₀) D₂) →
       ∀ S₁ S₂ : Set ℝ, BilBound J₁ J₂ S₁ S₂
         (fun j₁ t₁ j₂ t₂ ↦ (φ ((t₂ - t₁) / T') : ℂ) *
-          e2Line (q j₁ j₂) (M j₁ j₂) (hqM j₁ j₂) (ξ j₁ j₂) (t₂ - t₁) N' ε s₁ s₂ C)
+          e2LineG (q j₁ j₂) (M j₁ j₂) (hqM j₁ j₂) (ξ j₁ j₂) (t₂ - t₁) N' ε s₁ s₂ C
+            (Nat.gcd (a j₁) (b j₂)))
         (K₀ * Mφ * N' ^ (1 - ε) * (q₀ : ℝ) ^ (2 * ε - 1) * 2 ^ M₀.primeFactors.card * Ra * Rb *
           T' ^ (2 * ε - 1) * (∏ p ∈ L₀.primeFactors, (1 - (p : ℝ) ^ (-ε))⁻¹) ^ 2 *
           Real.sqrt D₁ * Real.sqrt D₂) := by
@@ -182,9 +255,11 @@ theorem e2_family_bound {ε : ℝ} (hε : 0 < ε) (hε2 : ε < 1 / 2) :
   have hKc0 : 0 ≤ Kc := by positivity
   -- the kernel and its `y`-integrand
   set K : ι₁ → ℝ → ι₂ → ℝ → ℂ := fun j₁ t₁ j₂ t₂ ↦ (φ ((t₂ - t₁) / T') : ℂ) *
-    e2Line (q j₁ j₂) (M j₁ j₂) (hqM j₁ j₂) (ξ j₁ j₂) (t₂ - t₁) N' ε s₁ s₂ C with hKdef
+    e2LineG (q j₁ j₂) (M j₁ j₂) (hqM j₁ j₂) (ξ j₁ j₂) (t₂ - t₁) N' ε s₁ s₂ C
+      (Nat.gcd (a j₁) (b j₂)) with hKdef
   set Ky : ℝ → ι₁ → ℝ → ι₂ → ℝ → ℂ := fun y j₁ t₁ j₂ t₂ ↦ (φ ((t₂ - t₁) / T') : ℂ) *
-    e2Int (q j₁ j₂) (M j₁ j₂) (hqM j₁ j₂) (ξ j₁ j₂) (t₂ - t₁) N' ε s₁ s₂ C y with hKydef
+    (e2Int (q j₁ j₂) (M j₁ j₂) (hqM j₁ j₂) (ξ j₁ j₂) (t₂ - t₁) N' ε s₁ s₂ C y *
+      eulX (Nat.gcd (a j₁) (b j₂)) ε y) with hKydef
   have hsM₁ : ∀ j₁ j₂, s₁ ⊆ (M j₁ j₂).primeFactors := fun j₁ j₂ ↦ h₁.trans (hE j₁ j₂).sub
   have hsM₂ : ∀ j₁ j₂, s₂ ⊆ (M j₁ j₂).primeFactors := fun j₁ j₂ ↦ h₂.trans (hE j₁ j₂).sub
   have hφc : Continuous fun t : ℝ ↦ (φ (t / T') : ℂ) :=
@@ -221,7 +296,7 @@ theorem e2_family_bound {ε : ℝ} (hε : 0 < ε) (hε2 : ε < 1 / 2) :
     refine (hz.congr fun j₁ t₁ j₂ t₂ ↦ ?_).mono ?_
     · simp only [hKydef]
       rw [e2Int_sep (hqM j₁ j₂) (hξ j₁ j₂) (hE j₁ j₂) h₁ h₂ N' hε hε2 (hq j₁ j₂) (hMpf j₁ j₂)
-        (hd₁ j₁ j₂) (hd₂ j₂) C t₁ t₂ y, ← hP, ← hinv (t₂ - t₁), Complex.conj_conj]
+        (hRa j₁).1 (hRb j₂).1 (hd₁ j₁) (hd₂ j₂) C t₁ t₂ y, ← hP, ← hinv (t₂ - t₁), Complex.conj_conj]
       unfold gfLoc
       rw [one_sub_lineS]
       rw [tsum_mul_right]
@@ -245,8 +320,8 @@ theorem e2_family_bound {ε : ℝ} (hε : 0 < ε) (hε2 : ε < 1 / 2) :
     refine bilBound_of_blocks (fun j₁ j₂ ↦ ?_) hT0 (fun j₁ t₁ j₂ t₂ ht ↦ ?_) (by positivity)
       (fun m₁ m₂ _ ↦ ?_) S₁ S₂
     · exact (hφc.comp (continuous_snd.sub continuous_fst)).mul
-        ((continuous_e2Line (hqM j₁ j₂) (ξ j₁ j₂) hN hε hε2 (hsM₁ j₁ j₂) (hsM₂ j₁ j₂) C).comp
-          (continuous_snd.sub continuous_fst))
+        ((continuous_e2LineG (hqM j₁ j₂) (ξ j₁ j₂) hN hε hε2 (hsM₁ j₁ j₂) (hsM₂ j₁ j₂) C
+          _).comp (continuous_snd.sub continuous_fst))
     · simp only [hKdef]
       have : φ ((t₂ - t₁) / T') = 0 := by
         refine image_eq_zero_of_notMem_tsupport fun hm ↦ ?_
@@ -257,17 +332,33 @@ theorem e2_family_bound {ε : ℝ} (hε : 0 < ε) (hε2 : ε < 1 / 2) :
     · -- the `y`-integral
       have hK := fun j₁ j₂ ↦ norm_e2Int_le (hqM j₁ j₂) (ξ j₁ j₂) hN hε hε2 (hsM₁ j₁ j₂)
         (hsM₂ j₁ j₂) C
-      choose Kj hKj0 hKj using hK
+      choose Kj₀ hKj0₀ hKj₀ using hK
+      set Kj := fun j₁ j₂ ↦ Kj₀ j₁ j₂ * 2 ^ (Nat.gcd (a j₁) (b j₂)).primeFactors.card with hKjd
+      have hKj0 : ∀ j₁ j₂, 0 ≤ Kj j₁ j₂ := fun j₁ j₂ ↦ by
+        have := hKj0₀ j₁ j₂; simp only [hKjd]; positivity
+      have hKj : ∀ j₁ j₂ u y, ‖e2Int (q j₁ j₂) (M j₁ j₂) (hqM j₁ j₂) (ξ j₁ j₂) u N' ε s₁ s₂ C y *
+          eulX (Nat.gcd (a j₁) (b j₂)) ε y‖ ≤ Kj j₁ j₂ * (‖gwM (lineS ε y)‖ * (1 + |y|) ^ 3) := by
+        intro j₁ j₂ u y
+        rw [norm_mul]
+        have h1 := hKj₀ j₁ j₂ u y
+        have h2 := norm_eulX_le (Nat.gcd (a j₁) (b j₂)) hε y
+        have := hKj0₀ j₁ j₂
+        calc _ ≤ (Kj₀ j₁ j₂ * (‖gwM (lineS ε y)‖ * (1 + |y|) ^ 3)) *
+              2 ^ (Nat.gcd (a j₁) (b j₂)).primeFactors.card := by gcongr
+          _ = _ := by simp only [hKjd]; ring
       set KJ := ∑ j₁ ∈ J₁, ∑ j₂ ∈ J₂, Kj j₁ j₂
       have hint := bilBound_integral' (J₁ := J₁) (J₂ := J₂) (S₁ := blk T' m₁) (S₂ := blk T' m₂)
         Ky (K := K) (fun j₁ _ t₁ j₂ _ t₂ ↦ by
           simp only [hKdef, hKydef]
-          rw [e2Line_eq_integral (hqM j₁ j₂) (ξ j₁ j₂) _ hN hε hε2, integral_const_mul])
+          unfold e2LineG
+          rw [integral_const_mul])
         (fun j₁ _ j₂ _ ↦ (hφc.comp ((continuous_snd.comp continuous_snd).sub
           (continuous_fst.comp continuous_snd))).mul
           (Continuous.comp (g := fun p : ℝ × ℝ ↦
-            e2Int (q j₁ j₂) (M j₁ j₂) (hqM j₁ j₂) (ξ j₁ j₂) p.2 N' ε s₁ s₂ C p.1)
-            (continuous_e2Int (hqM j₁ j₂) (ξ j₁ j₂) hN hε hε2 (hsM₁ j₁ j₂) (hsM₂ j₁ j₂) C)
+            e2Int (q j₁ j₂) (M j₁ j₂) (hqM j₁ j₂) (ξ j₁ j₂) p.2 N' ε s₁ s₂ C p.1 *
+              eulX (Nat.gcd (a j₁) (b j₂)) ε p.1)
+            ((continuous_e2Int (hqM j₁ j₂) (ξ j₁ j₂) hN hε hε2 (hsM₁ j₁ j₂) (hsM₂ j₁ j₂) C).mul
+              ((continuous_eulX _ ε).comp continuous_fst))
             (f := fun p : ℝ × ℝ × ℝ ↦ (p.1, p.2.2 - p.2.1)) (by fun_prop)))
         (G := fun y ↦ Mφ * KJ * (‖gwM (lineS ε y)‖ * (1 + |y|) ^ 3))
         ((integrable_norm_gwM_pow ε 3).const_mul _)
@@ -281,7 +372,7 @@ theorem e2_family_bound {ε : ℝ} (hε : 0 < ε) (hε2 : ε < 1 / 2) :
           have := hKj j₁ j₂ (t₂ - t₁) y
           have := (hM ((t₂ - t₁) / T')).1
           calc |φ ((t₂ - t₁) / T')| * ‖e2Int (q j₁ j₂) (M j₁ j₂) (hqM j₁ j₂) (ξ j₁ j₂) (t₂ - t₁)
-                N' ε s₁ s₂ C y‖ ≤ Mφ * (Kj j₁ j₂ * (‖gwM (lineS ε y)‖ * (1 + |y|) ^ 3)) := by
+                N' ε s₁ s₂ C y * eulX (Nat.gcd (a j₁) (b j₂)) ε y‖ ≤ Mφ * (Kj j₁ j₂ * (‖gwM (lineS ε y)‖ * (1 + |y|) ^ 3)) := by
                 gcongr
             _ ≤ Mφ * (KJ * (‖gwM (lineS ε y)‖ * (1 + |y|) ^ 3)) := by gcongr
             _ = _ := by ring)
