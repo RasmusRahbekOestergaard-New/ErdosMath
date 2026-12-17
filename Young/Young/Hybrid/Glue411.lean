@@ -73,10 +73,31 @@ theorem pairAvg_twist {r' : ℕ} [NeZero r'] {S : ℕ} [NeZero S] {s' : ℕ} (hs
   refine sum_congr rfl fun ψ₂ _ ↦ ?_
   rw [pairAvg_const_mul]
 
+theorem pairAvgX_sum {r' : ℕ} [NeZero r'] {α : Type*} (t : Finset α)
+    (H : α → DirichletCharacter ℂ R → DirichletCharacter ℂ r' → DirichletCharacter ℂ r' → ℂ) :
+    pairAvgX (fun γ ψ₁ ψ₂ ↦ ∑ i ∈ t, H i γ ψ₁ ψ₂) = ∑ i ∈ t, pairAvgX (H i) := by
+  classical
+  induction t using Finset.induction_on with
+  | empty => simp [pairAvgX]
+  | insert a t ha ih =>
+    simp only [sum_insert ha]
+    rw [← ih]
+    unfold pairAvgX
+    simp only [mul_add, sum_add_distrib]
+
+theorem pairAvgX_const_mul {r' : ℕ} [NeZero r'] (c : ℂ)
+    (H : DirichletCharacter ℂ R → DirichletCharacter ℂ r' → DirichletCharacter ℂ r' → ℂ) :
+    pairAvgX (fun γ ψ₁ ψ₂ ↦ c * H γ ψ₁ ψ₂) = c * pairAvgX H := by
+  unfold pairAvgX
+  simp only [Finset.mul_sum]
+  exact sum_congr rfl fun γ _ ↦ sum_congr rfl fun u _ ↦ sum_congr rfl fun ψ₁ _ ↦
+    sum_congr rfl fun ψ₂ _ ↦ by ring
+
 end linear
 
 /-- **The bound for one outer tuple**, for a kernel `H(ν₁, θ₁, ν₂, θ₂)` (the sum over the inner
-data already carried out). -/
+data already carried out). For each `(r', k')`, `H` may be replaced by a configuration kernel
+`G(γ, ψ₁, ψ₂, γ_k, φ₁, φ₂)` that agrees with it when `ψ̄₁ψ₂` and `φ̄₁φ₂` are primitive. -/
 theorem config_bound {R k : ℕ} [NeZero R] [NeZero k]
     (H : DirichletCharacter ℂ R → DirichletCharacter ℂ k → DirichletCharacter ℂ R →
       DirichletCharacter ℂ k → ℂ)
@@ -84,16 +105,20 @@ theorem config_bound {R k : ℕ} [NeZero R] [NeZero k]
     (hN₂ : ∀ ν θ, 0 ≤ N₂ ν θ) (Bc : ℕ → ℕ → ℝ)
     (hB0 : ∀ r' ∈ R.divisors, ∀ k' ∈ k.divisors, 0 ≤ Bc r' k')
     (hH : ∀ r' (hr : r' ∈ R.divisors) k' (hk : k' ∈ k.divisors),
-      haveI := neZero_of_dvd (Nat.dvd_of_mem_divisors hr)
-      haveI := neZero_of_dvd (Nat.dvd_of_mem_divisors hk)
+      haveI : NeZero r' := ⟨(Nat.pos_of_mem_divisors hr).ne'⟩
+      haveI : NeZero k' := ⟨(Nat.pos_of_mem_divisors hk).ne'⟩
+      ∃ G : DirichletCharacter ℂ R → DirichletCharacter ℂ r' → DirichletCharacter ℂ r' →
+          DirichletCharacter ℂ k → DirichletCharacter ℂ k' → DirichletCharacter ℂ k' → ℂ,
+        (∀ γ ψ₁ ψ₂ γk φ₁ φ₂, (ψ₁⁻¹ * ψ₂).IsPrimitive → (φ₁⁻¹ * φ₂).IsPrimitive →
+          H (γ * changeLevel (Nat.dvd_of_mem_divisors hr) ψ₁)
+            (γk * changeLevel (Nat.dvd_of_mem_divisors hk) φ₁)
+            (γ * changeLevel (Nat.dvd_of_mem_divisors hr) ψ₂)
+            (γk * changeLevel (Nat.dvd_of_mem_divisors hk) φ₂) = G γ ψ₁ ψ₂ γk φ₁ φ₂) ∧
       ∀ (γ : DirichletCharacter ℂ R) (γk : DirichletCharacter ℂ k)
         (w₁ w₂ : DirichletCharacter ℂ r' → ℂ) (v₁ v₂ : DirichletCharacter ℂ k' → ℂ),
         (∀ ψ, ‖w₁ ψ‖ ≤ 1) → (∀ ψ, ‖w₂ ψ‖ ≤ 1) → (∀ φ, ‖v₁ φ‖ ≤ 1) → (∀ φ, ‖v₂ φ‖ ≤ 1) →
         ‖∑ φ₁, ∑ φ₂, conj (v₁ φ₁) * v₂ φ₂ * ∑ ψ₁, ∑ ψ₂, conj (w₁ ψ₁) * w₂ ψ₂ *
-          H (γ * changeLevel (Nat.dvd_of_mem_divisors hr) ψ₁)
-            (γk * changeLevel (Nat.dvd_of_mem_divisors hk) φ₁)
-            (γ * changeLevel (Nat.dvd_of_mem_divisors hr) ψ₂)
-            (γk * changeLevel (Nat.dvd_of_mem_divisors hk) φ₂)‖ ≤
+          G γ ψ₁ ψ₂ γk φ₁ φ₂‖ ≤
         Bc r' k' *
           Real.sqrt (∑ φ, ∑ ψ, N₁ (γ * changeLevel (Nat.dvd_of_mem_divisors hr) ψ)
             (γk * changeLevel (Nat.dvd_of_mem_divisors hk) φ)) *
@@ -112,18 +137,25 @@ theorem config_bound {R k : ℕ} [NeZero R] [NeZero k]
   obtain ⟨k', hk⟩ := k'
   have hr' := Nat.dvd_of_mem_divisors hr
   have hk' := Nat.dvd_of_mem_divisors hk
-  haveI := neZero_of_dvd hr'
-  haveI := neZero_of_dvd hk'
+  haveI : NeZero r' := ⟨(Nat.pos_of_mem_divisors hr).ne'⟩
+  haveI : NeZero k' := ⟨(Nat.pos_of_mem_divisors hk).ne'⟩
   have hB := hB0 r' hr k' hk
+  obtain ⟨G, hG, hGb⟩ := hH r' hr k' hk
   have hτr : (∑ u : (ZMod r')ˣ, ‖cPrim r' u‖) ≤ (#r'.divisors : ℝ) := sum_norm_cPrim_le r'
   have hτk : (∑ u : (ZMod k')ˣ, ‖cPrim k' u‖) ≤ (#k'.divisors : ℝ) := sum_norm_cPrim_le k'
   have hCk : 0 ≤ ∑ u : (ZMod k')ˣ, ‖cPrim k' u‖ := sum_nonneg fun _ _ ↦ norm_nonneg _
   have hCr : 0 ≤ ∑ u : (ZMod r')ˣ, ‖cPrim r' u‖ := sum_nonneg fun _ _ ↦ norm_nonneg _
-  simp only [pairAvgD]
+  -- rewrite through the configuration kernel
+  have e : pairAvgD R (fun ν₁ ν₂ ↦ pairAvgD k (fun θ₁ θ₂ ↦ H ν₁ θ₁ ν₂ θ₂) k' hk) r' hr =
+      pairAvgX (fun γ ψ₁ ψ₂ ↦ pairAvgX (fun γk φ₁ φ₂ ↦ G γ ψ₁ ψ₂ γk φ₁ φ₂)) := by
+    simp only [pairAvgD, pairAvg_eq_X]
+    refine pairAvgX_congr fun γ ψ₁ ψ₂ hψ ↦ pairAvgX_congr fun γk φ₁ φ₂ hφ ↦ ?_
+    exact hG γ ψ₁ ψ₂ γk φ₁ φ₂ hψ hφ
+  rw [e]
   set n₁ : DirichletCharacter ℂ R → ℝ := fun ν ↦ Real.sqrt (∑ θ, N₁ ν θ)
   set n₂ : DirichletCharacter ℂ R → ℝ := fun ν ↦ Real.sqrt (∑ θ, N₂ ν θ)
-  have outer := norm_pairAvg_le (fun ν₁ ν₂ ↦ pairAvg (fun θ₁ θ₂ ↦ H ν₁ θ₁ ν₂ θ₂) k' hk') hr' n₁ n₂
-    (B := (∑ u : (ZMod k')ˣ, ‖cPrim k' u‖) * Bc r' k') (by positivity) ?_
+  have outer := norm_pairAvgX_le hr' (fun γ ψ₁ ψ₂ ↦ pairAvgX (fun γk φ₁ φ₂ ↦ G γ ψ₁ ψ₂ γk φ₁ φ₂))
+    n₁ n₂ (B := (∑ u : (ZMod k')ˣ, ‖cPrim k' u‖) * Bc r' k') (by positivity) ?_
   · refine outer.trans ?_
     have e1 : ∑ ν, n₁ ν ^ 2 = ∑ ν, ∑ θ, N₁ ν θ := by
       simp only [n₁, Real.sq_sqrt (sum_nonneg fun θ _ ↦ hN₁ _ θ)]
@@ -142,14 +174,22 @@ theorem config_bound {R k : ℕ} [NeZero R] [NeZero k]
           mul_le_mul_of_nonneg_right this (by positivity)
       _ = _ := by ring
   · intro γ w₁ w₂ hw₁ hw₂
-    rw [pairAvg_twist hk' (fun ν₁ ν₂ θ₁ θ₂ ↦ H ν₁ θ₁ ν₂ θ₂) w₁ w₂ γ hr']
+    have tw : ∑ ψ₁ : DirichletCharacter ℂ r', ∑ ψ₂ : DirichletCharacter ℂ r',
+        conj (w₁ ψ₁) * w₂ ψ₂ * pairAvgX (fun γk φ₁ φ₂ ↦ G γ ψ₁ ψ₂ γk φ₁ φ₂) =
+        pairAvgX (fun γk φ₁ φ₂ ↦ ∑ ψ₁ : DirichletCharacter ℂ r', ∑ ψ₂ : DirichletCharacter ℂ r',
+          conj (w₁ ψ₁) * w₂ ψ₂ * G γ ψ₁ ψ₂ γk φ₁ φ₂) := by
+      rw [pairAvgX_sum]
+      refine sum_congr rfl fun ψ₁ _ ↦ ?_
+      rw [pairAvgX_sum]
+      refine sum_congr rfl fun ψ₂ _ ↦ ?_
+      rw [pairAvgX_const_mul]
+    rw [tw]
     set n₁' : DirichletCharacter ℂ k → ℝ := fun θ ↦
       Real.sqrt (∑ ψ, N₁ (γ * changeLevel hr' ψ) θ)
     set n₂' : DirichletCharacter ℂ k → ℝ := fun θ ↦
       Real.sqrt (∑ ψ, N₂ (γ * changeLevel hr' ψ) θ)
-    have inner := norm_pairAvg_le (fun θ₁ θ₂ ↦ ∑ ψ₁ : DirichletCharacter ℂ r',
-      ∑ ψ₂ : DirichletCharacter ℂ r', conj (w₁ ψ₁) * w₂ ψ₂ *
-        H (γ * changeLevel hr' ψ₁) θ₁ (γ * changeLevel hr' ψ₂) θ₂) hk' n₁' n₂' hB ?_
+    have inner := norm_pairAvgX_le hk' (fun γk φ₁ φ₂ ↦ ∑ ψ₁ : DirichletCharacter ℂ r',
+      ∑ ψ₂ : DirichletCharacter ℂ r', conj (w₁ ψ₁) * w₂ ψ₂ * G γ ψ₁ ψ₂ γk φ₁ φ₂) n₁' n₂' hB ?_
     · refine inner.trans (le_of_eq ?_)
       have e1 : ∑ θ, n₁' θ ^ 2 = ∑ ψ, n₁ (γ * changeLevel hr' ψ) ^ 2 := by
         simp only [n₁', n₁, Real.sq_sqrt (sum_nonneg fun _ _ ↦ hN₁ _ _)]
@@ -159,7 +199,7 @@ theorem config_bound {R k : ℕ} [NeZero R] [NeZero k]
         exact sum_comm
       rw [e1, e2]
     · intro γk v₁ v₂ hv₁ hv₂
-      have := hH r' hr k' hk γ γk w₁ w₂ v₁ v₂ hw₁ hw₂ hv₁ hv₂
+      have := hGb γ γk w₁ w₂ v₁ v₂ hw₁ hw₂ hv₁ hv₂
       have e1 : ∑ φ, n₁' (γk * changeLevel hk' φ) ^ 2 = ∑ φ, ∑ ψ,
           N₁ (γ * changeLevel hr' ψ) (γk * changeLevel hk' φ) := by
         simp only [n₁', Real.sq_sqrt (sum_nonneg fun _ _ ↦ hN₁ _ _)]
@@ -221,7 +261,9 @@ theorem cfgN₂_nonneg (Qs : Finset ℕ) (o : ℕ × ℕ × ℕ × ℕ × ℕ)
     0 ≤ cfgN₂ Qs o nrm ν θ :=
   sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ sq_nonneg _
 
-/-- The twisted bilinear bound asked of the configurations of an outer tuple. -/
+/-- The twisted bilinear bound asked of the configurations of an outer tuple: for each `(r', k')`
+a configuration kernel agreeing with `cfgH` on the primitive pairs, with its twisted bilinear forms
+bounded by `Bc r' k'`. -/
 def CfgBound (Qs : Finset ℕ) (o : ℕ × ℕ × ℕ × ℕ × ℕ)
     (F : (q₁ : ℕ) → DirichletCharacter ℂ q₁ → DirichletCharacter ℂ k →
       (q₂ : ℕ) → DirichletCharacter ℂ q₂ → DirichletCharacter ℂ k → ℂ)
@@ -231,14 +273,18 @@ def CfgBound (Qs : Finset ℕ) (o : ℕ × ℕ × ℕ × ℕ × ℕ)
     haveI : NeZero r' := ⟨(Nat.pos_of_mem_divisors hr).ne'⟩
     haveI : NeZero k' := ⟨(Nat.pos_of_mem_divisors hk).ne'⟩
     0 ≤ Bc r' k' ∧
+    ∃ G : DirichletCharacter ℂ o.2.2.2.2 → DirichletCharacter ℂ r' → DirichletCharacter ℂ r' →
+        DirichletCharacter ℂ k → DirichletCharacter ℂ k' → DirichletCharacter ℂ k' → ℂ,
+      (∀ γ ψ₁ ψ₂ γk φ₁ φ₂, (ψ₁⁻¹ * ψ₂).IsPrimitive → (φ₁⁻¹ * φ₂).IsPrimitive →
+        cfgH Qs o F (γ * changeLevel (Nat.dvd_of_mem_divisors hr) ψ₁)
+          (γk * changeLevel (Nat.dvd_of_mem_divisors hk) φ₁)
+          (γ * changeLevel (Nat.dvd_of_mem_divisors hr) ψ₂)
+          (γk * changeLevel (Nat.dvd_of_mem_divisors hk) φ₂) = G γ ψ₁ ψ₂ γk φ₁ φ₂) ∧
     ∀ (γ : DirichletCharacter ℂ o.2.2.2.2) (γk : DirichletCharacter ℂ k)
       (w₁ w₂ : DirichletCharacter ℂ r' → ℂ) (v₁ v₂ : DirichletCharacter ℂ k' → ℂ),
       (∀ ψ, ‖w₁ ψ‖ ≤ 1) → (∀ ψ, ‖w₂ ψ‖ ≤ 1) → (∀ φ, ‖v₁ φ‖ ≤ 1) → (∀ φ, ‖v₂ φ‖ ≤ 1) →
       ‖∑ φ₁, ∑ φ₂, conj (v₁ φ₁) * v₂ φ₂ * ∑ ψ₁, ∑ ψ₂, conj (w₁ ψ₁) * w₂ ψ₂ *
-        cfgH Qs o F (γ * changeLevel (Nat.dvd_of_mem_divisors hr) ψ₁)
-          (γk * changeLevel (Nat.dvd_of_mem_divisors hk) φ₁)
-          (γ * changeLevel (Nat.dvd_of_mem_divisors hr) ψ₂)
-          (γk * changeLevel (Nat.dvd_of_mem_divisors hk) φ₂)‖ ≤
+        G γ ψ₁ ψ₂ γk φ₁ φ₂‖ ≤
       Bc r' k' *
         Real.sqrt (∑ φ, ∑ ψ, cfgN₁ Qs o nrm (γ * changeLevel (Nat.dvd_of_mem_divisors hr) ψ)
           (γk * changeLevel (Nat.dvd_of_mem_divisors hk) φ)) *
