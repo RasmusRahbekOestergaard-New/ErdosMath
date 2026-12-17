@@ -210,6 +210,15 @@ and primitive-character forms) is the starting point. Stages:
      shifted term (`exists_shiftTotal_le`), conditional on a Δ′-type bound.
    - **Main term, first steps**: both residue main terms written as pair sums
      (`smallPart_main_eq`, `mainInf_eq`) and their symmetry (`aSmall_swap`).
+   - **Main term of `S_∞ − S_{≤Y}`** (`MainKey`, `MainReduce`, `MainFar`, `MainDiag`, `MainDBil`,
+     `MainGlue`, `MainOm`, `MainAssembly`): the off-diagonal difference split into far, diagonal,
+     `D` and `Ω` pieces, each bounded (`exists_far_main_le`, `exists_main_diag_le`,
+     `exists_D_total_le`, `exists_Om_total_le`).
+   - **Theorem 1.6, assembled** (`Thm16Prelim`, `Thm16Main`, `Thm16Shift`, `Thm16Box`,
+     `Thm16Smooth`, `Thm16Final`): the bound for one dyadic box (`exists_box_le`), the sum over
+     boxes with the parameter choices (`exists_smooth_core`), and
+     `theorem16''_prim : Theorem16'' primΘ`, proved. The `ε`-window of `Δ̄'` is `(QkTN)^ε`
+     (`DeltaPrimeWin`). Hence `theorem11_of_theorem15' : Theorem15' primΘ → Theorem11`.
 4. **Theorem 1.5** (functional-equation side, Section 4): the functional equation of Dirichlet
    L-functions (in Mathlib), Stirling-type bounds for the gamma factors, Mellin inversion and two
    contour shifts. The largest stage.
