@@ -125,3 +125,4 @@ import Young.Hybrid.BilTriv
 import Young.Hybrid.Tail
 import Young.Hybrid.SidePhase
 import Young.Hybrid.DualLimit
+import Young.Hybrid.SInf
