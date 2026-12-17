@@ -118,4 +118,184 @@ theorem norm_deriv_digamma_sub_inv_le {δ : ℝ} (hδ : 0 < δ) {z : ℂ} (hz : 
   rw [this]
   linarith
 
+
+/-! ### The gamma factor and its size -/
+
+/-- Young's gamma factor (4.4): `γ_s(r) = Γ_ℝ(s+ir)Γ_ℝ(s-ir) / (Γ_ℝ(1-s+ir)Γ_ℝ(1-s-ir))`. -/
+noncomputable def gammaFac (s : ℂ) (r : ℝ) : ℂ :=
+  Complex.Gammaℝ (s + r * Complex.I) * Complex.Gammaℝ (s - r * Complex.I) /
+    (Complex.Gammaℝ (1 - s + r * Complex.I) * Complex.Gammaℝ (1 - s - r * Complex.I))
+
+theorem norm_Gammaℝ (x t : ℝ) :
+    ‖Complex.Gammaℝ (x + t * Complex.I)‖ =
+      Real.pi ^ (-x / 2) * ‖Complex.Gamma ((x / 2 : ℝ) + (t / 2 : ℝ) * Complex.I)‖ := by
+  rw [Complex.Gammaℝ_def, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos Real.pi_pos]
+  congr 2
+  · simp
+  · congr 1; push_cast; ring
+
+theorem norm_Gamma_conj' (x t : ℝ) :
+    ‖Complex.Gamma (x + ((-t : ℝ) : ℂ) * Complex.I)‖ = ‖Complex.Gamma (x + t * Complex.I)‖ := by
+  have : ((x : ℂ) + ((-t : ℝ) : ℂ) * Complex.I) = (starRingEnd ℂ) (x + t * Complex.I) := by
+    apply Complex.ext <;> simp
+  rw [this, Complex.Gamma_conj, Complex.norm_conj]
+
+/-- `|γ_s(r)|` in terms of four values of `Γ` on vertical lines. -/
+theorem norm_gammaFac (σ y r : ℝ) :
+    ‖gammaFac (σ + y * Complex.I) r‖ = Real.pi ^ (1 - 2 * σ) *
+      (‖Complex.Gamma ((σ / 2 : ℝ) + ((y + r) / 2 : ℝ) * Complex.I)‖ /
+        ‖Complex.Gamma (((1 - σ) / 2 : ℝ) + ((y + r) / 2 : ℝ) * Complex.I)‖) *
+      (‖Complex.Gamma ((σ / 2 : ℝ) + ((y - r) / 2 : ℝ) * Complex.I)‖ /
+        ‖Complex.Gamma (((1 - σ) / 2 : ℝ) + ((y - r) / 2 : ℝ) * Complex.I)‖) := by
+  unfold gammaFac
+  have e1 : (σ : ℂ) + y * Complex.I + r * Complex.I = (σ : ℂ) + ((y + r : ℝ) : ℂ) * Complex.I := by
+    push_cast; ring
+  have e2 : (σ : ℂ) + y * Complex.I - r * Complex.I = (σ : ℂ) + ((y - r : ℝ) : ℂ) * Complex.I := by
+    push_cast; ring
+  have e3 : 1 - ((σ : ℂ) + y * Complex.I) + r * Complex.I =
+      ((1 - σ : ℝ) : ℂ) + ((-(y - r) : ℝ) : ℂ) * Complex.I := by push_cast; ring
+  have e4 : 1 - ((σ : ℂ) + y * Complex.I) - r * Complex.I =
+      ((1 - σ : ℝ) : ℂ) + ((-(y + r) : ℝ) : ℂ) * Complex.I := by push_cast; ring
+  rw [e1, e2, e3, e4, norm_div, norm_mul, norm_mul, norm_Gammaℝ, norm_Gammaℝ, norm_Gammaℝ,
+    norm_Gammaℝ]
+  have c3 : ((-(y - r) : ℝ) / 2 : ℝ) = -((y - r) / 2) := by ring
+  have c4 : ((-(y + r) : ℝ) / 2 : ℝ) = -((y + r) / 2) := by ring
+  rw [c3, c4, norm_Gamma_conj', norm_Gamma_conj']
+  have hπ : Real.pi ^ (1 - 2 * σ) =
+      (Real.pi ^ (-σ / 2) * Real.pi ^ (-σ / 2)) / (Real.pi ^ (-(1 - σ) / 2) *
+        Real.pi ^ (-(1 - σ) / 2)) := by
+    rw [← Real.rpow_add Real.pi_pos, ← Real.rpow_add Real.pi_pos, ← Real.rpow_sub Real.pi_pos]
+    congr 1; ring
+  rw [hπ]
+  field_simp
+
+/-- For `0 < σ₀ ≤ σ ≤ 1/2`, `|Γ(σ/2 + ib)| / |Γ((1-σ)/2 + ib)| ≤ e^{K} (1 + |b|)^{σ - 1/2}`. -/
+theorem Gamma_quot_le {σ₀ σ : ℝ} (hσ₀ : 0 < σ₀) (hσ₀σ : σ₀ ≤ σ) (hσ : σ ≤ 1 / 2) (b : ℝ) :
+    let K := 1 / (2 * (σ₀ / 2)) + (1 / (σ₀ / 2) ^ 3 + 1 / (σ₀ / 2) ^ 2) / 3 +
+      Real.log (1 / 2 + 1) + Real.log (2 / (σ₀ / 2))
+    ‖Complex.Gamma ((σ / 2 : ℝ) + b * Complex.I)‖ /
+        ‖Complex.Gamma (((1 - σ) / 2 : ℝ) + b * Complex.I)‖ ≤
+      Real.exp K * (1 + |b|) ^ (σ - 1 / 2) := by
+  intro K
+  have hσ₀1 : σ₀ / 2 ≤ 1 := by linarith
+  obtain ⟨hlo, -⟩ := norm_Gamma_ratio_bounds (δ := σ₀ / 2) (A := 1 / 2) (by positivity) hσ₀1
+    (a := (1 - σ) / 2) (a' := σ / 2) (b := b) (by linarith) (by linarith) (by linarith)
+  have hpos : 0 < ‖Complex.Gamma (((1 - σ) / 2 : ℝ) + b * Complex.I)‖ := by
+    refine norm_pos_iff.mpr (Complex.Gamma_ne_zero_of_re_pos ?_)
+    simp; linarith
+  rw [div_le_iff₀ hpos]
+  have hd : (1 - σ) / 2 - σ / 2 = 1 / 2 - σ := by ring
+  rw [hd] at hlo
+  have hK0 : 0 ≤ K := by
+    have h1 : 0 ≤ Real.log (1 / 2 + 1) := Real.log_nonneg (by norm_num)
+    have h2 : 0 ≤ Real.log (2 / (σ₀ / 2)) := Real.log_nonneg (by
+      rw [le_div_iff₀ (by positivity)]; linarith)
+    positivity
+  have hb1 : (1 : ℝ) ≤ 1 + |b| := by linarith [abs_nonneg b]
+  -- `‖Γ(σ/2+ib)‖ ≤ ‖Γ((1-σ)/2+ib)‖ e^{K(1/2-σ)} (1+|b|)^{σ-1/2}`
+  have hG := norm_nonneg (Complex.Gamma ((σ / 2 : ℝ) + b * Complex.I))
+  have key : ‖Complex.Gamma ((σ / 2 : ℝ) + b * Complex.I)‖ ≤
+      ‖Complex.Gamma (((1 - σ) / 2 : ℝ) + b * Complex.I)‖ *
+        (Real.exp (K * (1 / 2 - σ)) * (1 + |b|) ^ (σ - 1 / 2)) := by
+    have hprod : Real.exp (-(K * (1 / 2 - σ))) * (1 + |b|) ^ (1 / 2 - σ) *
+        (Real.exp (K * (1 / 2 - σ)) * (1 + |b|) ^ (σ - 1 / 2)) = 1 := by
+      have : Real.exp (-(K * (1 / 2 - σ))) * Real.exp (K * (1 / 2 - σ)) = 1 := by
+        rw [← Real.exp_add]; simp
+      have h2 : (1 + |b|) ^ (1 / 2 - σ) * (1 + |b|) ^ (σ - 1 / 2) = 1 := by
+        rw [← Real.rpow_add (by linarith)]; simp
+      calc _ = (Real.exp (-(K * (1 / 2 - σ))) * Real.exp (K * (1 / 2 - σ))) *
+            ((1 + |b|) ^ (1 / 2 - σ) * (1 + |b|) ^ (σ - 1 / 2)) := by ring
+        _ = 1 := by rw [this, h2, one_mul]
+    have hX : 0 ≤ Real.exp (K * (1 / 2 - σ)) * (1 + |b|) ^ (σ - 1 / 2) := by positivity
+    calc ‖Complex.Gamma ((σ / 2 : ℝ) + b * Complex.I)‖
+        = ‖Complex.Gamma ((σ / 2 : ℝ) + b * Complex.I)‖ *
+            (Real.exp (-(K * (1 / 2 - σ))) * (1 + |b|) ^ (1 / 2 - σ)) *
+            (Real.exp (K * (1 / 2 - σ)) * (1 + |b|) ^ (σ - 1 / 2)) := by
+          rw [mul_assoc, hprod, mul_one]
+      _ ≤ _ := mul_le_mul_of_nonneg_right hlo hX
+  refine key.trans ?_
+  rw [mul_comm]
+  refine mul_le_mul_of_nonneg_right ?_ hpos.le
+  refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) (by positivity)
+  nlinarith
+
+/-- `(1 + |y ± r|/2)^{-e} ≤ (1 + |y|)^e (1 + |r|)^{-e} 2^e` for `e ≥ 0` (Peetre). -/
+theorem peetre {y r e : ℝ} (he : 0 ≤ e) (t : ℝ) (ht : |t| = |y + r| ∨ |t| = |y - r|) :
+    (1 + |t / 2|) ^ (-e) ≤ 2 ^ e * (1 + |y|) ^ e * (1 + |r|) ^ (-e) := by
+  have h1 : (1 + |r|) ≤ 2 * (1 + |y|) * (1 + |t / 2|) := by
+    have : |r| ≤ |y| + |t| := by
+      rcases ht with h | h
+      · rw [h]
+        have e : r = (y + r) + (-y) := by ring
+        have := abs_add_le (y + r) (-y)
+        rw [abs_neg, ← e] at this; linarith
+      · rw [h]
+        have e : r = -(y - r) + y := by ring
+        have := abs_add_le (-(y - r)) y
+        rw [abs_neg, ← e] at this; linarith
+    rw [abs_div, abs_two]
+    nlinarith [abs_nonneg y, abs_nonneg t]
+  have hpos : 0 < 1 + |t / 2| := by positivity
+  rw [Real.rpow_neg (by positivity), Real.rpow_neg (by positivity),
+    ← div_eq_mul_inv, le_div_iff₀ (by positivity), ← Real.mul_rpow (by positivity) (by positivity)]
+  rw [inv_mul_le_iff₀ (by positivity), ← Real.mul_rpow (by positivity) (by positivity)]
+  · exact Real.rpow_le_rpow (by positivity) (by linarith) he
+
+/-- **Size of the gamma factor** for `0 < σ₀ ≤ σ ≤ 1/2`:
+`|γ_s(r)| ≤ C (1 + |y|) (1 + |r|)^{2σ - 1}`. -/
+theorem norm_gammaFac_le {σ₀ : ℝ} (hσ₀ : 0 < σ₀) (hσ₀2 : σ₀ ≤ 1 / 2) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ σ y r : ℝ, σ₀ ≤ σ → σ ≤ 1 / 2 →
+      ‖gammaFac (σ + y * Complex.I) r‖ ≤ C * (1 + |y|) * (1 + |r|) ^ (2 * σ - 1) := by
+  set K := 1 / (2 * (σ₀ / 2)) + (1 / (σ₀ / 2) ^ 3 + 1 / (σ₀ / 2) ^ 2) / 3 +
+      Real.log (1 / 2 + 1) + Real.log (2 / (σ₀ / 2)) with hK
+  refine ⟨Real.pi * Real.exp K ^ 2 * 2, by positivity, fun σ y r hσ₀σ hσ ↦ ?_⟩
+  rw [norm_gammaFac]
+  have q1 := Gamma_quot_le hσ₀ hσ₀σ hσ ((y + r) / 2)
+  have q2 := Gamma_quot_le hσ₀ hσ₀σ hσ ((y - r) / 2)
+  simp only at q1 q2
+  rw [← hK] at q1 q2
+  set e := 1 / 2 - σ with he
+  have he0 : 0 ≤ e := by linarith
+  have he1 : e ≤ 1 / 2 := by linarith
+  have p1 := peetre (y := y) (r := r) he0 (y + r) (Or.inl rfl)
+  have p2 := peetre (y := y) (r := r) he0 (y - r) (Or.inr rfl)
+  have hs : σ - 1 / 2 = -e := by rw [he]; ring
+  rw [hs] at q1 q2
+  have hπ : Real.pi ^ (1 - 2 * σ) ≤ Real.pi := by
+    rw [show (1 - 2 * σ) = 2 * e by rw [he]; ring]
+    calc Real.pi ^ (2 * e) ≤ Real.pi ^ (1 : ℝ) :=
+          Real.rpow_le_rpow_of_exponent_le (by linarith [Real.pi_gt_three]) (by linarith)
+      _ = Real.pi := Real.rpow_one _
+  have hy : (2 : ℝ) ^ e * (1 + |y|) ^ e * (2 ^ e * (1 + |y|) ^ e) ≤ 2 * (1 + |y|) := by
+    have h2 : (2 : ℝ) ^ e * 2 ^ e ≤ 2 := by
+      rw [← Real.rpow_add (by norm_num)]
+      calc (2 : ℝ) ^ (e + e) ≤ 2 ^ (1 : ℝ) :=
+            Real.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith)
+        _ = 2 := Real.rpow_one 2
+    have hy2 : (1 + |y|) ^ e * (1 + |y|) ^ e ≤ 1 + |y| := by
+      rw [← Real.rpow_add (by positivity)]
+      calc (1 + |y|) ^ (e + e) ≤ (1 + |y|) ^ (1 : ℝ) :=
+            Real.rpow_le_rpow_of_exponent_le (by linarith [abs_nonneg y]) (by linarith)
+        _ = 1 + |y| := Real.rpow_one _
+    calc _ = (2 ^ e * 2 ^ e) * ((1 + |y|) ^ e * (1 + |y|) ^ e) := by ring
+      _ ≤ 2 * (1 + |y|) := mul_le_mul h2 hy2 (by positivity) (by norm_num)
+  have hr : (1 + |r|) ^ (-e) * (1 + |r|) ^ (-e) = (1 + |r|) ^ (2 * σ - 1) := by
+    rw [← Real.rpow_add (by positivity)]; congr 1; rw [he]; ring
+  have hq1 : ‖Complex.Gamma ((σ / 2 : ℝ) + ((y + r) / 2 : ℝ) * Complex.I)‖ /
+      ‖Complex.Gamma (((1 - σ) / 2 : ℝ) + ((y + r) / 2 : ℝ) * Complex.I)‖ ≤
+      Real.exp K * (2 ^ e * (1 + |y|) ^ e * (1 + |r|) ^ (-e)) :=
+    q1.trans (mul_le_mul_of_nonneg_left p1 (by positivity))
+  have hq2 : ‖Complex.Gamma ((σ / 2 : ℝ) + ((y - r) / 2 : ℝ) * Complex.I)‖ /
+      ‖Complex.Gamma (((1 - σ) / 2 : ℝ) + ((y - r) / 2 : ℝ) * Complex.I)‖ ≤
+      Real.exp K * (2 ^ e * (1 + |y|) ^ e * (1 + |r|) ^ (-e)) :=
+    q2.trans (mul_le_mul_of_nonneg_left p2 (by positivity))
+  calc _ ≤ Real.pi * (Real.exp K * (2 ^ e * (1 + |y|) ^ e * (1 + |r|) ^ (-e))) *
+        (Real.exp K * (2 ^ e * (1 + |y|) ^ e * (1 + |r|) ^ (-e))) := by
+        gcongr
+    _ = Real.pi * Real.exp K ^ 2 * ((2 ^ e * (1 + |y|) ^ e * (2 ^ e * (1 + |y|) ^ e)) *
+        ((1 + |r|) ^ (-e) * (1 + |r|) ^ (-e))) := by ring
+    _ ≤ Real.pi * Real.exp K ^ 2 * ((2 * (1 + |y|)) * ((1 + |r|) ^ (-e) * (1 + |r|) ^ (-e))) := by
+        gcongr
+    _ = Real.pi * Real.exp K ^ 2 * 2 * (1 + |y|) * (1 + |r|) ^ (2 * σ - 1) := by rw [hr]; ring
+
 end Young.Hybrid
