@@ -115,3 +115,4 @@ import Young.Hybrid.SideYoung
 import Young.Hybrid.BilBlocks
 import Young.Hybrid.SepCore
 import Young.Hybrid.SepPair
+import Young.Hybrid.SepLine
