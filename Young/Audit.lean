@@ -92,3 +92,10 @@ import Young
 #print axioms Young.Hybrid.hTot_eq_reduced
 #print axioms Young.Hybrid.kernel_eq_fSep
 #print axioms Young.Hybrid.fourierChar_inner_ptSep
+#print axioms Young.Hybrid.exists_near_bound
+#print axioms Young.Hybrid.smoothSum_le_boxes
+#print axioms Young.Hybrid.exists_bilin_restInf_le
+#print axioms Young.Hybrid.exists_shiftTotal_le
+#print axioms Young.Hybrid.smallPart_main_eq
+#print axioms Young.Hybrid.mainInf_eq
+#print axioms Young.Hybrid.aSmall_swap
