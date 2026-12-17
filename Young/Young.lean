@@ -120,3 +120,4 @@ import Young.Hybrid.SepE2
 import Young.Hybrid.E2Int
 import Young.Hybrid.E2Help
 import Young.Hybrid.E2Fam
+import Young.Hybrid.E1Fam
