@@ -43,10 +43,10 @@ theorem sTrunc_eq (Fm : Finset ι) (β : ι → ℝ → ℂ) (Φ : ι → ℕ �
     (hΦ : ∀ x m n, Φ x (m * n) = Φ x m * Φ x n)
     (hΦ2 : ∀ x g, Φ x g * conj (Φ x g) = if Nat.Coprime g (qx x * k) then 1 else 0)
     {N : ℝ} (hN : 0 < N) {p : ℕ × ℕ} (h1 : 0 < p.1) (h2 : 0 < p.2) (j : ℕ) :
-    sInfTerm (fun p ↦ ∑ x ∈ Fm, sideC β Φ x p) N ((j + 1) * p.1 - 1, (j + 1) * p.2 - 1) =
+    sInfTermA (fun p ↦ ∑ x ∈ Fm, sideC β Φ x p) N ((j + 1) * p.1 - 1, (j + 1) * p.2 - 1) =
       lgw ((((j + 1 : ℕ) : ℝ) ^ 2) / (N / (p.1 * p.2 : ℕ))) *
         ‖∑ x ∈ Fm with Nat.Coprime (j + 1) (qx x * k), sideC β Φ x p‖ ^ 2 := by
-  unfold sInfTerm
+  unfold sInfTermA
   have a1 : 0 < (j + 1) * p.1 := by positivity
   have a2 : 0 < (j + 1) * p.2 := by positivity
   simp only [Nat.sub_add_cancel a1, Nat.sub_add_cancel a2]

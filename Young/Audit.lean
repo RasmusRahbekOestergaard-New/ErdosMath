@@ -111,3 +111,14 @@ import Young
 #print axioms Young.Hybrid.exists_smooth_core
 #print axioms Young.Hybrid.theorem16''_prim
 #print axioms Young.Hybrid.theorem11_of_theorem15'
+#print axioms Young.Hybrid.e1_family_bound
+#print axioms Young.Hybrid.e2_family_bound
+#print axioms Young.Hybrid.pairKernel_split'
+#print axioms Young.Hybrid.dualBound_of_sideSieve
+#print axioms Young.Hybrid.wsum_eq_bilForm
+#print axioms Young.Hybrid.trunc_le
+#print axioms Young.Hybrid.elemMain_eq
+#print axioms Young.Hybrid.bilForm_mainPair
+#print axioms Young.Hybrid.norm_pairAvgX_le
+#print axioms Young.Hybrid.pairs_bound
+#print axioms Young.Hybrid.pairs_bound_total

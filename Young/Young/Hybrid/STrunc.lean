@@ -63,18 +63,18 @@ theorem SideSieve.split {κ : Type*} {J : Finset ι} {S : Set ℝ} {Λ : ι → 
     _ ≤ _ := by rw [en]; nlinarith
 
 /-- The terms of `S_∞`. -/
-noncomputable def sInfTerm (A : ℕ × ℕ → ℂ) (N : ℝ) (i : ℕ × ℕ) : ℝ :=
+noncomputable def sInfTermA (A : ℕ × ℕ → ℂ) (N : ℝ) (i : ℕ × ℕ) : ℝ :=
   lgw ((((i.1 + 1 : ℕ) : ℝ) * ((i.2 + 1 : ℕ) : ℝ)) / N) * ‖A (i.1 + 1, i.2 + 1)‖ ^ 2
 
-theorem summable_sInfTerm {A : ℕ × ℕ → ℂ} {R : ℝ} (hA : ∀ p, ‖A p‖ ≤ R) {N : ℝ} (hN : 0 < N) :
-    Summable (sInfTerm A N) := by
-  have h0 : ∀ i, 0 ≤ sInfTerm A N i := by
+theorem summable_sInfTermA {A : ℕ × ℕ → ℂ} {R : ℝ} (hA : ∀ p, ‖A p‖ ≤ R) {N : ℝ} (hN : 0 < N) :
+    Summable (sInfTermA A N) := by
+  have h0 : ∀ i, 0 ≤ sInfTermA A N i := by
     intro i
-    unfold sInfTerm
+    unfold sInfTermA
     have := lgw_pos (((i.1 + 1 : ℕ) : ℝ) * ((i.2 + 1 : ℕ) : ℝ) / N)
     positivity
   refine Summable.of_nonneg_of_le h0 (fun i ↦ ?_) ((summable_lgw_pairs hN).mul_right (R ^ 2))
-  unfold sInfTerm
+  unfold sInfTermA
   have := lgw_pos (((i.1 + 1 : ℕ) : ℝ) * ((i.2 + 1 : ℕ) : ℝ) / N)
   gcongr
   exact hA _
@@ -83,12 +83,12 @@ theorem summable_sInfTerm {A : ℕ × ℕ → ℂ} {R : ℝ} (hA : ∀ p, ‖A p
 theorem trunc_le (A : ℕ × ℕ → ℂ) {R : ℝ} (hA : ∀ p, ‖A p‖ ≤ R) {N Y : ℝ} (hN : 0 < N)
     (hY : Y < N / 2) (Pset : Finset (ℕ × ℕ))
     (hP : ∀ p ∈ Pset, 0 < p.1 ∧ 0 < p.2 ∧ Nat.Coprime p.1 p.2 ∧ ((p.1 * p.2 : ℕ) : ℝ) ≤ Y) :
-    ∑ p ∈ pairs N, ‖A p‖ ^ 2 ≤ ∑' i, sInfTerm A N i -
-      ∑ p ∈ Pset, ∑' j : ℕ, sInfTerm A N ((j + 1) * p.1 - 1, (j + 1) * p.2 - 1) := by
-  set f := sInfTerm A N
-  have hf := summable_sInfTerm hA hN
+    ∑ p ∈ pairs N, ‖A p‖ ^ 2 ≤ ∑' i, sInfTermA A N i -
+      ∑ p ∈ Pset, ∑' j : ℕ, sInfTermA A N ((j + 1) * p.1 - 1, (j + 1) * p.2 - 1) := by
+  set f := sInfTermA A N
+  have hf := summable_sInfTermA hA hN
   have hf0 : ∀ i, 0 ≤ f i := fun i ↦ by
-    simp only [f, sInfTerm]
+    simp only [f, sInfTermA]
     have := lgw_pos (((i.1 + 1 : ℕ) : ℝ) * ((i.2 + 1 : ℕ) : ℝ) / N); positivity
   set e : (pairs N) ⊕ (Pset × ℕ) → ℕ × ℕ := fun s ↦ match s with
     | .inl p => (p.1.1 - 1, p.1.2 - 1)
@@ -175,7 +175,7 @@ theorem trunc_le (A : ℕ × ℕ → ℂ) {R : ℝ} (hA : ∀ p, ‖A p‖ ≤ R
     refine sum_le_sum fun p hp ↦ ?_
     obtain ⟨a1, a2, -, aN⟩ := hpN p hp
     simp only [pairs, mem_filter] at hp
-    simp only [f, sInfTerm, Nat.sub_add_cancel a1, Nat.sub_add_cancel a2]
+    simp only [f, sInfTermA, Nat.sub_add_cancel a1, Nat.sub_add_cancel a2]
     have hl : 1 ≤ lgw (((p.1 : ℝ)) * ((p.2 : ℝ)) / N) := by
       refine one_le_lgw ?_ ?_
       · rw [le_div_iff₀ hN]; push_cast at aN; linarith
