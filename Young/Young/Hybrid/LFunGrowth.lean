@@ -504,4 +504,33 @@ theorem zeta_growth :
     have : 0 ≤ C₁ * (1 + ‖s‖) ^ 2 := by positivity
     nlinarith
 
+/-- **Growth of the trivial-character `L`-function** mod `N` on `Re s ≥ -1/2`, `s ≠ 1`. -/
+theorem LFunctionTrivChar_growth (N : ℕ) [NeZero N] :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ s : ℂ, -1 / 2 ≤ s.re → s ≠ 1 →
+      ‖DirichletCharacter.LFunctionTrivChar N s‖ ≤ C * ((1 + ‖s‖) ^ 2 + ‖s - 1‖⁻¹) := by
+  obtain ⟨C, hC, hz⟩ := zeta_growth
+  set P : ℝ := ∏ p ∈ N.primeFactors, (1 + (p : ℝ))
+  have hP : 0 ≤ P := prod_nonneg fun p _ ↦ by positivity
+  refine ⟨P * (C + 1), by positivity, fun s hs hs1 ↦ ?_⟩
+  rw [DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta hs1, norm_mul]
+  have hprod : ‖∏ p ∈ N.primeFactors, (1 - (p : ℂ) ^ (-s))‖ ≤ P := by
+    rw [norm_prod]
+    refine Finset.prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) (fun p hp ↦ ?_)
+    have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast (Nat.prime_of_mem_primeFactors hp).one_le
+    have hp0 : (0 : ℝ) < p := by linarith
+    have : ‖(p : ℂ) ^ (-s)‖ ≤ p := by
+      rw [show (p : ℂ) = ((p : ℝ) : ℂ) by norm_cast, norm_cpow_eq_rpow_re_of_pos hp0]
+      calc (p : ℝ) ^ (-s).re ≤ (p : ℝ) ^ (1 : ℝ) :=
+            Real.rpow_le_rpow_of_exponent_le hp1 (by simp; linarith)
+        _ = p := Real.rpow_one _
+    calc ‖1 - (p : ℂ) ^ (-s)‖ ≤ ‖(1 : ℂ)‖ + ‖(p : ℂ) ^ (-s)‖ := norm_sub_le _ _
+      _ ≤ 1 + p := by rw [norm_one]; linarith
+  have hzs := hz s hs hs1
+  have h1 : 0 ≤ (1 + ‖s‖) ^ 2 := by positivity
+  have h2 : 0 ≤ ‖s - 1‖⁻¹ := by positivity
+  have hz' : ‖riemannZeta s‖ ≤ (C + 1) * ((1 + ‖s‖) ^ 2 + ‖s - 1‖⁻¹) := by nlinarith
+  calc _ ≤ P * ((C + 1) * ((1 + ‖s‖) ^ 2 + ‖s - 1‖⁻¹)) :=
+        mul_le_mul hprod hz' (norm_nonneg _) hP
+    _ = _ := by ring
+
 end Young.Hybrid
