@@ -1,0 +1,21 @@
+/- Modified 2026-12-19 for the 245 ppm parameter choice. See README.md. -/
+/- Modified for the two-sided tilt and the 1.818989614 bound. See UPSTREAM-PROOF.md. -/
+/- Copyright (c) 2026 Tao He. Apache-2.0; see LICENSE and NOTICE. -/
+import Submission.Curve.COP
+import Submission.Curve.Extract
+noncomputable section
+open scoped Classical NNReal
+namespace Boost.Curve
+open OAI.LinearAlgebra.SpectralBooks
+open SiteTensor
+
+abbrev Character := normalizedSpectrum ((· ≤ ·) : TensorClass.{0} (Fin 3) ℚ → _ → Prop)
+
+def Aim : Prop := ∀ (φ : Character)
+    {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1),
+    ∃ (X : Type) (_ : MetricSpace X) (P : SpectralPlacementPrices ℚ X) (a b c o : X),
+      (∀ T : Raw.{0} (Fin 3) ℚ, P.price T ![a,b,c] = rawLogPrice φ r T) ∧
+      0*dist b c + 26679221644525444508626145717731970432001336170316200239096371108874154653732292438724229882*dist c a + 20419076939882174833533485873078866263278783200074962705574915056959495504298454631172037640*dist a b +
+      (69334488841559850076232016579888859373948743003236830008763934092484083240060194914100948396*dist o a + 140263782866593429629043192894995313632382933555931361289402532239570112349864101460157642377*dist o b + 89753565781442024909765502452967725637227526203311792714338849149443578744358649545272986036*dist o c) ≤ 161406092795501410911279372595433541288684984458591896268755411247831850616374551752128301012
+
+end Boost.Curve

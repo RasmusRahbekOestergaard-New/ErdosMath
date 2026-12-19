@@ -1,0 +1,13 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+4291e3f05781cea42f9d672ff73ceac1f6d1a0c3021038e94372fa8f7e1ad987  Submission/EndStatement.lean
+Row cost      8.85231144461320e-8
+Joint saving  7.04682160592823e-7
+RAM rate      1.81898961233617361092
+New exponent  1.8189896123400000000000000000000000000000
+Old exponent  1.81898961392617361092
+Improvement   1.58617361091748e-9
+'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Race.bound : EndStatement.ThreeSum.SolvedInTime (90949480617 / 50000000000)
+'ThreeSum245ppm.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
