@@ -21,6 +21,7 @@ plan document in the project for the tiers.
 | [`scripts/check_kl3.py`](scripts/check_kl3.py) | Numerical check of the Kl₃ bound | Max \|Kl₃\|/p ≈ 2.81 for p ≤ 1000 |
 | [`scripts/check_section6.py`](scripts/check_section6.py) | Numerical check of (6.11), (6.12), (6.17), (6.18) | Max \|sum\|/√p for 150 < p < 260: 2.0, 4.4, 2.4, 5.2; the excluded cases grow like √p |
 | [`Deligne/SharifiInputs.lean`](Deligne/SharifiInputs.lean) | The finite-field inputs of Sharifi's Type III and incidence companions, behind Song–Yue's Lemmas 2.38 and 2.39: Kl₃ ≤ 3, the Fouvry–Kowalski–Michel correlation ≤ 8p√p (`FKMCorrelationBound`), Kl₄ ≤ 4p√p (`DeligneKl4Bound`), and the four-cycle Fourier estimate (`FourCycleFourierBound`); bundled as `SharifiFiniteFieldInputs`, and with Polymath8a's as `Gaps168FiniteFieldInputs` | Hypotheses, checked numerically |
+| [`Deligne/MaynardLemma141.lean`](Deligne/MaynardLemma141.lean) | Maynard, *Large moduli III*, Lemma 14.1 (the Deligne input of Song–Yue's Lemma 2.37) as `MaynardLemma141`, proved from Polymath8a's (6.12) and (6.11) (`maynardLemma141_of_polymath8a`) | Proved from the Polymath8a hypotheses |
 | [`scripts/check_sharifi_inputs.py`](scripts/check_sharifi_inputs.py) | Numerical check of the FKM and Kl₄ bounds | For p ≤ 300: max FKM/(p√p) ≈ 4.45 (bound 8), max \|Kl₄\|/(p√p) ≈ 3.40 (bound 4) |
 | [`scripts/check_fourcycle.py`](scripts/check_fourcycle.py) | Numerical check of the four-cycle Fourier estimate | For p ≤ 47: distinct indices, all but the top four frequencies ≤ 2.7 p³; repeated indices, ≤ 7.7 p³ away from the origin, and the origin grows like p⁴ as stated |
 
@@ -40,8 +41,14 @@ cites Sharifi's incidence companion, Corollary 9.3. Those companions are unrefer
 public; their finite-field inputs are taken from Sharifi's 182 paper, §13.1, and his Lean
 development [romyar1/prime-gaps-lean](https://github.com/romyar1/prime-gaps-lean)
 (`docs/assumptions.md`, `formal/TypeIIILocal.lean`), where they are explicit premises too.
-`FourCycleFourierBound` mirrors his `LocalFourierHypothesis`. Lemma 2.37 (Maynard, *Large moduli
-III*, Prop. 5.4) is not covered yet.
+`FourCycleFourierBound` mirrors his `LocalFourierHypothesis`.
+
+Lemma 2.37 is Maynard's Proposition 5.4 in *Primes in arithmetic progressions to large moduli
+III* (arXiv:2006.08250), proved in his §14. Its only Deligne input is his Lemma 14.1, a bound for
+twisted correlations of Kl₃, which he proves by citing Polymath8a's Proposition 6.11. The rest
+of §14 uses the Weil bound, CRT and elementary analysis. `maynardLemma141_of_polymath8a` proves
+Lemma 14.1, in Maynard's normalisation, from `Polymath8aDeligneInputs`, including the case
+c₂ = 0 via Kl₃(0; p) = 1/p. So Lemma 2.37 adds no new finite-field hypothesis.
 
 ## Axioms
 
@@ -50,6 +57,7 @@ III*, Prop. 5.4) is not covered yet.
 'Deligne.norm_inverseSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deligne.norm_hyperKloosterman3_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deligne.polymath8aProp611a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deligne.maynardLemma141_of_polymath8a' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 (`lake env lean Audit.lean`.)

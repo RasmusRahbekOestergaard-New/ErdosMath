@@ -106,7 +106,8 @@ def SharifiFiniteFieldInputs : Prop :=
   DeligneKl3Bound ∧ FKMCorrelationBound ∧ DeligneKl4Bound ∧ FourCycleFourierBound
 
 /-- Every finite-field input of the H₁ ≤ 168 paper identified so far: Polymath8a's black boxes
-and Sharifi's. Lemma 2.37 (Maynard, *Large moduli III*, Prop. 5.4) is not yet covered. -/
+and Sharifi's. The Deligne input of Lemma 2.37 (Maynard, *Large moduli III*, Lemma 14.1)
+follows from Polymath8a's: see `maynardLemma141_of_polymath8a`. -/
 def Gaps168FiniteFieldInputs : Prop :=
   Polymath8aDeligneInputs ∧ SharifiFiniteFieldInputs
 
