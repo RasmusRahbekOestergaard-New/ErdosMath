@@ -158,4 +158,103 @@ theorem type_III_three_smooth (ω δ σ : ℝ) (hω : 0 < ω) (hω' : ω < 1 / 1
     TypeIII ω δ σ := by
   sorry
 
+/-! ## The prime minorant (Definitions 2.30, 2.43–2.45, Lemma 2.31) -/
+
+/-- `log_x p`. -/
+noncomputable def lx (x : ℝ) (p : ℕ) : ℝ := Real.log p / Real.log x
+
+/-- Discrepancy of `f` on `J` in the class `a mod q`. -/
+noncomputable def funDiscrepancy (f : ℕ → ℝ) (J : Finset ℕ) (q a : ℕ) : ℝ :=
+  (∑ n ∈ J.filter (fun n => n ≡ a [MOD q]), f n) -
+    (∑ n ∈ J.filter (fun n => n.Coprime q), f n) / (q.totient : ℝ)
+
+/-- The dyadic block `[x, 2x)` of integers. -/
+noncomputable def block (x : ℝ) : Finset ℕ := Ico ⌈x⌉₊ ⌈2 * x⌉₊
+
+/-- Classical (Bombieri–Vinogradov) level for an `x`-dependent weight on `[x, 2x)`. -/
+def ClassicalLevelFor (f : ℝ → ℕ → ℝ) : Prop :=
+  ∀ A ε : ℝ, 0 < A → 0 < ε → ∃ C : ℝ, ∀ x : ℝ, 2 ≤ x →
+    ∑ q ∈ Icc 1 ⌊x ^ (1 / 2 - ε)⌋₊,
+        (⨆ a ∈ (range q).filter (fun a => a.Coprime q), |funDiscrepancy (f x) (block x) q a|) ≤
+      C * x / Real.log x ^ A
+
+/-- Level `x^θ` on `r`-fold `x^δ`-densely divisible divisors of a squarefree `P`, one class. -/
+def DenseLevelFor (f : ℝ → ℕ → ℝ) (r : ℕ) (θ δ : ℝ) : Prop :=
+  ∀ A ε : ℝ, 0 < A → 0 < ε → ∃ C : ℝ, ∀ x : ℝ, 2 ≤ x → ∀ P : ℕ, Squarefree P → ∀ a : ℕ,
+    a.Coprime P →
+      ∑ q ∈ P.divisors.filter
+          (fun q => DenselyDivisible r (x ^ δ) q ∧ (q : ℝ) ≤ x ^ (θ - ε)),
+        |funDiscrepancy (f x) (block x) q a| ≤ C * x / Real.log x ^ A
+
+/-- Definition 2.44: labelled factorizations `n = p₁p₂p₃p₄m`, all prime factors of `m` at least
+`p₄`, with `.19038 ≤ α₄ < α₃ < α₂ < α₁ < .40481`, `α₁ + α₂ < .40481`, `α₂ + α₃ + α₄ > .59519`. -/
+noncomputable def b1 (x : ℝ) (n : ℕ) : ℕ :=
+  if x ≤ n ∧ (n : ℝ) < 2 * x then
+    ((n.divisors ×ˢ n.divisors ×ˢ n.divisors ×ˢ n.divisors).filter fun t =>
+      let p₁ := t.1; let p₂ := t.2.1; let p₃ := t.2.2.1; let p₄ := t.2.2.2
+      p₁.Prime ∧ p₂.Prime ∧ p₃.Prime ∧ p₄.Prime ∧ p₁ * p₂ * p₃ * p₄ ∣ n ∧
+      (∀ p ∈ (n / (p₁ * p₂ * p₃ * p₄)).primeFactors, p₄ ≤ p) ∧
+      0.19038 ≤ lx x p₄ ∧ lx x p₄ < lx x p₃ ∧ lx x p₃ < lx x p₂ ∧ lx x p₂ < lx x p₁ ∧
+      lx x p₁ < 0.40481 ∧ lx x p₁ + lx x p₂ < 0.40481 ∧
+      0.59519 < lx x p₂ + lx x p₃ + lx x p₄).card
+  else 0
+
+/-- Definition 2.45: labelled factorizations `n = p₂p₃p₄p₅p₆` with `.19038 ≤ αⱼ ≤ .23848`,
+`α₃ < min(α₂, α₄)`, `α₂ + α₄ < .40481`, `α₂ + α₃ + α₅ > .59519`, `α₅ ≤ α₆`. -/
+noncomputable def b2 (x : ℝ) (n : ℕ) : ℕ :=
+  if x ≤ n ∧ (n : ℝ) < 2 * x then
+    ((n.divisors ×ˢ n.divisors ×ˢ n.divisors ×ˢ n.divisors ×ˢ n.divisors).filter fun t =>
+      let p₂ := t.1; let p₃ := t.2.1; let p₄ := t.2.2.1; let p₅ := t.2.2.2.1; let p₆ := t.2.2.2.2
+      p₂.Prime ∧ p₃.Prime ∧ p₄.Prime ∧ p₅.Prime ∧ p₆.Prime ∧ p₂ * p₃ * p₄ * p₅ * p₆ = n ∧
+      (∀ p ∈ ({p₂, p₃, p₄, p₅, p₆} : Finset ℕ), 0.19038 ≤ lx x p ∧ lx x p ≤ 0.23848) ∧
+      lx x p₃ < min (lx x p₂) (lx x p₄) ∧ lx x p₂ + lx x p₄ < 0.40481 ∧
+      0.59519 < lx x p₂ + lx x p₃ + lx x p₅ ∧ lx x p₅ ≤ lx x p₆).card
+  else 0
+
+/-- Lemma 2.31: the minorant `ϱ = 1_P − b` with `b = b₁ + b₂`. -/
+noncomputable def minorant (x : ℝ) (n : ℕ) : ℝ :=
+  (if n.Prime then 1 else 0) - ((b1 x n : ℝ) + b2 x n)
+
+/-- Definition 2.30: the admissible `δ` ranges `D_r(w)`, with `σ = .09519`. -/
+noncomputable def Dlevel (r : ℕ) (w : ℝ) : ℝ :=
+  let σ : ℝ := 0.09519
+  let Dc := min ((0.08856 - 7 * w) / 2) (0.1775 - 14 * w)
+  match r with
+  | 1 => min Dc (min ((1 - 68 * w) / 14) ((1 - 5 * σ - 54 * w) / 15))
+  | 2 => min Dc (min ((1 - 68 * w) / 14) ((1 - 4 * σ - 56 * w) / 16))
+  | 3 => min Dc (min ((1 - 72 * w) / 24) (min ((1 - 4 * σ - 48 * w) / 16)
+      ((1 - 2 * σ - 64 * w) / 20)))
+  | _ => 0
+
+/-- Lemma 2.31 (Stadlmann-type minorant, as cited from OpenAI's preprint): the defect has mass
+`(μ + o(1)) x / log x` with `0 ≤ μ ≤ 1/50000`, and `ϱ` satisfies the classical and the
+densely divisible discrepancy estimates. -/
+theorem prime_minorant :
+    (∃ μ : ℝ, 0 ≤ μ ∧ μ ≤ 1 / 50000 ∧
+      Filter.Tendsto (fun x : ℝ => (∑ n ∈ block x, ((b1 x n : ℝ) + b2 x n)) / (x / Real.log x))
+        Filter.atTop (nhds μ)) ∧
+    ClassicalLevelFor minorant ∧
+    ∀ r ∈ ({1, 2, 3} : Finset ℕ), ∀ w δ : ℝ, 0 < w → w < 1 / 12 → 1 / 2 + 2 * w < 0.59519 →
+      0 < δ → δ < min (Dlevel r w) (1 / 4 + w) → DenseLevelFor minorant r (1 / 2 + 2 * w) δ := by
+  sorry
+
+/-! ## Products of primes (Definition 2.47, Lemma 2.48) -/
+
+/-- Definition 2.47: `n < x^u` is a product of distinct primes `p₁ ⋯ p_k` with
+`x^(aᵢ) ≤ pᵢ ≤ x^(bᵢ)`. -/
+def IsRestrictedProduct (k : ℕ) (a b : Fin k → ℝ) (u x : ℝ) (n : ℕ) : Prop :=
+  (n : ℝ) < x ^ u ∧ ∃ p : Fin k → ℕ, Function.Injective p ∧ (∀ i, (p i).Prime) ∧
+    (∀ i, x ^ a i ≤ p i ∧ (p i : ℝ) ≤ x ^ b i) ∧ ∏ i, p i = n
+
+/-- Lemma 2.48 (Liu–Park–Song 2017, Theorem 3.2). -/
+theorem restricted_products_level (k : ℕ) (a b : Fin k → ℝ) (u : ℝ) (hk : 1 ≤ k)
+    (ha : ∀ i, 0 < a i) (hab : ∀ i, a i ≤ b i) (hu : 0 < u) :
+    ∀ A ε : ℝ, 0 < A → 0 < ε → ∃ C : ℝ, ∀ x : ℝ, 2 ≤ x →
+      ∑ q ∈ Icc 1 ⌊x ^ (u / 2 - ε)⌋₊,
+          (⨆ c ∈ (range q).filter (fun c => c.Coprime q),
+            |funDiscrepancy (fun n => if IsRestrictedProduct k a b u x n then 1 else 0)
+              (range ⌈x ^ u⌉₊) q c|) ≤
+        C * x ^ u / Real.log x ^ A := by
+  sorry
+
 end Gaps168
