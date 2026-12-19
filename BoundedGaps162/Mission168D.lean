@@ -257,4 +257,77 @@ theorem restricted_products_level (k : ℕ) (a b : Fin k → ℝ) (u : ℝ) (hk 
         C * x ^ u / Real.log x ^ A := by
   sorry
 
+/-! ## The ordered minorant (Definitions 2.40–2.41, Lemma 2.42; Song–Yue 176, Lemmas 3.15–3.16)
+
+Stated as an implication on an arbitrary family of squarefree moduli. The three inputs are taken
+in a form at least as strong as the paper's (all Siegel–Walfisz coefficient pairs in the range),
+so the implication is no stronger than the paper's claim. -/
+
+/-- A family of squarefree moduli, depending on `x`. -/
+structure ModFamily where
+  Q : ℝ → Finset ℕ
+  sqfree : ∀ x, ∀ q ∈ Q x, Squarefree q
+
+/-- Every logarithmic saving for the discrepancy of the sequences `g x` on the family, in any
+class coprime to all moduli. -/
+def FamilyLevelSeq (F : ModFamily) (g : ℝ → ℕ →₀ ℂ) : Prop :=
+  ∀ A : ℝ, 0 < A → ∃ C : ℝ, ∀ x : ℝ, 2 ≤ x → ∀ a : ℕ, (∀ q ∈ F.Q x, a.Coprime q) →
+    ∑ q ∈ F.Q x, ‖seqDiscrepancy (g x) q a‖ ≤ C * x / Real.log x ^ A
+
+/-- Input (a): bilinear distribution when the shorter factor has exponent in `[lo, 1/2]` and both
+factors are Siegel–Walfisz. -/
+def FamilyBilinear (F : ModFamily) (lo : ℝ) : Prop :=
+  ∀ (A c C₀ : ℝ) (CSW : ℝ → ℝ), 0 < A → 1 ≤ c → 0 ≤ C₀ → ∃ C : ℝ,
+    ∀ x : ℝ, 2 ≤ x → ∀ (M N : ℝ) (α β : ℕ →₀ ℂ),
+      x ^ lo ≤ N → N ≤ x ^ (1 / 2 : ℝ) → x / c ≤ M * N → M * N ≤ c * x →
+      CoeffBound C₀ x α → CoeffBound C₀ x β → AtScale c M α → AtScale c N β →
+      SiegelWalfiszCond CSW C₀ x M α → SiegelWalfiszCond CSW C₀ x N β →
+      ∀ a : ℕ, (∀ q ∈ F.Q x, a.Coprime q) →
+        ∑ q ∈ F.Q x, ‖bilinDiscrepancy α β q a‖ ≤ C * x / Real.log x ^ A
+
+/-- Input (b): a smooth factor of length `N ≥ x^I` against a Siegel–Walfisz coefficient. -/
+def FamilyLongSmooth (F : ModFamily) (I : ℝ) : Prop :=
+  ∀ (A c C₀ : ℝ) (CSW : ℝ → ℝ) (D : ℕ → ℝ), 0 < A → 1 ≤ c → 0 ≤ C₀ → ∃ C : ℝ,
+    ∀ x : ℝ, 2 ≤ x → ∀ (M N : ℝ) (α ψ : ℕ →₀ ℂ),
+      x ^ I ≤ N → x / c ≤ M * N → M * N ≤ c * x →
+      CoeffBound C₀ x α → AtScale c M α → SiegelWalfiszCond CSW C₀ x M α → SmoothAt c N x D ψ →
+      ∀ a : ℕ, (∀ q ∈ F.Q x, a.Coprime q) →
+        ∑ q ∈ F.Q x, ‖bilinDiscrepancy α ψ q a‖ ≤ C * x / Real.log x ^ A
+
+/-- Input (c): three smooth factors with `x^(1-2c) ≤ Nᵢ ≤ x^c` and `NᵢNⱼ ≥ x^(1-c)`. -/
+def FamilyThreeSmooth (F : ModFamily) (c' : ℝ) : Prop :=
+  ∀ (A c C₀ : ℝ) (D : ℕ → ℝ), 0 < A → 1 ≤ c → 0 ≤ C₀ → ∃ C : ℝ,
+    ∀ x : ℝ, 2 ≤ x → ∀ (M N₁ N₂ N₃ : ℝ) (α ψ₁ ψ₂ ψ₃ : ℕ →₀ ℂ),
+      x / c ≤ M * N₁ * N₂ * N₃ → M * N₁ * N₂ * N₃ ≤ c * x →
+      (∀ N ∈ ({N₁, N₂, N₃} : Set ℝ), x ^ (1 - 2 * c') ≤ N ∧ N ≤ x ^ c') →
+      x ^ (1 - c') ≤ N₁ * N₂ → x ^ (1 - c') ≤ N₁ * N₃ → x ^ (1 - c') ≤ N₂ * N₃ →
+      CoeffBound C₀ x α → AtScale c M α →
+      SmoothAt c N₁ x D ψ₁ → SmoothAt c N₂ x D ψ₂ → SmoothAt c N₃ x D ψ₃ →
+      ∀ a : ℕ, (∀ q ∈ F.Q x, a.Coprime q) →
+        ∑ q ∈ F.Q x, ‖seqDiscrepancy (dconv (dconv (dconv α ψ₁) ψ₂) ψ₃) q a‖ ≤
+          C * x / Real.log x ^ A
+
+/-- `E_a`: squarefree products of five primes in `[x, 2x)` with every pair product below `x^a`. -/
+def InEa (a x : ℝ) (n : ℕ) : Prop :=
+  x ≤ n ∧ (n : ℝ) < 2 * x ∧ Squarefree n ∧ n.primeFactors.card = 5 ∧
+    ∀ p ∈ n.primeFactors, ∀ p' ∈ n.primeFactors, p ≠ p' → ((p * p' : ℕ) : ℝ) < x ^ a
+
+/-- The weight `1_P − 24·1_{E_a}` on `[x, 2x)`, as a finitely supported sequence. -/
+noncomputable def orderedMinorant (a x : ℝ) : ℕ →₀ ℂ :=
+  Finsupp.onFinset (block x)
+    (fun n => if n ∈ block x then
+      ((if n.Prime then 1 else 0) - (if InEa a x n then 24 else 0) : ℂ) else 0)
+    (by intro n hn; by_contra h; simp [h] at hn)
+
+/-- Lemma 2.42 (Song–Yue 176, Lemmas 3.15–3.16, after Sharifi's incidence companion). -/
+theorem ordered_minorant (F : ModFamily) (ω a I c : ℝ) (hω : 0 < ω)
+    (ha : 2 / 5 < a) (ha' : a < 5 / 12) (h1 : 1 / 10 < 1 - 2 * a) (h2 : 1 - 2 * a < 1 - I - a)
+    (h3 : 1 - I - a < I) (h4 : I < a) (h5 : a < c) (h6 : c < 1 / 2)
+    (h7 : 2 * I + 3 * a < 2) (h8 : 3 * I + 7 * a < 4) (h9 : 1 < 2 * I + a)
+    (hθ : 1 / 2 + 2 * ω + a < 1)
+    (hF : ∀ x, ∀ q ∈ F.Q x, (q : ℝ) ≤ x ^ (1 / 2 + 2 * ω))
+    (hA : FamilyBilinear F a) (hB : FamilyLongSmooth F I) (hC : FamilyThreeSmooth F c) :
+    FamilyLevelSeq F (orderedMinorant a) := by
+  sorry
+
 end Gaps168
