@@ -1,0 +1,16 @@
+name = "Deligne"
+defaultTargets = ["Deligne"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+# Same Mathlib commit as Lean Pool, from which `Deligne/KloostermanWeil` is vendored.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Deligne"
