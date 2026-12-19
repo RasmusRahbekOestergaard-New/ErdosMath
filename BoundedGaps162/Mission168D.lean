@@ -68,4 +68,94 @@ theorem weil_inverse_sums : ∃ C : ℝ, 0 < C ∧ ∀ (q : ℕ) (a r s : ℤ), 
         C * (q.divisors.card : ℝ) ^ C * Real.sqrt q * (Nat.gcd (Int.gcd r s) q : ℝ) := by
   sorry
 
+/-! ## Coefficient sequences (Polymath8a, Definition 2.5, as used in Definition 2.15) -/
+
+/-- Divisor-bounded: `‖α n‖ ≤ C₀ τ(n)^C₀ (log x)^C₀`. -/
+def CoeffBound (C₀ x : ℝ) (α : ℕ →₀ ℂ) : Prop :=
+  ∀ n, ‖α n‖ ≤ C₀ * (n.divisors.card : ℝ) ^ C₀ * Real.log x ^ C₀
+
+/-- Supported at scale `N`, up to the factor `c`. -/
+def AtScale (c N : ℝ) (α : ℕ →₀ ℂ) : Prop :=
+  ∀ n ∈ α.support, N / c ≤ n ∧ (n : ℝ) ≤ c * N
+
+/-- Discrepancy of a finitely supported sequence in the class `a mod q`. -/
+noncomputable def seqDiscrepancy (α : ℕ →₀ ℂ) (q a : ℕ) : ℂ :=
+  (∑ n ∈ α.support, if n ≡ a [MOD q] then α n else 0) -
+    (∑ n ∈ α.support, if n.Coprime q then α n else 0) / (q.totient : ℂ)
+
+/-- Discrepancy of the Dirichlet convolution `α ∗ β` in the class `a mod q`. -/
+noncomputable def bilinDiscrepancy (α β : ℕ →₀ ℂ) (q a : ℕ) : ℂ :=
+  (∑ m ∈ α.support, ∑ n ∈ β.support, if m * n ≡ a [MOD q] then α m * β n else 0) -
+    (∑ m ∈ α.support, ∑ n ∈ β.support, if (m * n).Coprime q then α m * β n else 0) /
+      (q.totient : ℂ)
+
+/-- Siegel–Walfisz with auxiliary coprimality: for all `q, r, a` and `A > 0`, the restriction of
+`β` to `(n, r) = 1` has discrepancy `≤ C_SW(A) τ(qr)^C₀ N (log x)^(-A)`. -/
+def SiegelWalfiszCond (CSW : ℝ → ℝ) (C₀ x N : ℝ) (β : ℕ →₀ ℂ) : Prop :=
+  ∀ q r a : ℕ, 1 ≤ q → 1 ≤ r → ∀ A : ℝ, 0 < A →
+    ‖seqDiscrepancy (β.filter fun n => n.Coprime r) q a‖ ≤
+      CSW A * ((q * r).divisors.card : ℝ) ^ C₀ * N / Real.log x ^ A
+
+/-- Definition 2.16: the dense-divisor parameter ranges for orders `r = 1, 2, 3`. -/
+def BilinearParams : ℕ → ℝ → ℝ → ℝ → Prop
+  | 1, ω, δ, σ => 68 * ω + 14 * δ < 1 ∧ 54 * ω + 15 * δ + 5 * σ < 1
+  | 2, ω, δ, σ => 68 * ω + 14 * δ < 1 ∧ 56 * ω + 16 * δ + 4 * σ < 1
+  | 3, ω, δ, σ => 72 * ω + 24 * δ < 1 ∧ 48 * ω + 16 * δ + 4 * σ < 1 ∧ 64 * ω + 20 * δ + 2 * σ < 1
+  | _, _, _, _ => False
+
+/-- The dense-divisor bilinear estimate of Lemma 2.17 (Definition 2.15 ranges): uniformly in
+divisor-bounded `α, β` at scales `M, N` with `MN ≍ x`, `x^(1/2-σ) ≪ N ≪ x^(1/2)` and `β`
+Siegel–Walfisz, the sum over `r`-fold `x^δ`-densely divisible `q ∣ P`, `q ≤ x^(1/2+2ω-ε)`, of
+the discrepancy of `α ∗ β` saves every power of `log x`. -/
+def BilinearLevel (r : ℕ) (ω δ σ : ℝ) : Prop :=
+  ∀ (A ε c C₀ : ℝ) (CSW : ℝ → ℝ), 0 < A → 0 < ε → 1 ≤ c → 0 ≤ C₀ → ∃ C : ℝ,
+    ∀ x : ℝ, 2 ≤ x → ∀ (M N : ℝ) (α β : ℕ →₀ ℂ),
+      x ^ (1 / 2 - σ) / c ≤ N → N ≤ c * x ^ (1 / 2 : ℝ) → x / c ≤ M * N → M * N ≤ c * x →
+      CoeffBound C₀ x α → CoeffBound C₀ x β → AtScale c M α → AtScale c N β →
+      SiegelWalfiszCond CSW C₀ x N β →
+      ∀ P : ℕ, Squarefree P → ∀ a : ℕ, a.Coprime P →
+        ∑ q ∈ P.divisors.filter
+            (fun q => DenselyDivisible r (x ^ δ) q ∧ (q : ℝ) ≤ x ^ (1 / 2 + 2 * ω - ε)),
+          ‖bilinDiscrepancy α β q a‖ ≤ C * x / Real.log x ^ A
+
+/-- Lemma 2.17, dense-divisor part (Polymath8a Theorem 2.8, Type I/II). -/
+theorem bilinear_type_I_II (r : ℕ) (ω δ σ : ℝ) (hω : 0 < ω) (hω' : ω < 1 / 12) (hδ : 0 < δ)
+    (hδ' : δ < 1 / 4 + ω) (hσ : 0 < σ) (hσ' : σ < 1 / 2) (h : BilinearParams r ω δ σ) :
+    BilinearLevel r ω δ σ := by
+  sorry
+
+/-! ## Type III (Lemma 2.20) -/
+
+/-- A smooth coefficient at scale `N`: `ψ n = g (n / N)` with `g` smooth, supported in
+`[1/c, c]`, and `k`-th derivative bounded by `D k (log x)^(D k)`. -/
+def SmoothAt (c N x : ℝ) (D : ℕ → ℝ) (ψ : ℕ →₀ ℂ) : Prop :=
+  ∃ g : ℝ → ℂ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) g ∧ (∀ t, g t ≠ 0 → 1 / c ≤ t ∧ t ≤ c) ∧
+    (∀ k t, ‖iteratedDeriv k g t‖ ≤ D k * Real.log x ^ D k) ∧ ∀ n, ψ n = g (n / N)
+
+/-- Dirichlet convolution of finitely supported sequences. -/
+noncomputable def dconv (α β : ℕ →₀ ℂ) : ℕ →₀ ℂ :=
+  ∑ m ∈ α.support, ∑ n ∈ β.support, Finsupp.single (m * n) (α m * β n)
+
+/-- Lemma 2.20: three smooth factors on singly densely divisible moduli, with weight `τ(q)^C'`. -/
+def TypeIII (ω δ σ : ℝ) : Prop :=
+  ∀ (A C' ε c C₀ : ℝ) (D : ℕ → ℝ), 0 < A → 0 < C' → 0 < ε → 1 ≤ c → 0 ≤ C₀ → ∃ C : ℝ,
+    ∀ x : ℝ, 2 ≤ x → ∀ (M N₁ N₂ N₃ : ℝ) (α ψ₁ ψ₂ ψ₃ : ℕ →₀ ℂ),
+      x / c ≤ M * N₁ * N₂ * N₃ → M * N₁ * N₂ * N₃ ≤ c * x →
+      (∀ N ∈ ({N₁, N₂, N₃} : Set ℝ), x ^ (2 * σ) / c ≤ N ∧ N ≤ c * x ^ (1 / 2 - σ)) →
+      x ^ (1 / 2 + σ) / c ≤ N₁ * N₂ → x ^ (1 / 2 + σ) / c ≤ N₁ * N₃ →
+      x ^ (1 / 2 + σ) / c ≤ N₂ * N₃ →
+      CoeffBound C₀ x α → AtScale c M α →
+      SmoothAt c N₁ x D ψ₁ → SmoothAt c N₂ x D ψ₂ → SmoothAt c N₃ x D ψ₃ →
+      ∀ P : ℕ, Squarefree P → ∀ a : ℕ, a.Coprime P →
+        ∑ q ∈ P.divisors.filter
+            (fun q => DenselyDivisible 1 (x ^ δ) q ∧ (q : ℝ) ≤ x ^ (1 / 2 + 2 * ω)),
+          (q.divisors.card : ℝ) ^ C' *
+            ‖seqDiscrepancy (dconv (dconv (dconv α ψ₁) ψ₂) ψ₃) q a‖ ≤ C * x / Real.log x ^ A
+
+/-- Lemma 2.20 (Polymath8a Theorem 2.8(v); expected to need Deligne's theorem). -/
+theorem type_III_three_smooth (ω δ σ : ℝ) (hω : 0 < ω) (hω' : ω < 1 / 12) (hδ : 0 < δ)
+    (hδ' : δ < 1 / 4 + ω) (hσ : 1 / 18 + 28 * ω / 9 + 2 * δ / 9 < σ) (hσ' : σ < 1 / 2) :
+    TypeIII ω δ σ := by
+  sorry
+
 end Gaps168
