@@ -20,6 +20,9 @@ plan document in the project for the tiers.
 | [`Deligne/Prop611a.lean`](Deligne/Prop611a.lean) | (6.11) for Kl₃ with C = 3 (`polymath8aProp611a`): the sum reduces to one Kloosterman sum | Proved from Weil's bound |
 | [`scripts/check_kl3.py`](scripts/check_kl3.py) | Numerical check of the Kl₃ bound | Max \|Kl₃\|/p ≈ 2.81 for p ≤ 1000 |
 | [`scripts/check_section6.py`](scripts/check_section6.py) | Numerical check of (6.11), (6.12), (6.17), (6.18) | Max \|sum\|/√p for 150 < p < 260: 2.0, 4.4, 2.4, 5.2; the excluded cases grow like √p |
+| [`Deligne/SharifiInputs.lean`](Deligne/SharifiInputs.lean) | The finite-field inputs of Sharifi's Type III and incidence companions, behind Song–Yue's Lemmas 2.38 and 2.39: Kl₃ ≤ 3, the Fouvry–Kowalski–Michel correlation ≤ 8p√p (`FKMCorrelationBound`), Kl₄ ≤ 4p√p (`DeligneKl4Bound`), and the four-cycle Fourier estimate (`FourCycleFourierBound`); bundled as `SharifiFiniteFieldInputs`, and with Polymath8a's as `Gaps168FiniteFieldInputs` | Hypotheses, checked numerically |
+| [`scripts/check_sharifi_inputs.py`](scripts/check_sharifi_inputs.py) | Numerical check of the FKM and Kl₄ bounds | For p ≤ 300: max FKM/(p√p) ≈ 4.45 (bound 8), max \|Kl₄\|/(p√p) ≈ 3.40 (bound 4) |
+| [`scripts/check_fourcycle.py`](scripts/check_fourcycle.py) | Numerical check of the four-cycle Fourier estimate | For p ≤ 47: distinct indices, all but the top four frequencies ≤ 2.7 p³; repeated indices, ≤ 7.7 p³ away from the origin, and the origin grows like p⁴ as stated |
 
 ## Where these inputs are used
 
@@ -30,6 +33,15 @@ Corollary 6.24 and the Type I estimate on triply densely divisible moduli, Theor
 behind Song–Yue's Lemmas 2.8 and 2.17 with r = 3. So `Polymath8aDeligneInputs` (four statements)
 is everything from Deligne's theory that those estimates need; proofs of (6.12), (6.17) and (6.18)
 use Katz's theorem that the Kloosterman sheaf has monodromy SL₃.
+
+Lemma 2.39 (Type III above level 0.5182) cites Song–Yue's 176 paper, Lemma 3.7(b), which cites
+Sharifi's Type III companion, Theorem 1.1. Lemma 2.38 cites the 176 paper, Lemma 3.10(c), which
+cites Sharifi's incidence companion, Corollary 9.3. Those companions are unrefereed and not
+public; their finite-field inputs are taken from Sharifi's 182 paper, §13.1, and his Lean
+development [romyar1/prime-gaps-lean](https://github.com/romyar1/prime-gaps-lean)
+(`docs/assumptions.md`, `formal/TypeIIILocal.lean`), where they are explicit premises too.
+`FourCycleFourierBound` mirrors his `LocalFourierHypothesis`. Lemma 2.37 (Maynard, *Large moduli
+III*, Prop. 5.4) is not covered yet.
 
 ## Axioms
 
