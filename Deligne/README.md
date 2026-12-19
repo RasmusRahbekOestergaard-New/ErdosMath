@@ -16,10 +16,20 @@ plan document in the project for the tiers.
 | [`Deligne/KloostermanWeil`](Deligne/KloostermanWeil) | Weil's bound \|K(a, b; p)\| ≤ 2√p for every prime, by Stepanov's method; CRT and completion | Proved. Vendored from [Lean Pool](https://github.com/LeanPool/lean-pool/pull/774), originally Charlie Dorsey's [weil-bounds-toolkit](https://github.com/charliedorsey/weil-bounds-toolkit) (Apache 2.0) |
 | [`Deligne/CompleteInverseSums.lean`](Deligne/CompleteInverseSums.lean) | Song–Yue Lemma 2.22: \|∑*_u e((ru + saū)/q)\| ≤ 2^ω(q) √q √gcd(r, s, q) for squarefree q (`norm_inverseSum_le`) | Proved |
 | [`Deligne/HyperKloosterman.lean`](Deligne/HyperKloosterman.lean) | Kl₃(a; p); Deligne's bound \|Kl₃(a; p)\| ≤ 3p as the hypothesis `DeligneKl3Bound`; the trivial bound (p − 1)² | Hypothesis, checked numerically for p ≤ 1000 |
+| [`Deligne/Polymath8aSection6.lean`](Deligne/Polymath8aSection6.lean) | The black boxes of Polymath8a §6 (arXiv:1402.0811v3, p. 60): Proposition 6.11, (6.11)–(6.12), and Theorem 6.17, (6.17)–(6.18), each as `∃ C, … ≤ C √p`; bundled as `Polymath8aDeligneInputs` | Hypotheses, checked numerically |
+| [`Deligne/Prop611a.lean`](Deligne/Prop611a.lean) | (6.11) for Kl₃ with C = 3 (`polymath8aProp611a`): the sum reduces to one Kloosterman sum | Proved from Weil's bound |
 | [`scripts/check_kl3.py`](scripts/check_kl3.py) | Numerical check of the Kl₃ bound | Max \|Kl₃\|/p ≈ 2.81 for p ≤ 1000 |
+| [`scripts/check_section6.py`](scripts/check_section6.py) | Numerical check of (6.11), (6.12), (6.17), (6.18) | Max \|sum\|/√p for 150 < p < 260: 2.0, 4.4, 2.4, 5.2; the excluded cases grow like √p |
 
-Still to add: the Kl₃ correlation bounds and the two-variable sum from Polymath8a Section 6
-(used by Theorem 2.8(v) and (iii)), each as a numerically checked named hypothesis.
+## Where these inputs are used
+
+Polymath8a states that the only Deligne-level inputs of its distribution estimates are the
+complete sums in Proposition 6.11 and Theorem 6.17. Proposition 6.11 (m = 3) gives Corollary 6.26
+and the Type III estimate, Theorem 2.8(v), cited by Song–Yue's Lemma 2.20. Theorem 6.17 gives
+Corollary 6.24 and the Type I estimate on triply densely divisible moduli, Theorem 2.8(iii),
+behind Song–Yue's Lemmas 2.8 and 2.17 with r = 3. So `Polymath8aDeligneInputs` (four statements)
+is everything from Deligne's theory that those estimates need; proofs of (6.12), (6.17) and (6.18)
+use Katz's theorem that the Kloosterman sheaf has monodromy SL₃.
 
 ## Axioms
 
@@ -27,6 +37,7 @@ Still to add: the Kl₃ correlation bounds and the two-variable sum from Polymat
 'KloostermanWeil.weil1948_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deligne.norm_inverseSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deligne.norm_hyperKloosterman3_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deligne.polymath8aProp611a' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 (`lake env lean Audit.lean`.)
