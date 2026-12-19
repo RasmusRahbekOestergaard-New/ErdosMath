@@ -1,0 +1,1603 @@
+{
+ "definitions": [
+  {
+   "definition_name": "E617_Basic",
+   "module": "Erdos617.Basic",
+   "declarations": [
+    "Erdos617.Adm",
+    "Erdos617.AlphaLe",
+    "Erdos617.Clq",
+    "Erdos617.HasK6",
+    "Erdos617.Indep",
+    "Erdos617.P",
+    "Erdos617.cr",
+    "Erdos617.dg"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    41,
+    35,
+    32,
+    38,
+    29,
+    26,
+    23,
+    20
+   ]
+  },
+  {
+   "definition_name": "E617_Tools",
+   "module": "Erdos617.Tools",
+   "declarations": [
+    "Erdos617.nb",
+    "Erdos617.nn"
+   ],
+   "imports_definitions": [
+    "E617_Basic"
+   ],
+   "lines": [
+    79,
+    83
+   ]
+  },
+  {
+   "definition_name": "E617_Pairs",
+   "module": "Erdos617.Pairs",
+   "declarations": [
+    "Erdos617.rest2"
+   ],
+   "imports_definitions": [
+    "E617_Tools"
+   ],
+   "lines": [
+    22
+   ]
+  },
+  {
+   "definition_name": "E617_Brooks",
+   "module": "Erdos617.Brooks",
+   "declarations": [
+    "SimpleGraph.HasLaterNeighbor",
+    "SimpleGraph.IsCutComp",
+    "SimpleGraph.IsDegeneracyOrdering",
+    "SimpleGraph.IsDegenerate",
+    "SimpleGraph.IsSubgraphDegenerate",
+    "SimpleGraph.earlierNeighborFinset",
+    "SimpleGraph.isDegeneracyOrdering_iff",
+    "SimpleGraph.isSubgraphDegenerate_iff",
+    "SimpleGraph.mem_earlierNeighborFinset"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    701,
+    893,
+    96,
+    173,
+    251,
+    29,
+    106,
+    261,
+    40
+   ]
+  },
+  {
+   "definition_name": "E617_Main",
+   "module": "Erdos617.Main",
+   "declarations": [
+    "Erdos617.BrooksSix",
+    "Erdos617.Statement",
+    "Erdos617.colourGraph",
+    "Erdos617.colourGraph_adj",
+    "Erdos617.instDecidableRelFinAdjColourGraph"
+   ],
+   "imports_definitions": [
+    "E617_Pairs",
+    "E617_Brooks"
+   ],
+   "lines": [
+    24,
+    30,
+    35,
+    42,
+    45
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos617.exists_erase_le",
+   "slug": "Erdos617_exists_erase_le",
+   "module": "Erdos617.Tools",
+   "source_lines": [
+    21,
+    33
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Deleting a vertex of maximum degree. "
+   ],
+   "statement_definitions": [
+    "E617_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos617.P_eq_sum",
+    "Erdos617.P_insert",
+    "Erdos617.P_singleton",
+    "Erdos617.P_union",
+    "Erdos617.cr_singleton_left",
+    "Erdos617.cr_symm",
+    "Erdos617.cr_union_left",
+    "Erdos617.cr_union_right",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_self_insert",
+    "Erdos617.dg_union"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.exists_subset_avg",
+   "slug": "Erdos617_exists_subset_avg",
+   "module": "Erdos617.Tools",
+   "source_lines": [
+    35,
+    75
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Some `q`-subset of `W` carries at most the average share of the edges. "
+   ],
+   "statement_definitions": [
+    "E617_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.exists_erase_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos617.P_split",
+   "slug": "Erdos617_P_split",
+   "module": "Erdos617.Tools",
+   "source_lines": [
+    134,
+    144
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E617_Basic",
+    "E617_Tools"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos617.P_insert",
+    "Erdos617.P_singleton",
+    "Erdos617.P_union",
+    "Erdos617.card_nb",
+    "Erdos617.cr_singleton_left",
+    "Erdos617.cr_symm",
+    "Erdos617.cr_union_left",
+    "Erdos617.cr_union_right",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_eq_zero_of",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_self_insert",
+    "Erdos617.dg_union",
+    "Erdos617.disjoint_nb_nn",
+    "Erdos617.mem_nb",
+    "Erdos617.mem_nn",
+    "Erdos617.split_eq",
+    "Erdos617.v_not_mem_nb",
+    "Erdos617.v_not_mem_nn"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.accounting",
+   "slug": "Erdos617_accounting",
+   "module": "Erdos617.Tools",
+   "source_lines": [
+    187,
+    200
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The two accounting inequalities, in doubled form: `P(N) ≤ d(d-1)` and\n`P(N) + cr(N,U) ≥ d(d-1)`. Consequently `P W ≥ P U + 2d + d(d-1)`. "
+   ],
+   "statement_definitions": [
+    "E617_Basic",
+    "E617_Tools"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.P_split"
+   ],
+   "inlined_helpers": [
+    "Erdos617.P_le",
+    "Erdos617.card_nb",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_le_card",
+    "Erdos617.dg_le_card_erase",
+    "Erdos617.dg_self_insert",
+    "Erdos617.dg_split",
+    "Erdos617.disjoint_nb_nn",
+    "Erdos617.mem_nb",
+    "Erdos617.mem_nn",
+    "Erdos617.mindeg_sum",
+    "Erdos617.nb_subset",
+    "Erdos617.split_eq",
+    "Erdos617.v_not_mem_nb",
+    "Erdos617.v_not_mem_nn"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.nn_clq",
+   "slug": "Erdos617_nn_clq",
+   "module": "Erdos617.Tools",
+   "source_lines": [
+    204,
+    233
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E617_Basic",
+    "E617_Tools"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos617.mem_nn"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.peel_alpha",
+   "slug": "Erdos617_peel_alpha",
+   "module": "Erdos617.Tools",
+   "source_lines": [
+    255,
+    282
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E617_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos617.Adm.dg_clq6_le_one",
+    "Erdos617.P_insert",
+    "Erdos617.P_of_clq",
+    "Erdos617.P_singleton",
+    "Erdos617.P_union",
+    "Erdos617.cr_singleton_left",
+    "Erdos617.cr_symm",
+    "Erdos617.cr_union_left",
+    "Erdos617.cr_union_right",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_eq_card_of_clq",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_self_insert",
+    "Erdos617.dg_union",
+    "Erdos617.indep_insert"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.local_cap",
+   "slug": "Erdos617_local_cap",
+   "module": "Erdos617.Tools",
+   "source_lines": [
+    297,
+    307
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If `v` has six neighbours in an admissible set, they span at most ten edges. "
+   ],
+   "statement_definitions": [
+    "E617_Basic",
+    "E617_Tools"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos617.P_insert",
+    "Erdos617.P_singleton",
+    "Erdos617.P_union",
+    "Erdos617.card_nb",
+    "Erdos617.cr_singleton_left",
+    "Erdos617.cr_symm",
+    "Erdos617.cr_union_left",
+    "Erdos617.cr_union_right",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_self_insert",
+    "Erdos617.dg_union",
+    "Erdos617.mem_nb",
+    "Erdos617.nb_subset",
+    "Erdos617.v_not_mem_nb"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.cover_two",
+   "slug": "Erdos617_cover_two",
+   "module": "Erdos617.Tools",
+   "source_lines": [
+    311,
+    367
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Two non-adjacent vertices outside `U`, in a set with independence number three and no `K6`:\ntheir neighbourhoods miss at most five vertices of `U`, and at most four if a third vertex is\nnon-adjacent to both. "
+   ],
+   "statement_definitions": [
+    "E617_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos617.Clq.mono",
+    "Erdos617.dg_eq_card",
+    "Erdos617.hasK6_of_clq"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.cover_three",
+   "slug": "Erdos617_cover_three",
+   "module": "Erdos617.Tools",
+   "source_lines": [
+    369,
+    412
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Three pairwise non-adjacent vertices outside `U` dominate `U` when the independence number\nis at most three. "
+   ],
+   "statement_definitions": [
+    "E617_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos617.dg_eq_card"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.cover_two_strong",
+   "slug": "Erdos617_cover_two_strong",
+   "module": "Erdos617.Tools",
+   "source_lines": [
+    414,
+    483
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The strengthened two-vertex cover: if `b` is non-adjacent to both `a` and `c`, the\nneighbourhoods of `a` and `c` miss at most four vertices of `U`. "
+   ],
+   "statement_definitions": [
+    "E617_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.cover_three"
+   ],
+   "inlined_helpers": [
+    "Erdos617.Clq.mono",
+    "Erdos617.clq_insert",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_singleton",
+    "Erdos617.hasK6_of_clq"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.cr_rest2_N",
+   "slug": "Erdos617_cr_rest2_N",
+   "module": "Erdos617.Pairs",
+   "source_lines": [
+    70,
+    83
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E617_Basic",
+    "E617_Pairs"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos617.cr_symm",
+    "Erdos617.cr_union_right",
+    "Erdos617.dg_union",
+    "Erdos617.p_not_mem_rest2",
+    "Erdos617.q_not_mem_rest2"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.clq_of_P",
+   "slug": "Erdos617_clq_of_P",
+   "module": "Erdos617.Pairs",
+   "source_lines": [
+    98,
+    114
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E617_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos617.P_insert",
+    "Erdos617.P_le",
+    "Erdos617.P_rest2",
+    "Erdos617.P_singleton",
+    "Erdos617.P_union",
+    "Erdos617.card_rest2",
+    "Erdos617.cr_singleton_left",
+    "Erdos617.cr_symm",
+    "Erdos617.cr_union_left",
+    "Erdos617.cr_union_right",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_le_card",
+    "Erdos617.dg_le_card_erase",
+    "Erdos617.dg_self_insert",
+    "Erdos617.dg_union",
+    "Erdos617.p_not_mem_rest2",
+    "Erdos617.q_not_mem_rest2",
+    "Erdos617.rest2_eq"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.cover_two_alpha2",
+   "slug": "Erdos617_cover_two_alpha2",
+   "module": "Erdos617.Pairs",
+   "source_lines": [
+    116,
+    151
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Two non-adjacent vertices in a set with independence number two dominate the rest. "
+   ],
+   "statement_definitions": [
+    "E617_Basic"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos617.dg_eq_card"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.terminal",
+   "slug": "Erdos617_terminal",
+   "module": "Erdos617.Pairs",
+   "source_lines": [
+    155,
+    209
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Sneiderman's Lemma 2.7, in the colour graph: in an admissible set with independence number\ntwo and no `K6`, no vertex has exactly five non-neighbours and at least seven neighbours. "
+   ],
+   "statement_definitions": [
+    "E617_Basic",
+    "E617_Tools"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.cover_two_alpha2",
+    "Erdos617.nn_clq"
+   ],
+   "inlined_helpers": [
+    "Erdos617.Clq.mono",
+    "Erdos617.P_insert",
+    "Erdos617.P_of_clq",
+    "Erdos617.P_singleton",
+    "Erdos617.P_union",
+    "Erdos617.card_nb",
+    "Erdos617.clq_insert",
+    "Erdos617.cr_singleton_left",
+    "Erdos617.cr_symm",
+    "Erdos617.cr_union_left",
+    "Erdos617.cr_union_right",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_eq_card_of_clq",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_self_insert",
+    "Erdos617.dg_union",
+    "Erdos617.disjoint_nb_nn",
+    "Erdos617.hasK6_of_clq",
+    "Erdos617.mem_nb",
+    "Erdos617.mem_nn",
+    "Erdos617.nb_subset",
+    "Erdos617.nn_subset",
+    "Erdos617.v_not_mem_nb"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.P_ge_58",
+   "slug": "Erdos617_P_ge_58",
+   "module": "Erdos617.Pairs",
+   "source_lines": [
+    213,
+    267
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " An eleven-vertex set with independence number two and no `K6` spans at least 29 edges. "
+   ],
+   "statement_definitions": [
+    "E617_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.P_split",
+    "Erdos617.cr_rest2_N",
+    "Erdos617.cover_two_alpha2",
+    "Erdos617.nn_clq"
+   ],
+   "inlined_helpers": [
+    "Erdos617.Clq.mono",
+    "Erdos617.P_eq_sum",
+    "Erdos617.P_insert",
+    "Erdos617.P_le",
+    "Erdos617.P_of_clq",
+    "Erdos617.P_rest2",
+    "Erdos617.P_singleton",
+    "Erdos617.P_union",
+    "Erdos617.card_nb",
+    "Erdos617.card_nn_le_five",
+    "Erdos617.card_rest2",
+    "Erdos617.card_split",
+    "Erdos617.clq_insert",
+    "Erdos617.cr_singleton_left",
+    "Erdos617.cr_symm",
+    "Erdos617.cr_union_left",
+    "Erdos617.cr_union_right",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_eq_card_of_clq",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_ge_of_alpha2",
+    "Erdos617.dg_le_card",
+    "Erdos617.dg_le_card_erase",
+    "Erdos617.dg_self_insert",
+    "Erdos617.dg_split",
+    "Erdos617.dg_union",
+    "Erdos617.disjoint_nb_nn",
+    "Erdos617.exists_nonadj_pair",
+    "Erdos617.hasK6_of_clq",
+    "Erdos617.mem_nb",
+    "Erdos617.mem_nn",
+    "Erdos617.nb_subset",
+    "Erdos617.nn_subset",
+    "Erdos617.p_not_mem_rest2",
+    "Erdos617.q_not_mem_rest2",
+    "Erdos617.rest2_eq",
+    "Erdos617.rest2_subset",
+    "Erdos617.split_eq",
+    "Erdos617.sum_rest2",
+    "Erdos617.v_not_mem_nb",
+    "Erdos617.v_not_mem_nn"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.pair5",
+   "slug": "Erdos617_pair5",
+   "module": "Erdos617.Small",
+   "source_lines": [
+    45,
+    72
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The degree-five step shared by `P3` and `Q19`. "
+   ],
+   "statement_definitions": [
+    "E617_Basic",
+    "E617_Tools"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.cr_rest2_N"
+   ],
+   "inlined_helpers": [
+    "Erdos617.P_insert",
+    "Erdos617.P_le",
+    "Erdos617.P_rest2",
+    "Erdos617.P_singleton",
+    "Erdos617.P_union",
+    "Erdos617.card_nb",
+    "Erdos617.card_rest2",
+    "Erdos617.cr_singleton_left",
+    "Erdos617.cr_symm",
+    "Erdos617.cr_union_left",
+    "Erdos617.cr_union_right",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_le_card",
+    "Erdos617.dg_le_card_erase",
+    "Erdos617.dg_self_insert",
+    "Erdos617.dg_split",
+    "Erdos617.dg_union",
+    "Erdos617.disjoint_nb_nn",
+    "Erdos617.mem_nb",
+    "Erdos617.mem_nn",
+    "Erdos617.nb_subset",
+    "Erdos617.p_not_mem_rest2",
+    "Erdos617.q_not_mem_rest2",
+    "Erdos617.rest2_eq",
+    "Erdos617.rest2_subset",
+    "Erdos617.split_eq",
+    "Erdos617.sum_rest2",
+    "Erdos617.v_not_mem_nb",
+    "Erdos617.v_not_mem_nn"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.P3",
+   "slug": "Erdos617_P3",
+   "module": "Erdos617.Small",
+   "source_lines": [
+    76,
+    181
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E617_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.P_split",
+    "Erdos617.pair5",
+    "Erdos617.clq_of_P",
+    "Erdos617.accounting",
+    "Erdos617.local_cap",
+    "Erdos617.P_ge_58",
+    "Erdos617.nn_clq",
+    "Erdos617.cover_two"
+   ],
+   "inlined_helpers": [
+    "Erdos617.Clq.mono",
+    "Erdos617.HasK6.mono",
+    "Erdos617.P_eq_sum",
+    "Erdos617.P_ge_of_alpha2",
+    "Erdos617.P_insert",
+    "Erdos617.P_le",
+    "Erdos617.P_rest2",
+    "Erdos617.P_singleton",
+    "Erdos617.P_union",
+    "Erdos617.all_adj_of_dg",
+    "Erdos617.alpha_nn",
+    "Erdos617.card_nb",
+    "Erdos617.card_nn_le_five",
+    "Erdos617.card_rest2",
+    "Erdos617.card_split",
+    "Erdos617.clq_insert",
+    "Erdos617.cr_singleton_left",
+    "Erdos617.cr_symm",
+    "Erdos617.cr_union_left",
+    "Erdos617.cr_union_right",
+    "Erdos617.dg_clq_self",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_eq_card_of_clq",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_ge_of_alpha2",
+    "Erdos617.dg_le_card",
+    "Erdos617.dg_le_card_erase",
+    "Erdos617.dg_mono",
+    "Erdos617.dg_rest2",
+    "Erdos617.dg_self_insert",
+    "Erdos617.dg_split",
+    "Erdos617.dg_union",
+    "Erdos617.disjoint_nb_nn",
+    "Erdos617.exists_mindeg",
+    "Erdos617.exists_nonadj",
+    "Erdos617.exists_nonadj_pair",
+    "Erdos617.hasK6_of_clq",
+    "Erdos617.indep_insert",
+    "Erdos617.k6_of_nb",
+    "Erdos617.mem_nb",
+    "Erdos617.mem_nn",
+    "Erdos617.mindeg_le",
+    "Erdos617.mindeg_sum",
+    "Erdos617.nb_subset",
+    "Erdos617.nn_subset",
+    "Erdos617.p_not_mem_rest2",
+    "Erdos617.q_not_mem_rest2",
+    "Erdos617.rest2_eq",
+    "Erdos617.rest2_subset",
+    "Erdos617.split_eq",
+    "Erdos617.sum_rest2",
+    "Erdos617.v_not_mem_nb",
+    "Erdos617.v_not_mem_nn"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.q19_six",
+   "slug": "Erdos617_q19_six",
+   "module": "Erdos617.Q19",
+   "source_lines": [
+    44,
+    285
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The degree-six case of the 19-vertex lemma. "
+   ],
+   "statement_definitions": [
+    "E617_Basic",
+    "E617_Tools"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.cover_two_alpha2",
+    "Erdos617.clq_of_P",
+    "Erdos617.cover_two",
+    "Erdos617.cover_two_strong"
+   ],
+   "inlined_helpers": [
+    "Erdos617.Clq.mono",
+    "Erdos617.P_le",
+    "Erdos617.P_of_clq",
+    "Erdos617.P_of_indep",
+    "Erdos617.P_singleton",
+    "Erdos617.P_union",
+    "Erdos617.all_adj_of_dg",
+    "Erdos617.card_nb",
+    "Erdos617.card_rest2",
+    "Erdos617.card_three",
+    "Erdos617.clq_insert",
+    "Erdos617.cr_singleton_left",
+    "Erdos617.cr_symm",
+    "Erdos617.cr_union_left",
+    "Erdos617.cr_union_right",
+    "Erdos617.dg_clq_self",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_eq_card_of_clq",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_le_card",
+    "Erdos617.dg_le_card_erase",
+    "Erdos617.dg_mono",
+    "Erdos617.dg_pos_of_adj",
+    "Erdos617.dg_self_insert",
+    "Erdos617.dg_singleton",
+    "Erdos617.dg_split",
+    "Erdos617.dg_union",
+    "Erdos617.disjoint_nb_nn",
+    "Erdos617.exists_nonadj",
+    "Erdos617.exists_nonadj_pair",
+    "Erdos617.hasK6_of_clq",
+    "Erdos617.indep_insert",
+    "Erdos617.k6_of_nb",
+    "Erdos617.mem_nb",
+    "Erdos617.mem_nn",
+    "Erdos617.nb_subset",
+    "Erdos617.nn_subset",
+    "Erdos617.not_adj_of_dg_zero",
+    "Erdos617.p_not_mem_rest2",
+    "Erdos617.q_not_mem_rest2",
+    "Erdos617.rest2_eq",
+    "Erdos617.rest2_subset",
+    "Erdos617.split_eq",
+    "Erdos617.sum_three",
+    "Erdos617.sum_two",
+    "Erdos617.v_not_mem_nb",
+    "Erdos617.v_not_mem_nn"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.Q19",
+   "slug": "Erdos617_Q19",
+   "module": "Erdos617.Q19",
+   "source_lines": [
+    287,
+    340
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Sneiderman's Proposition 4.1. "
+   ],
+   "statement_definitions": [
+    "E617_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.P_split",
+    "Erdos617.pair5",
+    "Erdos617.terminal",
+    "Erdos617.accounting",
+    "Erdos617.local_cap",
+    "Erdos617.q19_six",
+    "Erdos617.nn_clq",
+    "Erdos617.cover_two"
+   ],
+   "inlined_helpers": [
+    "Erdos617.Adm.mono",
+    "Erdos617.Clq.mono",
+    "Erdos617.HasK6.mono",
+    "Erdos617.P_eq_sum",
+    "Erdos617.P_ge_of_alpha2",
+    "Erdos617.alpha_nn",
+    "Erdos617.card_nb",
+    "Erdos617.card_nn_le_five",
+    "Erdos617.card_split",
+    "Erdos617.clq_insert",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_ge_of_alpha2",
+    "Erdos617.dg_self_insert",
+    "Erdos617.disjoint_nb_nn",
+    "Erdos617.exists_mindeg",
+    "Erdos617.exists_nonadj_pair",
+    "Erdos617.hasK6_of_clq",
+    "Erdos617.indep_insert",
+    "Erdos617.k6_of_nb",
+    "Erdos617.mem_nb",
+    "Erdos617.mem_nn",
+    "Erdos617.mindeg_le",
+    "Erdos617.nb_subset",
+    "Erdos617.nn_subset",
+    "Erdos617.split_eq",
+    "Erdos617.v_not_mem_nb",
+    "Erdos617.v_not_mem_nn"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.avg_apply",
+   "slug": "Erdos617_avg_apply",
+   "module": "Erdos617.Big",
+   "source_lines": [
+    20,
+    31
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Averaging inside the non-neighbourhood of a minimum-degree vertex, then applying a lemma on\n`q` vertices. "
+   ],
+   "statement_definitions": [
+    "E617_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.exists_subset_avg"
+   ],
+   "inlined_helpers": [
+    "Erdos617.Adm.mono",
+    "Erdos617.AlphaLe.mono",
+    "Erdos617.Clq.mono",
+    "Erdos617.HasK6.mono",
+    "Erdos617.Indep.mono"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.H25",
+   "slug": "Erdos617_H25",
+   "module": "Erdos617.Big",
+   "source_lines": [
+    33,
+    58
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E617_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.P_split",
+    "Erdos617.P3",
+    "Erdos617.avg_apply",
+    "Erdos617.accounting",
+    "Erdos617.local_cap",
+    "Erdos617.Q19"
+   ],
+   "inlined_helpers": [
+    "Erdos617.Adm.mono",
+    "Erdos617.AlphaLe.mono",
+    "Erdos617.HasK6.mono",
+    "Erdos617.P_eq_sum",
+    "Erdos617.alpha_nn",
+    "Erdos617.card_nb",
+    "Erdos617.card_split",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_self_insert",
+    "Erdos617.dg_split",
+    "Erdos617.disjoint_nb_nn",
+    "Erdos617.exists_mindeg",
+    "Erdos617.indep_insert",
+    "Erdos617.mem_nb",
+    "Erdos617.mem_nn",
+    "Erdos617.mindeg_le",
+    "Erdos617.mindeg_sum",
+    "Erdos617.nb_subset",
+    "Erdos617.nn_subset",
+    "Erdos617.split_eq",
+    "Erdos617.v_not_mem_nb",
+    "Erdos617.v_not_mem_nn"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.P4",
+   "slug": "Erdos617_P4",
+   "module": "Erdos617.Big",
+   "source_lines": [
+    60,
+    91
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E617_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.P_split",
+    "Erdos617.P3",
+    "Erdos617.avg_apply",
+    "Erdos617.accounting",
+    "Erdos617.clq_of_P",
+    "Erdos617.Q19"
+   ],
+   "inlined_helpers": [
+    "Erdos617.Adm.mono",
+    "Erdos617.AlphaLe.mono",
+    "Erdos617.Clq.mono",
+    "Erdos617.HasK6.mono",
+    "Erdos617.P_empty",
+    "Erdos617.P_eq_sum",
+    "Erdos617.P_even",
+    "Erdos617.P_insert",
+    "Erdos617.P_le",
+    "Erdos617.P_singleton",
+    "Erdos617.P_union",
+    "Erdos617.alpha_nn",
+    "Erdos617.card_nb",
+    "Erdos617.card_split",
+    "Erdos617.clq_insert",
+    "Erdos617.cr_singleton_left",
+    "Erdos617.cr_symm",
+    "Erdos617.cr_union_left",
+    "Erdos617.cr_union_right",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_le_card",
+    "Erdos617.dg_le_card_erase",
+    "Erdos617.dg_self_insert",
+    "Erdos617.dg_split",
+    "Erdos617.dg_union",
+    "Erdos617.disjoint_nb_nn",
+    "Erdos617.exists_mindeg",
+    "Erdos617.hasK6_of_clq",
+    "Erdos617.indep_insert",
+    "Erdos617.k6_of_nb",
+    "Erdos617.mem_nb",
+    "Erdos617.mem_nn",
+    "Erdos617.mindeg_le",
+    "Erdos617.mindeg_sum",
+    "Erdos617.nb_subset",
+    "Erdos617.nn_subset",
+    "Erdos617.split_eq",
+    "Erdos617.v_not_mem_nb",
+    "Erdos617.v_not_mem_nn"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.no_k6_thirteen",
+   "slug": "Erdos617_no_k6_thirteen",
+   "module": "Erdos617.Big",
+   "source_lines": [
+    101,
+    117
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " In an admissible set with independence number two, a `K6` forces the rest to be a clique. "
+   ],
+   "statement_definitions": [
+    "E617_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.cover_two_alpha2"
+   ],
+   "inlined_helpers": [
+    "Erdos617.Adm.dg_clq6_le_one",
+    "Erdos617.P_insert",
+    "Erdos617.P_of_clq",
+    "Erdos617.P_singleton",
+    "Erdos617.P_union",
+    "Erdos617.cr_singleton_left",
+    "Erdos617.cr_symm",
+    "Erdos617.cr_union_left",
+    "Erdos617.cr_union_right",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_eq_card_of_clq",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_self_insert",
+    "Erdos617.dg_union",
+    "Erdos617.exists_nonadj_pair",
+    "Erdos617.peel_card"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.T31",
+   "slug": "Erdos617_T31",
+   "module": "Erdos617.Big",
+   "source_lines": [
+    119,
+    173
+   ],
+   "is_root": true,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E617_Basic"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.P_split",
+    "Erdos617.no_k6_thirteen",
+    "Erdos617.terminal",
+    "Erdos617.avg_apply",
+    "Erdos617.accounting",
+    "Erdos617.local_cap",
+    "Erdos617.H25",
+    "Erdos617.Q19",
+    "Erdos617.P4",
+    "Erdos617.peel_alpha",
+    "Erdos617.nn_clq"
+   ],
+   "inlined_helpers": [
+    "Erdos617.Adm.mono",
+    "Erdos617.AlphaLe.mono",
+    "Erdos617.Clq.mono",
+    "Erdos617.HasK6.mono",
+    "Erdos617.P_empty",
+    "Erdos617.P_eq_sum",
+    "Erdos617.P_even",
+    "Erdos617.P_insert",
+    "Erdos617.P_of_clq",
+    "Erdos617.P_singleton",
+    "Erdos617.P_union",
+    "Erdos617.alpha_nn",
+    "Erdos617.card_nb",
+    "Erdos617.card_nn_le_five",
+    "Erdos617.card_split",
+    "Erdos617.cr_singleton_left",
+    "Erdos617.cr_symm",
+    "Erdos617.cr_union_left",
+    "Erdos617.cr_union_right",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_eq_card_of_clq",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_ge_of_alpha2",
+    "Erdos617.dg_self_insert",
+    "Erdos617.dg_split",
+    "Erdos617.dg_union",
+    "Erdos617.disjoint_nb_nn",
+    "Erdos617.exists_mindeg",
+    "Erdos617.hasK6_of_clq",
+    "Erdos617.indep_insert",
+    "Erdos617.mem_nb",
+    "Erdos617.mem_nn",
+    "Erdos617.mindeg_le",
+    "Erdos617.mindeg_sum",
+    "Erdos617.nb_subset",
+    "Erdos617.nn_subset",
+    "Erdos617.peel",
+    "Erdos617.peel_P",
+    "Erdos617.peel_card",
+    "Erdos617.split_eq",
+    "Erdos617.v_not_mem_nb",
+    "Erdos617.v_not_mem_nn"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.isDegenerate_iff_exists_equiv_fin",
+   "slug": "SimpleGraph_isDegenerate_iff_exists_equiv_fin",
+   "module": "Erdos617.Brooks",
+   "source_lines": [
+    186,
+    203
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `G.IsDegenerate d` holds if and only if there exist `n : ℕ` and a `d`-degeneracy ordering\n`ord : Fin n ≃ V`. "
+   ],
+   "statement_definitions": [
+    "E617_Brooks"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "SimpleGraph.IsSubgraphDegenerate.of_hom_injective",
+   "slug": "SimpleGraph_IsSubgraphDegenerate_of_hom_injective",
+   "module": "Erdos617.Brooks",
+   "source_lines": [
+    307,
+    322
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Pulling back along any injective graph homomorphism preserves\n`SimpleGraph.IsSubgraphDegenerate`. "
+   ],
+   "statement_definitions": [
+    "E617_Brooks"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_isDegeneracyOrdering_induce_finset",
+   "slug": "SimpleGraph_exists_isDegeneracyOrdering_induce_finset",
+   "module": "Erdos617.Brooks",
+   "source_lines": [
+    397,
+    477
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E617_Brooks"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "SimpleGraph.IsSubgraphDegenerate.isDegenerate",
+   "slug": "SimpleGraph_IsSubgraphDegenerate_isDegenerate",
+   "module": "Erdos617.Brooks",
+   "source_lines": [
+    479,
+    489
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " On a finite vertex type, every `d`-subgraph-degenerate graph admits a `d`-degeneracy\nordering. "
+   ],
+   "statement_definitions": [
+    "E617_Brooks"
+   ],
+   "proof_imports_theorems": [
+    "SimpleGraph.isDegenerate_iff_exists_equiv_fin",
+    "SimpleGraph.exists_isDegeneracyOrdering_induce_finset"
+   ],
+   "inlined_helpers": [
+    "SimpleGraph.Iso.isDegeneracyOrdering_iff"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.IsDegeneracyOrdering.colorable",
+   "slug": "SimpleGraph_IsDegeneracyOrdering_colorable",
+   "module": "Erdos617.Brooks",
+   "source_lines": [
+    517,
+    586
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Greedy coloring along a `d`-degeneracy ordering: any graph admitting a `d`-degeneracy ordering\nis `(d + 1)`-colorable. "
+   ],
+   "statement_definitions": [
+    "E617_Brooks"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "SimpleGraph.card_earlierNeighborFinset_eq_ncard",
+    "SimpleGraph.coe_earlierNeighborFinset",
+    "SimpleGraph.isDegeneracyOrdering_iff_card_earlierNeighborFinset_le"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.isSubgraphDegenerate_of_connected_of_exists_degree_lt",
+   "slug": "SimpleGraph_isSubgraphDegenerate_of_connected_of_exists_degree_lt",
+   "module": "Erdos617.Brooks",
+   "source_lines": [
+    663,
+    683
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Every finite connected graph with maximum degree at most `k` and at least one vertex of degree\nstrictly less than `k` is `(k - 1)`-subgraph-degenerate. "
+   ],
+   "statement_definitions": [
+    "E617_Brooks"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "SimpleGraph.exists_adj_mem_notMem_of_walk",
+    "SimpleGraph.ncard_neighborSet"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.extend_cherry_coloring",
+   "slug": "SimpleGraph_extend_cherry_coloring",
+   "module": "Erdos617.Brooks",
+   "source_lines": [
+    743,
+    825
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E617_Brooks"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_isCutComp_of_not_connected",
+   "slug": "SimpleGraph_exists_isCutComp_of_not_connected",
+   "module": "Erdos617.Brooks",
+   "source_lines": [
+    902,
+    947
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E617_Brooks"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "SimpleGraph.not_cut_of_minimal_isCutComp",
+   "slug": "SimpleGraph_not_cut_of_minimal_isCutComp",
+   "module": "Erdos617.Brooks",
+   "source_lines": [
+    949,
+    996
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E617_Brooks"
+   ],
+   "proof_imports_theorems": [
+    "SimpleGraph.exists_isCutComp_of_not_connected"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_cherry_caseA",
+   "slug": "SimpleGraph_exists_cherry_caseA",
+   "module": "Erdos617.Brooks",
+   "source_lines": [
+    998,
+    1042
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "SimpleGraph.IsSubgraphDegenerate.of_hom_injective"
+   ],
+   "inlined_helpers": [
+    "SimpleGraph.IsSubgraphDegenerate.induce",
+    "SimpleGraph.IsSubgraphDegenerate.of_embedding",
+    "SimpleGraph.exists_adj_mem_notMem_of_walk"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_two_disjoint_minimal_cutComps",
+   "slug": "SimpleGraph_exists_two_disjoint_minimal_cutComps",
+   "module": "Erdos617.Brooks",
+   "source_lines": [
+    1044,
+    1086
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E617_Brooks"
+   ],
+   "proof_imports_theorems": [
+    "SimpleGraph.not_cut_of_minimal_isCutComp",
+    "SimpleGraph.exists_isCutComp_of_not_connected"
+   ],
+   "inlined_helpers": [
+    "SimpleGraph.exists_adj_mem_notMem_of_walk"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.connected_compl_pair_of_cutComp",
+   "slug": "SimpleGraph_connected_compl_pair_of_cutComp",
+   "module": "Erdos617.Brooks",
+   "source_lines": [
+    1088,
+    1163
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [
+    "E617_Brooks"
+   ],
+   "proof_imports_theorems": [
+    "SimpleGraph.IsSubgraphDegenerate.of_hom_injective"
+   ],
+   "inlined_helpers": [
+    "SimpleGraph.IsSubgraphDegenerate.induce",
+    "SimpleGraph.IsSubgraphDegenerate.of_embedding"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_cherry_of_twoConnected",
+   "slug": "SimpleGraph_exists_cherry_of_twoConnected",
+   "module": "Erdos617.Brooks",
+   "source_lines": [
+    1165,
+    1211
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "SimpleGraph.exists_two_disjoint_minimal_cutComps",
+    "SimpleGraph.connected_compl_pair_of_cutComp",
+    "SimpleGraph.exists_cherry_caseA"
+   ],
+   "inlined_helpers": [
+    "SimpleGraph.exists_adj_mem_notMem_of_walk"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.brooks_strong_ind",
+   "slug": "SimpleGraph_brooks_strong_ind",
+   "module": "Erdos617.Brooks",
+   "source_lines": [
+    1213,
+    1263
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "SimpleGraph.exists_cherry_of_twoConnected",
+    "SimpleGraph.isSubgraphDegenerate_of_connected_of_exists_degree_lt",
+    "SimpleGraph.IsSubgraphDegenerate.isDegenerate",
+    "SimpleGraph.IsDegeneracyOrdering.colorable",
+    "SimpleGraph.extend_cherry_coloring",
+    "SimpleGraph.exists_isCutComp_of_not_connected"
+   ],
+   "inlined_helpers": [
+    "Erdos617.ind",
+    "SimpleGraph.IsDegenerate.colorable_of_finite",
+    "SimpleGraph.IsSubgraphDegenerate.colorable_of_finite",
+    "SimpleGraph.card_subtype_lt_of_notMem",
+    "SimpleGraph.cliqueFree_induce",
+    "SimpleGraph.colorable_glue_at_vertex",
+    "SimpleGraph.colorable_of_cherry",
+    "SimpleGraph.colorable_of_connected_of_exists_degree_lt",
+    "SimpleGraph.degree_induce_le",
+    "SimpleGraph.exists_adj_mem_notMem_of_walk",
+    "SimpleGraph.exists_hasLaterNeighbor_list"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.colorable_of_maxDegree_le_of_cliqueFree",
+   "slug": "SimpleGraph_colorable_of_maxDegree_le_of_cliqueFree",
+   "module": "Erdos617.Brooks",
+   "source_lines": [
+    1272,
+    1278
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Brooks' Theorem** (in terms of `maxDegree`): Every finite simple graph with\n`G.maxDegree ≤ k` (`3 ≤ k`) that contains no `(k + 1)`-clique is `k`-colorable. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "SimpleGraph.brooks_strong_ind"
+   ],
+   "inlined_helpers": [
+    "SimpleGraph.colorable_of_forall_degree_le_of_cliqueFree"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_isNIndepSet_of_colorable",
+   "slug": "SimpleGraph_exists_isNIndepSet_of_colorable",
+   "module": "Erdos617.Brooks",
+   "source_lines": [
+    1286,
+    1305
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Pigeonhole independent-set lower bound from a `k`-coloring: if `G` is `k`-colorable and\n`k * (n - 1) < Fintype.card V`, then `G` contains an independent set of size `n`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos617.sum_dg_colours",
+   "slug": "Erdos617_sum_dg_colours",
+   "module": "Erdos617.Main",
+   "source_lines": [
+    53,
+    64
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The colour degrees of `x` into `W` add up to the number of other vertices of `W`. "
+   ],
+   "statement_definitions": [
+    "E617_Basic",
+    "E617_Main"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos617.least_colour",
+   "slug": "Erdos617_least_colour",
+   "module": "Erdos617.Main",
+   "source_lines": [
+    77,
+    122
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The least colour class: admissible, independence number at most six, at most 111 edges.\nSuch a graph on 37 vertices does not exist (given Brooks's theorem). "
+   ],
+   "statement_definitions": [
+    "E617_Basic",
+    "E617_Main"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.T31",
+    "Erdos617.exists_subset_avg",
+    "Erdos617.accounting"
+   ],
+   "inlined_helpers": [
+    "Erdos617.Adm.mono",
+    "Erdos617.AlphaLe.mono",
+    "Erdos617.P_of_clq",
+    "Erdos617.alpha_nn",
+    "Erdos617.card_nb",
+    "Erdos617.card_split",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_eq_card_of_clq",
+    "Erdos617.dg_erase_self",
+    "Erdos617.dg_self_insert",
+    "Erdos617.disjoint_nb_nn",
+    "Erdos617.exists_mindeg",
+    "Erdos617.indep_insert",
+    "Erdos617.mem_nb",
+    "Erdos617.mem_nn",
+    "Erdos617.nn_subset",
+    "Erdos617.split_eq",
+    "Erdos617.v_not_mem_nb",
+    "Erdos617.v_not_mem_nn"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.erdos617_six_of_brooks",
+   "slug": "Erdos617_erdos617_six_of_brooks",
+   "module": "Erdos617.Main",
+   "source_lines": [
+    125,
+    169
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Erdős Problem 617 for six colours**, assuming the needed case of Brooks's theorem. "
+   ],
+   "statement_definitions": [
+    "E617_Main"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.least_colour",
+    "Erdos617.sum_dg_colours"
+   ],
+   "inlined_helpers": [
+    "Erdos617.P_eq_sum",
+    "Erdos617.dg_eq_card",
+    "Erdos617.dg_pos_of_adj",
+    "Erdos617.sum_P_colours"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.brooksSix",
+   "slug": "Erdos617_brooksSix",
+   "module": "Erdos617.Main",
+   "source_lines": [
+    174,
+    180
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " The needed case of Brooks's theorem, from the vendored proof in `Erdos617.Brooks`. "
+   ],
+   "statement_definitions": [
+    "E617_Main"
+   ],
+   "proof_imports_theorems": [
+    "SimpleGraph.brooks_strong_ind",
+    "SimpleGraph.exists_isNIndepSet_of_colorable"
+   ],
+   "inlined_helpers": [
+    "SimpleGraph.colorable_of_forall_degree_le_of_cliqueFree"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.erdos617_six",
+   "slug": "Erdos617_erdos617_six",
+   "module": "Erdos617.Main",
+   "source_lines": [
+    182,
+    186
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Erdős Problem 617 for six colours**: every 6-colouring of the edges of `K₃₇` has seven\nvertices whose `K₇` misses a colour. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos617.brooksSix",
+    "Erdos617.erdos617_six_of_brooks"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos617.statement_six",
+   "slug": "Erdos617_statement_six",
+   "module": "Erdos617.Main",
+   "source_lines": [
+    188,
+    189
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Erdős Problem 617 holds for `r = 6`. "
+   ],
+   "statement_definitions": [
+    "E617_Main"
+   ],
+   "proof_imports_theorems": [
+    "Erdos617.brooksSix",
+    "Erdos617.erdos617_six_of_brooks"
+   ],
+   "inlined_helpers": [
+    "Erdos617.statement_six_of_brooks"
+   ]
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [],
+ "published_theorems_used": [],
+ "published_decls_used": []
+}
