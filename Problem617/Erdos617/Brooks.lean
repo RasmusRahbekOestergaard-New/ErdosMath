@@ -264,7 +264,7 @@ theorem isSubgraphDegenerate_iff {G : SimpleGraph V} {d : ℕ} :
     G.IsSubgraphDegenerate d ↔
       ∀ S : Set V, S.Finite → S.Nonempty → ∃ v ∈ S, {w ∈ S | G.Adj v w}.ncard ≤ d := Iff.rfl
 
-private lemma ncard_induce_neighborSet_eq (G : SimpleGraph V) (S : Set V) (v : S) :
+lemma ncard_induce_neighborSet_eq (G : SimpleGraph V) (S : Set V) (v : S) :
     ((G.induce S).neighborSet v).ncard = {w ∈ S | G.Adj v.1 w}.ncard := by
   have himg : Subtype.val '' (G.induce S).neighborSet v = {w ∈ S | G.Adj v.1 w} := by
     ext w
@@ -394,7 +394,7 @@ theorem IsDegenerate.isSubgraphDegenerate {G : SimpleGraph V} {d : ℕ}
     (h : G.IsDegenerate d) : G.IsSubgraphDegenerate d :=
   let ⟨_, hord⟩ := h; hord.isSubgraphDegenerate
 
-private lemma exists_isDegeneracyOrdering_induce_finset {G : SimpleGraph V} {d : ℕ}
+lemma exists_isDegeneracyOrdering_induce_finset {G : SimpleGraph V} {d : ℕ}
     (h : G.IsSubgraphDegenerate d) :
     ∀ (n : ℕ) (S : Finset V), S.card = n →
       ∃ ord : Fin n ≃ (S : Set V), (G.induce (S : Set V)).IsDegeneracyOrdering d ord := by
@@ -602,7 +602,7 @@ section Helpers
 
 variable {V : Type*}
 
-private lemma exists_adj_mem_notMem_of_walk {G : SimpleGraph V} {S : Set V} {a b : V}
+lemma exists_adj_mem_notMem_of_walk {G : SimpleGraph V} {S : Set V} {a b : V}
     (p : G.Walk a b) (ha : a ∈ S) (hb : b ∉ S) : ∃ x ∈ S, ∃ y ∉ S, G.Adj x y := by
   induction p with
   | nil => exact (hb ha).elim
@@ -611,7 +611,7 @@ private lemma exists_adj_mem_notMem_of_walk {G : SimpleGraph V} {S : Set V} {a b
     · exact ih hv hb
     · exact ⟨u, ha, v, hv, hadj⟩
 
-private lemma degree_induce_le [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
+lemma degree_induce_le [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
     {S : Set V} [Fintype S] (v : S) :
     (G.induce S).degree v ≤ G.degree v.1 := by
   classical
@@ -619,7 +619,7 @@ private lemma degree_induce_le [Fintype V] {G : SimpleGraph V} [DecidableRel G.A
     ((mem_neighborFinset G v.1 w.1).mpr ((mem_neighborFinset (G.induce S) v w).mp hw)))
     (fun _ _ _ _ h ↦ Subtype.ext h)
 
-private lemma degree_induce_eq_of_neighbors_mem [Fintype V] {G : SimpleGraph V}
+lemma degree_induce_eq_of_neighbors_mem [Fintype V] {G : SimpleGraph V}
     [DecidableRel G.Adj] {S : Set V} [Fintype S] (v : S) (h : ∀ w, G.Adj v.1 w → w ∈ S) :
     (G.induce S).degree v = G.degree v.1 := by
   classical
@@ -636,7 +636,7 @@ private lemma degree_induce_eq_of_neighbors_mem [Fintype V] {G : SimpleGraph V}
     simp only [hw₁S, hw₂S, ↓reduceDIte] at heq
     exact congrArg Subtype.val heq
 
-private lemma cliqueFree_induce {G : SimpleGraph V} {m : ℕ} (h : G.CliqueFree m) (S : Set V) :
+lemma cliqueFree_induce {G : SimpleGraph V} {m : ℕ} (h : G.CliqueFree m) (S : Set V) :
     (G.induce S).CliqueFree m := by
   intro s hs
   refine h (s.map ⟨Subtype.val, Subtype.val_injective⟩) ⟨?_, by simpa using hs.2⟩
@@ -645,7 +645,7 @@ private lemma cliqueFree_induce {G : SimpleGraph V} {m : ℕ} (h : G.CliqueFree 
   obtain ⟨b, hb', rfl⟩ := Finset.mem_map.mp hb
   exact hs.1 ha' hb' (fun hEq ↦ hab (congrArg Subtype.val hEq))
 
-private lemma card_subtype_lt_of_notMem [Fintype V] {S : Set V} [Fintype S] {w : V} (hw : w ∉ S) :
+lemma card_subtype_lt_of_notMem [Fintype V] {S : Set V} [Fintype S] {w : V} (hw : w ∉ S) :
     Fintype.card S < Fintype.card V := by
   classical
   rw [← Set.toFinset_card, ← Finset.card_univ]
@@ -700,11 +700,11 @@ variable {V : Type*}
 
 /-- Predicate on a vertex list `L` asserting that every entry `v ≠ r` has a neighbor appearing
 strictly later in `L`. -/
-private def HasLaterNeighbor (G : SimpleGraph V) (r : V) : List V → Prop
+def HasLaterNeighbor (G : SimpleGraph V) (r : V) : List V → Prop
   | [] => True
   | v :: tail => (v = r ∨ ∃ w ∈ tail, G.Adj v w) ∧ HasLaterNeighbor G r tail
 
-private lemma exists_hasLaterNeighbor_list [Finite V] {G : SimpleGraph V}
+lemma exists_hasLaterNeighbor_list [Finite V] {G : SimpleGraph V}
     (hconn : G.Connected) (r : V) :
     ∃ L : List V, L.Nodup ∧ (∀ v : V, v ∈ L) ∧ HasLaterNeighbor G r L := by
   have : Fintype V := Fintype.ofFinite V
@@ -740,7 +740,7 @@ private lemma exists_hasLaterNeighbor_list [Finite V] {G : SimpleGraph V}
   exact hgrow (Fintype.card V - 1) [r] rfl (List.nodup_singleton r) (List.mem_singleton_self r)
     ⟨Or.inl rfl, trivial⟩
 
-private lemma extend_cherry_coloring [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {k : ℕ}
+lemma extend_cherry_coloring [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {k : ℕ}
     (hdeg : ∀ v, G.degree v ≤ k) {r x y : V} (hrx : G.Adj r x) (hry : G.Adj r y) (hxy_ne : x ≠ y) :
     ∀ (M : List V) (S : Finset V), M.Nodup → HasLaterNeighbor G r M →
       (∀ v : V, v ∈ M ↔ v ∉ S) → ∀ (hxS : x ∈ S) (hyS : y ∈ S),
@@ -824,7 +824,7 @@ private lemma extend_cherry_coloring [Fintype V] {G : SimpleGraph V} [DecidableR
     exact ⟨fun hu ↦ ⟨fun h ↦ hv_nt (h ▸ hu), this.mp (Or.inr hu)⟩,
       fun ⟨hne, huS⟩ ↦ (this.mpr huS).resolve_left hne⟩
 
-private lemma colorable_of_cherry [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {k : ℕ}
+lemma colorable_of_cherry [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {k : ℕ}
     (hk : 1 ≤ k) (hdeg : ∀ v, G.degree v ≤ k) {r x y : V}
     (hrx : G.Adj r x) (hry : G.Adj r y) (hxy_ne : x ≠ y) (hxy_nadj : ¬ G.Adj x y)
     (hconn : (G.induce ({x, y}ᶜ : Set V)).Connected) : G.Colorable k := by
@@ -864,7 +864,7 @@ private lemma colorable_of_cherry [Fintype V] {G : SimpleGraph V} [DecidableRel 
     Set.mem_singleton_iff, Finset.mem_insert, Finset.mem_singleton, not_or]
   exact ⟨fun ⟨w, hw, _, hEq⟩ ↦ hEq ▸ hw, fun hv ↦ ⟨v, hv, hLsub_all ⟨v, by simpa using hv⟩, rfl⟩⟩
 
-private lemma colorable_glue_at_vertex {G : SimpleGraph V} {k : ℕ} {v : V} {S₁ S₂ : Set V}
+lemma colorable_glue_at_vertex {G : SimpleGraph V} {k : ℕ} {v : V} {S₁ S₂ : Set V}
     (hv₁ : v ∈ S₁) (hv₂ : v ∈ S₂) (hcov : ∀ w, w ∈ S₁ ∨ w ∈ S₂)
     (hsep : ∀ a ∈ S₁, ∀ b ∈ S₂, G.Adj a b → a = v ∨ b = v)
     (hcol₁ : (G.induce S₁).Colorable k) (hcol₂ : (G.induce S₂).Colorable k) :
@@ -892,14 +892,14 @@ private lemma colorable_glue_at_vertex {G : SimpleGraph V} {k : ℕ} {v : V} {S�
 
 /-- A proper connected component `S` of `H \ {c}` separated from the rest of `H` by the cut-vertex
 `c`. -/
-private structure IsCutComp {W : Type*} (H : SimpleGraph W) (c : W) (S : Finset W) : Prop where
+structure IsCutComp {W : Type*} (H : SimpleGraph W) (c : W) (S : Finset W) : Prop where
   nonempty : S.Nonempty
   notMem : c ∉ S
   exists_outside : ∃ w : W, w ≠ c ∧ w ∉ S
   connected : (H.induce (S : Set W)).Connected
   boundary : ∀ a ∈ S, ∀ b : W, H.Adj a b → b = c ∨ b ∈ S
 
-private lemma exists_isCutComp_of_not_connected [Finite V] {H : SimpleGraph V}
+lemma exists_isCutComp_of_not_connected [Finite V] {H : SimpleGraph V}
     {c w : V} (hwc : w ≠ c) (hnc : ¬ (H.induce ({c}ᶜ : Set V)).Connected) :
     ∃ S : Finset V, w ∈ S ∧ IsCutComp H c S := by
   have : Fintype V := Fintype.ofFinite V
@@ -946,7 +946,7 @@ private lemma exists_isCutComp_of_not_connected [Finite V] {H : SimpleGraph V}
     exact Or.inr (Finset.mem_filter.mpr ⟨Finset.mem_univ b, hbc,
       (comp.mem_supp_congr_adj (show Hc.Adj ⟨a, ha_ne⟩ ⟨b, hbc⟩ from hab)).mp ha_c⟩)
 
-private lemma not_cut_of_minimal_isCutComp [Finite V] {H : SimpleGraph V}
+lemma not_cut_of_minimal_isCutComp [Finite V] {H : SimpleGraph V}
     (hHconn : H.Connected) {R : Finset V} {c : V} {S : Finset V}
     (hS : IsCutComp H c S) (hSR : S ⊆ R)
     (hmin : ∀ c' S', IsCutComp H c' S' → S' ⊆ R → #S ≤ #S')
@@ -995,7 +995,7 @@ private lemma not_cut_of_minimal_isCutComp [Finite V] {H : SimpleGraph V}
   have hge := hmin x S' hS' (hS'_sub.trans ((Finset.erase_subset x S).trans hSR))
   omega
 
-private lemma exists_cherry_caseA [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
+lemma exists_cherry_caseA [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
     {k : ℕ} (hconn : G.Connected) (hreg : ∀ v, G.degree v = k)
     (hclique : G.CliqueFree (k + 1)) {u : V}
     (hH2 : ∀ w : ({u}ᶜ : Set V), ((G.induce ({u}ᶜ : Set V)).induce ({w}ᶜ)).Connected) :
@@ -1041,7 +1041,7 @@ private lemma exists_cherry_caseA [Fintype V] {G : SimpleGraph V} [DecidableRel 
       left_inv := fun _ ↦ rfl, right_inv := fun _ ↦ rfl, map_rel_iff' := Iff.rfl }
   exact iso.connected_iff.mp (hH2 ⟨w, hwu⟩)
 
-private lemma exists_two_disjoint_minimal_cutComps [Fintype V] {H : SimpleGraph V}
+lemma exists_two_disjoint_minimal_cutComps [Fintype V] {H : SimpleGraph V}
     (hHconn : H.Connected) (hcard : 3 ≤ Fintype.card V)
     {c₀ : V} (hc₀ : ¬ (H.induce ({c₀}ᶜ : Set V)).Connected) :
     ∃ (c₁ c₂ : V) (S₁ S₂ : Finset V), IsCutComp H c₁ S₁ ∧ IsCutComp H c₂ S₂ ∧
@@ -1085,7 +1085,7 @@ private lemma exists_two_disjoint_minimal_cutComps [Fintype V] {H : SimpleGraph 
     fun x hx ↦ not_cut_of_minimal_isCutComp hHconn hS₁ (Finset.subset_univ S₁) hmin₁ hx,
     fun y hy ↦ not_cut_of_minimal_isCutComp hHconn hS₂ hS₂_sub hmin₂ hy⟩
 
-private lemma connected_compl_pair_of_cutComp [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
+lemma connected_compl_pair_of_cutComp [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
     {k : ℕ} (hk : 3 ≤ k) {u : V} (hdeg_u : G.degree u = k)
     {c₁ x y : ({u}ᶜ : Set V)} {S₁ : Finset ({u}ᶜ : Set V)}
     (hS₁ : IsCutComp (G.induce ({u}ᶜ : Set V)) c₁ S₁)
@@ -1162,7 +1162,7 @@ private lemma connected_compl_pair_of_cutComp [Fintype V] {G : SimpleGraph V} [D
   have : Nonempty ({x.1, y.1}ᶜ : Set V) := ⟨⟨c₁.1, hc₁_mem⟩⟩
   exact Connected.mk fun a b ↦ (hreach_all a).trans (hreach_all b).symm
 
-private lemma exists_cherry_of_twoConnected [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
+lemma exists_cherry_of_twoConnected [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
     {k : ℕ} (hk : 3 ≤ k) (hconn : G.Connected) (hreg : ∀ v, G.degree v = k)
     (hclique : G.CliqueFree (k + 1)) (h2conn : ∀ v : V, (G.induce ({v}ᶜ : Set V)).Connected) :
     ∃ r x y : V, G.Adj r x ∧ G.Adj r y ∧ x ≠ y ∧ ¬ G.Adj x y ∧
@@ -1210,7 +1210,7 @@ private lemma exists_cherry_of_twoConnected [Fintype V] {G : SimpleGraph V} [Dec
       connected_compl_pair_of_cutComp hk (hreg u) hS₁ hxS₁ hyR.1 hyR.2
         (hHx_all x hxS₁) (hHy_all y hyS₂)⟩
 
-private lemma brooks_strong_ind {k : ℕ} (hk : 3 ≤ k) :
+lemma brooks_strong_ind {k : ℕ} (hk : 3 ≤ k) :
     ∀ (n : ℕ) {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
       Fintype.card V = n → (∀ v, G.degree v ≤ k) → G.CliqueFree (k + 1) → G.Colorable k := by
   intro n
