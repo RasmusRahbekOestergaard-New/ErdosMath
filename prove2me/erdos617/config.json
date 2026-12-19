@@ -1,0 +1,32 @@
+{
+ "project_dir": "../../Problem617",
+ "prefix": "Erdos617",
+ "roots": [
+  "Erdos617.statement_six",
+  "Erdos617.erdos617_six",
+  "Erdos617.brooksSix",
+  "Erdos617.T31",
+  "Erdos617.P3",
+  "Erdos617.Q19",
+  "Erdos617.P4",
+  "Erdos617.H25",
+  "Erdos617.P_ge_58",
+  "SimpleGraph.colorable_of_maxDegree_le_of_cliqueFree"
+ ],
+ "def_prefix": "E617",
+ "bundle_full_module": false,
+ "source_rel": "Problem617",
+ "tag": "erdos-617",
+ "auto_ascii": true,
+ "project_title": "Erdos Problem 617 (r = 6)",
+ "graph": "graph.jsonl",
+ "out_dir": "staged",
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "source_sha": "f5de228f540f9732ea709ee0339a9dd662182cce",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "root_module": "Erdos617.Main"
+}

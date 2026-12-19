@@ -1,0 +1,1202 @@
+{
+ "tag": "erdos-617",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "E617_Basic",
+   "definition_title": "Erdős 617: counting and colour-graph definitions",
+   "definition": "import Mathlib\n\nopen Finset\n\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\n\nnamespace Erdos617\n\nvariable {V : Type*} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n\n/-- Number of neighbours of `v` in `W`. -/\ndef dg (v : V) (W : Finset V) : ℕ := ∑ w ∈ W, if G.Adj v w then 1 else 0\n\n/-- Number of ordered adjacent pairs `(a, b)` with `a ∈ A`, `b ∈ B`. -/\ndef cr (A B : Finset V) : ℕ := ∑ a ∈ A, dg G a B\n\n/-- Twice the number of edges inside `W`. -/\ndef P (W : Finset V) : ℕ := cr G W W\n\n/-- `S` is independent. -/\ndef Indep (S : Finset V) : Prop := ∀ x ∈ S, ∀ y ∈ S, x ≠ y → ¬ G.Adj x y\n\n/-- `S` is a clique. -/\ndef Clq (S : Finset V) : Prop := ∀ x ∈ S, ∀ y ∈ S, x ≠ y → G.Adj x y\n\n/-- Every independent subset of `W` has at most `s` elements. -/\ndef AlphaLe (W : Finset V) (s : ℕ) : Prop := ∀ S ⊆ W, Indep G S → S.card ≤ s\n\n/-- `W` contains a clique on six vertices. -/\ndef HasK6 (W : Finset V) : Prop := ∃ B ⊆ W, B.card = 6 ∧ Clq G B\n\n/-- Every seven vertices of `W` span at most sixteen edges. -/\ndef Adm (W : Finset V) : Prop := ∀ S ⊆ W, S.card = 7 → P G S ≤ 32\n\nvariable {G}\n\nend Erdos617\n",
+   "natural_language_statement": "Counting notions for Erdős Problem 617, $r = 6$: $\\mathrm{dg}(v,W)$ (neighbours of $v$ in $W$), $\\mathrm{cr}(A,B)$ (ordered adjacent pairs), $P(W)$ (twice the edges in $W$), independent sets, cliques, $\\alpha(W) \\le s$, containing a $K_6$, and admissibility (every 7 vertices span at most 16 edges).",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Basic.lean",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  },
+  {
+   "definition_name": "E617_Tools",
+   "definition_title": "Erdős 617: neighbourhoods",
+   "definition": "import Mathlib\nimport Definitions.Def_E617_Basic\n\nopen Finset\n\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\n\nnamespace Erdos617\n\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n\n/-- Neighbours of `v` in `W`. -/\ndef nb (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) (W : Finset V) : Finset V :=\n  (W.erase v).filter (G.Adj v)\n\n/-- Non-neighbours of `v` in `W`, other than `v`. -/\ndef nn (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) (W : Finset V) : Finset V :=\n  (W.erase v).filter (fun w => ¬ G.Adj v w)\n\nend Erdos617\n",
+   "natural_language_statement": "Neighbours $\\mathrm{nb}(v,W)$ and non-neighbours $\\mathrm{nn}(v,W)$ of a vertex in a set, used in the formal proof of Erdős Problem 617 for $r = 6$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "E617_Basic"
+   ]
+  },
+  {
+   "definition_name": "E617_Pairs",
+   "definition_title": "Erdős 617: a set minus two vertices",
+   "definition": "import Mathlib\nimport Definitions.Def_E617_Tools\n\nopen Finset\n\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\n\nnamespace Erdos617\n\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n\n/-- The set `N` without `p` and `q`. -/\ndef rest2 (N : Finset V) (p q : V) : Finset V := (N.erase p).erase q\n\nend Erdos617\n",
+   "natural_language_statement": "The set $N \\setminus \\{p,q\\}$, used in the formal proof of Erdős Problem 617 for $r = 6$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Pairs.lean",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "E617_Tools"
+   ]
+  },
+  {
+   "definition_name": "E617_Brooks",
+   "definition_title": "Degeneracy and cut components (for Brooks's theorem)",
+   "definition": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\n\nopen scoped Finset\n\nnamespace SimpleGraph\n\nsection EarlierNeighbors\n\nvariable {V W : Type*}\n\n/-- The finset of indices `j < i` whose vertex `ord j` is adjacent in `G` to `ord i`. -/\ndef earlierNeighborFinset {n : ℕ} (G : SimpleGraph V) [DecidableRel G.Adj]\n    (ord : Fin n ≃ V) (i : Fin n) : Finset (Fin n) :=\n  Finset.univ.filter fun j ↦ j < i ∧ G.Adj (ord j) (ord i)\n\n/-- Membership characterization of `SimpleGraph.earlierNeighborFinset`. -/\n@[simp, grind =]\ntheorem mem_earlierNeighborFinset {n : ℕ} {G : SimpleGraph V} [DecidableRel G.Adj]\n    {ord : Fin n ≃ V} {i j : Fin n} :\n    j ∈ G.earlierNeighborFinset ord i ↔ j < i ∧ G.Adj (ord j) (ord i) := by\n  simp [earlierNeighborFinset]\n\n/-- A vertex ordering `ord : Fin n ≃ V` is a *`d`-degeneracy ordering* of `G` if every vertex\n`ord i` has at most `d` neighbors `ord j` with `j < i`. -/\ndef IsDegeneracyOrdering (G : SimpleGraph V) (d : ℕ) {n : ℕ} (ord : Fin n ≃ V) : Prop :=\n  ∀ i : Fin n, ({j : Fin n | j < i ∧ G.Adj (ord j) (ord i)} : Set (Fin n)).ncard ≤ d\n\n/-- Logical characterization of `SimpleGraph.IsDegeneracyOrdering`. -/\n@[simp, grind =]\ntheorem isDegeneracyOrdering_iff {G : SimpleGraph V} {d n : ℕ} {ord : Fin n ≃ V} :\n    G.IsDegeneracyOrdering d ord ↔\n      ∀ i : Fin n, ({j : Fin n | j < i ∧ G.Adj (ord j) (ord i)} : Set (Fin n)).ncard ≤ d :=\n  Iff.rfl\n\n/-- A simple graph `G` is *`d`-degenerate* if there exists a `d`-degeneracy ordering\n`ord : Fin (Nat.card V) ≃ V` of its vertices. -/\ndef IsDegenerate (G : SimpleGraph V) (d : ℕ) : Prop :=\n  ∃ ord : Fin (Nat.card V) ≃ V, G.IsDegeneracyOrdering d ord\n\nend EarlierNeighbors\n\nsection SubgraphDegeneracy\n\nvariable {V W : Type*}\n\n/-- A simple graph `G` on an arbitrary vertex type `V` is *`d`-subgraph-degenerate* if every\nnonempty finite subset `S ⊆ V` contains a vertex with at most `d` neighbors in `S`. -/\ndef IsSubgraphDegenerate (G : SimpleGraph V) (d : ℕ) : Prop :=\n  ∀ S : Set V, S.Finite → S.Nonempty → ∃ v ∈ S, {w ∈ S | G.Adj v w}.ncard ≤ d\n\n/-- Logical characterization of `SimpleGraph.IsSubgraphDegenerate`. -/\n@[simp, grind =]\ntheorem isSubgraphDegenerate_iff {G : SimpleGraph V} {d : ℕ} :\n    G.IsSubgraphDegenerate d ↔\n      ∀ S : Set V, S.Finite → S.Nonempty → ∃ v ∈ S, {w ∈ S | G.Adj v w}.ncard ≤ d := Iff.rfl\n\nend SubgraphDegeneracy\n\nsection Greedy\n\nvariable {V : Type*}\n\nend Greedy\n\nsection Helpers\n\nvariable {V : Type*}\n\nend Helpers\n\nsection NonRegular\n\nvariable {V : Type*}\n\nend NonRegular\n\nsection Brooks\n\nvariable {V : Type*}\n\n/-- Predicate on a vertex list `L` asserting that every entry `v ≠ r` has a neighbor appearing\nstrictly later in `L`. -/\ndef HasLaterNeighbor (G : SimpleGraph V) (r : V) : List V → Prop\n  | [] => True\n  | v :: tail => (v = r ∨ ∃ w ∈ tail, G.Adj v w) ∧ HasLaterNeighbor G r tail\n\n/-- A proper connected component `S` of `H \\ {c}` separated from the rest of `H` by the cut-vertex\n`c`. -/\nstructure IsCutComp {W : Type*} (H : SimpleGraph W) (c : W) (S : Finset W) : Prop where\n  nonempty : S.Nonempty\n  notMem : c ∉ S\n  exists_outside : ∃ w : W, w ≠ c ∧ w ∉ S\n  connected : (H.induce (S : Set W)).Connected\n  boundary : ∀ a ∈ S, ∀ b : W, H.Adj a b → b = c ∨ b ∈ S\n\nend Brooks\n\nsection IndepBound\n\nvariable {V : Type*}\n\nend IndepBound\n\nend SimpleGraph\n",
+   "natural_language_statement": "Degeneracy orderings, degenerate and subgraph-degenerate graphs, and cut components, for Lovász's proof of Brooks's theorem. Adapted from google-deepmind/formal-papers (Apache License 2.0).",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  },
+  {
+   "definition_name": "E617_Main",
+   "definition_title": "Erdős 617: the statement, colour graphs and the Brooks case",
+   "definition": "import Mathlib\nimport Definitions.Def_E617_Pairs\nimport Definitions.Def_E617_Brooks\n\nopen Finset\n\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\n\nnamespace Erdos617\n\n/-- Brooks's theorem, the case needed here: a `K₇`-free graph on 37 vertices with maximum degree at\nmost six has an independent set of size seven. -/\ndef BrooksSix : Prop :=\n  ∀ (G : SimpleGraph (Fin 37)) [DecidableRel G.Adj], G.CliqueFree 7 → (∀ v, G.degree v ≤ 6) →\n    ∃ s : Finset (Fin 37), s.card = 7 ∧ G.IsIndepSet (s : Set (Fin 37))\n\n/-- The statement of Erdős Problem 617 for `r` colours. -/\ndef Statement (r : ℕ) : Prop :=\n  ∀ χ : Sym2 (Fin (r ^ 2 + 1)) → Fin r, ∃ S : Finset (Fin (r ^ 2 + 1)), S.card = r + 1 ∧\n    ∃ c : Fin r, ∀ x ∈ S, ∀ y ∈ S, x ≠ y → χ s(x, y) ≠ c\n\n/-- The graph of colour `c`. -/\ndef colourGraph {n k : ℕ} (χ : Sym2 (Fin n) → Fin k) (c : Fin k) : SimpleGraph (Fin n) where\n  Adj x y := x ≠ y ∧ χ s(x, y) = c\n  symm := ⟨fun x y (h : x ≠ y ∧ χ s(x, y) = c) =>\n    (⟨h.1.symm, by rw [Sym2.eq_swap]; exact h.2⟩ : y ≠ x ∧ χ s(y, x) = c)⟩\n  loopless := ⟨fun x (h : x ≠ x ∧ χ s(x, x) = c) => h.1 rfl⟩\n\nlemma colourGraph_adj {n k : ℕ} (χ : Sym2 (Fin n) → Fin k) (c : Fin k) (x y : Fin n) :\n    (colourGraph χ c).Adj x y ↔ x ≠ y ∧ χ s(x, y) = c := Iff.rfl\n\ninstance {n k : ℕ} (χ : Sym2 (Fin n) → Fin k) (c : Fin k) :\n    DecidableRel (colourGraph χ c).Adj :=\n  fun x y => decidable_of_iff _ (colourGraph_adj χ c x y).symm\n\nsection colouring\n\nvariable {n k : ℕ} (χ : Sym2 (Fin n) → Fin k)\n\nend colouring\n\nend Erdos617\n",
+   "natural_language_statement": "The statement of Erdős Problem 617 for $r$ colours, the graph of one colour class, and the case of Brooks's theorem used for $r = 6$.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Main.lean",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "E617_Pairs",
+    "E617_Brooks"
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos617.exists_erase_le",
+   "theorem_title": "Deleting a vertex of maximum degree",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Tools\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.exists_erase_le {W : Finset V} (hW : W.Nonempty) :\n    ∃ v ∈ W, P G (W.erase v) * W.card + 2 * P G W ≤ P G W * W.card := by sorry",
+   "natural_language_statement": "$W$ nonempty has a vertex $v$ with $P(W\\setminus v)\\cdot|W| + 2P(W) \\le P(W)\\cdot|W|$: deleting a vertex of maximum degree lowers the edge density.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L21-L33",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.exists_subset_avg",
+   "theorem_title": "Some q-subset carries at most the average share of edges",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Tools\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.exists_subset_avg (W : Finset V) (q : ℕ) (hq : q ≤ W.card) :\n    ∃ S ⊆ W, S.card = q ∧\n      P G S * (W.card * (W.card - 1)) ≤ P G W * (q * (q - 1)) := by sorry",
+   "natural_language_statement": "For $q \\le |W|$ there is $S \\subseteq W$ with $|S| = q$ and $P(S)\\,|W|(|W|-1) \\le P(W)\\,q(q-1)$.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L35-L75",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.P_split",
+   "theorem_title": "Splitting the edges at a vertex",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Tools\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.P_split {v : V} {W : Finset V} (hv : v ∈ W) :\n    P G W = P G (nb G v W) + P G (nn G v W) + 2 * cr G (nb G v W) (nn G v W)\n      + 2 * dg G v W := by sorry",
+   "natural_language_statement": "For $v \\in W$, with $N$ the neighbours and $U$ the non-neighbours of $v$ in $W$: $P(W) = P(N) + P(U) + 2\\,\\mathrm{cr}(N,U) + 2\\,\\mathrm{dg}(v,W)$.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L134-L144",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.accounting",
+   "theorem_title": "Edge accounting at a minimum-degree vertex",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Tools\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.accounting {v : V} {W : Finset V} (hv : v ∈ W) (hmin : ∀ x ∈ W, dg G v W ≤ dg G x W) :\n    P G (nn G v W) + 2 * dg G v W + dg G v W * (dg G v W - 1) ≤ P G W := by sorry",
+   "natural_language_statement": "If $v$ has minimum degree $d$ in $W$ and $U$ is its non-neighbourhood, then $P(U) + 2d + d(d-1) \\le P(W)$.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L187-L200",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.nn_clq",
+   "theorem_title": "Non-neighbourhoods are cliques when alpha is at most 2",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Tools\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.nn_clq {x : V} {U : Finset V} (hx : x ∈ U) (hα : AlphaLe G U 2) : Clq G (nn G x U) := by sorry",
+   "natural_language_statement": "If $x \\in U$ and every independent subset of $U$ has at most 2 vertices, the non-neighbours of $x$ in $U$ form a clique.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L204-L233",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.peel_alpha",
+   "theorem_title": "Removing a K6 lowers the independence number",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Tools\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.peel_alpha {W B : Finset V} {s : ℕ} (hA : Adm G W) (hα : AlphaLe G W (s + 1)) (hs : s ≤ 4)\n    (hBW : B ⊆ W) (hB : B.card = 6) (hq : Clq G B) : AlphaLe G (W \\ B) s := by sorry",
+   "natural_language_statement": "If $W$ is admissible with $\\alpha(W) \\le s+1$, $s \\le 4$, and $B \\subseteq W$ is a 6-clique, then $\\alpha(W \\setminus B) \\le s$.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L255-L282",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.local_cap",
+   "theorem_title": "Six neighbours span at most ten edges",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Tools\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.local_cap {v : V} {W : Finset V} (hA : Adm G W) (hv : v ∈ W) (hd : dg G v W = 6) :\n    P G (nb G v W) ≤ 20 := by sorry",
+   "natural_language_statement": "In an admissible set, if $v$ has exactly six neighbours, they span at most ten edges ($P \\le 20$).\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L297-L307",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.cover_two",
+   "theorem_title": "Two non-adjacent vertices nearly dominate",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Tools\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.cover_two {W U : Finset V} {a a' : V} (hUW : U ⊆ W) (ha : a ∈ W) (ha' : a' ∈ W)\n    (haU : a ∉ U) (ha'U : a' ∉ U) (hne : a ≠ a') (hnadj : ¬ G.Adj a a')\n    (hα : AlphaLe G W 3) (hK : ¬ HasK6 G W) :\n    U.card ≤ dg G a U + dg G a' U + 5 := by sorry",
+   "natural_language_statement": "In a set with independence number at most 3 and no $K_6$, two non-adjacent vertices $a, a'$ outside $U \\subseteq W$ satisfy $|U| \\le \\mathrm{dg}(a,U) + \\mathrm{dg}(a',U) + 5$.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L311-L367",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.cover_three",
+   "theorem_title": "Three independent vertices dominate",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Tools\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.cover_three {W U : Finset V} {a b c : V} (hUW : U ⊆ W) (ha : a ∈ W) (hb : b ∈ W)\n    (hc : c ∈ W) (haU : a ∉ U) (hbU : b ∉ U) (hcU : c ∉ U)\n    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)\n    (nab : ¬ G.Adj a b) (nac : ¬ G.Adj a c) (nbc : ¬ G.Adj b c) (hα : AlphaLe G W 3) :\n    U.card ≤ dg G a U + dg G b U + dg G c U := by sorry",
+   "natural_language_statement": "If $\\alpha(W) \\le 3$ and $a, b, c \\in W \\setminus U$ are pairwise non-adjacent, then $|U| \\le \\mathrm{dg}(a,U)+\\mathrm{dg}(b,U)+\\mathrm{dg}(c,U)$.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L369-L412",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.cover_two_strong",
+   "theorem_title": "Strengthened two-vertex cover",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Tools\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.cover_two_strong {W U : Finset V} {a b c : V} (hUW : U ⊆ W) (ha : a ∈ W) (hb : b ∈ W)\n    (hc : c ∈ W) (haU : a ∉ U) (hbU : b ∉ U) (hcU : c ∉ U)\n    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)\n    (nab : ¬ G.Adj a b) (nac : ¬ G.Adj a c) (nbc : ¬ G.Adj b c) (hα : AlphaLe G W 3)\n    (hK : ¬ HasK6 G W) :\n    U.card ≤ dg G a U + dg G c U + 4 := by sorry",
+   "natural_language_statement": "If $\\alpha(W) \\le 3$, $W$ has no $K_6$, and $a, b, c \\in W \\setminus U$ are pairwise non-adjacent, then $|U| \\le \\mathrm{dg}(a,U) + \\mathrm{dg}(c,U) + 4$.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L414-L483",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.cr_rest2_N",
+   "theorem_title": "Cross edges from N minus two vertices",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Pairs\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.cr_rest2_N {N : Finset V} {p q : V} (hp : p ∈ N) (hq : q ∈ N) (hpq : p ≠ q) :\n    cr G (rest2 N p q) N = P G (rest2 N p q) + dg G p (rest2 N p q) + dg G q (rest2 N p q) := by sorry",
+   "natural_language_statement": "For distinct $p, q \\in N$ and $R = N \\setminus\\{p,q\\}$: $\\mathrm{cr}(R,N) = P(R) + \\mathrm{dg}(p,R) + \\mathrm{dg}(q,R)$.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Pairs.lean#L70-L83",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.clq_of_P",
+   "theorem_title": "A set with all edges present is a clique",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Pairs\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.clq_of_P {S : Finset V} (h : S.card * (S.card - 1) ≤ P G S) : Clq G S := by sorry",
+   "natural_language_statement": "If $|S|(|S|-1) \\le P(S)$ then $S$ is a clique.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Pairs.lean#L98-L114",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.cover_two_alpha2",
+   "theorem_title": "Two non-adjacent vertices dominate when alpha is at most 2",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Pairs\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.cover_two_alpha2 {S A : Finset V} {b c : V} (hAS : A ⊆ S) (hb : b ∈ S) (hc : c ∈ S)\n    (hbA : b ∉ A) (hcA : c ∉ A) (hbc : b ≠ c) (nbc : ¬ G.Adj b c) (hα : AlphaLe G S 2) :\n    A.card ≤ dg G b A + dg G c A := by sorry",
+   "natural_language_statement": "If $\\alpha(S) \\le 2$ and $b, c \\in S \\setminus A$ are non-adjacent, then $|A| \\le \\mathrm{dg}(b,A) + \\mathrm{dg}(c,A)$.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Pairs.lean#L116-L151",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.terminal",
+   "theorem_title": "Sneiderman's terminal lemma",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Pairs\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.terminal {C : Finset V} (hA : Adm G C) (hα : AlphaLe G C 2) (hK : ¬ HasK6 G C)\n    {w : V} (hw : w ∈ C) (h5 : (nn G w C).card = 5) (h7 : 7 ≤ dg G w C) : False := by sorry",
+   "natural_language_statement": "In an admissible set with independence number at most 2 and no $K_6$, no vertex has exactly five non-neighbours and at least seven neighbours (Sneiderman's Lemma 2.7).\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Pairs.lean#L155-L209",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.P_ge_58",
+   "theorem_title": "Eleven vertices, alpha at most 2, no K6: at least 29 edges",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Pairs\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.P_ge_58 {U : Finset V} (hU : U.card = 11) (hα : AlphaLe G U 2) (hK : ¬ HasK6 G U) :\n    58 ≤ P G U := by sorry",
+   "natural_language_statement": "An 11-vertex set with independence number at most 2 and no $K_6$ spans at least 29 edges. This replaces the use of Brouwer's bound for triangle-free graphs on 11 vertices.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Pairs.lean#L213-L267",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos617.pair5",
+   "theorem_title": "The degree-five step",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Pairs\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.pair5 {W : Finset V} {v p q : V} (hv : v ∈ W) (hmin : ∀ x ∈ W, 5 ≤ dg G x W)\n    (hp : p ∈ nb G v W) (hq : q ∈ nb G v W) (hpq : p ≠ q) (npq : ¬ G.Adj p q)\n    (hd : dg G v W = 5) :\n    2 * (dg G p (nn G v W) + dg G q (nn G v W)) + 18\n      ≤ P G (nb G v W) + 2 * cr G (nb G v W) (nn G v W) := by sorry",
+   "natural_language_statement": "The degree-five step shared by the 18- and 19-vertex lemmas: if $v$ has degree 5 (the minimum) and $p, q$ are non-adjacent neighbours of $v$, then $2(\\mathrm{dg}(p,U)+\\mathrm{dg}(q,U)) + 18 \\le P(N) + 2\\,\\mathrm{cr}(N,U)$.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Small.lean#L45-L72",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.P3",
+   "theorem_title": "18 vertices, alpha at most 3, at most 55 edges: a K6",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Pairs\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.P3 {W : Finset V} (hA : Adm G W) (hc : W.card = 18) (hα : AlphaLe G W 3)\n    (hP : P G W ≤ 110) : HasK6 G W := by sorry",
+   "natural_language_statement": "An admissible 18-vertex set with independence number at most 3 and at most 55 edges contains a $K_6$ (Sneiderman's P3).\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Small.lean#L76-L181",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos617.q19_six",
+   "theorem_title": "The degree-six case of the 19-vertex lemma",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Pairs\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.q19_six {W : Finset V} {v : V} (hv : v ∈ W) (hd : dg G v W = 6)\n    (hUc : (nn G v W).card = 12) (hmin : ∀ x ∈ W, 6 ≤ dg G x W) (hα : AlphaLe G W 3)\n    (hK : ¬ HasK6 G W) (hcap : P G (nb G v W) ≤ 20)\n    (hbud : P G (nb G v W) + 2 * cr G (nb G v W) (nn G v W) ≤ 48) : False := by sorry",
+   "natural_language_statement": "The degree-six case of the 19-vertex lemma leads to a contradiction.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Q19.lean#L44-L285",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.Q19",
+   "theorem_title": "19 vertices, alpha at most 3, at most 66 edges: a K6",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Pairs\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.Q19 {W : Finset V} (hA : Adm G W) (hc : W.card = 19) (hα : AlphaLe G W 3)\n    (hP : P G W ≤ 132) : HasK6 G W := by sorry",
+   "natural_language_statement": "An admissible 19-vertex set with independence number at most 3 and at most 66 edges contains a $K_6$ (Sneiderman's Proposition 4.1).\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Q19.lean#L287-L340",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos617.avg_apply",
+   "theorem_title": "Averaging down to q vertices",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Pairs\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.avg_apply {U : Finset V} (q : ℕ) (hq : q ≤ U.card) (bound : ℕ)\n    (havg : P G U * (q * (q - 1)) < (bound + 1) * (U.card * (U.card - 1)))\n    (L : ∀ S ⊆ U, S.card = q → P G S ≤ bound → HasK6 G S) : HasK6 G U := by sorry",
+   "natural_language_statement": "If $P(U)\\,q(q-1) < (b+1)|U|(|U|-1)$ and every $q$-subset with $P \\le b$ contains a $K_6$, then $U$ contains a $K_6$.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Big.lean#L20-L31",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.H25",
+   "theorem_title": "25 vertices, alpha at most 4, at most 81 edges: a K6",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Pairs\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.H25 {W : Finset V} (hA : Adm G W) (hc : W.card = 25) (hα : AlphaLe G W 4)\n    (hP : P G W ≤ 162) : HasK6 G W := by sorry",
+   "natural_language_statement": "An admissible 25-vertex set with independence number at most 4 and at most 81 edges contains a $K_6$ (Sneiderman's H25).\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Big.lean#L33-L58",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos617.P4",
+   "theorem_title": "24 vertices, alpha at most 4, at most 70 edges: a K6",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Pairs\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.P4 {W : Finset V} (hA : Adm G W) (hc : W.card = 24) (hα : AlphaLe G W 4)\n    (hP : P G W ≤ 140) : HasK6 G W := by sorry",
+   "natural_language_statement": "An admissible 24-vertex set with independence number at most 4 and at most 70 edges contains a $K_6$ (Sneiderman's P4).\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Big.lean#L60-L91",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos617.no_k6_thirteen",
+   "theorem_title": "Thirteen vertices, alpha at most 2: no K6",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Pairs\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.no_k6_thirteen {C : Finset V} (hA : Adm G C) (hc : C.card = 13) (hα : AlphaLe G C 2) :\n    ¬ HasK6 G C := by sorry",
+   "natural_language_statement": "An admissible 13-vertex set with independence number at most 2 contains no $K_6$.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Big.lean#L101-L117",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.T31",
+   "theorem_title": "31 vertices, alpha at most 5: at least 97 edges",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Pairs\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n",
+   "formal_statement": "theorem Erdos617.T31 {W : Finset V} (hA : Adm G W) (hc : W.card = 31) (hα : AlphaLe G W 5) :\n    194 ≤ P G W := by sorry",
+   "natural_language_statement": "An admissible 31-vertex set with independence number at most 5 spans at least 97 edges (Sneiderman's T31).\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Big.lean#L119-L173",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "SimpleGraph.isDegenerate_iff_exists_equiv_fin",
+   "theorem_title": "Degeneracy via an ordering of Fin n",
+   "preamble": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Definitions.Def_E617_Brooks\n\nopen scoped Finset\nopen SimpleGraph\nvariable {V W : Type*}\n",
+   "formal_statement": "theorem SimpleGraph.isDegenerate_iff_exists_equiv_fin {G : SimpleGraph V} {d : ℕ} :\n    G.IsDegenerate d ↔ ∃ (n : ℕ) (ord : Fin n ≃ V), G.IsDegeneracyOrdering d ord := by sorry",
+   "natural_language_statement": "$G$ is $d$-degenerate iff some ordering $\\mathrm{Fin}\\,n \\simeq V$ is a $d$-degeneracy ordering.\n\n_Role:_ part of Lovász's proof of Brooks's theorem, used for Erdős Problem 617 with $r = 6$. Adapted from google-deepmind/formal-papers (PaperLib/Combinatorics/SimpleGraph/Brooks.lean and Degeneracy.lean, Apache License 2.0). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L186-L203",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "SimpleGraph.IsSubgraphDegenerate.of_hom_injective",
+   "theorem_title": "Subgraph degeneracy pulls back along injective maps",
+   "preamble": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Definitions.Def_E617_Brooks\n\nopen scoped Finset\nopen SimpleGraph\nvariable {V W : Type*}\n",
+   "formal_statement": "theorem SimpleGraph.IsSubgraphDegenerate.of_hom_injective {G : SimpleGraph V} {H : SimpleGraph W} {d : ℕ}\n    (h : G.IsSubgraphDegenerate d) (f : H →g G) (hf : Function.Injective f) :\n    H.IsSubgraphDegenerate d := by sorry",
+   "natural_language_statement": "If $G$ is $d$-subgraph-degenerate and $f : H \\to G$ is an injective graph homomorphism, then $H$ is $d$-subgraph-degenerate.\n\n_Role:_ part of Lovász's proof of Brooks's theorem, used for Erdős Problem 617 with $r = 6$. Adapted from google-deepmind/formal-papers (PaperLib/Combinatorics/SimpleGraph/Brooks.lean and Degeneracy.lean, Apache License 2.0). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L307-L322",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_isDegeneracyOrdering_induce_finset",
+   "theorem_title": "Degeneracy orderings of finite induced subgraphs",
+   "preamble": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Definitions.Def_E617_Brooks\n\nopen scoped Finset\nopen SimpleGraph\nvariable {V W : Type*}\n",
+   "formal_statement": "theorem SimpleGraph.exists_isDegeneracyOrdering_induce_finset {G : SimpleGraph V} {d : ℕ}\n    (h : G.IsSubgraphDegenerate d) :\n    ∀ (n : ℕ) (S : Finset V), S.card = n →\n      ∃ ord : Fin n ≃ (S : Set V), (G.induce (S : Set V)).IsDegeneracyOrdering d ord := by sorry",
+   "natural_language_statement": "If $G$ is $d$-subgraph-degenerate, every finite vertex set $S$ has a $d$-degeneracy ordering of the induced subgraph on $S$.\n\n_Role:_ part of Lovász's proof of Brooks's theorem, used for Erdős Problem 617 with $r = 6$. Adapted from google-deepmind/formal-papers (PaperLib/Combinatorics/SimpleGraph/Brooks.lean and Degeneracy.lean, Apache License 2.0). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L397-L477",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "SimpleGraph.IsSubgraphDegenerate.isDegenerate",
+   "theorem_title": "Subgraph-degenerate implies degenerate",
+   "preamble": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Definitions.Def_E617_Brooks\n\nopen scoped Finset\nopen SimpleGraph\nvariable {V W : Type*}\n",
+   "formal_statement": "theorem SimpleGraph.IsSubgraphDegenerate.isDegenerate [Finite V] {G : SimpleGraph V} {d : ℕ}\n    (h : G.IsSubgraphDegenerate d) : G.IsDegenerate d := by sorry",
+   "natural_language_statement": "On a finite vertex type, every $d$-subgraph-degenerate graph has a $d$-degeneracy ordering.\n\n_Role:_ part of Lovász's proof of Brooks's theorem, used for Erdős Problem 617 with $r = 6$. Adapted from google-deepmind/formal-papers (PaperLib/Combinatorics/SimpleGraph/Brooks.lean and Degeneracy.lean, Apache License 2.0). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L479-L489",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "SimpleGraph.IsDegeneracyOrdering.colorable",
+   "theorem_title": "Greedy colouring along a degeneracy ordering",
+   "preamble": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Definitions.Def_E617_Brooks\n\nopen scoped Finset\nopen SimpleGraph\nvariable {V : Type*}\n",
+   "formal_statement": "theorem SimpleGraph.IsDegeneracyOrdering.colorable {d n : ℕ} {G : SimpleGraph V} {ord : Fin n ≃ V}\n    (h : G.IsDegeneracyOrdering d ord) : G.Colorable (d + 1) := by sorry",
+   "natural_language_statement": "A graph with a $d$-degeneracy ordering is $(d+1)$-colourable.\n\n_Role:_ part of Lovász's proof of Brooks's theorem, used for Erdős Problem 617 with $r = 6$. Adapted from google-deepmind/formal-papers (PaperLib/Combinatorics/SimpleGraph/Brooks.lean and Degeneracy.lean, Apache License 2.0). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L517-L586",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "SimpleGraph.isSubgraphDegenerate_of_connected_of_exists_degree_lt",
+   "theorem_title": "Connected graphs with a low-degree vertex are degenerate",
+   "preamble": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Definitions.Def_E617_Brooks\n\nopen scoped Finset\nopen SimpleGraph\nvariable {V : Type*}\n",
+   "formal_statement": "theorem SimpleGraph.isSubgraphDegenerate_of_connected_of_exists_degree_lt [Fintype V] {G : SimpleGraph V}\n    [DecidableRel G.Adj] {k : ℕ} (hconn : G.Connected) (hdeg : ∀ v, G.degree v ≤ k)\n    (hlt : ∃ v, G.degree v < k) : G.IsSubgraphDegenerate (k - 1) := by sorry",
+   "natural_language_statement": "A finite connected graph with maximum degree at most $k$ and some vertex of degree less than $k$ is $(k-1)$-subgraph-degenerate.\n\n_Role:_ part of Lovász's proof of Brooks's theorem, used for Erdős Problem 617 with $r = 6$. Adapted from google-deepmind/formal-papers (PaperLib/Combinatorics/SimpleGraph/Brooks.lean and Degeneracy.lean, Apache License 2.0). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L663-L683",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "SimpleGraph.extend_cherry_coloring",
+   "theorem_title": "Extending a colouring from a cherry",
+   "preamble": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Definitions.Def_E617_Brooks\n\nopen scoped Finset\nopen SimpleGraph\nvariable {V : Type*}\n",
+   "formal_statement": "theorem SimpleGraph.extend_cherry_coloring [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {k : ℕ}\n    (hdeg : ∀ v, G.degree v ≤ k) {r x y : V} (hrx : G.Adj r x) (hry : G.Adj r y) (hxy_ne : x ≠ y) :\n    ∀ (M : List V) (S : Finset V), M.Nodup → HasLaterNeighbor G r M →\n      (∀ v : V, v ∈ M ↔ v ∉ S) → ∀ (hxS : x ∈ S) (hyS : y ∈ S),\n      (∃ C : (G.induce (S : Set V)).Coloring (Fin k), C ⟨x, hxS⟩ = C ⟨y, hyS⟩) →\n      G.Colorable k := by sorry",
+   "natural_language_statement": "Lovász's step: if $x, y$ are neighbours of $r$ and a $k$-colouring of an induced subgraph gives $x$ and $y$ the same colour, it extends greedily along a list in which every vertex other than $r$ has a later neighbour, so $G$ is $k$-colourable (maximum degree at most $k$).\n\n_Role:_ part of Lovász's proof of Brooks's theorem, used for Erdős Problem 617 with $r = 6$. Adapted from google-deepmind/formal-papers (PaperLib/Combinatorics/SimpleGraph/Brooks.lean and Degeneracy.lean, Apache License 2.0). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L743-L825",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_isCutComp_of_not_connected",
+   "theorem_title": "A cut vertex gives a cut component",
+   "preamble": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Definitions.Def_E617_Brooks\n\nopen scoped Finset\nopen SimpleGraph\nvariable {V : Type*}\n",
+   "formal_statement": "theorem SimpleGraph.exists_isCutComp_of_not_connected [Finite V] {H : SimpleGraph V}\n    {c w : V} (hwc : w ≠ c) (hnc : ¬ (H.induce ({c}ᶜ : Set V)).Connected) :\n    ∃ S : Finset V, w ∈ S ∧ IsCutComp H c S := by sorry",
+   "natural_language_statement": "If removing $c$ disconnects $H$, every $w \\ne c$ lies in a component of $H - c$ separated by $c$.\n\n_Role:_ part of Lovász's proof of Brooks's theorem, used for Erdős Problem 617 with $r = 6$. Adapted from google-deepmind/formal-papers (PaperLib/Combinatorics/SimpleGraph/Brooks.lean and Degeneracy.lean, Apache License 2.0). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L902-L947",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "SimpleGraph.not_cut_of_minimal_isCutComp",
+   "theorem_title": "No cut vertex inside a minimal cut component",
+   "preamble": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Definitions.Def_E617_Brooks\n\nopen scoped Finset\nopen SimpleGraph\nvariable {V : Type*}\n",
+   "formal_statement": "theorem SimpleGraph.not_cut_of_minimal_isCutComp [Finite V] {H : SimpleGraph V}\n    (hHconn : H.Connected) {R : Finset V} {c : V} {S : Finset V}\n    (hS : IsCutComp H c S) (hSR : S ⊆ R)\n    (hmin : ∀ c' S', IsCutComp H c' S' → S' ⊆ R → #S ≤ #S')\n    {x : V} (hxS : x ∈ S) : (H.induce ({x}ᶜ : Set V)).Connected := by sorry",
+   "natural_language_statement": "In a connected graph, a vertex of a minimal cut component is not a cut vertex.\n\n_Role:_ part of Lovász's proof of Brooks's theorem, used for Erdős Problem 617 with $r = 6$. Adapted from google-deepmind/formal-papers (PaperLib/Combinatorics/SimpleGraph/Brooks.lean and Degeneracy.lean, Apache License 2.0). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L949-L996",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_cherry_caseA",
+   "theorem_title": "A cherry when some vertex-deleted subgraph is 2-connected",
+   "preamble": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Definitions.Def_E617_Brooks\n\nopen scoped Finset\nopen SimpleGraph\nvariable {V : Type*}\n",
+   "formal_statement": "theorem SimpleGraph.exists_cherry_caseA [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]\n    {k : ℕ} (hconn : G.Connected) (hreg : ∀ v, G.degree v = k)\n    (hclique : G.CliqueFree (k + 1)) {u : V}\n    (hH2 : ∀ w : ({u}ᶜ : Set V), ((G.induce ({u}ᶜ : Set V)).induce ({w}ᶜ)).Connected) :\n    ∃ r x y : V, G.Adj r x ∧ G.Adj r y ∧ x ≠ y ∧ ¬ G.Adj x y ∧\n      (G.induce ({x, y}ᶜ : Set V)).Connected := by sorry",
+   "natural_language_statement": "In a connected $k$-regular $K_{k+1}$-free graph where $G - u$ is 2-connected, there are $r, x, y$ with $x, y$ non-adjacent neighbours of $r$ and $G - \\{x,y\\}$ connected.\n\n_Role:_ part of Lovász's proof of Brooks's theorem, used for Erdős Problem 617 with $r = 6$. Adapted from google-deepmind/formal-papers (PaperLib/Combinatorics/SimpleGraph/Brooks.lean and Degeneracy.lean, Apache License 2.0). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L998-L1042",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_two_disjoint_minimal_cutComps",
+   "theorem_title": "Two disjoint minimal cut components",
+   "preamble": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Definitions.Def_E617_Brooks\n\nopen scoped Finset\nopen SimpleGraph\nvariable {V : Type*}\n",
+   "formal_statement": "theorem SimpleGraph.exists_two_disjoint_minimal_cutComps [Fintype V] {H : SimpleGraph V}\n    (hHconn : H.Connected) (hcard : 3 ≤ Fintype.card V)\n    {c₀ : V} (hc₀ : ¬ (H.induce ({c₀}ᶜ : Set V)).Connected) :\n    ∃ (c₁ c₂ : V) (S₁ S₂ : Finset V), IsCutComp H c₁ S₁ ∧ IsCutComp H c₂ S₂ ∧\n      (∀ y ∈ S₂, y ≠ c₁ ∧ y ∉ S₁) ∧\n      (∀ x ∈ S₁, (H.induce ({x}ᶜ : Set V)).Connected) ∧\n      (∀ y ∈ S₂, (H.induce ({y}ᶜ : Set V)).Connected) := by sorry",
+   "natural_language_statement": "A connected graph on at least 3 vertices with a cut vertex has two disjoint minimal cut components, and none of their vertices is a cut vertex.\n\n_Role:_ part of Lovász's proof of Brooks's theorem, used for Erdős Problem 617 with $r = 6$. Adapted from google-deepmind/formal-papers (PaperLib/Combinatorics/SimpleGraph/Brooks.lean and Degeneracy.lean, Apache License 2.0). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L1044-L1086",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "SimpleGraph.connected_compl_pair_of_cutComp",
+   "theorem_title": "Removing two vertices from different blocks keeps G connected",
+   "preamble": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Definitions.Def_E617_Brooks\n\nopen scoped Finset\nopen SimpleGraph\nvariable {V : Type*}\n",
+   "formal_statement": "theorem SimpleGraph.connected_compl_pair_of_cutComp [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]\n    {k : ℕ} (hk : 3 ≤ k) {u : V} (hdeg_u : G.degree u = k)\n    {c₁ x y : ({u}ᶜ : Set V)} {S₁ : Finset ({u}ᶜ : Set V)}\n    (hS₁ : IsCutComp (G.induce ({u}ᶜ : Set V)) c₁ S₁)\n    (hxS₁ : x ∈ S₁) (hyc₁ : y ≠ c₁) (hyS₁ : y ∉ S₁)\n    (hHx : ((G.induce ({u}ᶜ : Set V)).induce ({x}ᶜ)).Connected)\n    (hHy : ((G.induce ({u}ᶜ : Set V)).induce ({y}ᶜ)).Connected) :\n    (G.induce ({x.1, y.1}ᶜ : Set V)).Connected := by sorry",
+   "natural_language_statement": "With $u$ of degree $k \\ge 3$, vertices $x, y$ of $G - u$ on different sides of a cut component, neither a cut vertex of $G - u$, the graph $G - \\{x,y\\}$ is connected.\n\n_Role:_ part of Lovász's proof of Brooks's theorem, used for Erdős Problem 617 with $r = 6$. Adapted from google-deepmind/formal-papers (PaperLib/Combinatorics/SimpleGraph/Brooks.lean and Degeneracy.lean, Apache License 2.0). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L1088-L1163",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_cherry_of_twoConnected",
+   "theorem_title": "A cherry in a 2-connected regular graph",
+   "preamble": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Definitions.Def_E617_Brooks\n\nopen scoped Finset\nopen SimpleGraph\nvariable {V : Type*}\n",
+   "formal_statement": "theorem SimpleGraph.exists_cherry_of_twoConnected [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]\n    {k : ℕ} (hk : 3 ≤ k) (hconn : G.Connected) (hreg : ∀ v, G.degree v = k)\n    (hclique : G.CliqueFree (k + 1)) (h2conn : ∀ v : V, (G.induce ({v}ᶜ : Set V)).Connected) :\n    ∃ r x y : V, G.Adj r x ∧ G.Adj r y ∧ x ≠ y ∧ ¬ G.Adj x y ∧\n      (G.induce ({x, y}ᶜ : Set V)).Connected := by sorry",
+   "natural_language_statement": "A connected, 2-connected, $k$-regular, $K_{k+1}$-free graph with $k \\ge 3$ has $r, x, y$ with $x, y$ non-adjacent neighbours of $r$ and $G - \\{x,y\\}$ connected.\n\n_Role:_ part of Lovász's proof of Brooks's theorem, used for Erdős Problem 617 with $r = 6$. Adapted from google-deepmind/formal-papers (PaperLib/Combinatorics/SimpleGraph/Brooks.lean and Degeneracy.lean, Apache License 2.0). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L1165-L1211",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "SimpleGraph.brooks_strong_ind",
+   "theorem_title": "Brooks's theorem by strong induction",
+   "preamble": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Definitions.Def_E617_Brooks\n\nopen scoped Finset\nopen SimpleGraph\nvariable {V : Type*}\n",
+   "formal_statement": "theorem SimpleGraph.brooks_strong_ind {k : ℕ} (hk : 3 ≤ k) :\n    ∀ (n : ℕ) {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      Fintype.card V = n → (∀ v, G.degree v ≤ k) → G.CliqueFree (k + 1) → G.Colorable k := by sorry",
+   "natural_language_statement": "For $k \\ge 3$, every finite graph with all degrees at most $k$ and no $K_{k+1}$ is $k$-colourable (stated for induction on the number of vertices).\n\n_Role:_ part of Lovász's proof of Brooks's theorem, used for Erdős Problem 617 with $r = 6$. Adapted from google-deepmind/formal-papers (PaperLib/Combinatorics/SimpleGraph/Brooks.lean and Degeneracy.lean, Apache License 2.0). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L1213-L1263",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "SimpleGraph.colorable_of_maxDegree_le_of_cliqueFree",
+   "theorem_title": "Brooks's theorem",
+   "preamble": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Definitions.Def_E617_Brooks\n\nopen scoped Finset\nopen SimpleGraph\nvariable {V : Type*}\n",
+   "formal_statement": "theorem SimpleGraph.colorable_of_maxDegree_le_of_cliqueFree [Fintype V] {G : SimpleGraph V}\n    [DecidableRel G.Adj] {k : ℕ} (hk : 3 ≤ k) (hdeg : G.maxDegree ≤ k)\n    (hclique : G.CliqueFree (k + 1)) : G.Colorable k := by sorry",
+   "natural_language_statement": "Brooks's theorem: for $k \\ge 3$, every finite simple graph with maximum degree at most $k$ and no $(k+1)$-clique is $k$-colourable.\n\n_Role:_ part of Lovász's proof of Brooks's theorem, used for Erdős Problem 617 with $r = 6$. Adapted from google-deepmind/formal-papers (PaperLib/Combinatorics/SimpleGraph/Brooks.lean and Degeneracy.lean, Apache License 2.0). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L1272-L1278",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_isNIndepSet_of_colorable",
+   "theorem_title": "A colouring gives a large independent set",
+   "preamble": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Definitions.Def_E617_Brooks\n\nopen scoped Finset\nopen SimpleGraph\nvariable {V : Type*}\n",
+   "formal_statement": "theorem SimpleGraph.exists_isNIndepSet_of_colorable [Fintype V] {G : SimpleGraph V} {k n : ℕ}\n    (hcol : G.Colorable k) (hn : k * (n - 1) < Fintype.card V) :\n    ∃ S : Finset V, G.IsNIndepSet n S := by sorry",
+   "natural_language_statement": "If $G$ is $k$-colourable and $k(n-1) < |V|$, then $G$ has an independent set of $n$ vertices.\n\n_Role:_ part of Lovász's proof of Brooks's theorem, used for Erdős Problem 617 with $r = 6$. Adapted from google-deepmind/formal-papers (PaperLib/Combinatorics/SimpleGraph/Brooks.lean and Degeneracy.lean, Apache License 2.0). The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L1286-L1305",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.sum_dg_colours",
+   "theorem_title": "Colour degrees add up",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Main\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\nvariable {n k : ℕ} (χ : Sym2 (Fin n) → Fin k)\n",
+   "formal_statement": "theorem Erdos617.sum_dg_colours (x : Fin n) (W : Finset (Fin n)) :\n    ∑ c : Fin k, dg (colourGraph χ c) x W = (W.erase x).card := by sorry",
+   "natural_language_statement": "The degrees of $x$ into $W$ in the $k$ colour graphs add up to $|W \\setminus \\{x\\}|$.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Main.lean#L53-L64",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.least_colour",
+   "theorem_title": "The least colour class cannot exist, given Brooks",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Main\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\n",
+   "formal_statement": "theorem Erdos617.least_colour (hB : BrooksSix) (G : SimpleGraph (Fin 37)) [DecidableRel G.Adj]\n    (hA : Adm G univ) (hαG : AlphaLe G univ 6) (hc : P G univ ≤ 222) : False := by sorry",
+   "natural_language_statement": "Assuming the needed case of Brooks's theorem, there is no admissible graph on 37 vertices with independence number at most 6 and at most 111 edges.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Main.lean#L77-L122",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.erdos617_six_of_brooks",
+   "theorem_title": "Erdős Problem 617 for six colours, assuming Brooks's theorem",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Main\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\n",
+   "formal_statement": "theorem Erdos617.erdos617_six_of_brooks (hB : BrooksSix) (χ : Sym2 (Fin 37) → Fin 6) :\n    ∃ S : Finset (Fin 37), S.card = 7 ∧ ∃ c : Fin 6, ∀ x ∈ S, ∀ y ∈ S, x ≠ y → χ s(x, y) ≠ c := by sorry",
+   "natural_language_statement": "Assuming the needed case of Brooks's theorem: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses some colour.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Main.lean#L125-L169",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos617.brooksSix",
+   "theorem_title": "The case of Brooks's theorem used for r = 6",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Main\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\n",
+   "formal_statement": "theorem Erdos617.brooksSix : BrooksSix := by sorry",
+   "natural_language_statement": "A $K_7$-free graph on 37 vertices with maximum degree at most 6 has an independent set of 7 vertices.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Main.lean#L174-L180",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos617.erdos617_six",
+   "theorem_title": "Erdős Problem 617 for six colours",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Main\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\n",
+   "formal_statement": "theorem Erdos617.erdos617_six (χ : Sym2 (Fin 37) → Fin 6) :\n    ∃ S : Finset (Fin 37), S.card = 7 ∧ ∃ c : Fin 6, ∀ x ∈ S, ∀ y ∈ S, x ≠ y → χ s(x, y) ≠ c := by sorry",
+   "natural_language_statement": "Every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses some colour.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Main.lean#L182-L186",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos617.statement_six",
+   "theorem_title": "Erdős Problem 617 holds for r = 6",
+   "preamble": "import Mathlib\nimport Definitions.Def_E617_Main\n\nopen Finset\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nopen Erdos617\n",
+   "formal_statement": "theorem Erdos617.statement_six : Statement 6 := by sorry",
+   "natural_language_statement": "The Erdős–Gyárfás statement holds for $r = 6$: in every 6-colouring of the edges of $K_{37}$ there are 7 vertices spanning a $K_7$ that misses at least one colour.\n\n_Role:_ part of a complete formal proof of Erdős Problem 617 (erdosproblems.com/617) for $r = 6$: every 6-colouring of the edges of $K_{37}$ has 7 vertices whose $K_7$ misses a colour. The proof formalises R. Sneiderman's argument (github.com/Robby955/erdos-617-fixed-cases). Here $G$ is the graph of one colour class, $P(W)$ is twice the number of edges inside $W$, $\\mathrm{dg}(v,W)$ the number of neighbours of $v$ in $W$, $\\mathrm{cr}(A,B)$ the number of ordered adjacent pairs from $A$ to $B$, and $W$ is admissible if every 7 vertices of $W$ span at most 16 edges. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Main.lean#L188-L189",
+   "tags": [
+    "erdos-617"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "Erdos617.exists_erase_le",
+   "file": "Solutions/Sol_Erdos617_exists_erase_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L21-L33). Helper lemmas inlined: `P_eq_sum`, `P_insert`, `P_singleton`, `P_union`, `cr_singleton_left`, `cr_symm`, `cr_union_left`, `cr_union_right`, `dg_erase_self`, `dg_self_insert`, `dg_union`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos617.exists_subset_avg",
+   "file": "Solutions/Sol_Erdos617_exists_subset_avg.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L35-L75). The proof uses the platform theorems `Erdos617.exists_erase_le`.",
+   "imports_theorems": [
+    "Erdos617.exists_erase_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.P_split",
+   "file": "Solutions/Sol_Erdos617_P_split.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L134-L144). Helper lemmas inlined: `P_insert`, `P_singleton`, `P_union`, `card_nb`, `cr_singleton_left`, `cr_symm`, `cr_union_left`, `cr_union_right`, `dg_eq_card`, `dg_eq_zero_of`, `dg_erase_self`, `dg_self_insert`, `dg_union`, `disjoint_nb_nn`, `mem_nb`, `mem_nn`, `split_eq`, `v_not_mem_nb`, `v_not_mem_nn`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos617.accounting",
+   "file": "Solutions/Sol_Erdos617_accounting.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L187-L200). The proof uses the platform theorems `Erdos617.P_split`. Helper lemmas inlined: `P_le`, `card_nb`, `dg_eq_card`, `dg_erase_self`, `dg_le_card`, `dg_le_card_erase`, `dg_self_insert`, `dg_split`, `disjoint_nb_nn`, `mem_nb`, `mem_nn`, `mindeg_sum`, `nb_subset`, `split_eq`, `v_not_mem_nb`, `v_not_mem_nn`.",
+   "imports_theorems": [
+    "Erdos617.P_split"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.nn_clq",
+   "file": "Solutions/Sol_Erdos617_nn_clq.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L204-L233). Helper lemmas inlined: `mem_nn`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos617.peel_alpha",
+   "file": "Solutions/Sol_Erdos617_peel_alpha.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L255-L282). Helper lemmas inlined: `dg_clq6_le_one`, `P_insert`, `P_of_clq`, `P_singleton`, `P_union`, `cr_singleton_left`, `cr_symm`, `cr_union_left`, `cr_union_right`, `dg_eq_card`, `dg_eq_card_of_clq`, `dg_erase_self`, `dg_self_insert`, `dg_union`, `indep_insert`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos617.local_cap",
+   "file": "Solutions/Sol_Erdos617_local_cap.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L297-L307). Helper lemmas inlined: `P_insert`, `P_singleton`, `P_union`, `card_nb`, `cr_singleton_left`, `cr_symm`, `cr_union_left`, `cr_union_right`, `dg_eq_card`, `dg_erase_self`, `dg_self_insert`, `dg_union`, `mem_nb`, `nb_subset`, `v_not_mem_nb`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos617.cover_two",
+   "file": "Solutions/Sol_Erdos617_cover_two.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L311-L367). Helper lemmas inlined: `mono`, `dg_eq_card`, `hasK6_of_clq`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos617.cover_three",
+   "file": "Solutions/Sol_Erdos617_cover_three.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L369-L412). Helper lemmas inlined: `dg_eq_card`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos617.cover_two_strong",
+   "file": "Solutions/Sol_Erdos617_cover_two_strong.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Tools.lean#L414-L483). The proof uses the platform theorems `Erdos617.cover_three`. Helper lemmas inlined: `mono`, `clq_insert`, `dg_eq_card`, `dg_singleton`, `hasK6_of_clq`.",
+   "imports_theorems": [
+    "Erdos617.cover_three"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.cr_rest2_N",
+   "file": "Solutions/Sol_Erdos617_cr_rest2_N.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Pairs.lean#L70-L83). Helper lemmas inlined: `cr_symm`, `cr_union_right`, `dg_union`, `p_not_mem_rest2`, `q_not_mem_rest2`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos617.clq_of_P",
+   "file": "Solutions/Sol_Erdos617_clq_of_P.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Pairs.lean#L98-L114). Helper lemmas inlined: `P_insert`, `P_le`, `P_rest2`, `P_singleton`, `P_union`, `card_rest2`, `cr_singleton_left`, `cr_symm`, `cr_union_left`, `cr_union_right`, `dg_eq_card`, `dg_erase_self`, `dg_le_card`, `dg_le_card_erase`, `dg_self_insert`, `dg_union`, `p_not_mem_rest2`, `q_not_mem_rest2`, `rest2_eq`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos617.cover_two_alpha2",
+   "file": "Solutions/Sol_Erdos617_cover_two_alpha2.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Pairs.lean#L116-L151). Helper lemmas inlined: `dg_eq_card`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos617.terminal",
+   "file": "Solutions/Sol_Erdos617_terminal.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Pairs.lean#L155-L209). The proof uses the platform theorems `Erdos617.cover_two_alpha2`, `Erdos617.nn_clq`. Helper lemmas inlined: `mono`, `P_insert`, `P_of_clq`, `P_singleton`, `P_union`, `card_nb`, `clq_insert`, `cr_singleton_left`, `cr_symm`, `cr_union_left`, `cr_union_right`, `dg_eq_card`, `dg_eq_card_of_clq`, `dg_erase_self`, `dg_self_insert`, `dg_union`, `disjoint_nb_nn`, `hasK6_of_clq`, `mem_nb`, `mem_nn`, `nb_subset`, `nn_subset`, `v_not_mem_nb`.",
+   "imports_theorems": [
+    "Erdos617.cover_two_alpha2",
+    "Erdos617.nn_clq"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.P_ge_58",
+   "file": "Solutions/Sol_Erdos617_P_ge_58.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Pairs.lean#L213-L267). The proof uses the platform theorems `Erdos617.P_split`, `Erdos617.cr_rest2_N`, `Erdos617.cover_two_alpha2`, `Erdos617.nn_clq`. Helper lemmas inlined: `mono`, `P_eq_sum`, `P_insert`, `P_le`, `P_of_clq`, `P_rest2`, `P_singleton`, `P_union`, `card_nb`, `card_nn_le_five`, `card_rest2`, `card_split`, `clq_insert`, `cr_singleton_left`, `cr_symm`, `cr_union_left`, `cr_union_right`, `dg_eq_card`, `dg_eq_card_of_clq`, `dg_erase_self`, `dg_ge_of_alpha2`, `dg_le_card`, `dg_le_card_erase`, `dg_self_insert`, `dg_split`, `dg_union`, `disjoint_nb_nn`, `exists_nonadj_pair`, `hasK6_of_clq`, `mem_nb`, `mem_nn`, `nb_subset`, `nn_subset`, `p_not_mem_rest2`, `q_not_mem_rest2`, `rest2_eq`, `rest2_subset`, `split_eq`, `sum_rest2`, `v_not_mem_nb`, `v_not_mem_nn`.",
+   "imports_theorems": [
+    "Erdos617.P_split",
+    "Erdos617.cr_rest2_N",
+    "Erdos617.cover_two_alpha2",
+    "Erdos617.nn_clq"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.pair5",
+   "file": "Solutions/Sol_Erdos617_pair5.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Small.lean#L45-L72). The proof uses the platform theorems `Erdos617.cr_rest2_N`. Helper lemmas inlined: `P_insert`, `P_le`, `P_rest2`, `P_singleton`, `P_union`, `card_nb`, `card_rest2`, `cr_singleton_left`, `cr_symm`, `cr_union_left`, `cr_union_right`, `dg_eq_card`, `dg_erase_self`, `dg_le_card`, `dg_le_card_erase`, `dg_self_insert`, `dg_split`, `dg_union`, `disjoint_nb_nn`, `mem_nb`, `mem_nn`, `nb_subset`, `p_not_mem_rest2`, `q_not_mem_rest2`, `rest2_eq`, `rest2_subset`, `split_eq`, `sum_rest2`, `v_not_mem_nb`, `v_not_mem_nn`.",
+   "imports_theorems": [
+    "Erdos617.cr_rest2_N"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.P3",
+   "file": "Solutions/Sol_Erdos617_P3.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Small.lean#L76-L181). The proof uses the platform theorems `Erdos617.P_split`, `Erdos617.pair5`, `Erdos617.clq_of_P`, `Erdos617.accounting`, `Erdos617.local_cap`, `Erdos617.P_ge_58`, `Erdos617.nn_clq`, `Erdos617.cover_two`. Helper lemmas inlined: `mono`, `mono`, `P_eq_sum`, `P_ge_of_alpha2`, `P_insert`, `P_le`, `P_rest2`, `P_singleton`, `P_union`, `all_adj_of_dg`, `alpha_nn`, `card_nb`, `card_nn_le_five`, `card_rest2`, `card_split`, `clq_insert`, `cr_singleton_left`, `cr_symm`, `cr_union_left`, `cr_union_right`, `dg_clq_self`, `dg_eq_card`, `dg_eq_card_of_clq`, `dg_erase_self`, `dg_ge_of_alpha2`, `dg_le_card`, `dg_le_card_erase`, `dg_mono`, `dg_rest2`, `dg_self_insert`, `dg_split`, `dg_union`, `disjoint_nb_nn`, `exists_mindeg`, `exists_nonadj`, `exists_nonadj_pair`, `hasK6_of_clq`, `indep_insert`, `k6_of_nb`, `mem_nb`, `mem_nn`, `mindeg_le`, `mindeg_sum`, `nb_subset`, `nn_subset`, `p_not_mem_rest2`, `q_not_mem_rest2`, `rest2_eq`, `rest2_subset`, `split_eq`, `sum_rest2`, `v_not_mem_nb`, `v_not_mem_nn`.",
+   "imports_theorems": [
+    "Erdos617.P_split",
+    "Erdos617.pair5",
+    "Erdos617.clq_of_P",
+    "Erdos617.accounting",
+    "Erdos617.local_cap",
+    "Erdos617.P_ge_58",
+    "Erdos617.nn_clq",
+    "Erdos617.cover_two"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.q19_six",
+   "file": "Solutions/Sol_Erdos617_q19_six.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Q19.lean#L44-L285). The proof uses the platform theorems `Erdos617.cover_two_alpha2`, `Erdos617.clq_of_P`, `Erdos617.cover_two`, `Erdos617.cover_two_strong`. Helper lemmas inlined: `mono`, `P_le`, `P_of_clq`, `P_of_indep`, `P_singleton`, `P_union`, `all_adj_of_dg`, `card_nb`, `card_rest2`, `card_three`, `clq_insert`, `cr_singleton_left`, `cr_symm`, `cr_union_left`, `cr_union_right`, `dg_clq_self`, `dg_eq_card`, `dg_eq_card_of_clq`, `dg_erase_self`, `dg_le_card`, `dg_le_card_erase`, `dg_mono`, `dg_pos_of_adj`, `dg_self_insert`, `dg_singleton`, `dg_split`, `dg_union`, `disjoint_nb_nn`, `exists_nonadj`, `exists_nonadj_pair`, `hasK6_of_clq`, `indep_insert`, `k6_of_nb`, `mem_nb`, `mem_nn`, `nb_subset`, `nn_subset`, `not_adj_of_dg_zero`, `p_not_mem_rest2`, `q_not_mem_rest2`, `rest2_eq`, `rest2_subset`, `split_eq`, `sum_three`, `sum_two`, `v_not_mem_nb`, `v_not_mem_nn`.",
+   "imports_theorems": [
+    "Erdos617.cover_two_alpha2",
+    "Erdos617.clq_of_P",
+    "Erdos617.cover_two",
+    "Erdos617.cover_two_strong"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.Q19",
+   "file": "Solutions/Sol_Erdos617_Q19.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Q19.lean#L287-L340). The proof uses the platform theorems `Erdos617.P_split`, `Erdos617.pair5`, `Erdos617.terminal`, `Erdos617.accounting`, `Erdos617.local_cap`, `Erdos617.q19_six`, `Erdos617.nn_clq`, `Erdos617.cover_two`. Helper lemmas inlined: `mono`, `mono`, `mono`, `P_eq_sum`, `P_ge_of_alpha2`, `alpha_nn`, `card_nb`, `card_nn_le_five`, `card_split`, `clq_insert`, `dg_eq_card`, `dg_erase_self`, `dg_ge_of_alpha2`, `dg_self_insert`, `disjoint_nb_nn`, `exists_mindeg`, `exists_nonadj_pair`, `hasK6_of_clq`, `indep_insert`, `k6_of_nb`, `mem_nb`, `mem_nn`, `mindeg_le`, `nb_subset`, `nn_subset`, `split_eq`, `v_not_mem_nb`, `v_not_mem_nn`.",
+   "imports_theorems": [
+    "Erdos617.P_split",
+    "Erdos617.pair5",
+    "Erdos617.terminal",
+    "Erdos617.accounting",
+    "Erdos617.local_cap",
+    "Erdos617.q19_six",
+    "Erdos617.nn_clq",
+    "Erdos617.cover_two"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.avg_apply",
+   "file": "Solutions/Sol_Erdos617_avg_apply.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Big.lean#L20-L31). The proof uses the platform theorems `Erdos617.exists_subset_avg`. Helper lemmas inlined: `mono`, `mono`, `mono`, `mono`, `mono`.",
+   "imports_theorems": [
+    "Erdos617.exists_subset_avg"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.H25",
+   "file": "Solutions/Sol_Erdos617_H25.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Big.lean#L33-L58). The proof uses the platform theorems `Erdos617.P_split`, `Erdos617.P3`, `Erdos617.avg_apply`, `Erdos617.accounting`, `Erdos617.local_cap`, `Erdos617.Q19`. Helper lemmas inlined: `mono`, `mono`, `mono`, `P_eq_sum`, `alpha_nn`, `card_nb`, `card_split`, `dg_eq_card`, `dg_erase_self`, `dg_self_insert`, `dg_split`, `disjoint_nb_nn`, `exists_mindeg`, `indep_insert`, `mem_nb`, `mem_nn`, `mindeg_le`, `mindeg_sum`, `nb_subset`, `nn_subset`, `split_eq`, `v_not_mem_nb`, `v_not_mem_nn`.",
+   "imports_theorems": [
+    "Erdos617.P_split",
+    "Erdos617.P3",
+    "Erdos617.avg_apply",
+    "Erdos617.accounting",
+    "Erdos617.local_cap",
+    "Erdos617.Q19"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.P4",
+   "file": "Solutions/Sol_Erdos617_P4.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Big.lean#L60-L91). The proof uses the platform theorems `Erdos617.P_split`, `Erdos617.P3`, `Erdos617.avg_apply`, `Erdos617.accounting`, `Erdos617.clq_of_P`, `Erdos617.Q19`. Helper lemmas inlined: `mono`, `mono`, `mono`, `mono`, `P_empty`, `P_eq_sum`, `P_even`, `P_insert`, `P_le`, `P_singleton`, `P_union`, `alpha_nn`, `card_nb`, `card_split`, `clq_insert`, `cr_singleton_left`, `cr_symm`, `cr_union_left`, `cr_union_right`, `dg_eq_card`, `dg_erase_self`, `dg_le_card`, `dg_le_card_erase`, `dg_self_insert`, `dg_split`, `dg_union`, `disjoint_nb_nn`, `exists_mindeg`, `hasK6_of_clq`, `indep_insert`, `k6_of_nb`, `mem_nb`, `mem_nn`, `mindeg_le`, `mindeg_sum`, `nb_subset`, `nn_subset`, `split_eq`, `v_not_mem_nb`, `v_not_mem_nn`.",
+   "imports_theorems": [
+    "Erdos617.P_split",
+    "Erdos617.P3",
+    "Erdos617.avg_apply",
+    "Erdos617.accounting",
+    "Erdos617.clq_of_P",
+    "Erdos617.Q19"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.no_k6_thirteen",
+   "file": "Solutions/Sol_Erdos617_no_k6_thirteen.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Big.lean#L101-L117). The proof uses the platform theorems `Erdos617.cover_two_alpha2`. Helper lemmas inlined: `dg_clq6_le_one`, `P_insert`, `P_of_clq`, `P_singleton`, `P_union`, `cr_singleton_left`, `cr_symm`, `cr_union_left`, `cr_union_right`, `dg_eq_card`, `dg_eq_card_of_clq`, `dg_erase_self`, `dg_self_insert`, `dg_union`, `exists_nonadj_pair`, `peel_card`.",
+   "imports_theorems": [
+    "Erdos617.cover_two_alpha2"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.T31",
+   "file": "Solutions/Sol_Erdos617_T31.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Big.lean#L119-L173). The proof uses the platform theorems `Erdos617.P_split`, `Erdos617.no_k6_thirteen`, `Erdos617.terminal`, `Erdos617.avg_apply`, `Erdos617.accounting`, `Erdos617.local_cap`, `Erdos617.H25`, `Erdos617.Q19`, `Erdos617.P4`, `Erdos617.peel_alpha`, `Erdos617.nn_clq`. Helper lemmas inlined: `mono`, `mono`, `mono`, `mono`, `P_empty`, `P_eq_sum`, `P_even`, `P_insert`, `P_of_clq`, `P_singleton`, `P_union`, `alpha_nn`, `card_nb`, `card_nn_le_five`, `card_split`, `cr_singleton_left`, `cr_symm`, `cr_union_left`, `cr_union_right`, `dg_eq_card`, `dg_eq_card_of_clq`, `dg_erase_self`, `dg_ge_of_alpha2`, `dg_self_insert`, `dg_split`, `dg_union`, `disjoint_nb_nn`, `exists_mindeg`, `hasK6_of_clq`, `indep_insert`, `mem_nb`, `mem_nn`, `mindeg_le`, `mindeg_sum`, `nb_subset`, `nn_subset`, `peel`, `peel_P`, `peel_card`, `split_eq`, `v_not_mem_nb`, `v_not_mem_nn`.",
+   "imports_theorems": [
+    "Erdos617.P_split",
+    "Erdos617.no_k6_thirteen",
+    "Erdos617.terminal",
+    "Erdos617.avg_apply",
+    "Erdos617.accounting",
+    "Erdos617.local_cap",
+    "Erdos617.H25",
+    "Erdos617.Q19",
+    "Erdos617.P4",
+    "Erdos617.peel_alpha",
+    "Erdos617.nn_clq"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.isDegenerate_iff_exists_equiv_fin",
+   "file": "Solutions/Sol_SimpleGraph_isDegenerate_iff_exists_equiv_fin.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L186-L203).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "SimpleGraph.IsSubgraphDegenerate.of_hom_injective",
+   "file": "Solutions/Sol_SimpleGraph_IsSubgraphDegenerate_of_hom_injective.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L307-L322).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_isDegeneracyOrdering_induce_finset",
+   "file": "Solutions/Sol_SimpleGraph_exists_isDegeneracyOrdering_induce_finset.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L397-L477).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "SimpleGraph.IsSubgraphDegenerate.isDegenerate",
+   "file": "Solutions/Sol_SimpleGraph_IsSubgraphDegenerate_isDegenerate.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L479-L489). The proof uses the platform theorems `SimpleGraph.isDegenerate_iff_exists_equiv_fin`, `SimpleGraph.exists_isDegeneracyOrdering_induce_finset`. Helper lemmas inlined: `isDegeneracyOrdering_iff`.",
+   "imports_theorems": [
+    "SimpleGraph.isDegenerate_iff_exists_equiv_fin",
+    "SimpleGraph.exists_isDegeneracyOrdering_induce_finset"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.IsDegeneracyOrdering.colorable",
+   "file": "Solutions/Sol_SimpleGraph_IsDegeneracyOrdering_colorable.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L517-L586). Helper lemmas inlined: `card_earlierNeighborFinset_eq_ncard`, `coe_earlierNeighborFinset`, `isDegeneracyOrdering_iff_card_earlierNeighborFinset_le`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "SimpleGraph.isSubgraphDegenerate_of_connected_of_exists_degree_lt",
+   "file": "Solutions/Sol_SimpleGraph_isSubgraphDegenerate_of_connected_of_exists_degree_lt.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L663-L683). Helper lemmas inlined: `exists_adj_mem_notMem_of_walk`, `ncard_neighborSet`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "SimpleGraph.extend_cherry_coloring",
+   "file": "Solutions/Sol_SimpleGraph_extend_cherry_coloring.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L743-L825).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_isCutComp_of_not_connected",
+   "file": "Solutions/Sol_SimpleGraph_exists_isCutComp_of_not_connected.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L902-L947).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "SimpleGraph.not_cut_of_minimal_isCutComp",
+   "file": "Solutions/Sol_SimpleGraph_not_cut_of_minimal_isCutComp.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L949-L996). The proof uses the platform theorems `SimpleGraph.exists_isCutComp_of_not_connected`.",
+   "imports_theorems": [
+    "SimpleGraph.exists_isCutComp_of_not_connected"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_cherry_caseA",
+   "file": "Solutions/Sol_SimpleGraph_exists_cherry_caseA.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L998-L1042). The proof uses the platform theorems `SimpleGraph.IsSubgraphDegenerate.of_hom_injective`. Helper lemmas inlined: `induce`, `of_embedding`, `exists_adj_mem_notMem_of_walk`.",
+   "imports_theorems": [
+    "SimpleGraph.IsSubgraphDegenerate.of_hom_injective"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_two_disjoint_minimal_cutComps",
+   "file": "Solutions/Sol_SimpleGraph_exists_two_disjoint_minimal_cutComps.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L1044-L1086). The proof uses the platform theorems `SimpleGraph.not_cut_of_minimal_isCutComp`, `SimpleGraph.exists_isCutComp_of_not_connected`. Helper lemmas inlined: `exists_adj_mem_notMem_of_walk`.",
+   "imports_theorems": [
+    "SimpleGraph.not_cut_of_minimal_isCutComp",
+    "SimpleGraph.exists_isCutComp_of_not_connected"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.connected_compl_pair_of_cutComp",
+   "file": "Solutions/Sol_SimpleGraph_connected_compl_pair_of_cutComp.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L1088-L1163). The proof uses the platform theorems `SimpleGraph.IsSubgraphDegenerate.of_hom_injective`. Helper lemmas inlined: `induce`, `of_embedding`.",
+   "imports_theorems": [
+    "SimpleGraph.IsSubgraphDegenerate.of_hom_injective"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_cherry_of_twoConnected",
+   "file": "Solutions/Sol_SimpleGraph_exists_cherry_of_twoConnected.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L1165-L1211). The proof uses the platform theorems `SimpleGraph.exists_two_disjoint_minimal_cutComps`, `SimpleGraph.connected_compl_pair_of_cutComp`, `SimpleGraph.exists_cherry_caseA`. Helper lemmas inlined: `exists_adj_mem_notMem_of_walk`.",
+   "imports_theorems": [
+    "SimpleGraph.exists_two_disjoint_minimal_cutComps",
+    "SimpleGraph.connected_compl_pair_of_cutComp",
+    "SimpleGraph.exists_cherry_caseA"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.brooks_strong_ind",
+   "file": "Solutions/Sol_SimpleGraph_brooks_strong_ind.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L1213-L1263). The proof uses the platform theorems `SimpleGraph.exists_cherry_of_twoConnected`, `SimpleGraph.isSubgraphDegenerate_of_connected_of_exists_degree_lt`, `SimpleGraph.IsSubgraphDegenerate.isDegenerate`, `SimpleGraph.IsDegeneracyOrdering.colorable`, `SimpleGraph.extend_cherry_coloring`, `SimpleGraph.exists_isCutComp_of_not_connected`. Helper lemmas inlined: `ind`, `colorable_of_finite`, `colorable_of_finite`, `card_subtype_lt_of_notMem`, `cliqueFree_induce`, `colorable_glue_at_vertex`, `colorable_of_cherry`, `colorable_of_connected_of_exists_degree_lt`, `degree_induce_le`, `exists_adj_mem_notMem_of_walk`, `exists_hasLaterNeighbor_list`.",
+   "imports_theorems": [
+    "SimpleGraph.exists_cherry_of_twoConnected",
+    "SimpleGraph.isSubgraphDegenerate_of_connected_of_exists_degree_lt",
+    "SimpleGraph.IsSubgraphDegenerate.isDegenerate",
+    "SimpleGraph.IsDegeneracyOrdering.colorable",
+    "SimpleGraph.extend_cherry_coloring",
+    "SimpleGraph.exists_isCutComp_of_not_connected"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.colorable_of_maxDegree_le_of_cliqueFree",
+   "file": "Solutions/Sol_SimpleGraph_colorable_of_maxDegree_le_of_cliqueFree.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L1272-L1278). The proof uses the platform theorems `SimpleGraph.brooks_strong_ind`. Helper lemmas inlined: `colorable_of_forall_degree_le_of_cliqueFree`.",
+   "imports_theorems": [
+    "SimpleGraph.brooks_strong_ind"
+   ]
+  },
+  {
+   "theorem_name": "SimpleGraph.exists_isNIndepSet_of_colorable",
+   "file": "Solutions/Sol_SimpleGraph_exists_isNIndepSet_of_colorable.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Brooks.lean#L1286-L1305).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos617.sum_dg_colours",
+   "file": "Solutions/Sol_Erdos617_sum_dg_colours.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Main.lean#L53-L64).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos617.least_colour",
+   "file": "Solutions/Sol_Erdos617_least_colour.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Main.lean#L77-L122). The proof uses the platform theorems `Erdos617.T31`, `Erdos617.exists_subset_avg`, `Erdos617.accounting`. Helper lemmas inlined: `mono`, `mono`, `P_of_clq`, `alpha_nn`, `card_nb`, `card_split`, `dg_eq_card`, `dg_eq_card_of_clq`, `dg_erase_self`, `dg_self_insert`, `disjoint_nb_nn`, `exists_mindeg`, `indep_insert`, `mem_nb`, `mem_nn`, `nn_subset`, `split_eq`, `v_not_mem_nb`, `v_not_mem_nn`.",
+   "imports_theorems": [
+    "Erdos617.T31",
+    "Erdos617.exists_subset_avg",
+    "Erdos617.accounting"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.erdos617_six_of_brooks",
+   "file": "Solutions/Sol_Erdos617_erdos617_six_of_brooks.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Main.lean#L125-L169). The proof uses the platform theorems `Erdos617.least_colour`, `Erdos617.sum_dg_colours`. Helper lemmas inlined: `P_eq_sum`, `dg_eq_card`, `dg_pos_of_adj`, `sum_P_colours`.",
+   "imports_theorems": [
+    "Erdos617.least_colour",
+    "Erdos617.sum_dg_colours"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.brooksSix",
+   "file": "Solutions/Sol_Erdos617_brooksSix.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Main.lean#L174-L180). The proof uses the platform theorems `SimpleGraph.brooks_strong_ind`, `SimpleGraph.exists_isNIndepSet_of_colorable`. Helper lemmas inlined: `colorable_of_forall_degree_le_of_cliqueFree`.",
+   "imports_theorems": [
+    "SimpleGraph.brooks_strong_ind",
+    "SimpleGraph.exists_isNIndepSet_of_colorable"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.erdos617_six",
+   "file": "Solutions/Sol_Erdos617_erdos617_six.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Main.lean#L182-L186). The proof uses the platform theorems `Erdos617.brooksSix`, `Erdos617.erdos617_six_of_brooks`.",
+   "imports_theorems": [
+    "Erdos617.brooksSix",
+    "Erdos617.erdos617_six_of_brooks"
+   ]
+  },
+  {
+   "theorem_name": "Erdos617.statement_six",
+   "file": "Solutions/Sol_Erdos617_statement_six.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/f5de228f540f9732ea709ee0339a9dd662182cce/Problem617/Erdos617/Main.lean#L188-L189). The proof uses the platform theorems `Erdos617.brooksSix`, `Erdos617.erdos617_six_of_brooks`. Helper lemmas inlined: `statement_six_of_brooks`.",
+   "imports_theorems": [
+    "Erdos617.brooksSix",
+    "Erdos617.erdos617_six_of_brooks"
+   ]
+  }
+ ]
+}

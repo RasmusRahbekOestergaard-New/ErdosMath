@@ -40,7 +40,8 @@ Mathlib), comes from Lovász's proof as formalised in
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
 (`PaperLib/Combinatorics/SimpleGraph/Brooks.lean` and `Degeneracy.lean`, Apache License 2.0, see
 `LICENSE-Brooks`). The parts needed are copied into `Erdos617/Brooks.lean` with one helper lemma
-added for this Mathlib version. The case used is stated as
+added for this Mathlib version (its helper lemmas are public here, so that they can be uploaded to
+Prove2Me). The case used is stated as
 
 ```lean
 def BrooksSix : Prop :=
