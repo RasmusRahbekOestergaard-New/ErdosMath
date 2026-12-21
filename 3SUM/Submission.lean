@@ -1,14 +1,16 @@
-/- Modified 2026-12-19 for a 245 ppm row bias and a ten-case repricing proof.
-The historical credits below describe the upstream bound. See README.md. -/
+/- Revised for the localized price bound. See BREAK.md. -/
+/- Modified 2026-12-21 for a tighter 248 ppm schedule. See UPDATE.md. -/
+/- Modified 2026-12-20 by Jerry Jiaheng Chen (@CubeJerry) with Google Antigravity
+   for a 248 ppm row bias and tangent-ray repricing. See README.md and NOTICE. -/
 /- Luka Spinoti (@LSpinoti) is the lead author of the 1.818989614 improvement.
 OpenAI Codex generated the two-sided bias argument, Lean changes and checks.
 This extends Tao He's construction and proof at HtBest/3sum-bound@1fb7e2d.
-See UPSTREAM-PROOF.md and UPSTREAM.md for the argument and earlier contributions. -/
+See PROOF.md and UPSTREAM.md for the argument and earlier contributions. -/
 /- Copyright (c) 2026 Max Petersen (@mvp593). Apache-2.0; see LICENSE and NOTICE. -/
 /- Copyright (c) 2026 Tao He. Apache-2.0; see LICENSE and NOTICE.
-The upstream version proves the 3SUM exponent
-986309958007636821540212360570578176215/542229570997246866534720640876570865493
-(about 1.8189896139261736109, the least fraction above the RAM rate with a numerator below 10^40; see Submission/Joint/Rounding.lean). The algorithm reduces integer 3SUM to counting over a
+Proves the 3SUM exponent
+7531388806440092185778196555765646833421/4140424313277722594926116369851841948924
+(about 1.8189896099025534, the least fraction above the RAM rate with a numerator below 10^40; see Submission/Joint/Rounding.lean). The algorithm reduces integer 3SUM to counting over a
 finite abelian group (Submission/Offset, Submission/Joint) and evaluates the
 counts with a compressed tensor product whose asymptotic rank is bounded
 geometrically: signed nested subgroup boxes with zero direct width
@@ -28,10 +30,32 @@ benchmark is by Anthropic, based on Alman and Vassilevska Williams.
 -/
 import Submission.Curve.Places
 import Submission.Paint.Parameters
+import Submission.Joint.Rounding
 
-theorem Race.bound : EndStatement.ThreeSum.SolvedInTime ((90949480617 : Rat) / 50000000000) :=
+theorem Race.bound : EndStatement.ThreeSum.SolvedInTime ((7531388806440092185778196555765646833421 : Rat) / 4140424313277722594926116369851841948924) :=
   Boost.Paint.paid Boost.Curve.placed
 
-theorem Race.improves : ((90949480617 : Rat) / 50000000000) < ((986309958007636821540212360570578176215 : Rat) / 542229570997246866534720640876570865493) := by decide +kernel
 #print axioms Race.bound
+
+theorem Race.improves :
+    (7531388806440092185778196555765646833421 : Rat) / 4140424313277722594926116369851841948924 <
+    (3909511745566551144136382736140894016979 : Rat) / 2149276565855631650596795212766415898963 := by
+  decide +kernel
+
 #print axioms Race.improves
+
+/-- The target is `Boost.Joint.Rounding.upper`: strictly above the exact RAM rate,
+and no rational above that rate with a numerator below `10^40` is smaller. -/
+theorem Race.sharp : ((7531388806440092185778196555765646833421 : Rat) / 4140424313277722594926116369851841948924) =
+    Boost.Joint.Rounding.upper ∧ Boost.Joint.Rounding.rate < Boost.Joint.Rounding.upper :=
+  ⟨rfl, Boost.Joint.Rounding.strict⟩
+
+#print axioms Race.sharp
+#print axioms Boost.Joint.Rounding.optimal
+
+theorem Race.belowTarget :
+    (7531388806440092185778196555765646833421 : Rat) / 4140424313277722594926116369851841948924 <
+    (181898961 : Rat) / 100000000 := by
+  decide +kernel
+
+#print axioms Race.belowTarget

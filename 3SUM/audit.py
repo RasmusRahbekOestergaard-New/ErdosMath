@@ -1,4 +1,3 @@
-# Adapted from Luka Spinoti’s audit.py for the 245 ppm candidate.
 """Reproduce the two new count tables and compare the two exponents.
 
 Uses Python 3.11+ and the standard library. Decimal logarithms are only
@@ -17,14 +16,11 @@ SRC = ROOT / "Submission"
 getcontext().prec = 180
 BITS = 10**110
 GRID = 10**118
-THETA = Q(245, 1000000)
-TAO = Q(5910643642189701387655904663837742746551,
-         3249410257927940024502834842568520812309)
-BASE = Q(986309958007636821540212360570578176215,
-           542229570997246866534720640876570865493)
+THETA = Q(31, 125000)
+BASE = Q(3909511745566551144136382736140894016979, 2149276565855631650596795212766415898963)
+TARGET = Q(7531388806440092185778196555765646833421,
+           4140424313277722594926116369851841948924)
 
-
-TARGET = Q(90949480617, 50000000000)
 
 def decimal(x):
     return Decimal(x.numerator) / Decimal(x.denominator)
@@ -104,7 +100,7 @@ def verify_target():
     assert hashlib.sha256(benchmark).hexdigest() == (
         "4291e3f05781cea42f9d672ff73ceac1f6d1a0c3021038e94372fa8f7e1ad987")
     theorem = (ROOT / "Submission.lean").read_text().split("theorem Race.bound")[1]
-    assert "EndStatement.ThreeSum.SolvedInTime ((90949480617 : Rat) / 50000000000)" in theorem
+    assert "EndStatement.ThreeSum.SolvedInTime ((7531388806440092185778196555765646833421 : Rat) / 4140424313277722594926116369851841948924)" in theorem
     final = (SRC / "Joint/Final.lean").read_text()
     num, den = re.search(r"exact ⟨_,ok,(\d+)/(\d+),", final).groups()
     rate = Q(int(num), int(den))

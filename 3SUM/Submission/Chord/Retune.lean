@@ -1,22 +1,31 @@
-/- Modified 2026-12-19 for the 245 ppm parameter choice. See README.md. -/
-/- Apache-2.0. Transfer the chord certificate to two biased count laws. -/
+/- Local geometric certificate for the revised prices. -/
 import Submission.Chord.Placed
-import Submission.Chord.Dimension
-
+import Submission.Chord.LocalPrice
 noncomputable section
 namespace Boost.Chord.Mirror
+set_option maxHeartbeats 6000000
 
-set_option maxHeartbeats 4000000
+def centralZone (S T R : ℝ) :=
+  918/1000 ≤ S ∧ 918/1000 ≤ R ∧ 15/100 ≤ T ∧ T ≤ 30/100
 
-def newDims : Rates := ⟨48496810479900004911604560122803242293810716433235326746423883951684706074515898645748238271,100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,64930437807902667833666181458567888013692955582751005049734296260783098171627819532363259259,26679221644525444508626145717731970432001336170316200239096371108874154653732292438724229882,20419076939882174833533485873078866263278783200074962705574915056959495504298454631172037640,69334488841559850076232016579888859373948743003236830008763934092484083240060194914100948396,140263782866593429629043192894995313632382933555931361289402532239570112349864101460157642377,89753565781442024909765502452967725637227526203311792714338849149443578744358649545272986036,161406092795501410911279372595433541288684984458591896268755411247831850616374551752128301012⟩
+theorem zoneOfCell {x y : ℝ} (h : central.holds x y) :
+    centralZone (sides x y 1) (sides y 1 x) (sides 1 x y) := by
+  norm_num [central,Cell.holds,coord] at h
+  obtain ⟨x₀,x₁,y₀,y₁⟩ := h
+  have hx : 0 < x := by linarith
+  have hy : 0 < y := by linarith
+  unfold centralZone sides
+  refine ⟨?_,?_,?_,?_⟩
+  · field_simp
+    nlinarith [mul_nonneg (show 0 ≤ x-91/100 by linarith) (show 0 ≤ x+y by positivity)]
+  · field_simp
+    nlinarith [mul_nonneg (show 0 ≤ 111/100-x by linarith) (show 0 ≤ 166/1000-y by linarith)]
+  · field_simp
+    nlinarith [mul_nonneg (show 0 ≤ y-1/10 by linarith) hx.le, sq_nonneg (y-1/10)]
+  · field_simp
+    nlinarith [mul_nonneg (show 0 ≤ 166/1000-y by linarith) hx.le,
+      mul_nonneg (show 0 ≤ 166/1000-y by linarith) (show 0 ≤ 166/1000+y by positivity)]
 
-/-- Test the new linear cost on the actual sides. If this fails, its
-negation is an additional linear constraint for the next norm estimate. -/
-private def Room (t r ρ : ℝ) :=
-  newDims.l*t+newDims.m*r+ρ*(dims.K-(dims.l*t+dims.m*r)) ≤ newDims.K
-
-/-- The difference of squared norms, multiplied by j, is affine in
-j/i and j/k. Check the upper corner of a rectangle containing the ratios. -/
 private def Corner (a c ρ : ℝ) :=
   0 ≤ (newDims.u:ℝ)^2-ρ^2*(dims.u:ℝ)^2 ∧
   0 ≤ (newDims.w:ℝ)^2-ρ^2*(dims.w:ℝ)^2 ∧
@@ -38,29 +47,12 @@ private theorem dual {i j k a c ρ : ℝ} (hi : 0 < i) (hj : 0 < j) (hk : 0 < k)
   linarith only [x,z,ok,congrArg (fun u => (newDims.v:ℝ)^2*u) e,
     congrArg (fun u => ρ^2*(dims.v:ℝ)^2*u) e]
 
-theorem retune : Reprice dims newDims := by
-  intro s t r S T R i j k sn tn rn hs ht hr _hT hR cop hi hj hk pi pk ei ek
-  by_cases small : newDims.l*t+newDims.m*r+(newDims.u*r+newDims.w*s) ≤ (newDims.K:ℝ)
-  · exact .inl small
+
+theorem localTransfer : Reprice dims newDims centralZone := by
+  intro s t r S T R i j k sn tn rn hs ht hr hT hR cop hi hj hk pi pk ei ek hz
+  obtain ⟨sl,rl,tl,tu⟩ := hz
   right
-  by_cases loose : t+1/100000 ≤ T
-  · refine ⟨1,zero_le_one,?_,?_⟩
-    · simp only [one_pow,one_mul]
-      exact add_le_add (add_le_add (div_le_div_of_nonneg_right (by norm_num [dims,newDims]) hi.le)
-        (div_le_div_of_nonneg_right (by norm_num [dims,newDims]) hj.le))
-        (div_le_div_of_nonneg_right (by norm_num [dims,newDims]) hk.le)
-    · norm_num only [dims,newDims,Nat.cast_ofNat]
-      linarith only [loose,hr,tn]
-  have big : (161406 : ℝ)/100000 ≤
-      (897536/1000000)*(s+r)+(266793/1000000)*t := by
-    norm_num only [newDims,Nat.cast_ofNat] at small
-    linarith only [small,sn,rn,tn]
-  have mid := cop 4 5 4 (by norm_num) (by norm_num) (by norm_num)
-  have left := cop 35 39 25 (by norm_num) (by norm_num) (by norm_num)
-  have right := cop 25 39 35 (by norm_num) (by norm_num) (by norm_num)
-  have s1 := cop 0 1 1 (by norm_num) (by norm_num) (by norm_num)
-  have r1 := hr.trans hR
-  have fit (a c ρ : ℝ) (hρ : 0 ≤ ρ) (corner : Corner a c ρ) (room : Room t r ρ)
+  have fit (a c ρ : ℝ) (hρ : 0 ≤ ρ) (corner : Corner a c ρ) (room : newDims.l*T+newDims.m*R+ρ*(dims.K-(dims.l*T+dims.m*R)) ≤ newDims.K)
       (ia : dims.b*(2*T-(S+T+R-2)) ≤ dims.a*(2*S-(S+T+R-2))*a)
       (ic : dims.b*(2*T-(S+T+R-2)) ≤ dims.c*(2*R-(S+T+R-2))*c) :
       (newDims.u:ℝ)^2/i+(newDims.v:ℝ)^2/j+(newDims.w:ℝ)^2/k ≤
@@ -74,69 +66,36 @@ theorem retune : Reprice dims newDims := by
         rw [ei,← mul_assoc]; exact mul_le_mul_of_nonneg_right ia hi.le
       · apply le_of_mul_le_mul_left _ (mul_pos pc pk)
         rw [ek,← mul_assoc]; exact mul_le_mul_of_nonneg_right ic hk.le
-    · exact le_trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left
-        (sub_le_sub_left (add_le_add (mul_le_mul_of_nonneg_left ht (Nat.cast_nonneg _))
-          (mul_le_mul_of_nonneg_left hr (Nat.cast_nonneg _))) _) hρ)) room
-  by_cases h0 : Room t r (999999918637/1000000000000)
-  · refine ⟨(999999918637/1000000000000),by norm_num,fit (16268/10000) (12151/10000) _ (by norm_num)
-      (by norm_num [Corner,dims,newDims]) h0 ?_ ?_⟩ <;>
-      norm_num only [dims,Nat.cast_ofNat] <;>
-      linarith only [hs,hr,loose,big,mid,left,right,tn,s1,r1]
-  norm_num only [Room,dims,newDims,Nat.cast_ofNat] at h0
-  by_cases h1 : Room t r (999999917242/1000000000000)
-  · refine ⟨(999999917242/1000000000000),by norm_num,fit (16268/10000) (10218/10000) _ (by norm_num)
-      (by norm_num [Corner,dims,newDims]) h1 ?_ ?_⟩ <;>
-      norm_num only [dims,Nat.cast_ofNat] <;>
-      linarith only [hs,hr,loose,big,mid,left,right,tn,s1,r1,h0]
-  norm_num only [Room,dims,newDims,Nat.cast_ofNat] at h1
-  by_cases h2 : Room t r (999999916179/1000000000000)
-  · refine ⟨(999999916179/1000000000000),by norm_num,fit (16268/10000) (8850/10000) _ (by norm_num)
-      (by norm_num [Corner,dims,newDims]) h2 ?_ ?_⟩ <;>
-      norm_num only [dims,Nat.cast_ofNat] <;>
-      linarith only [hs,hr,loose,big,mid,left,right,tn,s1,r1,h1]
-  norm_num only [Room,dims,newDims,Nat.cast_ofNat] at h2
-  by_cases h3 : Room t r (999999915479/1000000000000)
-  · refine ⟨(999999915479/1000000000000),by norm_num,fit (16268/10000) (7995/10000) _ (by norm_num)
-      (by norm_num [Corner,dims,newDims]) h3 ?_ ?_⟩ <;>
-      norm_num only [dims,Nat.cast_ofNat] <;>
-      linarith only [hs,hr,loose,big,mid,left,right,tn,s1,r1,h2]
-  norm_num only [Room,dims,newDims,Nat.cast_ofNat] at h3
-  by_cases h4 : Room t r (999999915050/1000000000000)
-  · refine ⟨(999999915050/1000000000000),by norm_num,fit (16268/10000) (7487/10000) _ (by norm_num)
-      (by norm_num [Corner,dims,newDims]) h4 ?_ ?_⟩ <;>
-      norm_num only [dims,Nat.cast_ofNat] <;>
-      linarith only [hs,hr,loose,big,mid,left,right,tn,s1,r1,h3]
-  norm_num only [Room,dims,newDims,Nat.cast_ofNat] at h4
-  by_cases h5 : Room t r (999999914519/1000000000000)
-  · refine ⟨(999999914519/1000000000000),by norm_num,fit (15484/10000) (7155/10000) _ (by norm_num)
-      (by norm_num [Corner,dims,newDims]) h5 ?_ ?_⟩ <;>
-      norm_num only [dims,Nat.cast_ofNat] <;>
-      linarith only [hs,hr,loose,big,mid,left,right,tn,s1,r1,h4]
-  norm_num only [Room,dims,newDims,Nat.cast_ofNat] at h5
-  by_cases h6 : Room t r (999999913731/1000000000000)
-  · refine ⟨(999999913731/1000000000000),by norm_num,fit (14237/10000) (6734/10000) _ (by norm_num)
-      (by norm_num [Corner,dims,newDims]) h6 ?_ ?_⟩ <;>
-      norm_num only [dims,Nat.cast_ofNat] <;>
-      linarith only [hs,hr,loose,big,mid,left,right,tn,s1,r1,h5]
-  norm_num only [Room,dims,newDims,Nat.cast_ofNat] at h6
-  by_cases h7 : Room t r (999999912524/1000000000000)
-  · refine ⟨(999999912524/1000000000000),by norm_num,fit (12511/10000) (6116/10000) _ (by norm_num)
-      (by norm_num [Corner,dims,newDims]) h7 ?_ ?_⟩ <;>
-      norm_num only [dims,Nat.cast_ofNat] <;>
-      linarith only [hs,hr,loose,big,mid,left,right,tn,s1,r1,h6]
-  norm_num only [Room,dims,newDims,Nat.cast_ofNat] at h7
-  by_cases h8 : Room t r (999999910589/1000000000000)
-  · refine ⟨(999999910589/1000000000000),by norm_num,fit (10120/10000) (5189/10000) _ (by norm_num)
-      (by norm_num [Corner,dims,newDims]) h8 ?_ ?_⟩ <;>
-      norm_num only [dims,Nat.cast_ofNat] <;>
-      linarith only [hs,hr,loose,big,mid,left,right,tn,s1,r1,h7]
-  norm_num only [Room,dims,newDims,Nat.cast_ofNat] at h8
-  have h9 : Room t r (999999907238/1000000000000) := by
-    norm_num only [Room,dims,newDims,Nat.cast_ofNat]
-    linarith only [tn,r1]
-  · refine ⟨(999999907238/1000000000000),by norm_num,fit (6816/10000) (3748/10000) _ (by norm_num)
-      (by norm_num [Corner,dims,newDims]) h9 ?_ ?_⟩ <;>
-      norm_num only [dims,Nat.cast_ofNat] <;>
-      linarith only [hs,hr,loose,big,mid,left,right,tn,s1,r1,h8]
+    · exact le_trans (add_le_add (add_le_add (mul_le_mul_of_nonneg_left ht (Nat.cast_nonneg _))
+        (mul_le_mul_of_nonneg_left hr (Nat.cast_nonneg _))) le_rfl) room
+  by_cases cut0 : T ≤ 20/100
+  · refine ⟨9999999058/10000000000, by norm_num,
+       fit (418/1000) (312/1000) _ (by norm_num) (by norm_num [Corner,dims,newDims]) ?_ ?_ ?_⟩ <;>
+      norm_num only [dims,newDims,Nat.cast_ofNat] <;> linarith only [sl,rl,tl,tu,hR,cut0]
+  by_cases cut1 : T ≤ 24/100
+  · refine ⟨9999999064/10000000000, by norm_num,
+       fit (474/1000) (354/1000) _ (by norm_num) (by norm_num [Corner,dims,newDims]) ?_ ?_ ?_⟩ <;>
+      norm_num only [dims,newDims,Nat.cast_ofNat] <;> linarith only [sl,rl,tl,tu,hR,cut0,cut1]
+  by_cases cut2 : T ≤ 28/100
+  · refine ⟨9999999072/10000000000, by norm_num,
+       fit (533/1000) (398/1000) _ (by norm_num) (by norm_num [Corner,dims,newDims]) ?_ ?_ ?_⟩ <;>
+      norm_num only [dims,newDims,Nat.cast_ofNat] <;> linarith only [sl,rl,tl,tu,hR,cut0,cut1,cut2]
+  refine ⟨9999999077/10000000000, by norm_num,
+       fit (563/1000) (421/1000) _ (by norm_num) (by norm_num [Corner,dims,newDims]) ?_ ?_ ?_⟩ <;>
+      norm_num only [dims,newDims,Nat.cast_ofNat] <;> linarith only [sl,rl,tl,tu,hR,cut0,cut1,cut2]
 
+#print axioms localTransfer
+
+theorem retune (coupon : Coupon dims) : Selection newDims := by
+  intro x y z hx hy hz
+  rcases outside x y z hx hy hz with h | h
+  · exact ⟨dims,centralZone,dims_sound,localTransfer,zoneOfCell h,coupon x y z hx hy hz⟩
+  · refine ⟨newDims,fun _ _ _ => True,newSound,?_,trivial,Or.inl ⟨0,by simpa using h,Or.inl rfl⟩⟩
+    intro s t r S T R i j k sn tn rn hs ht hr hT hR cop hi hj hk pi pk ei ek _
+    right
+    refine ⟨1,zero_le_one,by simp,?_⟩
+    have hl := mul_le_mul_of_nonneg_left ht (Nat.cast_nonneg (α := ℝ) newDims.l)
+    have hm := mul_le_mul_of_nonneg_left hr (Nat.cast_nonneg (α := ℝ) newDims.m)
+    linarith
+#print axioms retune
 end Boost.Chord.Mirror

@@ -1,3 +1,4 @@
+/- Modified for local selection of geometric certificates. -/
 /- Modified to transfer the variance bound to a second set of prices. -/
 /- Copyright (c) 2026 Tao He. Apache-2.0; see LICENSE and NOTICE. -/
 import Submission.Chord.Rates
@@ -12,7 +13,7 @@ set_option maxHeartbeats 2400000
 
 /-- A change of coefficients can use B directly or keep the old variance
 witness. In the latter case ρ bounds the ratio of weighted dual norms. -/
-def Reprice (h h' : Rates) : Prop :=
+def Reprice (h h' : Rates) (zone : ℝ → ℝ → ℝ → Prop) : Prop :=
   ∀ s t r S T R i j k : ℝ, 0 ≤ s → 0 ≤ t → 0 ≤ r →
     s ≤ S → t ≤ T → r ≤ R → T ≤ 1 → R ≤ 1 →
     (∀ x y z : ℝ, 0 ≤ x → 0 ≤ y → 0 ≤ z →
@@ -21,6 +22,7 @@ def Reprice (h h' : Rates) : Prop :=
     (0 < 2*S-(S+T+R-2)) → (0 < 2*R-(S+T+R-2)) →
     h.a*(2*S-(S+T+R-2))*j = h.b*(2*T-(S+T+R-2))*i →
     h.c*(2*R-(S+T+R-2))*j = h.b*(2*T-(S+T+R-2))*k →
+    zone S T R →
     h'.l*t+h'.m*r+(h'.u*r+h'.w*s) ≤ h'.K ∨
     ∃ ρ : ℝ, 0 ≤ ρ ∧
       (h'.u:ℝ)^2/i+(h'.v:ℝ)^2/j+(h'.w:ℝ)^2/k ≤
@@ -117,7 +119,7 @@ private theorem radial (x y z p q r i j k A g V W ρ : ℝ)
     _ = _ := (mul_pow _ _ _).symm
   exact le_of_sq_le_sq sq (mul_nonneg hs hA)
 
-private theorem realize (saved : Saved) {h h' : Rates} (changePrice : Reprice h h')
+private theorem realize (saved : Saved) {h h' : Rates} {zone : ℝ → ℝ → ℝ → Prop} (changePrice : Reprice h h' zone)
     (sound : Sound h)
     {X : Type} [MetricSpace X] [CompleteSpace X] (P : SpectralPlacementPrices ℚ X)
     (hX : CATZero X) (A B C : X) (diag : P.diagonal {A,B,C} ≤ 1)
@@ -126,6 +128,7 @@ private theorem realize (saved : Saved) {h h' : Rates} (changePrice : Reprice h 
     (sj : T.j.s ≤ 1) (sk : T.k.s ≤ 1)
     (cop : ∀ x y z : ℝ, 0 ≤ x → 0 ≤ y → 0 ≤ z →
       4*(y*z*dist B C+z*x*dist C A+x*y*dist A B) ≤ (x+y+z)^2)
+    (hzoned : zone T.i.s T.j.s T.k.s)
     (first : h.a*T.i.t*T.j.m = h.b*T.j.t*T.i.m)
     (third : h.c*T.k.t*T.j.m = h.b*T.j.t*T.k.m)
     (g : ℝ) (ready : g ≤ 0 ∨ Reach T.e g T.i T.j T.k)
@@ -140,7 +143,7 @@ private theorem realize (saved : Saved) {h h' : Rates} (changePrice : Reprice h 
       cop mi mj mk (by rw [← rule.total, ← rule.ti]; exact rule.ui)
       (by rw [← rule.total, ← rule.tk]; exact rule.uk)
       (by rw [← rule.total, ← rule.ti, ← rule.tj]; exact first)
-      (by rw [← rule.total, ← rule.tk, ← rule.tj]; exact third) with
+      (by rw [← rule.total, ← rule.tk, ← rule.tj]; exact third) hzoned with
     quick | ⟨ρ,hρ,dual,margin⟩
   · exact ⟨B,by simpa only [dist_self,mul_zero,add_zero,dist_comm B A] using quick⟩
   obtain ⟨o,ho⟩ := saved P hX A B C rule ready diag hi hj hk
@@ -174,9 +177,14 @@ end PlacedProof
 
 open PlacedProof
 
+def Selection (target : Rates) : Prop := ∀ x y z : ℝ, 0 < x → 0 < y → 0 < z →
+  ∃ (h : Rates) (zone : ℝ → ℝ → ℝ → Prop), Sound h ∧ Reprice h target zone ∧
+    zone (sides (x/z) (y/z) 1) (sides (y/z) 1 (x/z)) (sides 1 (x/z) (y/z)) ∧
+    ((∃ eps : ℝ, 0 ≤ poly h eps x y z ∧ (eps = 0 ∨ localize h (x/z) (y/z) eps)) ∨
+      near h (x/z) (y/z))
+
 set_option maxHeartbeats 5000000 in
-theorem repriced (saved : Saved) {h h' : Rates} (changePrice : Reprice h h')
-    (sound : Sound h) (coupon : Coupon h)
+theorem repriced (saved : Saved) {h' : Rates} (select : Selection h')
     {X : Type} [MetricSpace X] [CompleteSpace X] (P : SpectralPlacementPrices ℚ X)
     (hX : CATZero X) (A B C : X) (diag : P.diagonal {A,B,C} ≤ 1)
     (h₀ : dist B C < 1) (h₁ : dist C A < 1) (h₂ : dist A B < 1)
@@ -186,6 +194,7 @@ theorem repriced (saved : Saved) {h h' : Rates} (changePrice : Reprice h h')
       (h'.u*dist o A+h'.v*dist o B+h'.w*dist o C) ≤ h'.K := by
   obtain ⟨x,y,z,hx,hy,hz,one,bx,byy,bz⟩ :=
     Curve.boundary dist_nonneg dist_nonneg dist_nonneg h₀ h₁ h₂ cop
+  obtain ⟨h,zone,sound,changePrice,hzone,choice⟩ := select x y z hx hy hz
   let u := x+y+z
   let d := (y+z)*(x+z)*(x+y)
   let a := u*(y+z)-y*z
@@ -253,9 +262,10 @@ theorem repriced (saved : Saved) {h h' : Rates} (changePrice : Reprice h h')
   have rule := ruleOfLayout h.a h.b h.c i j k m d s t v w
     (by exact_mod_cast sound.ab) (by exact_mod_cast sound.bc) (by exact_mod_cast sound.ca)
     hi hj hk hd hm rfl hw total ei ej ek
+  rw [hs.2.2.2,ht.2.2.2,hv.2.2.2] at hzone
   have finish := realize saved changePrice sound P hX A B C diag _ rule hs.1 ht.1 hv.1 ht.2.1 hv.2.1
-    cop (by dsimp only [layout]; ring) (by dsimp only [layout]; ring)
-  rcases coupon x y z hx hy hz with ⟨eps,cert,reach⟩ | direct
+    cop hzone (by dsimp only [layout]; ring) (by dsimp only [layout]; ring)
+  rcases choice with ⟨eps,cert,reach⟩ | direct
   case inr =>
     unfold near at direct
     rw [idT] at direct
