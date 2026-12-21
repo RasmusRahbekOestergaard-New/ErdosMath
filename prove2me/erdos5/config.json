@@ -1,0 +1,42 @@
+{
+ "project_dir": "port",
+ "prefix": "Erdos5",
+ "roots": [
+  "Erdos5.erdos_5.variants.goldston_pintz_yildirim",
+  "Erdos5.erdos_5.variants.westzynthius",
+  "Erdos5.erdos_5.variants.erdos_ricci",
+  "Erdos5.zero_mem_limitPointSet",
+  "Erdos5.exists_seq_tendsto_zero",
+  "Erdos5.inftyMem",
+  "Erdos5.frequently_le_normalizedGap",
+  "Erdos5.volume_limitPointSet_pos",
+  "Erdos5.ofReal_le_volume_limitPointSet_inter",
+  "Erdos5.exists_mem_limitPointSet_Icc",
+  "Erdos5.frequently_normalizedGap_mem_Icc",
+  "Erdos5.eventually_le_card_image_primeGap",
+  "Erdos5.card_prime_pairs_le",
+  "Erdos5.card_prime_pairs_le_explicit",
+  "Erdos5.sum_prod_primeFactors_inv_le",
+  "Erdos5.sum_sq_prod_primeFactors_inv_le",
+  "Erdos5.isClosed_limitPointSet",
+  "Erdos5.conjecture_iff_conjectureSet",
+  "Erdos5.dense_iff_conjectureSet",
+  "Erdos5.frequently_prime_gap_le_246"
+ ],
+ "def_prefix": "E5",
+ "bundle_full_module": false,
+ "source_rel": "prove2me/erdos5/port",
+ "tag": "erdos-5",
+ "auto_ascii": true,
+ "project_title": "Erdos Problem 5 (limit points of normalised prime gaps)",
+ "graph": "graph.jsonl",
+ "out_dir": "staged",
+ "repo_url": "https://github.com/RasmusRahbekOestergaard-New/erdosmath",
+ "source_sha": "e298645e4636c7a36b8c326af7630440125e128a",
+ "overrides": "overrides.json",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "root_module": "Erdos5"
+}
