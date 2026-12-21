@@ -1,0 +1,141 @@
+/- Adaptive transfer for the row-specific schedule. -/
+import Submission.Chord.Placed
+import Submission.Chord.LocalPrice
+noncomputable section
+namespace Boost.Chord.Mirror
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 8000
+
+def centralZone (S T R : ℝ) :=
+  ∃ a c ρ : ℝ, 0 ≤ ρ ∧
+  (0 ≤ (newDims.u:ℝ)^2-ρ^2*(dims.u:ℝ)^2 ∧
+  0 ≤ (newDims.w:ℝ)^2-ρ^2*(dims.w:ℝ)^2 ∧
+  ((newDims.u:ℝ)^2-ρ^2*(dims.u:ℝ)^2)*a +
+    ((newDims.v:ℝ)^2-ρ^2*(dims.v:ℝ)^2) +
+    ((newDims.w:ℝ)^2-ρ^2*(dims.w:ℝ)^2)*c ≤ 0) ∧
+  newDims.l*T+newDims.m*R+ρ*(dims.K-(dims.l*T+dims.m*R)) ≤ newDims.K ∧
+  dims.b*(2*T-(S+T+R-2)) ≤ dims.a*(2*S-(S+T+R-2))*a ∧
+  dims.b*(2*T-(S+T+R-2)) ≤ dims.c*(2*R-(S+T+R-2))*c
+
+def Valid {F : Type} [Field F] [LinearOrder F] (u v w h a c ρ : F) : Prop :=
+  0 < u ∧ 0 < w ∧ 0 ≤ ρ ∧
+  (0 ≤ (newDims.u:F)^2-ρ^2*(dims.u:F)^2 ∧
+  0 ≤ (newDims.w:F)^2-ρ^2*(dims.w:F)^2 ∧
+  ((newDims.u:F)^2-ρ^2*(dims.u:F)^2)*a +
+    ((newDims.v:F)^2-ρ^2*(dims.v:F)^2) +
+    ((newDims.w:F)^2-ρ^2*(dims.w:F)^2)*c ≤ 0) ∧
+  (newDims.l:F) ≤ ρ*dims.l ∧ ρ*dims.m ≤ newDims.m ∧
+  0 ≤ a ∧ 0 ≤ c ∧ dims.a*a ≤ (dims.b:F) ∧ dims.c*c ≤ (dims.b:F) ∧
+  let S := 1-h/((u+h)*(u+1))
+  let T := 1-u/((h+1)*(h+u))
+  let R := 1-v*h/((1+v)*(1+h))
+  let t := 1-v/((w+1)*(w+v))
+  let r := 1-u*w/((1+u)*(1+w))
+  newDims.l*t+newDims.m*r+ρ*(dims.K-(dims.l*t+dims.m*r)) ≤ newDims.K ∧
+  dims.b*(2*T-(S+T+R-2)) ≤ dims.a*(2*S-(S+T+R-2))*a ∧
+  dims.b*(2*T-(S+T+R-2)) ≤ dims.c*(2*R-(S+T+R-2))*c
+
+theorem validCast {u v w h a c ρ : ℚ} (e : Valid u v w h a c ρ) :
+    Valid (u:ℝ) v w h a c ρ := by
+  unfold Valid at *
+  dsimp only at *
+  exact_mod_cast e
+
+theorem sideMono {x y z X Y Z : ℝ} (px : 0 < x) (py : 0 < Y) (pz : 0 < Z)
+    (hx : x ≤ X) (hy : Y ≤ y) (hz : Z ≤ z) : sides x y z ≤ sides X Y Z := by
+  have pX := px.trans_le hx
+  have pY := py.trans_le hy
+  have pZ := pz.trans_le hz
+  unfold sides
+  apply sub_le_sub_left
+  rw [← div_mul_div_comm, ← div_mul_div_comm]
+  apply mul_le_mul _ _ (by positivity) (by positivity)
+  · rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [mul_le_mul hy hx px.le pY.le]
+  · rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [mul_le_mul hz hx px.le pZ.le]
+
+private theorem cutLeft : cone newDims 0 ⟨9132,1363,10000⟩ ⟨19304,2829,20000⟩ ⟨9132,1466,10000⟩ :=
+  Expand.cone_of (by decide +kernel)
+
+private theorem cutRight : cone newDims 0 ⟨19304,2829,20000⟩ ⟨10172,1466,10000⟩ ⟨9132,1466,10000⟩ :=
+  Expand.cone_of (by decide +kernel)
+
+private theorem cutCert : cone newDims 0 ⟨9132,1363,10000⟩ ⟨10172,1466,10000⟩ ⟨9132,1466,10000⟩ := by
+  intro s t u hs ht hu
+  rcases le_total t s with h | h
+  · have H := cutLeft (s-t) t u (sub_nonneg.mpr h) ht hu
+    norm_num at H ⊢
+    ring_nf at H ⊢
+    exact H
+  · have H := cutRight s (t-s) u hs (sub_nonneg.mpr h) hu
+    norm_num at H ⊢
+    ring_nf at H ⊢
+    exact H
+
+def underLine (x y : ℝ) := 1040*(10000*y-1363) < 103*(10000*x-9132)
+
+theorem triangle {x y z : ℝ} (hz : 0 < z) (h : central.holds (x/z) (y/z))
+    (above : ¬ underLine (x/z) (y/z)) : 0 ≤ poly newDims 0 x y z := by
+  norm_num [central,Cell.holds,coord] at h
+  obtain ⟨hl,_,_,ht⟩ := h
+  unfold underLine at above
+  push Not at above
+  field_simp at hl ht above
+  let s := (1466*z-10000*y)/(103*10000)
+  let t := (10000*x-9132*z)/(1040*10000)
+  let u := z/10000-s-t
+  have hs : 0 ≤ s := by unfold s; linarith
+  have ht' : 0 ≤ t := by unfold t; linarith
+  have hu : 0 ≤ u := by unfold u s t; linarith
+  have result := cutCert s t u hs ht' hu
+  norm_num at result
+  unfold u s t at result
+  ring_nf at result
+  exact result
+
+def Rect (u v w h : ℚ) : Prop :=
+  ∀ x y : ℝ, u ≤ x → x ≤ v → w ≤ y → y ≤ h → underLine x y →
+    centralZone (sides x y 1) (sides y 1 x) (sides 1 x y)
+
+theorem rectSplitX {u v w h : ℚ} (m : ℚ) (a : Rect u m w h) (b : Rect m v w h) :
+    Rect u v w h := by
+  intro x y l r d t
+  rcases le_total x (m:ℝ) with h1|h1
+  · exact a x y l h1 d t
+  · exact b x y h1 r d t
+
+theorem rectSplitY {u v w h : ℚ} (m : ℚ) (a : Rect u v w m) (b : Rect u v m h) :
+    Rect u v w h := by
+  intro x y l r d t
+  rcases le_total y (m:ℝ) with h1|h1
+  · exact a x y l r d h1
+  · exact b x y l r h1 t
+
+theorem rectLeaf {u v w h : ℚ} (a c ρ : ℚ) (e : Valid u v w h a c ρ) : Rect u v w h := by
+  intro x y l r d t _
+  obtain ⟨pu,pw,pr,corner,dl,dm,ha,hc,ba,bc,room,ia,ic⟩ := validCast e
+  have px := pu.trans_le l
+  have py := pw.trans_le d
+  have sl := sideMono pu py zero_lt_one l t (le_refl 1)
+  have rl := sideMono zero_lt_one px py (le_refl 1) r t
+  have tu := sideMono py zero_lt_one pu t (le_refl 1) l
+  have tl := sideMono pw zero_lt_one px d (le_refl 1) r
+  have ru := sideMono zero_lt_one pu pw (le_refl 1) l d
+  unfold sides at *
+  simp only [one_mul,mul_one] at *
+  refine ⟨a,c,ρ,pr,corner,?_,?_,?_⟩
+  · linarith only [room,mul_nonneg (sub_nonneg.mpr dl) (sub_nonneg.mpr tl),
+      mul_nonneg (sub_nonneg.mpr dm) (sub_nonneg.mpr ru)]
+  · have p : 0 ≤ (dims.b:ℝ)+dims.a*(a:ℝ) := by positivity
+    linarith only [ia,mul_le_mul_of_nonneg_left sl p,mul_le_mul_of_nonneg_left tu p,
+      mul_le_mul_of_nonneg_left rl (sub_nonneg.mpr ba)]
+  · have p : 0 ≤ (dims.b:ℝ)+dims.c*(c:ℝ) := by positivity
+    linarith only [ic,mul_le_mul_of_nonneg_left rl p,mul_le_mul_of_nonneg_left tu p,
+      mul_le_mul_of_nonneg_left sl (sub_nonneg.mpr bc)]
+
+theorem aboveRect {u v w h : ℚ} (e : 103*(10000*v-9132) ≤ 1040*(10000*w-1363)) : Rect u v w h := by
+  intro x y _ r d _ below
+  have ec : 103*(10000*(v:ℝ)-9132) ≤ 1040*(10000*(w:ℝ)-1363) := by exact_mod_cast e
+  unfold underLine at below
+  linarith

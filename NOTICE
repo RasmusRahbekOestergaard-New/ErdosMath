@@ -88,18 +88,3 @@ subgroup interpolation parameter and color prefix in Submission/Paint/Parameters
 and certifying the least 40-digit rational above the resulting word-RAM rate in
 Submission/Joint/Rounding.lean. All upstream copyright notices, LICENSE,
 NOTICE, and UPSTREAM.md are preserved in full.
-
-Modifications for the exponent
-7531388806440092185778196555765646833421/4140424313277722594926116369851841948924
-=================================================================================
-In December 2026 Rasmus Østergaard (@RasmusRahbekOestergaard-New) extended
-Jerry Jiaheng Chen's 248 ppm version by choosing the geometric certificate
-after the boundary point is known: the old chord certificate is kept inside
-a rectangle of boundary ratios and transferred to the new prices
-(Submission/Chord/Retune.lean), and the polynomial is checked directly with
-the new prices outside it (the new file Submission/Chord/LocalPrice.lean).
-Submission/Chord/Placed.lean combines the two cases. The schedule and
-parameters in Submission/Curve, Submission/Joint, Submission/Paint,
-Submission/Phase and Submission/Shell/Gate.lean were updated to match, and
-Submission.lean, README.md and BREAK.md were rewritten. The earlier README
-is preserved as Chen-README.md. All inherited copyright notices remain.

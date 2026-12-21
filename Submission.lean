@@ -1,3 +1,4 @@
+/- Modified for the row-specific search. See SEARCH.md. -/
 /- Revised for the localized price bound. See BREAK.md. -/
 /- Modified 2026-12-21 for a tighter 248 ppm schedule. See UPDATE.md. -/
 /- Modified 2026-12-20 by Jerry Jiaheng Chen (@CubeJerry) with Google Antigravity
@@ -9,8 +10,8 @@ See PROOF.md and UPSTREAM.md for the argument and earlier contributions. -/
 /- Copyright (c) 2026 Max Petersen (@mvp593). Apache-2.0; see LICENSE and NOTICE. -/
 /- Copyright (c) 2026 Tao He. Apache-2.0; see LICENSE and NOTICE.
 Proves the 3SUM exponent
-7531388806440092185778196555765646833421/4140424313277722594926116369851841948924
-(about 1.8189896099025534, the least fraction above the RAM rate with a numerator below 10^40; see Submission/Joint/Rounding.lean). The algorithm reduces integer 3SUM to counting over a
+790593980636948474884085622536244246007/434633588770017397027958389031276486478
+(about 1.8189896065655534, the least fraction above the RAM rate with a numerator below 10^40; see Submission/Joint/Rounding.lean). The algorithm reduces integer 3SUM to counting over a
 finite abelian group (Submission/Offset, Submission/Joint) and evaluates the
 counts with a compressed tensor product whose asymptotic rank is bounded
 geometrically: signed nested subgroup boxes with zero direct width
@@ -32,21 +33,21 @@ import Submission.Curve.Places
 import Submission.Paint.Parameters
 import Submission.Joint.Rounding
 
-theorem Race.bound : EndStatement.ThreeSum.SolvedInTime ((7531388806440092185778196555765646833421 : Rat) / 4140424313277722594926116369851841948924) :=
+theorem Race.bound : EndStatement.ThreeSum.SolvedInTime ((790593980636948474884085622536244246007 : Rat) / 434633588770017397027958389031276486478) :=
   Boost.Paint.paid Boost.Curve.placed
 
 #print axioms Race.bound
 
 theorem Race.improves :
-    (7531388806440092185778196555765646833421 : Rat) / 4140424313277722594926116369851841948924 <
-    (3909511745566551144136382736140894016979 : Rat) / 2149276565855631650596795212766415898963 := by
+    (790593980636948474884085622536244246007 : Rat) / 434633588770017397027958389031276486478 <
+    (2265767941085283412784413541768793785309 : Rat) / 1245618959505523702444188514920391786769 := by
   decide +kernel
 
 #print axioms Race.improves
 
 /-- The target is `Boost.Joint.Rounding.upper`: strictly above the exact RAM rate,
 and no rational above that rate with a numerator below `10^40` is smaller. -/
-theorem Race.sharp : ((7531388806440092185778196555765646833421 : Rat) / 4140424313277722594926116369851841948924) =
+theorem Race.sharp : ((790593980636948474884085622536244246007 : Rat) / 434633588770017397027958389031276486478) =
     Boost.Joint.Rounding.upper ∧ Boost.Joint.Rounding.rate < Boost.Joint.Rounding.upper :=
   ⟨rfl, Boost.Joint.Rounding.strict⟩
 
@@ -54,8 +55,15 @@ theorem Race.sharp : ((7531388806440092185778196555765646833421 : Rat) / 4140424
 #print axioms Boost.Joint.Rounding.optimal
 
 theorem Race.belowTarget :
-    (7531388806440092185778196555765646833421 : Rat) / 4140424313277722594926116369851841948924 <
+    (790593980636948474884085622536244246007 : Rat) / 434633588770017397027958389031276486478 <
     (181898961 : Rat) / 100000000 := by
   decide +kernel
 
 #print axioms Race.belowTarget
+
+theorem Race.below60657 :
+    (790593980636948474884085622536244246007 : Rat) / 434633588770017397027958389031276486478 <
+    (181898960657 : Rat) / 100000000000 := by
+  decide +kernel
+
+#print axioms Race.below60657

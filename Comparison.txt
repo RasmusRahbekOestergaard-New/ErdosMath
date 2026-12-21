@@ -1,0 +1,6 @@
+uniform parameter row loss 7.138227833874629e-08 joint saving 6.732723776100233e-07
+endpoints 10152 1361 whole left right [True, True, True] worst sampled delta -3334702 sample index 40
+endpoints 10172 1363 whole left right [False, True, True] worst sampled delta -3338476 sample index 40
+separate laws row loss 7.13534792912477e-08 joint saving 6.732177719672554e-07
+endpoints 10152 1361 whole left right [True, True, True] worst sampled delta -3334940 sample index 40
+endpoints 10172 1363 whole left right [False, True, True] worst sampled delta -3338715 sample index 40

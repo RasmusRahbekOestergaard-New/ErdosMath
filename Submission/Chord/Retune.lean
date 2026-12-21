@@ -1,30 +1,8 @@
-/- Local geometric certificate for the revised prices. -/
-import Submission.Chord.Placed
-import Submission.Chord.LocalPrice
+/- Transfer from the adaptive certificate for row-specific distributions. -/
+import Submission.Chord.Adaptive
 noncomputable section
 namespace Boost.Chord.Mirror
 set_option maxHeartbeats 6000000
-
-def centralZone (S T R : ℝ) :=
-  918/1000 ≤ S ∧ 918/1000 ≤ R ∧ 15/100 ≤ T ∧ T ≤ 30/100
-
-theorem zoneOfCell {x y : ℝ} (h : central.holds x y) :
-    centralZone (sides x y 1) (sides y 1 x) (sides 1 x y) := by
-  norm_num [central,Cell.holds,coord] at h
-  obtain ⟨x₀,x₁,y₀,y₁⟩ := h
-  have hx : 0 < x := by linarith
-  have hy : 0 < y := by linarith
-  unfold centralZone sides
-  refine ⟨?_,?_,?_,?_⟩
-  · field_simp
-    nlinarith [mul_nonneg (show 0 ≤ x-91/100 by linarith) (show 0 ≤ x+y by positivity)]
-  · field_simp
-    nlinarith [mul_nonneg (show 0 ≤ 111/100-x by linarith) (show 0 ≤ 166/1000-y by linarith)]
-  · field_simp
-    nlinarith [mul_nonneg (show 0 ≤ y-1/10 by linarith) hx.le, sq_nonneg (y-1/10)]
-  · field_simp
-    nlinarith [mul_nonneg (show 0 ≤ 166/1000-y by linarith) hx.le,
-      mul_nonneg (show 0 ≤ 166/1000-y by linarith) (show 0 ≤ 166/1000+y by positivity)]
 
 private def Corner (a c ρ : ℝ) :=
   0 ≤ (newDims.u:ℝ)^2-ρ^2*(dims.u:ℝ)^2 ∧
@@ -50,7 +28,7 @@ private theorem dual {i j k a c ρ : ℝ} (hi : 0 < i) (hj : 0 < j) (hk : 0 < k)
 
 theorem localTransfer : Reprice dims newDims centralZone := by
   intro s t r S T R i j k sn tn rn hs ht hr hT hR cop hi hj hk pi pk ei ek hz
-  obtain ⟨sl,rl,tl,tu⟩ := hz
+  obtain ⟨a0,c0,r0,hr0,corner0,room0,ia0,ic0⟩ := hz
   right
   have fit (a c ρ : ℝ) (hρ : 0 ≤ ρ) (corner : Corner a c ρ) (room : newDims.l*T+newDims.m*R+ρ*(dims.K-(dims.l*T+dims.m*R)) ≤ newDims.K)
       (ia : dims.b*(2*T-(S+T+R-2)) ≤ dims.a*(2*S-(S+T+R-2))*a)
@@ -68,28 +46,19 @@ theorem localTransfer : Reprice dims newDims centralZone := by
         rw [ek,← mul_assoc]; exact mul_le_mul_of_nonneg_right ic hk.le
     · exact le_trans (add_le_add (add_le_add (mul_le_mul_of_nonneg_left ht (Nat.cast_nonneg _))
         (mul_le_mul_of_nonneg_left hr (Nat.cast_nonneg _))) le_rfl) room
-  by_cases cut0 : T ≤ 20/100
-  · refine ⟨9999999058/10000000000, by norm_num,
-       fit (418/1000) (312/1000) _ (by norm_num) (by norm_num [Corner,dims,newDims]) ?_ ?_ ?_⟩ <;>
-      norm_num only [dims,newDims,Nat.cast_ofNat] <;> linarith only [sl,rl,tl,tu,hR,cut0]
-  by_cases cut1 : T ≤ 24/100
-  · refine ⟨9999999064/10000000000, by norm_num,
-       fit (474/1000) (354/1000) _ (by norm_num) (by norm_num [Corner,dims,newDims]) ?_ ?_ ?_⟩ <;>
-      norm_num only [dims,newDims,Nat.cast_ofNat] <;> linarith only [sl,rl,tl,tu,hR,cut0,cut1]
-  by_cases cut2 : T ≤ 28/100
-  · refine ⟨9999999072/10000000000, by norm_num,
-       fit (533/1000) (398/1000) _ (by norm_num) (by norm_num [Corner,dims,newDims]) ?_ ?_ ?_⟩ <;>
-      norm_num only [dims,newDims,Nat.cast_ofNat] <;> linarith only [sl,rl,tl,tu,hR,cut0,cut1,cut2]
-  refine ⟨9999999077/10000000000, by norm_num,
-       fit (563/1000) (421/1000) _ (by norm_num) (by norm_num [Corner,dims,newDims]) ?_ ?_ ?_⟩ <;>
-      norm_num only [dims,newDims,Nat.cast_ofNat] <;> linarith only [sl,rl,tl,tu,hR,cut0,cut1,cut2]
-
+  exact ⟨r0,hr0,fit a0 c0 r0 hr0 corner0 room0 ia0 ic0⟩
 #print axioms localTransfer
 
 theorem retune (coupon : Coupon dims) : Selection newDims := by
   intro x y z hx hy hz
-  rcases outside x y z hx hy hz with h | h
-  · exact ⟨dims,centralZone,dims_sound,localTransfer,zoneOfCell h,coupon x y z hx hy hz⟩
+  have choice : (central.holds (x/z) (y/z) ∧ underLine (x/z) (y/z)) ∨ 0 ≤ poly newDims 0 x y z := by
+    rcases outside x y z hx hy hz with h | h
+    · by_cases b : underLine (x/z) (y/z)
+      · exact Or.inl ⟨h,b⟩
+      · exact Or.inr (triangle hz h b)
+    · exact Or.inr (by simpa using h)
+  rcases choice with ⟨h,b⟩ | h
+  · exact ⟨dims,centralZone,dims_sound,localTransfer,zoneOfCell h b,coupon x y z hx hy hz⟩
   · refine ⟨newDims,fun _ _ _ => True,newSound,?_,trivial,Or.inl ⟨0,by simpa using h,Or.inl rfl⟩⟩
     intro s t r S T R i j k sn tn rn hs ht hr hT hR cop hi hj hk pi pk ei ek _
     right

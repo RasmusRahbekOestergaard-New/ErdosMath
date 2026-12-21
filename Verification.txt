@@ -1,0 +1,37 @@
+Local incremental verification using Lean 4.33.1 with autoImplicit=false and the pinned Mathlib manifest.
+Reused prior 220 ppm Sprout objects for unchanged source with unchanged transitive imports. Compiled changed modules and their dependents, including Submission and VerifyTarget. No clean rebuild or external attestation.
+total 943 rebuilt 18
+4291e3f05781cea42f9d672ff73ceac1f6d1a0c3021038e94372fa8f7e1ad987  Submission/EndStatement.lean
+'Boost.Phase.Bills.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boost.Phase.Bills.rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boost.Chord.Mirror.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boost.Chord.Mirror.zoneOfCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boost.Chord.Mirror.localTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boost.Chord.Mirror.retune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boost.Joint.Rounding.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.belowTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.below60657' depends on axioms: [propext, Classical.choice, Quot.sound]
+Race.bound :
+  EndStatement.ThreeSum.SolvedInTime (790593980636948474884085622536244246007 / 434633588770017397027958389031276486478)
+Race.belowTarget :
+  790593980636948474884085622536244246007 / 434633588770017397027958389031276486478 < 181898961 / 100000000
+'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.belowTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Race.improves :
+  790593980636948474884085622536244246007 / 434633588770017397027958389031276486478 <
+    2265767941085283412784413541768793785309 / 1245618959505523702444188514920391786769
+'Race.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.below60657' depends on axioms: [propext, Classical.choice, Quot.sound]
+'strictRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'strictImprovement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rebalance' does not depend on any axioms
+'belowTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Row cost      7.13534792912477e-8
+Joint saving  6.73217771967255e-7
+RAM rate      1.81898960656555340315
+New exponent  1.8189896065655534031474071491133305736802
+Old exponent  1.81898960656855340315
+Improvement   3.00000000000000e-12

@@ -1,0 +1,11 @@
+Race.bound :
+  EndStatement.ThreeSum.SolvedInTime (790593980636948474884085622536244246007 / 434633588770017397027958389031276486478)
+Race.belowTarget :
+  790593980636948474884085622536244246007 / 434633588770017397027958389031276486478 < 181898961 / 100000000
+'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.belowTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Race.improves :
+  790593980636948474884085622536244246007 / 434633588770017397027958389031276486478 <
+    2265767941085283412784413541768793785309 / 1245618959505523702444188514920391786769
+'Race.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.below60657' depends on axioms: [propext, Classical.choice, Quot.sound]
