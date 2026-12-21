@@ -1,0 +1,1454 @@
+{
+ "tag": "erdos-5",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [
+  {
+   "definition_name": "E5_Covering",
+   "definition_title": "Integers with no prime factor in (z, y]",
+   "definition": "import Mathlib\n\nopen Finset\n\nnamespace Erdos5\n\nend Erdos5\n\nnamespace Erdos5\n\nopen Classical in\n/-- The integers of `[1, U]` with no prime factor in `(z, y]`. -/\nnoncomputable def unsifted (U z y : ℕ) : Finset ℕ :=\n  (Icc 1 U).filter fun m => ∀ p, p.Prime → z < p → p ≤ y → ¬ p ∣ m\n\nend Erdos5\n",
+   "natural_language_statement": "`unsifted U z y`: the integers in $[1,U]$ with no prime factor $p$ with $z<p\\le y$.\n\n_Role:_ definitions for a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5). Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Covering.lean",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  },
+  {
+   "definition_name": "E5_Defs",
+   "definition_title": "Erdős Problem 5: prime gaps, normalised gaps and their limit points",
+   "definition": "import Mathlib\n\nopen Filter MeasureTheory Real Set\nopen scoped Topology\n\n/-- The prime gap: the difference between the `n+1`-th and `n`-th prime\n(0-indexed: `primeGap 0 = 3 - 2`).  Same definition as in formal-conjectures. -/\nnoncomputable def primeGap (n : ℕ) : ℕ := (n + 1).nth Nat.Prime - n.nth Nat.Prime\n\nnamespace Erdos5\n\n/-- The normalised prime gap `(p (n+1) - p n) / log n`. -/\nnoncomputable def normalizedGap (n : ℕ) : ℝ := primeGap n / log n\n\n/-- The set `S` of (finite) limit points of `(p (n+1) - p n) / log n`. -/\ndef limitPointSet : Set ℝ := {x : ℝ | MapClusterPt x atTop normalizedGap}\n\n/-- **Erdős Problem 5** (open), as stated in formal-conjectures (`erdos_5`): for every\n`C ≥ 0` there is an infinite sequence `n_i` with `(p (n_i+1) - p (n_i)) / log n_i → C`. -/\ndef Conjecture : Prop :=\n  ∀ C : ℝ, 0 ≤ C →\n    ∃ n : ℕ → ℕ, StrictMono n ∧ Tendsto (fun i => normalizedGap (n i)) atTop (𝓝 C)\n\n/-- The set form of the problem (`erdos_5.variants.limit_point_set`): `S = [0, ∞)`. -/\ndef ConjectureSet : Prop := limitPointSet = Ici 0\n\n/-- The statement of Westzynthius' theorem `∞ ∈ S` (`erdos_5.variants.westzynthius`). -/\ndef InftyMem : Prop :=\n  ∃ n : ℕ → ℕ, StrictMono n ∧ Tendsto (fun i => normalizedGap (n i)) atTop atTop\n\nend Erdos5\n",
+   "natural_language_statement": "The prime gap `primeGap n` $=p_{n+1}-p_n$ (0-indexed), the normalised gap `normalizedGap n` $=g_n/\\log n$, the set $S$ of its finite limit points (`limitPointSet`), and the statements `Conjecture` (every $C\\ge0$ is a limit along a sequence), `ConjectureSet` ($S=[0,\\infty)$) and `InftyMem` (normalised gaps tend to $\\infty$ along a sequence). Copied from google-deepmind/formal-conjectures (Apache 2.0).\n\n_Role:_ definitions for a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5). Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Defs.lean",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  },
+  {
+   "definition_name": "E5_SieveAux",
+   "definition_title": "Completely multiplicative functions are multiplicative",
+   "definition": "import Definitions.Def_Sieve_SelbergBounds_defs\n\nset_option lang.lemmaCmd true\n\nopen scoped Nat ArithmeticFunction BigOperators Classical ArithmeticFunction.zeta\n  ArithmeticFunction.omega\nopen BoundingSieve SelbergSieve Sieve\n\nnoncomputable section\nnamespace Erdos5.SieveAux\n\ntheorem CompletelyMultiplicative.isMultiplicative {f : ArithmeticFunction ℝ} (hf : Sieve.CompletelyMultiplicative f) :\n    ArithmeticFunction.IsMultiplicative f :=\n  ⟨hf.1, fun _ => hf.2 _ _⟩\n\n/-\nProposed generalisation :\n\ntheorem selbergBoundingSum_ge_sum_div (s : SelbergSieve)\n    (hnu : CompletelyMultiplicative s.nuDivSelf) (hnu_nonneg : ∀ n, 0 ≤ s.nuDivSelf n)\n    (hnu_lt : ∀ p, p.Prime → p ∣ s.prodPrimes → s.nuDivSelf p < 1):\n    s.selbergBoundingSum ≥ ∑ m in\n      (Finset.Icc 1 (Nat.floor <| Real.sqrt s.level)).filter (fun m => ∀ p, p.Prime → p ∣ m → p ∣ s.prodPrimes),\n      s.nu m\n-/\n\nsection HarmonicLog\nopen Nat Finset\n\nend HarmonicLog\n\nend Erdos5.SieveAux\n",
+   "natural_language_statement": "The lemma `CompletelyMultiplicative.isMultiplicative`: a completely multiplicative arithmetic function (in the sense of the Prove2Me bundle `Sieve_SelbergBounds_defs`) is multiplicative. Copied from PrimeNumberTheoremAnd (Apache 2.0, © Arend Mellendijk).\n\n_Role:_ definitions for a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5). Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/SieveAux.lean",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  },
+  {
+   "definition_name": "E5_Rho",
+   "definition_title": "The local density ρ_d of n(n + d)",
+   "definition": "import Mathlib\n\nopen Finset\n\nnamespace Erdos5\n\n/-- The completely multiplicative function with `ρ(p) = 1` for `p ∣ d` and `ρ(p) = 2`\notherwise. -/\nnoncomputable def rho (d m : ℕ) : ℝ :=\n  m.factorization.prod fun p k => (if p ∣ d then (1 : ℝ) else 2) ^ k\n\ntheorem rho_one (d : ℕ) : rho d 1 = 1 := by simp [rho]\n\ntheorem rho_mul (d : ℕ) {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) :\n    rho d (a * b) = rho d a * rho d b := by\n  unfold rho\n  rw [Nat.factorization_mul ha hb]\n  exact Finsupp.prod_add_index' (fun _ => pow_zero _) fun _ _ _ => pow_add _ _ _\n\ntheorem rho_prime (d : ℕ) {p : ℕ} (hp : p.Prime) :\n    rho d p = if p ∣ d then 1 else 2 := by\n  unfold rho\n  rw [hp.factorization, Finsupp.prod_single_index]\n  · rw [pow_one]\n  · exact pow_zero _\n\nend Erdos5\n",
+   "natural_language_statement": "`rho d m`: the completely multiplicative function with $\\rho_d(p)=1$ for $p\\mid d$ and $\\rho_d(p)=2$ otherwise, with the lemmas `rho_one`, `rho_mul`, `rho_prime`.\n\n_Role:_ definitions for a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5). Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Rho.lean",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": []
+  },
+  {
+   "definition_name": "E5_TwinSieve",
+   "definition_title": "The Selberg sieve for prime pairs n, n + d",
+   "definition": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_SieveAux\nimport Definitions.Def_E5_Rho\n\nopen Finset\nopen scoped ArithmeticFunction.omega\n\nnamespace Erdos5\n\n/-- The density function `ν(m) = ρ_d(m) / m`. -/\nnoncomputable def nu (d : ℕ) : ArithmeticFunction ℝ :=\n  ⟨fun m => if m = 0 then 0 else rho d m / m, by simp⟩\n\ntheorem nu_apply (d : ℕ) {m : ℕ} (hm : m ≠ 0) : nu d m = rho d m / m := by\n  simp [nu, hm]\n\ntheorem nu_completelyMultiplicative (d : ℕ) : Sieve.CompletelyMultiplicative (nu d) := by\n  refine ⟨by simp [nu, rho_one], fun a b => ?_⟩\n  rcases eq_or_ne a 0 with rfl | ha\n  · simp [nu]\n  rcases eq_or_ne b 0 with rfl | hb\n  · simp [nu]\n  rw [nu_apply d (mul_ne_zero ha hb), nu_apply d ha, nu_apply d hb, rho_mul d ha hb]\n  push_cast\n  rw [div_mul_div_comm]\n\ntheorem nu_prime (d : ℕ) {p : ℕ} (hp : p.Prime) :\n    nu d p = (if p ∣ d then 1 else 2) / p := by\n  rw [nu_apply d hp.ne_zero, rho_prime d hp]\n\n/-- The sieve problem: sift the numbers `n (n + d)`, `n < x`, by the primes `≤ Y`. -/\nnoncomputable def twinSieve (d x Y : ℕ) (hd : Even d) (hY : 1 ≤ Y) : SelbergSieve where\n  support := (range x).image fun n => n * (n + d)\n  prodPrimes := primorial Y\n  prodPrimes_squarefree := Sieve.primorial_squarefree Y\n  weights := fun _ => 1\n  weights_nonneg := fun _ => zero_le_one\n  totalMass := x\n  nu := nu d\n  nu_mult := Erdos5.SieveAux.CompletelyMultiplicative.isMultiplicative (nu_completelyMultiplicative d)\n  nu_pos_of_prime := fun p hp _ => by\n    rw [nu_prime d hp]\n    have : (0 : ℝ) < p := by exact_mod_cast hp.pos\n    split_ifs <;> positivity\n  nu_lt_one_of_prime := fun p hp _ => by\n    rw [nu_prime d hp]\n    have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.pos\n    rw [div_lt_one hp0]\n    split_ifs with h\n    · exact_mod_cast hp.one_lt\n    · have hp2 : p ≠ 2 := fun h2 => h (h2 ▸ hd.two_dvd)\n      have : 2 < p := lt_of_le_of_ne hp.two_le (Ne.symm hp2)\n      exact_mod_cast this\n  level := Y\n  one_le_level := by exact_mod_cast hY\n\nvariable (d x Y : ℕ) (hd : Even d) (hY : 1 ≤ Y)\n\nend Erdos5\n",
+   "natural_language_statement": "`nu d` $=\\rho_d(m)/m$ as an arithmetic function, its basic lemmas, and `twinSieve d x Y`: the Selberg sieve (Prove2Me bundle `Sieve_Selberg_defs`) that sifts $n(n+d)$, $n<x$, by the primes $p\\le Y$ at level $Y$.\n\n_Role:_ definitions for a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5). Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/TwinSieve.lean",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "E5_SieveAux",
+    "E5_Rho"
+   ]
+  },
+  {
+   "definition_name": "E5_DistinctGaps",
+   "definition_title": "Gap indices and good gap indices below x",
+   "definition": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\nimport Definitions.Def_E5_TwinSieve\n\nopen Finset Filter Real\nopen scoped Topology\n\nnamespace Erdos5\n\n/-- The indices `n` of the gaps between consecutive primes below `x`. -/\nnoncomputable def gapIndices (x : ℕ) : Finset ℕ := range (Nat.count Nat.Prime x - 1)\n\nopen Classical in\n/-- The good indices: `n ≥ x / log² x` and `ε log x < p (n+1) - p n ≤ 32 log x`,\nwith `ε = 1/393216`. -/\nnoncomputable def goodIndices (x : ℕ) : Finset ℕ :=\n  {n ∈ gapIndices x | (x : ℝ) / log x ^ 2 ≤ n ∧ 1 / 393216 * log (x : ℝ) < primeGap n ∧\n    (primeGap n : ℝ) ≤ 32 * log x}\n\nend Erdos5\n",
+   "natural_language_statement": "`gapIndices x`: the indices $n<\\pi(x)-1$ of the gaps between primes below $x$. `goodIndices x`: those with $n\\ge x/\\log^2x$ and $\\frac{1}{393216}\\log x<g_n\\le32\\log x$.\n\n_Role:_ definitions for a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5). Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/DistinctGaps.lean",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "E5_Covering",
+    "E5_Defs",
+    "E5_TwinSieve"
+   ]
+  },
+  {
+   "definition_name": "E5_PositiveMeasure",
+   "definition_title": "The window S ∩ [1/393216, 64]",
+   "definition": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_DistinctGaps\n\nopen Finset Filter Real MeasureTheory\nopen scoped Topology\n\nnamespace Erdos5\n\n/-- The compact set `S ∩ [1/393216, 64]`. -/\ndef limitPointsWindow : Set ℝ := limitPointSet ∩ Set.Icc (1 / 393216 : ℝ) 64\n\nend Erdos5\n",
+   "natural_language_statement": "`limitPointsWindow` $=S\\cap[1/393216,64]$, the compact part of the limit point set used in the Erdős–Ricci measure bound.\n\n_Role:_ definitions for a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5). Each is stated in Lean exactly as in the source repository.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveMeasure.lean",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "depends_on": [
+    "E5_DistinctGaps"
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos5.prod_mul_sum_inv_le",
+   "theorem_title": "Harmonic sum over integers coprime to a set of primes",
+   "preamble": "import Mathlib\n\nopen Finset\nopen Classical\n",
+   "formal_statement": "theorem Erdos5.prod_mul_sum_inv_le (s : Finset ℕ) (hs : ∀ p ∈ s, p.Prime) :\n    ∀ V : ℕ, (∏ p ∈ s, (1 - 1 / (p : ℝ))) * ∑ b ∈ Icc 1 V, 1 / (b : ℝ) ≤\n      ∑ b ∈ Icc 1 V with ∀ p ∈ s, ¬ p ∣ b, 1 / (b : ℝ) := by sorry",
+   "natural_language_statement": "For a finite set $s$ of primes and every $V$,\n$$\\prod_{p\\in s}\\Bigl(1-\\frac1p\\Bigr)\\sum_{b=1}^{V}\\frac1b \\le \\sum_{\\substack{1\\le b\\le V\\\\ p\\nmid b\\ \\forall p\\in s}}\\frac1b.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Averages.lean#L18-L68",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.sum_prod_one_add_le",
+   "theorem_title": "Average of a product over prime divisors in a fixed set",
+   "preamble": "import Mathlib\n\nopen Finset\nopen Classical\n",
+   "formal_statement": "theorem Erdos5.sum_prod_one_add_le (w : ℕ → ℝ) (hw : ∀ p, 0 ≤ w p) (s : Finset ℕ)\n    (hs : ∀ p ∈ s, p.Prime) :\n    ∀ t : ℕ, ∑ d ∈ Icc 1 t, ∏ p ∈ s with p ∣ d, (1 + w p) ≤\n      t * ∏ p ∈ s, (1 + w p / p) := by sorry",
+   "natural_language_statement": "For a finite set $s$ of primes, $w\\ge 0$ and every $t$,\n$$\\sum_{d=1}^{t}\\prod_{p\\in s,\\ p\\mid d}(1+w_p) \\le t\\prod_{p\\in s}\\Bigl(1+\\frac{w_p}{p}\\Bigr).$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Averages.lean#L71-L126",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.sum_range_inv_mul_pred",
+   "theorem_title": "A telescoping sum",
+   "preamble": "import Mathlib\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos5.sum_range_inv_mul_pred (k : ℕ) (hk : 1 ≤ k) :\n    ∑ n ∈ range (k + 1), 1 / ((n : ℝ) * (n - 1)) = 1 - 1 / k := by sorry",
+   "natural_language_statement": "For $k\\ge 1$,\n$$\\sum_{n=0}^{k}\\frac{1}{n(n-1)} = 1-\\frac1k,$$\nwhere the terms $n = 0, 1$ are $0$ (Lean's convention $1/0 = 0$).\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Averages.lean#L128-L140",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.sum_prod_primeFactors_inv_le",
+   "theorem_title": "The average of d/φ(d) is at most 3",
+   "preamble": "import Mathlib\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos5.sum_prod_primeFactors_inv_le (D : ℕ) :\n    ∑ d ∈ Icc 1 D, ∏ p ∈ d.primeFactors, (1 - 1 / (p : ℝ))⁻¹ ≤ 3 * D := by sorry",
+   "natural_language_statement": "For every $D$,\n$$\\sum_{d=1}^{D}\\prod_{p\\mid d}\\Bigl(1-\\frac1p\\Bigr)^{-1} \\le 3D.$$\nThe summand is $d/\\varphi(d)$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Averages.lean#L142-L199",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.exists_residues_card_le",
+   "theorem_title": "Greedy choice of residue classes",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Covering\n\nopen Finset\nopen Erdos5\nopen Classical\n",
+   "formal_statement": "theorem Erdos5.exists_residues_card_le (T : Finset ℕ) (hT : ∀ p ∈ T, 0 < p) (R : Finset ℕ) :\n    ∃ a : ℕ → ℕ, ((R.filter fun m => ∀ p ∈ T, ¬ m ≡ a p [MOD p]).card : ℝ) ≤\n      R.card * ∏ p ∈ T, (1 - 1 / (p : ℝ)) := by sorry",
+   "natural_language_statement": "Let $T$ be a finite set of positive moduli and $R$ a finite set of integers. There are residues $a_p$, $p\\in T$, such that\n$$\\#\\{m\\in R : m\\not\\equiv a_p \\pmod p\\ \\forall p\\in T\\} \\le |R|\\prod_{p\\in T}\\Bigl(1-\\frac1p\\Bigr).$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Covering.lean#L23-L88",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.exists_assignment",
+   "theorem_title": "Assigning distinct elements",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Covering\n\nopen Finset\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.exists_assignment (R L : Finset ℕ) (h : R.card ≤ L.card) :\n    ∃ a : ℕ → ℕ, ∀ m ∈ R, ∃ p ∈ L, a p = m := by sorry",
+   "natural_language_statement": "If $|R|\\le|L|$, there is a function $a$ such that every $m\\in R$ equals $a(p)$ for some $p\\in L$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Covering.lean#L101-L117",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.card_unsifted_le",
+   "theorem_title": "Counting integers with no prime factor in (z, y]",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Covering\n\nopen Finset\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.card_unsifted_le (C z y : ℕ) :\n    (unsifted (C * y) z y).card ≤\n      2 ^ (z + 1).primesBelow.card * (C * y).sqrt + C * Nat.primeCounting (C * y) := by sorry",
+   "natural_language_statement": "Let $U(C y, z, y)$ be the set of integers in $[1, Cy]$ with no prime factor in $(z, y]$ (`unsifted`). Then\n$$|U(Cy,z,y)| \\le 2^{\\pi(z)}\\lfloor\\sqrt{Cy}\\rfloor + C\\,\\pi(Cy).$$\nSuch an integer is either $z$-smooth or $k q$ with $k < C$ and $q$ prime.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Covering.lean#L128-L173",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.exists_cover",
+   "theorem_title": "Covering lemma for consecutive integers",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Covering\n\nopen Finset\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.exists_cover (C z y w : ℕ) (hzy : z ≤ y) (hyw : y ≤ w)\n    (hcount : ((2 ^ (z + 1).primesBelow.card * (C * y).sqrt + C * Nat.primeCounting (C * y) : ℕ) : ℝ)\n        * ∏ p ∈ (z + 1).primesBelow, (1 - 1 / (p : ℝ)) ≤ ((Ioc y w).filter Nat.Prime).card) :\n    ∃ a : ℕ → ℕ, ∀ m ∈ Icc 1 (C * y), ∃ p, p.Prime ∧ p ≤ w ∧ m ≡ a p [MOD p] := by sorry",
+   "natural_language_statement": "Let $z\\le y\\le w$. If\n$$\\bigl(2^{\\pi(z)}\\lfloor\\sqrt{Cy}\\rfloor + C\\pi(Cy)\\bigr)\\prod_{p\\le z}\\Bigl(1-\\frac1p\\Bigr) \\le \\#\\{\\text{primes in }(y,w]\\},$$\nthen there are residues $a_p$ such that every $m\\in[1, Cy]$ satisfies $m\\equiv a_p \\pmod p$ for some prime $p\\le w$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Covering.lean#L175-L223",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.exists_composite_run",
+   "theorem_title": "A run of composite numbers from a covering",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Covering\n\nopen Finset\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.exists_composite_run (a : ℕ → ℕ) (w U : ℕ)\n    (hcover : ∀ m ∈ Icc 1 U, ∃ p, p.Prime ∧ p ≤ w ∧ m ≡ a p [MOD p]) :\n    ∃ N, w ≤ N ∧ N ≤ (w + 1) * primorial w ∧ ∀ m ∈ Icc 1 U, ¬ (N + m).Prime := by sorry",
+   "natural_language_statement": "If every $m\\in[1,U]$ lies in a class $a_p \\pmod p$ for some prime $p\\le w$, then there is $N$ with $w\\le N\\le (w+1)\\,w\\#$ such that $N+1,\\dots,N+U$ are all composite ($w\\#$ is the primorial). This is the Chinese remainder theorem step of Westzynthius' argument.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Covering.lean#L225-L257",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.mem_limitPointSet_iff_frequently",
+   "theorem_title": "Limit points via frequent approximation",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Defs\n\nopen Filter MeasureTheory Real Set\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.mem_limitPointSet_iff_frequently (x : ℝ) : x ∈ limitPointSet ↔\n    ∀ ε > 0, ∃ᶠ n in atTop, |normalizedGap n - x| < ε := by sorry",
+   "natural_language_statement": "$x\\in S$ if and only if for every $\\varepsilon>0$ there are infinitely many $n$ with\n$$\\Bigl|\\frac{g_n}{\\log n}-x\\Bigr|<\\varepsilon.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Defs.lean#L53-L64",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.conjecture_iff_conjectureSet",
+   "theorem_title": "Sequence form and set form of Erdős Problem 5 agree",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Defs\n\nopen Filter MeasureTheory Real Set\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.conjecture_iff_conjectureSet : Conjecture ↔ ConjectureSet := by sorry",
+   "natural_language_statement": "The two forms of the problem are equivalent: for every $C\\ge 0$ there is a strictly increasing sequence $n_i$ with $g_{n_i}/\\log n_i\\to C$ (`Conjecture`) if and only if $S=[0,\\infty)$ (`ConjectureSet`).\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Defs.lean#L76-L80",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.isClosed_limitPointSet",
+   "theorem_title": "The limit point set S is closed",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Defs\n\nopen Filter MeasureTheory Real Set\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.isClosed_limitPointSet : IsClosed limitPointSet := by sorry",
+   "natural_language_statement": "The set $S$ of finite limit points of $g_n/\\log n$ is closed in $\\mathbb R$ (Weisenberg's remark on erdosproblems.com/5).\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Defs.lean#L82-L83",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.dense_iff_conjectureSet",
+   "theorem_title": "Dense form of Erdős Problem 5",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Defs\n\nopen Filter MeasureTheory Real Set\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.dense_iff_conjectureSet :\n    Ici (0 : ℝ) ⊆ closure limitPointSet ↔ ConjectureSet := by sorry",
+   "natural_language_statement": "$[0,\\infty)\\subseteq\\overline{S}$ if and only if $S=[0,\\infty)$. Since $S$ is closed, the form in which Erdős asked the question (is $S$ dense in $[0,\\infty)$?) is the same as the set form.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Defs.lean#L85-L90",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.exists_primeGap_gt",
+   "theorem_title": "A long run of composites gives a large prime gap",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.exists_primeGap_gt (N U : ℕ) (hN : 2 ≤ N) (h : ∀ m ∈ Icc 1 U, ¬ (N + m).Prime) :\n    ∃ n, n + 1 = Nat.primeCounting N ∧ n ≤ N ∧ U < primeGap n := by sorry",
+   "natural_language_statement": "If $N\\ge 2$ and $N+1,\\dots,N+U$ are all composite, then $n=\\pi(N)-1$ satisfies $n\\le N$ and $g_n > U$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L21-L43",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.exists_prod_primesBelow_le",
+   "theorem_title": "Mertens-type product can be made small",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.exists_prod_primesBelow_le {ε : ℝ} (hε : 0 < ε) :\n    ∃ z : ℕ, ∏ p ∈ (z + 1).primesBelow, (1 - 1 / (p : ℝ)) ≤ ε := by sorry",
+   "natural_language_statement": "For every $\\varepsilon>0$ there is $z$ with\n$$\\prod_{p\\le z}\\Bigl(1-\\frac1p\\Bigr)\\le\\varepsilon,$$\nbecause $\\sum_p 1/p$ diverges.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L47-L73",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.eventually_primeCounting_le_two",
+   "theorem_title": "Chebyshev upper bound for π(n)",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.eventually_primeCounting_le_two :\n    ∀ᶠ n : ℕ in atTop, (Nat.primeCounting n : ℝ) ≤ 2 * n / log n := by sorry",
+   "natural_language_statement": "For all large $n$,\n$$\\pi(n)\\le\\frac{2n}{\\log n}.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L75-L90",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.eventually_le_primeCounting",
+   "theorem_title": "Chebyshev lower bound for π(n)",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.eventually_le_primeCounting :\n    ∀ᶠ n : ℕ in atTop, (n : ℝ) / (2 * log n) ≤ Nat.primeCounting n := by sorry",
+   "natural_language_statement": "For all large $n$,\n$$\\pi(n)\\ge\\frac{n}{2\\log n}.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L92-L112",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.card_primes_Ioc",
+   "theorem_title": "Number of primes in an interval",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.card_primes_Ioc (y w : ℕ) (hyw : y ≤ w) :\n    ((Ioc y w).filter Nat.Prime).card = Nat.primeCounting w - Nat.primeCounting y := by sorry",
+   "natural_language_statement": "For $y\\le w$, the number of primes in $(y,w]$ is $\\pi(w)-\\pi(y)$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L114-L139",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.eventually_sqrt_mul_log_le",
+   "theorem_title": "√y log y is eventually small compared with y",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.eventually_sqrt_mul_log_le (K : ℝ) :\n    ∀ᶠ y : ℕ in atTop, K * √(y : ℝ) * log y ≤ y := by sorry",
+   "natural_language_statement": "For every constant $K$ and all large $y$,\n$$K\\sqrt y\\,\\log y\\le y.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L141-L159",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.frequently_large_gap",
+   "theorem_title": "Large prime gaps, quantitative form",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.frequently_large_gap (C : ℕ) (hC : 1 ≤ C) :\n    ∃ᶠ n : ℕ in atTop, (C : ℝ) * log n ≤ 64 * primeGap n := by sorry",
+   "natural_language_statement": "For every integer $C\\ge 1$ there are infinitely many $n$ with\n$$C\\log n\\le 64\\,g_n.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L163-L265",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.frequently_le_normalizedGap",
+   "theorem_title": "Westzynthius (1931): normalised prime gaps are unbounded",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.frequently_le_normalizedGap (A : ℝ) : ∃ᶠ n in atTop, A ≤ normalizedGap n := by sorry",
+   "natural_language_statement": "For every real $A$ there are infinitely many $n$ with\n$$\\frac{p_{n+1}-p_n}{\\log n}\\ge A.$$\nThis is Westzynthius' theorem, proved by the covering argument of Erdős and Rankin.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L267-L276",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.inftyMem",
+   "theorem_title": "Infinity is a limit point of the normalised prime gaps",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.inftyMem : InftyMem := by sorry",
+   "natural_language_statement": "There is a strictly increasing sequence $n_i$ with\n$$\\frac{p_{n_i+1}-p_{n_i}}{\\log n_i}\\to\\infty$$\n(`InftyMem`, the statement `erdos_5.variants.westzynthius` of formal-conjectures).\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L278-L283",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.SieveAux.prime_dvd_primorial_iff",
+   "theorem_title": "A prime divides the primorial n# iff it is at most n",
+   "preamble": "import Definitions.Def_Sieve_SelbergBounds_defs\nimport Definitions.Def_E5_SieveAux\n\nset_option lang.lemmaCmd true\nopen scoped Nat ArithmeticFunction BigOperators Classical ArithmeticFunction.zeta\nopen BoundingSieve SelbergSieve Sieve\nopen Erdos5\nopen Erdos5.SieveAux\n",
+   "formal_statement": "theorem Erdos5.SieveAux.prime_dvd_primorial_iff (n p : ℕ) (hp : p.Prime) :\n    p ∣ primorial n ↔ p ≤ n := by sorry",
+   "natural_language_statement": "For a prime $p$, $p\\mid n\\#$ if and only if $p\\le n$.\n\n_Source:_ copied unchanged (apart from the namespace `Erdos5.SieveAux`) from PrimeNumberTheoremAnd, `Mathlib/NumberTheory/Sieve/SelbergBounds.lean` and `AuxResults.lean` (Apache 2.0, © Arend Mellendijk). It is uploaded because the Prove2Me bundle `Sieve_SelbergBounds_defs` leaves it out.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/SieveAux.lean#L28-L42",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.SieveAux.prod_factors_sum_pow_compMult",
+   "theorem_title": "Expanding a product of prime-power sums",
+   "preamble": "import Definitions.Def_Sieve_SelbergBounds_defs\nimport Definitions.Def_E5_SieveAux\n\nset_option lang.lemmaCmd true\nopen scoped Nat ArithmeticFunction BigOperators Classical ArithmeticFunction.zeta\nopen BoundingSieve SelbergSieve Sieve\nopen Erdos5\nopen Erdos5.SieveAux\n",
+   "formal_statement": "theorem Erdos5.SieveAux.prod_factors_sum_pow_compMult (M : ℕ) (hM : M ≠ 0) (f : ArithmeticFunction ℝ)\n    (hf : Sieve.CompletelyMultiplicative f) (d : ℕ) (hd : Squarefree d) :\n    ∏ p ∈ d.primeFactors, ∑ n ∈ Finset.Icc 1 M, f (p^n)\n    = ∑ m ∈ (d^M).divisors.filter (d ∣ ·), f m := by sorry",
+   "natural_language_statement": "For a completely multiplicative $f$, squarefree $d$ and $M\\ne 0$,\n$$\\prod_{p\\mid d}\\sum_{n=1}^{M}f(p^n)=\\sum_{m\\mid d^M,\\ d\\mid m}f(m).$$\n\n_Source:_ copied unchanged (apart from the namespace `Erdos5.SieveAux`) from PrimeNumberTheoremAnd, `Mathlib/NumberTheory/Sieve/SelbergBounds.lean` and `AuxResults.lean` (Apache 2.0, © Arend Mellendijk). It is uploaded because the Prove2Me bundle `Sieve_SelbergBounds_defs` leaves it out.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/SieveAux.lean#L88-L230",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.SieveAux.selbergBoundingSum_ge_sum_div",
+   "theorem_title": "Lower bound for the Selberg bounding sum",
+   "preamble": "import Definitions.Def_Sieve_SelbergBounds_defs\nimport Definitions.Def_E5_SieveAux\n\nset_option lang.lemmaCmd true\nopen scoped Nat ArithmeticFunction BigOperators Classical ArithmeticFunction.zeta\nopen BoundingSieve SelbergSieve Sieve\nopen Erdos5\nopen Erdos5.SieveAux\n",
+   "formal_statement": "theorem Erdos5.SieveAux.selbergBoundingSum_ge_sum_div (s : SelbergSieve) (hP : ∀ p:ℕ, p.Prime → (p:ℝ) ≤ s.level → p ∣ s.prodPrimes)\n  (hnu : CompletelyMultiplicative s.nu) (hnu_nonneg : ∀ n, 0 ≤ s.nu n) (hnu_lt : ∀ p, p.Prime → p ∣ s.prodPrimes → s.nu p < 1):\n    s.selbergBoundingSum ≥ ∑ m ∈ Finset.Icc 1 (Nat.floor <| Real.sqrt s.level), s.nu m := by sorry",
+   "natural_language_statement": "Let $s$ be a Selberg sieve with level $y$ whose $\\nu$ is completely multiplicative, nonnegative and below $1$ at the sifting primes, and suppose every prime $p\\le y$ divides the sifting product $P$. Then the Selberg bounding sum satisfies\n$$S\\ \\ge\\ \\sum_{m=1}^{\\lfloor\\sqrt y\\rfloor}\\nu(m).$$\n\n_Source:_ copied unchanged (apart from the namespace `Erdos5.SieveAux`) from PrimeNumberTheoremAnd, `Mathlib/NumberTheory/Sieve/SelbergBounds.lean` and `AuxResults.lean` (Apache 2.0, © Arend Mellendijk). It is uploaded because the Prove2Me bundle `Sieve_SelbergBounds_defs` leaves it out.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/SieveAux.lean#L262-L360",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.abs_card_modEq_sub_le",
+   "theorem_title": "Counting integers in a residue class",
+   "preamble": "import Mathlib\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos5.abs_card_modEq_sub_le (x a r : ℕ) (ha : 0 < a) :\n    |((#{n ∈ range x | n ≡ r [MOD a]} : ℕ) : ℝ) - x / a| ≤ 1 := by sorry",
+   "natural_language_statement": "For $a>0$, the number of $n<x$ with $n\\equiv r\\pmod a$ is within $1$ of $x/a$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Residues.lean#L26-L38",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.abs_card_sub_le",
+   "theorem_title": "Counting n in a residue class with p | n(n + d)",
+   "preamble": "import Mathlib\n\nopen Finset\nopen Classical\n",
+   "formal_statement": "theorem Erdos5.abs_card_sub_le (d x : ℕ) (s : Finset ℕ) (hs : ∀ p ∈ s, p.Prime) :\n    ∀ a r : ℕ, 0 < a → (∀ p ∈ s, Nat.Coprime a p) →\n      |((#{n ∈ range x | n ≡ r [MOD a] ∧ ∀ p ∈ s, p ∣ n * (n + d)} : ℕ) : ℝ) -\n          2 ^ #{p ∈ s | ¬ p ∣ d} * x / (a * ∏ p ∈ s, p)| ≤ 2 ^ #{p ∈ s | ¬ p ∣ d} := by sorry",
+   "natural_language_statement": "Let $s$ be a finite set of primes, $a>0$ coprime to all of them, and $e=\\#\\{p\\in s: p\\nmid d\\}$. Then\n$$\\Bigl|\\#\\{n<x: n\\equiv r\\ (a),\\ p\\mid n(n+d)\\ \\forall p\\in s\\} - \\frac{2^e x}{a\\prod_{p\\in s}p}\\Bigr|\\le 2^e.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Residues.lean#L41-L116",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.abs_card_dvd_sub_le",
+   "theorem_title": "Counting n < x with m | n(n + d)",
+   "preamble": "import Mathlib\n\nopen Finset\nopen Classical\n",
+   "formal_statement": "theorem Erdos5.abs_card_dvd_sub_le (d x m : ℕ) (hm : Squarefree m) :\n    |((#{n ∈ range x | m ∣ n * (n + d)} : ℕ) : ℝ) -\n        2 ^ #{p ∈ m.primeFactors | ¬ p ∣ d} * x / m| ≤ 2 ^ #{p ∈ m.primeFactors | ¬ p ∣ d} := by sorry",
+   "natural_language_statement": "For squarefree $m$ and $\\rho=2^{\\#\\{p\\mid m:\\ p\\nmid d\\}}$,\n$$\\Bigl|\\#\\{n<x: m\\mid n(n+d)\\}-\\frac{\\rho x}{m}\\Bigr|\\le\\rho.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Residues.lean#L119-L136",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.rho_of_squarefree",
+   "theorem_title": "The local density ρ_d on squarefree numbers",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Rho\n\nopen Finset\nopen Erdos5\nopen Classical\n",
+   "formal_statement": "theorem Erdos5.rho_of_squarefree (d : ℕ) {m : ℕ} (hm : Squarefree m) :\n    rho d m = 2 ^ #{p ∈ m.primeFactors | ¬ p ∣ d} := by sorry",
+   "natural_language_statement": "For squarefree $m$,\n$$\\rho_d(m)=2^{\\#\\{p\\mid m:\\ p\\nmid d\\}},$$\nwhere $\\rho_d$ is the completely multiplicative function with $\\rho_d(p)=1$ for $p\\mid d$ and $2$ otherwise (`rho`).\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Rho.lean#L40-L55",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.card_divisors_coprime_le",
+   "theorem_title": "Divisors coprime to d are counted by ρ_d",
+   "preamble": "import Mathlib\nimport Definitions.Def_E5_Rho\n\nopen Finset\nopen Erdos5\nopen Classical\n",
+   "formal_statement": "theorem Erdos5.card_divisors_coprime_le (d : ℕ) (hd : d ≠ 0) (m : ℕ) (hm : m ≠ 0) :\n    ((#{b ∈ m.divisors | ∀ p ∈ d.primeFactors, ¬ p ∣ b} : ℕ) : ℝ) ≤ rho d m := by sorry",
+   "natural_language_statement": "For $d, m\\ne 0$, the number of divisors $b\\mid m$ divisible by no prime factor of $d$ is at most $\\rho_d(m)$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Rho.lean#L58-L106",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.six_pow_card_primeFactors_le",
+   "theorem_title": "6 to the number of prime factors is at most m cubed",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_TwinSieve\n\nopen Finset\nopen scoped ArithmeticFunction.omega\nopen Erdos5\nvariable (d x Y : ℕ) (hd : Even d) (hY : 1 ≤ Y)\n",
+   "formal_statement": "theorem Erdos5.six_pow_card_primeFactors_le {m : ℕ} (hm : Squarefree m) :\n    (6 : ℝ) ^ #m.primeFactors ≤ (m : ℝ) ^ 3 := by sorry",
+   "natural_language_statement": "For squarefree $m$,\n$$6^{\\omega(m)}\\le m^3.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/TwinSieve.lean#L106-L118",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.card_prime_pairs_le_siftedSum",
+   "theorem_title": "Prime pairs beyond Y survive the sieve",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_TwinSieve\n\nopen Finset\nopen scoped ArithmeticFunction.omega\nopen Erdos5\nvariable (d x Y : ℕ) (hd : Even d) (hY : 1 ≤ Y)\nopen Classical\n",
+   "formal_statement": "theorem Erdos5.card_prime_pairs_le_siftedSum :\n    ((#{n ∈ range x | n.Prime ∧ (n + d).Prime} : ℕ) : ℝ) ≤\n      Y + 1 + BoundingSieve.siftedSum (s := (twinSieve d x Y hd hY).toBoundingSieve) := by sorry",
+   "natural_language_statement": "With $d$ even and $1\\le Y$, the number of $n<x$ with $n$ and $n+d$ prime is at most $Y+1$ plus the sifted sum of the sieve `twinSieve d x Y`, which sifts the numbers $n(n+d)$, $n<x$, by the primes $p\\le Y$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/TwinSieve.lean#L162-L189",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.sum_nu_ge",
+   "theorem_title": "Lower bound for the sum of the sieve density ν",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_TwinSieve\n\nopen Finset\nopen scoped ArithmeticFunction.omega\nopen Erdos5\nvariable (d x Y : ℕ) (hd : Even d) (hY : 1 ≤ Y)\nopen Classical\n",
+   "formal_statement": "theorem Erdos5.sum_nu_ge (hd0 : d ≠ 0) (V W : ℕ) (hVW : V * V ≤ W) :\n    (∑ a ∈ Icc 1 V, 1 / (a : ℝ)) ^ 2 * ∏ p ∈ d.primeFactors, (1 - 1 / (p : ℝ)) ≤\n      ∑ m ∈ Icc 1 W, nu d m := by sorry",
+   "natural_language_statement": "For $d\\ne 0$ and $V^2\\le W$,\n$$\\Bigl(\\sum_{a=1}^{V}\\frac1a\\Bigr)^2\\prod_{p\\mid d}\\Bigl(1-\\frac1p\\Bigr)\\le\\sum_{m=1}^{W}\\nu_d(m),$$\nwhere $\\nu_d(m)=\\rho_d(m)/m$ (`nu`).\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/TwinSieve.lean#L192-L238",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.card_prime_pairs_le",
+   "theorem_title": "Selberg's sieve bound for prime pairs n, n + d",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_TwinSieve\n\nopen Finset\nopen scoped ArithmeticFunction.omega\nopen Erdos5\nvariable (d x Y : ℕ) (hd : Even d) (hY : 1 ≤ Y)\nopen Classical\ninclude hd hY in\n",
+   "formal_statement": "theorem Erdos5.card_prime_pairs_le (hd0 : d ≠ 0) (V : ℕ) (hV : 1 ≤ V) (hVY : (V * V) ^ 2 ≤ Y) :\n    ((#{n ∈ range x | n.Prime ∧ (n + d).Prime} : ℕ) : ℝ) ≤\n      Y + 1 + Y ^ 4 +\n        x * (∏ p ∈ d.primeFactors, (1 - 1 / (p : ℝ))⁻¹) / (∑ a ∈ Icc 1 V, 1 / (a : ℝ)) ^ 2 := by sorry",
+   "natural_language_statement": "For even $d\\ne 0$, $1\\le Y$, $1\\le V$ and $V^4\\le Y$,\n$$\\#\\{n<x: n,\\ n+d\\text{ prime}\\}\\le Y+1+Y^4+\\frac{x\\prod_{p\\mid d}(1-1/p)^{-1}}{\\bigl(\\sum_{a=1}^{V}1/a\\bigr)^2}.$$\nThe Selberg sieve itself is the Prove2Me theorem `SelbergSieve.selberg_bound_simple`.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/TwinSieve.lean#L242-L284",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.card_prime_pairs_odd",
+   "theorem_title": "Prime pairs with an odd difference",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\nimport Definitions.Def_E5_TwinSieve\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\nopen Classical\n",
+   "formal_statement": "theorem Erdos5.card_prime_pairs_odd (x g : ℕ) (hg : Odd g) :\n    #{n ∈ range x | n.Prime ∧ (n + g).Prime} ≤ 1 := by sorry",
+   "natural_language_statement": "For odd $g$ there is at most one $n<x$ with $n$ and $n+g$ both prime (namely $n=2$).\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveLimitPoint.lean#L45-L60",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.card_prime_pairs_le_explicit",
+   "theorem_title": "Explicit upper bound for prime pairs n, n + g (Brun, Selberg)",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\nimport Definitions.Def_E5_TwinSieve\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\nopen Classical\n",
+   "formal_statement": "theorem Erdos5.card_prime_pairs_le_explicit (x g : ℕ) (hx : 2 ^ 64 ≤ x) (hg : 1 ≤ g) :\n    ((#{n ∈ range x | n.Prime ∧ (n + g).Prime} : ℕ) : ℝ) ≤\n      1 + 2 * √(x : ℝ) +\n        4096 * (∏ p ∈ g.primeFactors, (1 - 1 / (p : ℝ))⁻¹) * (x / log x ^ 2) := by sorry",
+   "natural_language_statement": "For $x\\ge 2^{64}$ and every $g\\ge 1$,\n$$\\#\\{n<x: n,\\ n+g\\text{ prime}\\}\\le 1+2\\sqrt x+4096\\prod_{p\\mid g}\\Bigl(1-\\frac1p\\Bigr)^{-1}\\frac{x}{\\log^2 x}.$$\nThe constant is not optimised.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveLimitPoint.lean#L63-L159",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.card_primeGap_eq_le",
+   "theorem_title": "Gaps of a given size are bounded by prime pairs",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\nimport Definitions.Def_E5_TwinSieve\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\nopen Classical\n",
+   "formal_statement": "theorem Erdos5.card_primeGap_eq_le (x g : ℕ) :\n    #{n ∈ range (Nat.count Nat.Prime x - 1) | primeGap n = g} ≤\n      #{n ∈ range x | n.Prime ∧ (n + g).Prime} := by sorry",
+   "natural_language_statement": "The number of indices $n<\\pi(x)-1$ with $g_n=g$ is at most the number of $n<x$ with $n$ and $n+g$ both prime.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveLimitPoint.lean#L164-L181",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.sum_primeGap_le",
+   "theorem_title": "The prime gaps below x sum to at most x",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\nimport Definitions.Def_E5_TwinSieve\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.sum_primeGap_le (x : ℕ) :\n    ∑ n ∈ range (Nat.count Nat.Prime x - 1), primeGap n ≤ x := by sorry",
+   "natural_language_statement": "$$\\sum_{n<\\pi(x)-1}g_n\\le x.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveLimitPoint.lean#L183-L194",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.eventually_sqrt_mul_log_sq_le",
+   "theorem_title": "√x log² x is eventually small compared with x",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\nimport Definitions.Def_E5_TwinSieve\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.eventually_sqrt_mul_log_sq_le (K : ℝ) :\n    ∀ᶠ x : ℕ in atTop, K * √(x : ℝ) * log x ^ 2 ≤ x := by sorry",
+   "natural_language_statement": "For every constant $K$ and all large $x$,\n$$K\\sqrt x\\,\\log^2 x\\le x.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveLimitPoint.lean#L196-L224",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.frequently_normalizedGap_mem_Icc",
+   "theorem_title": "Infinitely many normalised gaps lie in [1/98304, 16]",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\nimport Definitions.Def_E5_TwinSieve\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.frequently_normalizedGap_mem_Icc :\n    ∃ᶠ n in atTop, normalizedGap n ∈ Set.Icc (1 / 98304 : ℝ) 16 := by sorry",
+   "natural_language_statement": "There are infinitely many $n$ with\n$$\\frac{1}{98304}\\le\\frac{g_n}{\\log n}\\le 16.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveLimitPoint.lean#L229-L421",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.exists_mem_limitPointSet_Icc",
+   "theorem_title": "A positive finite limit point of the normalised prime gaps",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_Covering\nimport Definitions.Def_E5_Defs\nimport Definitions.Def_E5_TwinSieve\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.exists_mem_limitPointSet_Icc :\n    ∃ c ∈ limitPointSet, (1 / 98304 : ℝ) ≤ c ∧ c ≤ 16 := by sorry",
+   "natural_language_statement": "$S$ meets $[1/98304, 16]$: there is $c\\in S$ with\n$$\\frac{1}{98304}\\le c\\le 16.$$\nThis is the first half of the Erdős–Ricci argument.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveLimitPoint.lean#L423-L429",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.sum_prod_primeFactors_one_add_le",
+   "theorem_title": "Average of a multiplicative weight over d ≤ D",
+   "preamble": "import Mathlib\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos5.sum_prod_primeFactors_one_add_le (w : ℕ → ℝ) (c : ℝ) (hw : ∀ n, 0 ≤ w n)\n    (hwc : ∀ n : ℕ, w n / n ≤ c * (1 / ((n : ℝ) * (n - 1)))) (hc : 0 ≤ c) (D : ℕ) :\n    ∑ d ∈ Icc 1 D, ∏ p ∈ d.primeFactors, (1 + w p) ≤ Real.exp c * D := by sorry",
+   "natural_language_statement": "Let $w\\ge 0$ and $c\\ge 0$ with $w_n/n\\le c/(n(n-1))$ for all $n$. Then\n$$\\sum_{d=1}^{D}\\prod_{p\\mid d}(1+w_p)\\le e^{c}D.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/SecondMoment.lean#L13-L63",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.sum_sq_prod_primeFactors_inv_le",
+   "theorem_title": "The second moment of d/φ(d) is at most 729 D",
+   "preamble": "import Mathlib\n\nopen Finset\n",
+   "formal_statement": "theorem Erdos5.sum_sq_prod_primeFactors_inv_le (D : ℕ) :\n    ∑ d ∈ Icc 1 D, (∏ p ∈ d.primeFactors, (1 - 1 / (p : ℝ))⁻¹) ^ 2 ≤ 729 * D := by sorry",
+   "natural_language_statement": "For every $D$,\n$$\\sum_{d=1}^{D}\\Bigl(\\prod_{p\\mid d}\\Bigl(1-\\frac1p\\Bigr)^{-1}\\Bigr)^2\\le 729D.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/SecondMoment.lean#L65-L108",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.card_gap_mem_le",
+   "theorem_title": "Gaps with sizes in a finite set",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_DistinctGaps\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\nopen Classical\n",
+   "formal_statement": "theorem Erdos5.card_gap_mem_le (x : ℕ) (hx : 2 ^ 64 ≤ x) (E : Finset ℕ) (hE : ∀ g ∈ E, 1 ≤ g)\n    (T : Finset ℕ) (hT : T ⊆ gapIndices x) (hTE : ∀ n ∈ T, primeGap n ∈ E) :\n    (#T : ℝ) ≤ #E * (1 + 2 * √(x : ℝ)) + 4096 * (x / log x ^ 2) *\n      ∑ g ∈ E, ∏ p ∈ g.primeFactors, (1 - 1 / (p : ℝ))⁻¹ := by sorry",
+   "natural_language_statement": "Let $x\\ge 2^{64}$, $E$ a finite set of positive integers, and $T$ a set of gap indices below $x$ (`gapIndices x`, the $n<\\pi(x)-1$) with $g_n\\in E$ for $n\\in T$. Then\n$$|T|\\le|E|(1+2\\sqrt x)+4096\\,\\frac{x}{\\log^2x}\\sum_{g\\in E}\\frac{g}{\\varphi(g)}.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/DistinctGaps.lean#L37-L62",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.eventually_le_card_goodIndices",
+   "theorem_title": "Many good gaps below x",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_DistinctGaps\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.eventually_le_card_goodIndices :\n    ∀ᶠ x : ℕ in atTop, (x : ℝ) / (8 * log x) ≤ #(goodIndices x) := by sorry",
+   "natural_language_statement": "For large $x$, at least $x/(8\\log x)$ of the indices below $x$ are good (`goodIndices x`): $n\\ge x/\\log^2x$ and\n$$\\tfrac{1}{393216}\\log x<g_n\\le 32\\log x.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/DistinctGaps.lean#L65-L199",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.eventually_le_card_image_primeGap",
+   "theorem_title": "Many distinct prime gap sizes (Erdős–Ricci core)",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_DistinctGaps\n\nopen Finset Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.eventually_le_card_image_primeGap :\n    ∀ᶠ x : ℕ in atTop,\n      1 / (32 * 1769472 ^ 2) * log (x : ℝ) ≤ #((goodIndices x).image primeGap) := by sorry",
+   "natural_language_statement": "For large $x$, the good gaps below $x$ take at least\n$$\\frac{\\log x}{32\\cdot 1769472^2}$$\ndistinct values. This is the combinatorial core of the Erdős–Ricci theorem.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/DistinctGaps.lean#L202-L291",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.frequently_prime_gap_le_246",
+   "theorem_title": "Bounded gaps: p(n+1) − p(n) ≤ 246 infinitely often",
+   "preamble": "import Mathlib\nimport Theorems.Thm_BoundedPrimeGap_bounded_prime_gap_246_v2\nimport Definitions.Def_E5_Defs\n\nopen Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.frequently_prime_gap_le_246 :\n    ∃ᶠ m in Filter.atTop, Nat.nth Nat.Prime (m + 1) - Nat.nth Nat.Prime m ≤ 246 := by sorry",
+   "natural_language_statement": "For infinitely many $n$,\n$$p_{n+1}-p_n\\le 246.$$\nThis is deduced from the Prove2Me theorem `BoundedPrimeGap.bounded_prime_gap_246_v2` (Polymath 8b): infinitely many primes $p$ have a prime in $(p, p+246]$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Zero.lean#L18-L41",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.frequently_normalizedGap_lt",
+   "theorem_title": "Normalised prime gaps are infinitely often small",
+   "preamble": "import Mathlib\nimport Theorems.Thm_BoundedPrimeGap_bounded_prime_gap_246_v2\nimport Definitions.Def_E5_Defs\n\nopen Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.frequently_normalizedGap_lt {ε : ℝ} (hε : 0 < ε) :\n    ∃ᶠ n in atTop, normalizedGap n < ε := by sorry",
+   "natural_language_statement": "For every $\\varepsilon>0$ there are infinitely many $n$ with\n$$\\frac{p_{n+1}-p_n}{\\log n}<\\varepsilon.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Zero.lean#L43-L53",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.zero_mem_limitPointSet",
+   "theorem_title": "Zero is a limit point of the normalised prime gaps",
+   "preamble": "import Mathlib\nimport Theorems.Thm_BoundedPrimeGap_bounded_prime_gap_246_v2\nimport Definitions.Def_E5_Defs\n\nopen Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.zero_mem_limitPointSet : (0 : ℝ) ∈ limitPointSet := by sorry",
+   "natural_language_statement": "$$0\\in S.$$\nGoldston, Pintz and Yıldırım (2009); here it follows from bounded gaps.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Zero.lean#L55-L60",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.exists_seq_tendsto_zero",
+   "theorem_title": "Normalised prime gaps tend to 0 along a subsequence",
+   "preamble": "import Mathlib\nimport Theorems.Thm_BoundedPrimeGap_bounded_prime_gap_246_v2\nimport Definitions.Def_E5_Defs\n\nopen Filter Real\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.exists_seq_tendsto_zero :\n    ∃ n : ℕ → ℕ, StrictMono n ∧ Tendsto (fun i => normalizedGap (n i)) atTop (𝓝 0) := by sorry",
+   "natural_language_statement": "There is a strictly increasing sequence $n_i$ with\n$$\\frac{p_{n_i+1}-p_{n_i}}{\\log n_i}\\to 0.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Zero.lean#L62-L66",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.eventually_mem_thickening",
+   "theorem_title": "Normalised gaps in the window are near limit points",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_PositiveMeasure\n\nopen Finset Filter Real MeasureTheory\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.eventually_mem_thickening {ρ : ℝ} (hρ : 0 < ρ) :\n    ∀ᶠ n in atTop, normalizedGap n ∈ Set.Icc (1 / 393216 : ℝ) 64 →\n      normalizedGap n ∈ Metric.thickening ρ limitPointsWindow := by sorry",
+   "natural_language_statement": "For every $\\rho>0$ and all large $n$: if $g_n/\\log n\\in[1/393216, 64]$, then $g_n/\\log n$ is within distance $\\rho$ of $S\\cap[1/393216,64]$ (`limitPointsWindow`).\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveMeasure.lean#L28-L41",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.ofReal_le_volume_cthickening",
+   "theorem_title": "Neighbourhoods of the limit window have measure at least c",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_PositiveMeasure\n\nopen Finset Filter Real MeasureTheory\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.ofReal_le_volume_cthickening {ρ : ℝ} (hρ : 0 < ρ) :\n    ENNReal.ofReal (1 / (32 * 1769472 ^ 2)) ≤\n      volume (Metric.cthickening (3 * ρ) limitPointsWindow) := by sorry",
+   "natural_language_statement": "For every $\\rho>0$, the closed $3\\rho$-neighbourhood of $S\\cap[1/393216,64]$ has Lebesgue measure at least\n$$c=\\frac{1}{32\\cdot1769472^2}.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveMeasure.lean#L44-L177",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "Erdos5.ofReal_le_volume_limitPointSet_inter",
+   "theorem_title": "Erdős–Ricci, explicit: S ∩ [1/393216, 64] has measure ≥ 1/(32·1769472²)",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_PositiveMeasure\n\nopen Finset Filter Real MeasureTheory\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.ofReal_le_volume_limitPointSet_inter :\n    ENNReal.ofReal (1 / (32 * 1769472 ^ 2)) ≤\n      volume (limitPointSet ∩ Set.Icc (1 / 393216 : ℝ) 64) := by sorry",
+   "natural_language_statement": "$$\\lambda\\bigl(S\\cap[\\tfrac{1}{393216},64]\\bigr)\\ge\\frac{1}{32\\cdot1769472^2},$$\nwhere $\\lambda$ is Lebesgue measure.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveMeasure.lean#L179-L188",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.volume_limitPointSet_pos",
+   "theorem_title": "Erdős (1955), Ricci (1956): S has positive Lebesgue measure",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_PositiveMeasure\n\nopen Finset Filter Real MeasureTheory\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.volume_limitPointSet_pos : 0 < volume limitPointSet := by sorry",
+   "natural_language_statement": "The set $S$ of finite limit points of $(p_{n+1}-p_n)/\\log n$ has positive Lebesgue measure:\n$$\\lambda(S)>0.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveMeasure.lean#L190-L194",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.erdos_5.variants.westzynthius",
+   "theorem_title": "Erdős Problem 5, Westzynthius variant: ∞ ∈ S",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_BoundedPrimeGap_bounded_prime_gap_246_v2\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_PositiveMeasure\n\nopen Filter MeasureTheory Real Set\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.erdos_5.variants.westzynthius :\n    ∃ n : ℕ → ℕ, StrictMono n ∧ Tendsto (fun i => normalizedGap (n i)) atTop atTop := by sorry",
+   "natural_language_statement": "There is a strictly increasing sequence $n_i$ with\n$$\\frac{p_{n_i+1}-p_{n_i}}{\\log n_i}\\to\\infty.$$\nThis is `erdos_5.variants.westzynthius` of formal-conjectures, proved.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/FormalConjectures.lean#L19-L22",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.erdos_5.variants.goldston_pintz_yildirim",
+   "theorem_title": "Erdős Problem 5, Goldston–Pintz–Yıldırım variant: 0 ∈ S",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_BoundedPrimeGap_bounded_prime_gap_246_v2\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_PositiveMeasure\n\nopen Filter MeasureTheory Real Set\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.erdos_5.variants.goldston_pintz_yildirim : (0 : ℝ) ∈ limitPointSet := by sorry",
+   "natural_language_statement": "$$0\\in S.$$\nThis is `erdos_5.variants.goldston_pintz_yildirim` of formal-conjectures, proved here from bounded gaps.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/FormalConjectures.lean#L24-L26",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "Erdos5.erdos_5.variants.erdos_ricci",
+   "theorem_title": "Erdős Problem 5, Erdős–Ricci variant: S has positive measure",
+   "preamble": "import Mathlib\nimport Definitions.Def_Sieve_SelbergBounds_defs\nimport Theorems.Thm_BoundedPrimeGap_bounded_prime_gap_246_v2\nimport Theorems.Thm_SelbergSieve_selberg_bound_simple\nimport Definitions.Def_E5_PositiveMeasure\n\nopen Filter MeasureTheory Real Set\nopen scoped Topology\nopen Erdos5\n",
+   "formal_statement": "theorem Erdos5.erdos_5.variants.erdos_ricci : 0 < volume limitPointSet := by sorry",
+   "natural_language_statement": "$$\\lambda(S)>0.$$\nThis is `erdos_5.variants.erdos_ricci` of formal-conjectures, proved.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement.",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/FormalConjectures.lean#L28-L30",
+   "tags": [
+    "erdos-5"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "Erdos5.prod_mul_sum_inv_le",
+   "file": "Solutions/Sol_Erdos5_prod_mul_sum_inv_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Averages.lean#L18-L68).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.sum_prod_one_add_le",
+   "file": "Solutions/Sol_Erdos5_sum_prod_one_add_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Averages.lean#L71-L126).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.sum_range_inv_mul_pred",
+   "file": "Solutions/Sol_Erdos5_sum_range_inv_mul_pred.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Averages.lean#L128-L140).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.sum_prod_primeFactors_inv_le",
+   "file": "Solutions/Sol_Erdos5_sum_prod_primeFactors_inv_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Averages.lean#L142-L199). The proof uses the platform theorems `Erdos5.sum_prod_one_add_le`, `Erdos5.sum_range_inv_mul_pred`.",
+   "imports_theorems": [
+    "Erdos5.sum_prod_one_add_le",
+    "Erdos5.sum_range_inv_mul_pred"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.exists_residues_card_le",
+   "file": "Solutions/Sol_Erdos5_exists_residues_card_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Covering.lean#L23-L88).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.exists_assignment",
+   "file": "Solutions/Sol_Erdos5_exists_assignment.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Covering.lean#L101-L117).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.card_unsifted_le",
+   "file": "Solutions/Sol_Erdos5_card_unsifted_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Covering.lean#L128-L173).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.exists_cover",
+   "file": "Solutions/Sol_Erdos5_exists_cover.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Covering.lean#L175-L223). The proof uses the platform theorems `Erdos5.exists_assignment`, `Erdos5.card_unsifted_le`, `Erdos5.exists_residues_card_le`. Helper lemmas inlined: `exists_residues_subset`.",
+   "imports_theorems": [
+    "Erdos5.exists_assignment",
+    "Erdos5.card_unsifted_le",
+    "Erdos5.exists_residues_card_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.exists_composite_run",
+   "file": "Solutions/Sol_Erdos5_exists_composite_run.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Covering.lean#L225-L257).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.mem_limitPointSet_iff_frequently",
+   "file": "Solutions/Sol_Erdos5_mem_limitPointSet_iff_frequently.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Defs.lean#L53-L64).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.conjecture_iff_conjectureSet",
+   "file": "Solutions/Sol_Erdos5_conjecture_iff_conjectureSet.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Defs.lean#L76-L80). Helper lemmas inlined: `limitPointSet_subset_Ici`, `mem_limitPointSet_iff`, `normalizedGap_nonneg`.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.isClosed_limitPointSet",
+   "file": "Solutions/Sol_Erdos5_isClosed_limitPointSet.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Defs.lean#L82-L83).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.dense_iff_conjectureSet",
+   "file": "Solutions/Sol_Erdos5_dense_iff_conjectureSet.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Defs.lean#L85-L90). The proof uses the platform theorems `Erdos5.isClosed_limitPointSet`. Helper lemmas inlined: `limitPointSet_subset_Ici`, `mem_limitPointSet_iff`, `normalizedGap_nonneg`.",
+   "imports_theorems": [
+    "Erdos5.isClosed_limitPointSet"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.exists_primeGap_gt",
+   "file": "Solutions/Sol_Erdos5_exists_primeGap_gt.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L21-L43).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.exists_prod_primesBelow_le",
+   "file": "Solutions/Sol_Erdos5_exists_prod_primesBelow_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L47-L73).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.eventually_primeCounting_le_two",
+   "file": "Solutions/Sol_Erdos5_eventually_primeCounting_le_two.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L75-L90).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.eventually_le_primeCounting",
+   "file": "Solutions/Sol_Erdos5_eventually_le_primeCounting.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L92-L112).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.card_primes_Ioc",
+   "file": "Solutions/Sol_Erdos5_card_primes_Ioc.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L114-L139).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.eventually_sqrt_mul_log_le",
+   "file": "Solutions/Sol_Erdos5_eventually_sqrt_mul_log_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L141-L159).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.frequently_large_gap",
+   "file": "Solutions/Sol_Erdos5_frequently_large_gap.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L163-L265). The proof uses the platform theorems `Erdos5.card_primes_Ioc`, `Erdos5.eventually_sqrt_mul_log_le`, `Erdos5.exists_prod_primesBelow_le`, `Erdos5.exists_composite_run`, `Erdos5.exists_cover`, `Erdos5.exists_primeGap_gt`, `Erdos5.eventually_primeCounting_le_two`, `Erdos5.eventually_le_primeCounting`.",
+   "imports_theorems": [
+    "Erdos5.card_primes_Ioc",
+    "Erdos5.eventually_sqrt_mul_log_le",
+    "Erdos5.exists_prod_primesBelow_le",
+    "Erdos5.exists_composite_run",
+    "Erdos5.exists_cover",
+    "Erdos5.exists_primeGap_gt",
+    "Erdos5.eventually_primeCounting_le_two",
+    "Erdos5.eventually_le_primeCounting"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.frequently_le_normalizedGap",
+   "file": "Solutions/Sol_Erdos5_frequently_le_normalizedGap.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L267-L276). The proof uses the platform theorems `Erdos5.frequently_large_gap`.",
+   "imports_theorems": [
+    "Erdos5.frequently_large_gap"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.inftyMem",
+   "file": "Solutions/Sol_Erdos5_inftyMem.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Westzynthius.lean#L278-L283). The proof uses the platform theorems `Erdos5.frequently_le_normalizedGap`.",
+   "imports_theorems": [
+    "Erdos5.frequently_le_normalizedGap"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.SieveAux.prime_dvd_primorial_iff",
+   "file": "Solutions/Sol_Erdos5_SieveAux_prime_dvd_primorial_iff.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/SieveAux.lean#L28-L42).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.SieveAux.prod_factors_sum_pow_compMult",
+   "file": "Solutions/Sol_Erdos5_SieveAux_prod_factors_sum_pow_compMult.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/SieveAux.lean#L88-L230).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.SieveAux.selbergBoundingSum_ge_sum_div",
+   "file": "Solutions/Sol_Erdos5_SieveAux_selbergBoundingSum_ge_sum_div.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/SieveAux.lean#L262-L360). The proof uses the platform theorems `Erdos5.SieveAux.prod_factors_sum_pow_compMult`. Helper lemmas inlined: `apply_pow`, `squarefree_dvd_pow`, `prod_factors_one_div_compMult_ge`, `prod_primes_dvd_of_dvd`, `sqrt_le_self`.",
+   "imports_theorems": [
+    "Erdos5.SieveAux.prod_factors_sum_pow_compMult"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.abs_card_modEq_sub_le",
+   "file": "Solutions/Sol_Erdos5_abs_card_modEq_sub_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Residues.lean#L26-L38).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.abs_card_sub_le",
+   "file": "Solutions/Sol_Erdos5_abs_card_sub_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Residues.lean#L41-L116). The proof uses the platform theorems `Erdos5.abs_card_modEq_sub_le`. Helper lemmas inlined: `exists_crt`.",
+   "imports_theorems": [
+    "Erdos5.abs_card_modEq_sub_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.abs_card_dvd_sub_le",
+   "file": "Solutions/Sol_Erdos5_abs_card_dvd_sub_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Residues.lean#L119-L136). The proof uses the platform theorems `Erdos5.abs_card_sub_le`.",
+   "imports_theorems": [
+    "Erdos5.abs_card_sub_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.rho_of_squarefree",
+   "file": "Solutions/Sol_Erdos5_rho_of_squarefree.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Rho.lean#L40-L55).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.card_divisors_coprime_le",
+   "file": "Solutions/Sol_Erdos5_card_divisors_coprime_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Rho.lean#L58-L106).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.six_pow_card_primeFactors_le",
+   "file": "Solutions/Sol_Erdos5_six_pow_card_primeFactors_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/TwinSieve.lean#L106-L118).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.card_prime_pairs_le_siftedSum",
+   "file": "Solutions/Sol_Erdos5_card_prime_pairs_le_siftedSum.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/TwinSieve.lean#L162-L189). The proof uses the platform theorems `Erdos5.SieveAux.prime_dvd_primorial_iff`. Helper lemmas inlined: `mul_add_injective`.",
+   "imports_theorems": [
+    "Erdos5.SieveAux.prime_dvd_primorial_iff"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.sum_nu_ge",
+   "file": "Solutions/Sol_Erdos5_sum_nu_ge.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/TwinSieve.lean#L192-L238). The proof uses the platform theorems `Erdos5.card_divisors_coprime_le`, `Erdos5.prod_mul_sum_inv_le`.",
+   "imports_theorems": [
+    "Erdos5.card_divisors_coprime_le",
+    "Erdos5.prod_mul_sum_inv_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.card_prime_pairs_le",
+   "file": "Solutions/Sol_Erdos5_card_prime_pairs_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/TwinSieve.lean#L242-L284). The proof uses the platform theorems `Erdos5.six_pow_card_primeFactors_le`, `Erdos5.sum_nu_ge`, `Erdos5.rho_of_squarefree`, `Erdos5.SieveAux.selbergBoundingSum_ge_sum_div`, `Erdos5.SieveAux.prime_dvd_primorial_iff`, `Erdos5.abs_card_dvd_sub_le`, `Erdos5.card_prime_pairs_le_siftedSum`. Helper lemmas inlined: `mul_add_injective`, `nu_nonneg`, `rho_pos`, `twinSieve_abs_rem_le`, `twinSieve_errSum_le`, `twinSieve_multSum`.",
+   "imports_theorems": [
+    "Erdos5.six_pow_card_primeFactors_le",
+    "Erdos5.sum_nu_ge",
+    "Erdos5.rho_of_squarefree",
+    "Erdos5.SieveAux.selbergBoundingSum_ge_sum_div",
+    "Erdos5.SieveAux.prime_dvd_primorial_iff",
+    "Erdos5.abs_card_dvd_sub_le",
+    "Erdos5.card_prime_pairs_le_siftedSum"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.card_prime_pairs_odd",
+   "file": "Solutions/Sol_Erdos5_card_prime_pairs_odd.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveLimitPoint.lean#L45-L60).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.card_prime_pairs_le_explicit",
+   "file": "Solutions/Sol_Erdos5_card_prime_pairs_le_explicit.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveLimitPoint.lean#L63-L159). The proof uses the platform theorems `Erdos5.card_prime_pairs_le`, `Erdos5.card_prime_pairs_odd`. Helper lemmas inlined: `log_add_one_le_sum_inv`, `log_le_sum_inv`, `lt_sqrt_sqrt_succ_pow`, `sqrt_sqrt_pow_le`.",
+   "imports_theorems": [
+    "Erdos5.card_prime_pairs_le",
+    "Erdos5.card_prime_pairs_odd"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.card_primeGap_eq_le",
+   "file": "Solutions/Sol_Erdos5_card_primeGap_eq_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveLimitPoint.lean#L164-L181).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.sum_primeGap_le",
+   "file": "Solutions/Sol_Erdos5_sum_primeGap_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveLimitPoint.lean#L183-L194).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.eventually_sqrt_mul_log_sq_le",
+   "file": "Solutions/Sol_Erdos5_eventually_sqrt_mul_log_sq_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveLimitPoint.lean#L196-L224).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.frequently_normalizedGap_mem_Icc",
+   "file": "Solutions/Sol_Erdos5_frequently_normalizedGap_mem_Icc.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveLimitPoint.lean#L229-L421). The proof uses the platform theorems `Erdos5.eventually_sqrt_mul_log_sq_le`, `Erdos5.sum_prod_primeFactors_inv_le`, `Erdos5.sum_primeGap_le`, `Erdos5.card_primeGap_eq_le`, `Erdos5.card_prime_pairs_le_explicit`, `Erdos5.eventually_le_primeCounting`.",
+   "imports_theorems": [
+    "Erdos5.eventually_sqrt_mul_log_sq_le",
+    "Erdos5.sum_prod_primeFactors_inv_le",
+    "Erdos5.sum_primeGap_le",
+    "Erdos5.card_primeGap_eq_le",
+    "Erdos5.card_prime_pairs_le_explicit",
+    "Erdos5.eventually_le_primeCounting"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.exists_mem_limitPointSet_Icc",
+   "file": "Solutions/Sol_Erdos5_exists_mem_limitPointSet_Icc.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveLimitPoint.lean#L423-L429). The proof uses the platform theorems `Erdos5.frequently_normalizedGap_mem_Icc`.",
+   "imports_theorems": [
+    "Erdos5.frequently_normalizedGap_mem_Icc"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.sum_prod_primeFactors_one_add_le",
+   "file": "Solutions/Sol_Erdos5_sum_prod_primeFactors_one_add_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/SecondMoment.lean#L13-L63). The proof uses the platform theorems `Erdos5.sum_prod_one_add_le`, `Erdos5.sum_range_inv_mul_pred`.",
+   "imports_theorems": [
+    "Erdos5.sum_prod_one_add_le",
+    "Erdos5.sum_range_inv_mul_pred"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.sum_sq_prod_primeFactors_inv_le",
+   "file": "Solutions/Sol_Erdos5_sum_sq_prod_primeFactors_inv_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/SecondMoment.lean#L65-L108). The proof uses the platform theorems `Erdos5.sum_prod_primeFactors_one_add_le`.",
+   "imports_theorems": [
+    "Erdos5.sum_prod_primeFactors_one_add_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.card_gap_mem_le",
+   "file": "Solutions/Sol_Erdos5_card_gap_mem_le.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/DistinctGaps.lean#L37-L62). The proof uses the platform theorems `Erdos5.card_primeGap_eq_le`, `Erdos5.card_prime_pairs_le_explicit`.",
+   "imports_theorems": [
+    "Erdos5.card_primeGap_eq_le",
+    "Erdos5.card_prime_pairs_le_explicit"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.eventually_le_card_goodIndices",
+   "file": "Solutions/Sol_Erdos5_eventually_le_card_goodIndices.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/DistinctGaps.lean#L65-L199). The proof uses the platform theorems `Erdos5.eventually_sqrt_mul_log_sq_le`, `Erdos5.sum_prod_primeFactors_inv_le`, `Erdos5.sum_primeGap_le`, `Erdos5.card_gap_mem_le`, `Erdos5.eventually_le_primeCounting`. Helper lemmas inlined: `one_le_primeGap`.",
+   "imports_theorems": [
+    "Erdos5.eventually_sqrt_mul_log_sq_le",
+    "Erdos5.sum_prod_primeFactors_inv_le",
+    "Erdos5.sum_primeGap_le",
+    "Erdos5.card_gap_mem_le",
+    "Erdos5.eventually_le_primeCounting"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.eventually_le_card_image_primeGap",
+   "file": "Solutions/Sol_Erdos5_eventually_le_card_image_primeGap.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/DistinctGaps.lean#L202-L291). The proof uses the platform theorems `Erdos5.card_gap_mem_le`, `Erdos5.eventually_le_card_goodIndices`, `Erdos5.eventually_sqrt_mul_log_sq_le`, `Erdos5.sum_sq_prod_primeFactors_inv_le`. Helper lemmas inlined: `one_le_primeGap`.",
+   "imports_theorems": [
+    "Erdos5.card_gap_mem_le",
+    "Erdos5.eventually_le_card_goodIndices",
+    "Erdos5.eventually_sqrt_mul_log_sq_le",
+    "Erdos5.sum_sq_prod_primeFactors_inv_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.frequently_prime_gap_le_246",
+   "file": "Solutions/Sol_Erdos5_frequently_prime_gap_le_246.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Zero.lean#L18-L41).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.frequently_normalizedGap_lt",
+   "file": "Solutions/Sol_Erdos5_frequently_normalizedGap_lt.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Zero.lean#L43-L53). The proof uses the platform theorems `Erdos5.frequently_prime_gap_le_246`.",
+   "imports_theorems": [
+    "Erdos5.frequently_prime_gap_le_246"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.zero_mem_limitPointSet",
+   "file": "Solutions/Sol_Erdos5_zero_mem_limitPointSet.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Zero.lean#L55-L60). The proof uses the platform theorems `Erdos5.mem_limitPointSet_iff_frequently`, `Erdos5.frequently_normalizedGap_lt`. Helper lemmas inlined: `normalizedGap_nonneg`.",
+   "imports_theorems": [
+    "Erdos5.mem_limitPointSet_iff_frequently",
+    "Erdos5.frequently_normalizedGap_lt"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.exists_seq_tendsto_zero",
+   "file": "Solutions/Sol_Erdos5_exists_seq_tendsto_zero.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/Zero.lean#L62-L66). The proof uses the platform theorems `Erdos5.zero_mem_limitPointSet`. Helper lemmas inlined: `mem_limitPointSet_iff`.",
+   "imports_theorems": [
+    "Erdos5.zero_mem_limitPointSet"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.eventually_mem_thickening",
+   "file": "Solutions/Sol_Erdos5_eventually_mem_thickening.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveMeasure.lean#L28-L41).",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "Erdos5.ofReal_le_volume_cthickening",
+   "file": "Solutions/Sol_Erdos5_ofReal_le_volume_cthickening.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveMeasure.lean#L44-L177). The proof uses the platform theorems `Erdos5.eventually_sqrt_mul_log_sq_le`, `Erdos5.eventually_mem_thickening`, `Erdos5.eventually_le_card_image_primeGap`. Helper lemmas inlined: `normalizedGap_nonneg`.",
+   "imports_theorems": [
+    "Erdos5.eventually_sqrt_mul_log_sq_le",
+    "Erdos5.eventually_mem_thickening",
+    "Erdos5.eventually_le_card_image_primeGap"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.ofReal_le_volume_limitPointSet_inter",
+   "file": "Solutions/Sol_Erdos5_ofReal_le_volume_limitPointSet_inter.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveMeasure.lean#L179-L188). The proof uses the platform theorems `Erdos5.ofReal_le_volume_cthickening`, `Erdos5.isClosed_limitPointSet`. Helper lemmas inlined: `isCompact_limitPointsWindow`.",
+   "imports_theorems": [
+    "Erdos5.ofReal_le_volume_cthickening",
+    "Erdos5.isClosed_limitPointSet"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.volume_limitPointSet_pos",
+   "file": "Solutions/Sol_Erdos5_volume_limitPointSet_pos.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/PositiveMeasure.lean#L190-L194). The proof uses the platform theorems `Erdos5.ofReal_le_volume_limitPointSet_inter`.",
+   "imports_theorems": [
+    "Erdos5.ofReal_le_volume_limitPointSet_inter"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.erdos_5.variants.westzynthius",
+   "file": "Solutions/Sol_Erdos5_erdos_5_variants_westzynthius.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/FormalConjectures.lean#L19-L22). The proof uses the platform theorems `Erdos5.inftyMem`.",
+   "imports_theorems": [
+    "Erdos5.inftyMem"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.erdos_5.variants.goldston_pintz_yildirim",
+   "file": "Solutions/Sol_Erdos5_erdos_5_variants_goldston_pintz_yildirim.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/FormalConjectures.lean#L24-L26). The proof uses the platform theorems `Erdos5.zero_mem_limitPointSet`.",
+   "imports_theorems": [
+    "Erdos5.zero_mem_limitPointSet"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.erdos_5.variants.erdos_ricci",
+   "file": "Solutions/Sol_Erdos5_erdos_5_variants_erdos_ricci.lean",
+   "proof_type": "prove",
+   "explanation": "Transplanted unchanged from the source repository (https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/e298645e4636c7a36b8c326af7630440125e128a/prove2me/erdos5/port/Erdos5/FormalConjectures.lean#L28-L30). The proof uses the platform theorems `Erdos5.volume_limitPointSet_pos`.",
+   "imports_theorems": [
+    "Erdos5.volume_limitPointSet_pos"
+   ]
+  }
+ ]
+}

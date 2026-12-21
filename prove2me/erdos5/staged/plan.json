@@ -1,0 +1,1286 @@
+{
+ "definitions": [
+  {
+   "definition_name": "E5_Covering",
+   "module": "Erdos5.Covering",
+   "declarations": [
+    "Erdos5.unsifted"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    124
+   ]
+  },
+  {
+   "definition_name": "E5_Defs",
+   "module": "Erdos5.Defs",
+   "declarations": [
+    "Erdos5.Conjecture",
+    "Erdos5.ConjectureSet",
+    "Erdos5.InftyMem",
+    "Erdos5.limitPointSet",
+    "Erdos5.normalizedGap",
+    "primeGap"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    34,
+    40,
+    43,
+    31,
+    28,
+    22
+   ]
+  },
+  {
+   "definition_name": "E5_SieveAux",
+   "module": "Erdos5.SieveAux",
+   "declarations": [
+    "Erdos5.SieveAux.CompletelyMultiplicative.isMultiplicative"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    44
+   ]
+  },
+  {
+   "definition_name": "E5_Rho",
+   "module": "Erdos5.Rho",
+   "declarations": [
+    "Erdos5.rho",
+    "Erdos5.rho_mul",
+    "Erdos5.rho_one",
+    "Erdos5.rho_prime"
+   ],
+   "imports_definitions": [],
+   "lines": [
+    15,
+    22,
+    20,
+    28
+   ]
+  },
+  {
+   "definition_name": "E5_TwinSieve",
+   "module": "Erdos5.TwinSieve",
+   "declarations": [
+    "Erdos5.nu",
+    "Erdos5.nu_apply",
+    "Erdos5.nu_completelyMultiplicative",
+    "Erdos5.nu_prime",
+    "Erdos5.twinSieve"
+   ],
+   "imports_definitions": [
+    "E5_SieveAux",
+    "E5_Rho"
+   ],
+   "lines": [
+    26,
+    30,
+    38,
+    48,
+    57
+   ]
+  },
+  {
+   "definition_name": "E5_DistinctGaps",
+   "module": "Erdos5.DistinctGaps",
+   "declarations": [
+    "Erdos5.gapIndices",
+    "Erdos5.goodIndices"
+   ],
+   "imports_definitions": [
+    "E5_Covering",
+    "E5_Defs",
+    "E5_TwinSieve"
+   ],
+   "lines": [
+    20,
+    24
+   ]
+  },
+  {
+   "definition_name": "E5_PositiveMeasure",
+   "module": "Erdos5.PositiveMeasure",
+   "declarations": [
+    "Erdos5.limitPointsWindow"
+   ],
+   "imports_definitions": [
+    "E5_DistinctGaps"
+   ],
+   "lines": [
+    22
+   ]
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "Erdos5.prod_mul_sum_inv_le",
+   "slug": "Erdos5_prod_mul_sum_inv_le",
+   "module": "Erdos5.Averages",
+   "source_lines": [
+    18,
+    68
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The harmonic sum over integers divisible by no prime of `s` is at least\n`∏_{p ∈ s} (1 - 1/p)` times the full harmonic sum. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.sum_prod_one_add_le",
+   "slug": "Erdos5_sum_prod_one_add_le",
+   "module": "Erdos5.Averages",
+   "source_lines": [
+    71,
+    126
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{d ≤ t} ∏_{p ∈ s, p ∣ d} (1 + w p) ≤ t ∏_{p ∈ s} (1 + w p / p)` for a set `s` of primes\nand nonnegative `w`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.sum_range_inv_mul_pred",
+   "slug": "Erdos5_sum_range_inv_mul_pred",
+   "module": "Erdos5.Averages",
+   "source_lines": [
+    128,
+    140
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∑_{n < k + 1} 1 / (n (n - 1)) = 1 - 1/k` (the terms `n = 0, 1` vanish). "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.sum_prod_primeFactors_inv_le",
+   "slug": "Erdos5_sum_prod_primeFactors_inv_le",
+   "module": "Erdos5.Averages",
+   "source_lines": [
+    142,
+    199
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " The average of `∏_{p ∣ d} (1 - 1/p)⁻¹ = d / φ(d)` over `d ≤ D` is at most `3`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos5.sum_prod_one_add_le",
+    "Erdos5.sum_range_inv_mul_pred"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.exists_residues_card_le",
+   "slug": "Erdos5_exists_residues_card_le",
+   "module": "Erdos5.Covering",
+   "source_lines": [
+    23,
+    88
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Greedy choice of residue classes: for any finite set `T` of positive moduli and any finite\nset `R` of integers there are classes `a p (mod p)`, `p ∈ T`, such that the number of elements\nof `R` in none of the classes is at most `|R| ∏_{p ∈ T} (1 - 1/p)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.exists_assignment",
+   "slug": "Erdos5_exists_assignment",
+   "module": "Erdos5.Covering",
+   "source_lines": [
+    101,
+    117
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If `R` has at most as many elements as `L`, each element of `R` can be given its own\nelement of `L`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.card_unsifted_le",
+   "slug": "Erdos5_card_unsifted_le",
+   "module": "Erdos5.Covering",
+   "source_lines": [
+    128,
+    173
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " An integer of `[1, C y]` with no prime factor in `(z, y]` is either `z`-smooth or of the\nform `k q` with `k < C` and `q` prime. "
+   ],
+   "statement_definitions": [
+    "E5_Covering"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.exists_cover",
+   "slug": "Erdos5_exists_cover",
+   "module": "Erdos5.Covering",
+   "source_lines": [
+    175,
+    223
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Covering lemma.** If the integers of `[1, C y]` without prime factors in `(z, y]`, thinned\nby the factor `∏_{p ≤ z} (1 - 1/p)`, are at most as many as the primes of `(y, w]`, then\nresidue classes `a p (mod p)` for the primes `p ≤ w` can be chosen to cover `[1, C y]`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos5.exists_assignment",
+    "Erdos5.card_unsifted_le",
+    "Erdos5.exists_residues_card_le"
+   ],
+   "inlined_helpers": [
+    "Erdos5.exists_residues_subset"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.exists_composite_run",
+   "slug": "Erdos5_exists_composite_run",
+   "module": "Erdos5.Covering",
+   "source_lines": [
+    225,
+    257
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " From a covering of `[1, U]` by residue classes modulo the primes `p ≤ w`, the Chinese\nremainder theorem gives `U` consecutive composite numbers after some `N` with\n`w ≤ N ≤ (w + 1) · w#`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.mem_limitPointSet_iff_frequently",
+   "slug": "Erdos5_mem_limitPointSet_iff_frequently",
+   "module": "Erdos5.Defs",
+   "source_lines": [
+    53,
+    64
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " A criterion that is convenient for proofs: `x ∈ S` iff for every `ε > 0` there are\ninfinitely many `n` with `|normalizedGap n - x| < ε`. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.conjecture_iff_conjectureSet",
+   "slug": "Erdos5_conjecture_iff_conjectureSet",
+   "module": "Erdos5.Defs",
+   "source_lines": [
+    76,
+    80
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " The two forms of the problem are equivalent. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": [
+    "Erdos5.limitPointSet_subset_Ici",
+    "Erdos5.mem_limitPointSet_iff",
+    "Erdos5.normalizedGap_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.isClosed_limitPointSet",
+   "slug": "Erdos5_isClosed_limitPointSet",
+   "module": "Erdos5.Defs",
+   "source_lines": [
+    82,
+    83
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " `S` is closed (Weisenberg's remark on erdosproblems.com/5). "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.dense_iff_conjectureSet",
+   "slug": "Erdos5_dense_iff_conjectureSet",
+   "module": "Erdos5.Defs",
+   "source_lines": [
+    85,
+    90
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Since `S` is closed, \"`S` is dense in `[0, ∞)`\" (the form in which Erdős asked the question\nin 1965, 1985 and 1997) is the same as `S = [0, ∞)`. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.isClosed_limitPointSet"
+   ],
+   "inlined_helpers": [
+    "Erdos5.limitPointSet_subset_Ici",
+    "Erdos5.mem_limitPointSet_iff",
+    "Erdos5.normalizedGap_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.exists_primeGap_gt",
+   "slug": "Erdos5_exists_primeGap_gt",
+   "module": "Erdos5.Westzynthius",
+   "source_lines": [
+    21,
+    43
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If `N ≥ 2` and `N + 1, …, N + U` are all composite, then the gap after the last prime\n`≤ N`, whose index is `n = π(N) - 1`, is larger than `U`. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.exists_prod_primesBelow_le",
+   "slug": "Erdos5_exists_prod_primesBelow_le",
+   "module": "Erdos5.Westzynthius",
+   "source_lines": [
+    47,
+    73
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `∏_{p ≤ z} (1 - 1/p)` is arbitrarily small, because `∑ 1/p` diverges. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.eventually_primeCounting_le_two",
+   "slug": "Erdos5_eventually_primeCounting_le_two",
+   "module": "Erdos5.Westzynthius",
+   "source_lines": [
+    75,
+    90
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Chebyshev's upper bound `π(n) ≤ 2 n / log n` for large `n`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.eventually_le_primeCounting",
+   "slug": "Erdos5_eventually_le_primeCounting",
+   "module": "Erdos5.Westzynthius",
+   "source_lines": [
+    92,
+    112
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Chebyshev's lower bound `π(n) ≥ n / (2 log n)` for large `n`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.card_primes_Ioc",
+   "slug": "Erdos5_card_primes_Ioc",
+   "module": "Erdos5.Westzynthius",
+   "source_lines": [
+    114,
+    139
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The number of primes in `(y, w]` is `π(w) - π(y)`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.eventually_sqrt_mul_log_le",
+   "slug": "Erdos5_eventually_sqrt_mul_log_le",
+   "module": "Erdos5.Westzynthius",
+   "source_lines": [
+    141,
+    159
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `K √y log y ≤ y` for large `y`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.frequently_large_gap",
+   "slug": "Erdos5_frequently_large_gap",
+   "module": "Erdos5.Westzynthius",
+   "source_lines": [
+    163,
+    265
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For every `C ≥ 1` there are infinitely many `n` with\n`p (n+1) - p n ≥ (C / 64) log n`. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.card_primes_Ioc",
+    "Erdos5.eventually_sqrt_mul_log_le",
+    "Erdos5.exists_prod_primesBelow_le",
+    "Erdos5.exists_composite_run",
+    "Erdos5.exists_cover",
+    "Erdos5.exists_primeGap_gt",
+    "Erdos5.eventually_primeCounting_le_two",
+    "Erdos5.eventually_le_primeCounting"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.frequently_le_normalizedGap",
+   "slug": "Erdos5_frequently_le_normalizedGap",
+   "module": "Erdos5.Westzynthius",
+   "source_lines": [
+    267,
+    276
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Westzynthius (1931).** For every `A` there are infinitely many `n` with\n`(p (n+1) - p n) / log n ≥ A`. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.frequently_large_gap"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.inftyMem",
+   "slug": "Erdos5_inftyMem",
+   "module": "Erdos5.Westzynthius",
+   "source_lines": [
+    278,
+    283
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **`∞ ∈ S`** (`erdos_5.variants.westzynthius` of formal-conjectures): there is a strictly\nincreasing sequence of indices along which the normalised prime gaps tend to infinity. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.frequently_le_normalizedGap"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.SieveAux.prime_dvd_primorial_iff",
+   "slug": "Erdos5_SieveAux_prime_dvd_primorial_iff",
+   "module": "Erdos5.SieveAux",
+   "source_lines": [
+    28,
+    42
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.SieveAux.prod_factors_sum_pow_compMult",
+   "slug": "Erdos5_SieveAux_prod_factors_sum_pow_compMult",
+   "module": "Erdos5.SieveAux",
+   "source_lines": [
+    88,
+    230
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.SieveAux.selbergBoundingSum_ge_sum_div",
+   "slug": "Erdos5_SieveAux_selbergBoundingSum_ge_sum_div",
+   "module": "Erdos5.SieveAux",
+   "source_lines": [
+    262,
+    360
+   ],
+   "is_root": false,
+   "has_doc": false,
+   "docstring": [],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos5.SieveAux.prod_factors_sum_pow_compMult"
+   ],
+   "inlined_helpers": [
+    "Erdos5.SieveAux.CompletelyMultiplicative.apply_pow",
+    "Erdos5.SieveAux.Nat.squarefree_dvd_pow",
+    "Erdos5.SieveAux.prod_factors_one_div_compMult_ge",
+    "Erdos5.SieveAux.prod_primes_dvd_of_dvd",
+    "Erdos5.SieveAux.sqrt_le_self"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.abs_card_modEq_sub_le",
+   "slug": "Erdos5_abs_card_modEq_sub_le",
+   "module": "Erdos5.Residues",
+   "source_lines": [
+    26,
+    38
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The number of `n < x` in a residue class mod `a` is within `1` of `x / a`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.abs_card_sub_le",
+   "slug": "Erdos5_abs_card_sub_le",
+   "module": "Erdos5.Residues",
+   "source_lines": [
+    41,
+    116
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " **Counting solutions.** Let `s` be a finite set of primes and `a` a positive integer coprime\nto all of them.  The number of `n < x` with `n ≡ r (mod a)` and `p ∣ n (n + d)` for all\n`p ∈ s` is `2 ^ e · x / (a ∏ s) + O(2 ^ e)`, where `e` is the number of `p ∈ s` not dividing\n`d`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos5.abs_card_modEq_sub_le"
+   ],
+   "inlined_helpers": [
+    "Erdos5.exists_crt"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.abs_card_dvd_sub_le",
+   "slug": "Erdos5_abs_card_dvd_sub_le",
+   "module": "Erdos5.Residues",
+   "source_lines": [
+    119,
+    136
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For squarefree `m`, the number of `n < x` with `m ∣ n (n + d)` is\n`ρ x / m + O(ρ)` with `ρ = 2 ^ #{p ∣ m : p ∤ d}`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos5.abs_card_sub_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.rho_of_squarefree",
+   "slug": "Erdos5_rho_of_squarefree",
+   "module": "Erdos5.Rho",
+   "source_lines": [
+    40,
+    55
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For squarefree `m`, `ρ(m) = 2 ^ #{p ∣ m : p ∤ d}`. "
+   ],
+   "statement_definitions": [
+    "E5_Rho"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.card_divisors_coprime_le",
+   "slug": "Erdos5_card_divisors_coprime_le",
+   "module": "Erdos5.Rho",
+   "source_lines": [
+    58,
+    106
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The number of divisors of `m` divisible by no prime factor of `d` is at most `ρ_d(m)`. "
+   ],
+   "statement_definitions": [
+    "E5_Rho"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.six_pow_card_primeFactors_le",
+   "slug": "Erdos5_six_pow_card_primeFactors_le",
+   "module": "Erdos5.TwinSieve",
+   "source_lines": [
+    106,
+    118
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For squarefree `m`, `6 ^ ω(m) ≤ m ^ 3`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.card_prime_pairs_le_siftedSum",
+   "slug": "Erdos5_card_prime_pairs_le_siftedSum",
+   "module": "Erdos5.TwinSieve",
+   "source_lines": [
+    162,
+    189
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Prime pairs beyond `Y` survive the sieve. "
+   ],
+   "statement_definitions": [
+    "E5_TwinSieve"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.SieveAux.prime_dvd_primorial_iff"
+   ],
+   "inlined_helpers": [
+    "Erdos5.mul_add_injective"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.sum_nu_ge",
+   "slug": "Erdos5_sum_nu_ge",
+   "module": "Erdos5.TwinSieve",
+   "source_lines": [
+    192,
+    238
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Lower bound for the sum of `ν`. "
+   ],
+   "statement_definitions": [
+    "E5_TwinSieve"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.card_divisors_coprime_le",
+    "Erdos5.prod_mul_sum_inv_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.card_prime_pairs_le",
+   "slug": "Erdos5_card_prime_pairs_le",
+   "module": "Erdos5.TwinSieve",
+   "source_lines": [
+    242,
+    284
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Selberg's bound for prime pairs.** "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos5.six_pow_card_primeFactors_le",
+    "Erdos5.sum_nu_ge",
+    "Erdos5.rho_of_squarefree",
+    "Erdos5.SieveAux.selbergBoundingSum_ge_sum_div",
+    "Erdos5.SieveAux.prime_dvd_primorial_iff",
+    "Erdos5.abs_card_dvd_sub_le",
+    "Erdos5.card_prime_pairs_le_siftedSum"
+   ],
+   "inlined_helpers": [
+    "Erdos5.mul_add_injective",
+    "Erdos5.nu_nonneg",
+    "Erdos5.rho_pos",
+    "Erdos5.twinSieve_abs_rem_le",
+    "Erdos5.twinSieve_errSum_le",
+    "Erdos5.twinSieve_multSum"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.card_prime_pairs_odd",
+   "slug": "Erdos5_card_prime_pairs_odd",
+   "module": "Erdos5.PositiveLimitPoint",
+   "source_lines": [
+    45,
+    60
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For odd `g` there is at most one `n` with `n` and `n + g` both prime (namely `n = 2`). "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.card_prime_pairs_le_explicit",
+   "slug": "Erdos5_card_prime_pairs_le_explicit",
+   "module": "Erdos5.PositiveLimitPoint",
+   "source_lines": [
+    63,
+    159
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Prime pairs, explicit form.** For `x ≥ 2 ^ 64` and every `g ≥ 1`, the number of `n < x`\nwith `n` and `n + g` prime is at most\n`1 + 2 √x + 4096 · ∏_{p ∣ g} (1 - 1/p)⁻¹ · x / log² x`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos5.card_prime_pairs_le",
+    "Erdos5.card_prime_pairs_odd"
+   ],
+   "inlined_helpers": [
+    "Erdos5.SieveAux.log_add_one_le_sum_inv",
+    "Erdos5.SieveAux.log_le_sum_inv",
+    "Erdos5.lt_sqrt_sqrt_succ_pow",
+    "Erdos5.sqrt_sqrt_pow_le"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.card_primeGap_eq_le",
+   "slug": "Erdos5_card_primeGap_eq_le",
+   "module": "Erdos5.PositiveLimitPoint",
+   "source_lines": [
+    164,
+    181
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The number of gaps of size exactly `g` among the primes below `x` is at most the number of\nprime pairs `n, n + g` with `n < x`. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.sum_primeGap_le",
+   "slug": "Erdos5_sum_primeGap_le",
+   "module": "Erdos5.PositiveLimitPoint",
+   "source_lines": [
+    183,
+    194
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The gaps between the primes below `x` sum to at most `x`. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.eventually_sqrt_mul_log_sq_le",
+   "slug": "Erdos5_eventually_sqrt_mul_log_sq_le",
+   "module": "Erdos5.PositiveLimitPoint",
+   "source_lines": [
+    196,
+    224
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " `K √x log² x ≤ x` for large `x`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.frequently_normalizedGap_mem_Icc",
+   "slug": "Erdos5_frequently_normalizedGap_mem_Icc",
+   "module": "Erdos5.PositiveLimitPoint",
+   "source_lines": [
+    229,
+    421
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Infinitely many normalised prime gaps lie in `[1/98304, 16]`. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.eventually_sqrt_mul_log_sq_le",
+    "Erdos5.sum_prod_primeFactors_inv_le",
+    "Erdos5.sum_primeGap_le",
+    "Erdos5.card_primeGap_eq_le",
+    "Erdos5.card_prime_pairs_le_explicit",
+    "Erdos5.eventually_le_primeCounting"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.exists_mem_limitPointSet_Icc",
+   "slug": "Erdos5_exists_mem_limitPointSet_Icc",
+   "module": "Erdos5.PositiveLimitPoint",
+   "source_lines": [
+    423,
+    429
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **A positive finite limit point** (first half of the Erdős–Ricci theorem): the set `S` of\nlimit points of the normalised prime gaps meets `[1/98304, 16]`. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.frequently_normalizedGap_mem_Icc"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.sum_prod_primeFactors_one_add_le",
+   "slug": "Erdos5_sum_prod_primeFactors_one_add_le",
+   "module": "Erdos5.SecondMoment",
+   "source_lines": [
+    13,
+    63
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " If `w p / p ≤ c / (p (p - 1))` then `∑_{d ≤ D} ∏_{p ∣ d} (1 + w p) ≤ e^c D`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos5.sum_prod_one_add_le",
+    "Erdos5.sum_range_inv_mul_pred"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.sum_sq_prod_primeFactors_inv_le",
+   "slug": "Erdos5_sum_sq_prod_primeFactors_inv_le",
+   "module": "Erdos5.SecondMoment",
+   "source_lines": [
+    65,
+    108
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " The second moment of `∏_{p ∣ d} (1 - 1/p)⁻¹ = d / φ(d)` over `d ≤ D` is at most `729 D`. "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [
+    "Erdos5.sum_prod_primeFactors_one_add_le"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.card_gap_mem_le",
+   "slug": "Erdos5_card_gap_mem_le",
+   "module": "Erdos5.DistinctGaps",
+   "source_lines": [
+    37,
+    62
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " The number of gaps below `x` whose size lies in a finite set `E` is at most\n`|E| (1 + 2 √x) + 4096 (x / log² x) ∑_{g ∈ E} g / φ(g)`. "
+   ],
+   "statement_definitions": [
+    "E5_Defs",
+    "E5_DistinctGaps"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.card_primeGap_eq_le",
+    "Erdos5.card_prime_pairs_le_explicit"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.eventually_le_card_goodIndices",
+   "slug": "Erdos5_eventually_le_card_goodIndices",
+   "module": "Erdos5.DistinctGaps",
+   "source_lines": [
+    65,
+    199
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " At least `x / (8 log x)` of the gaps below `x` are good. "
+   ],
+   "statement_definitions": [
+    "E5_DistinctGaps"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.eventually_sqrt_mul_log_sq_le",
+    "Erdos5.sum_prod_primeFactors_inv_le",
+    "Erdos5.sum_primeGap_le",
+    "Erdos5.card_gap_mem_le",
+    "Erdos5.eventually_le_primeCounting"
+   ],
+   "inlined_helpers": [
+    "Erdos5.one_le_primeGap"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.eventually_le_card_image_primeGap",
+   "slug": "Erdos5_eventually_le_card_image_primeGap",
+   "module": "Erdos5.DistinctGaps",
+   "source_lines": [
+    202,
+    291
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Many distinct gap sizes.** For large `x` the good gaps below `x` take at least\n`c log x` distinct values, `c = 1 / (32 · 1769472²)`. "
+   ],
+   "statement_definitions": [
+    "E5_Defs",
+    "E5_DistinctGaps"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.card_gap_mem_le",
+    "Erdos5.eventually_le_card_goodIndices",
+    "Erdos5.eventually_sqrt_mul_log_sq_le",
+    "Erdos5.sum_sq_prod_primeFactors_inv_le"
+   ],
+   "inlined_helpers": [
+    "Erdos5.one_le_primeGap"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.frequently_prime_gap_le_246",
+   "slug": "Erdos5_frequently_prime_gap_le_246",
+   "module": "Erdos5.Zero",
+   "source_lines": [
+    18,
+    41
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Bounded gaps in the form used below: `p_{n+1} − p_n ≤ 246` for infinitely many `n`.  This\nis deduced from the Prove2Me theorem `BoundedPrimeGap.bounded_prime_gap_246_v2` (infinitely many\nprimes `p` have a prime in `(p, p + 246]`). "
+   ],
+   "statement_definitions": [],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.frequently_normalizedGap_lt",
+   "slug": "Erdos5_frequently_normalizedGap_lt",
+   "module": "Erdos5.Zero",
+   "source_lines": [
+    43,
+    53
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " For every `ε > 0` there are infinitely many `n` with `(p (n+1) - p n) / log n < ε`. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.frequently_prime_gap_le_246"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.zero_mem_limitPointSet",
+   "slug": "Erdos5_zero_mem_limitPointSet",
+   "module": "Erdos5.Zero",
+   "source_lines": [
+    55,
+    60
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **`0 ∈ S`** (`erdos_5.variants.goldston_pintz_yildirim` of formal-conjectures). "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.mem_limitPointSet_iff_frequently",
+    "Erdos5.frequently_normalizedGap_lt"
+   ],
+   "inlined_helpers": [
+    "Erdos5.normalizedGap_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.exists_seq_tendsto_zero",
+   "slug": "Erdos5_exists_seq_tendsto_zero",
+   "module": "Erdos5.Zero",
+   "source_lines": [
+    62,
+    66
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Sequence form: there is a strictly increasing sequence of indices along which the\nnormalised prime gaps tend to `0`. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.zero_mem_limitPointSet"
+   ],
+   "inlined_helpers": [
+    "Erdos5.mem_limitPointSet_iff"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.eventually_mem_thickening",
+   "slug": "Erdos5_eventually_mem_thickening",
+   "module": "Erdos5.PositiveMeasure",
+   "source_lines": [
+    28,
+    41
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Eventually, a normalised gap in `[ε, 64]` is within `ρ` of a limit point in `[ε, 64]`. "
+   ],
+   "statement_definitions": [
+    "E5_Defs",
+    "E5_PositiveMeasure"
+   ],
+   "proof_imports_theorems": [],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.ofReal_le_volume_cthickening",
+   "slug": "Erdos5_ofReal_le_volume_cthickening",
+   "module": "Erdos5.PositiveMeasure",
+   "source_lines": [
+    44,
+    177
+   ],
+   "is_root": false,
+   "has_doc": true,
+   "docstring": [
+    " Every closed neighbourhood of `S ∩ [ε, 64]` has measure at least `c`. "
+   ],
+   "statement_definitions": [
+    "E5_PositiveMeasure"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.eventually_sqrt_mul_log_sq_le",
+    "Erdos5.eventually_mem_thickening",
+    "Erdos5.eventually_le_card_image_primeGap"
+   ],
+   "inlined_helpers": [
+    "Erdos5.normalizedGap_nonneg"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.ofReal_le_volume_limitPointSet_inter",
+   "slug": "Erdos5_ofReal_le_volume_limitPointSet_inter",
+   "module": "Erdos5.PositiveMeasure",
+   "source_lines": [
+    179,
+    188
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Erdős–Ricci, explicit form**: `volume (S ∩ [1/393216, 64]) ≥ 1 / (32 · 1769472²)`. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.ofReal_le_volume_cthickening",
+    "Erdos5.isClosed_limitPointSet"
+   ],
+   "inlined_helpers": [
+    "Erdos5.isCompact_limitPointsWindow"
+   ]
+  },
+  {
+   "theorem_name": "Erdos5.volume_limitPointSet_pos",
+   "slug": "Erdos5_volume_limitPointSet_pos",
+   "module": "Erdos5.PositiveMeasure",
+   "source_lines": [
+    190,
+    194
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " **Erdős (1955), Ricci (1956)**: the set of limit points of the normalised prime gaps has\npositive Lebesgue measure (`erdos_5.variants.erdos_ricci` of formal-conjectures). "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.ofReal_le_volume_limitPointSet_inter"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.erdos_5.variants.westzynthius",
+   "slug": "Erdos5_erdos_5_variants_westzynthius",
+   "module": "Erdos5.FormalConjectures",
+   "source_lines": [
+    19,
+    22
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " `∞ ∈ S` by Westzynthius' result on large prime gaps. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.inftyMem"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.erdos_5.variants.goldston_pintz_yildirim",
+   "slug": "Erdos5_erdos_5_variants_goldston_pintz_yildirim",
+   "module": "Erdos5.FormalConjectures",
+   "source_lines": [
+    24,
+    26
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " `0 ∈ S` by the work of Goldston, Pintz, and Yıldırım on small prime gaps. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.zero_mem_limitPointSet"
+   ],
+   "inlined_helpers": []
+  },
+  {
+   "theorem_name": "Erdos5.erdos_5.variants.erdos_ricci",
+   "slug": "Erdos5_erdos_5_variants_erdos_ricci",
+   "module": "Erdos5.FormalConjectures",
+   "source_lines": [
+    28,
+    30
+   ],
+   "is_root": true,
+   "has_doc": true,
+   "docstring": [
+    " Erdős and Ricci independently showed that `S` has positive Lebesgue measure. "
+   ],
+   "statement_definitions": [
+    "E5_Defs"
+   ],
+   "proof_imports_theorems": [
+    "Erdos5.volume_limitPointSet_pos"
+   ],
+   "inlined_helpers": []
+  }
+ ],
+ "solutions": [],
+ "published_bundles_used": [],
+ "published_theorems_used": [],
+ "published_decls_used": []
+}

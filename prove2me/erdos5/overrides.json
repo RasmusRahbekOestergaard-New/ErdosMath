@@ -1,0 +1,262 @@
+{
+ "theorems": {
+  "Erdos5.prod_mul_sum_inv_le": {
+   "title": "Harmonic sum over integers coprime to a set of primes",
+   "statement": "For a finite set $s$ of primes and every $V$,\n$$\\prod_{p\\in s}\\Bigl(1-\\frac1p\\Bigr)\\sum_{b=1}^{V}\\frac1b \\le \\sum_{\\substack{1\\le b\\le V\\\\ p\\nmid b\\ \\forall p\\in s}}\\frac1b.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.sum_prod_one_add_le": {
+   "title": "Average of a product over prime divisors in a fixed set",
+   "statement": "For a finite set $s$ of primes, $w\\ge 0$ and every $t$,\n$$\\sum_{d=1}^{t}\\prod_{p\\in s,\\ p\\mid d}(1+w_p) \\le t\\prod_{p\\in s}\\Bigl(1+\\frac{w_p}{p}\\Bigr).$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.sum_range_inv_mul_pred": {
+   "title": "A telescoping sum",
+   "statement": "For $k\\ge 1$,\n$$\\sum_{n=0}^{k}\\frac{1}{n(n-1)} = 1-\\frac1k,$$\nwhere the terms $n = 0, 1$ are $0$ (Lean's convention $1/0 = 0$).\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.sum_prod_primeFactors_inv_le": {
+   "title": "The average of d/φ(d) is at most 3",
+   "statement": "For every $D$,\n$$\\sum_{d=1}^{D}\\prod_{p\\mid d}\\Bigl(1-\\frac1p\\Bigr)^{-1} \\le 3D.$$\nThe summand is $d/\\varphi(d)$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.exists_residues_card_le": {
+   "title": "Greedy choice of residue classes",
+   "statement": "Let $T$ be a finite set of positive moduli and $R$ a finite set of integers. There are residues $a_p$, $p\\in T$, such that\n$$\\#\\{m\\in R : m\\not\\equiv a_p \\pmod p\\ \\forall p\\in T\\} \\le |R|\\prod_{p\\in T}\\Bigl(1-\\frac1p\\Bigr).$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.exists_assignment": {
+   "title": "Assigning distinct elements",
+   "statement": "If $|R|\\le|L|$, there is a function $a$ such that every $m\\in R$ equals $a(p)$ for some $p\\in L$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.card_unsifted_le": {
+   "title": "Counting integers with no prime factor in (z, y]",
+   "statement": "Let $U(C y, z, y)$ be the set of integers in $[1, Cy]$ with no prime factor in $(z, y]$ (`unsifted`). Then\n$$|U(Cy,z,y)| \\le 2^{\\pi(z)}\\lfloor\\sqrt{Cy}\\rfloor + C\\,\\pi(Cy).$$\nSuch an integer is either $z$-smooth or $k q$ with $k < C$ and $q$ prime.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.exists_cover": {
+   "title": "Covering lemma for consecutive integers",
+   "statement": "Let $z\\le y\\le w$. If\n$$\\bigl(2^{\\pi(z)}\\lfloor\\sqrt{Cy}\\rfloor + C\\pi(Cy)\\bigr)\\prod_{p\\le z}\\Bigl(1-\\frac1p\\Bigr) \\le \\#\\{\\text{primes in }(y,w]\\},$$\nthen there are residues $a_p$ such that every $m\\in[1, Cy]$ satisfies $m\\equiv a_p \\pmod p$ for some prime $p\\le w$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.exists_composite_run": {
+   "title": "A run of composite numbers from a covering",
+   "statement": "If every $m\\in[1,U]$ lies in a class $a_p \\pmod p$ for some prime $p\\le w$, then there is $N$ with $w\\le N\\le (w+1)\\,w\\#$ such that $N+1,\\dots,N+U$ are all composite ($w\\#$ is the primorial). This is the Chinese remainder theorem step of Westzynthius' argument.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.mem_limitPointSet_iff_frequently": {
+   "title": "Limit points via frequent approximation",
+   "statement": "$x\\in S$ if and only if for every $\\varepsilon>0$ there are infinitely many $n$ with\n$$\\Bigl|\\frac{g_n}{\\log n}-x\\Bigr|<\\varepsilon.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.conjecture_iff_conjectureSet": {
+   "title": "Sequence form and set form of Erdős Problem 5 agree",
+   "statement": "The two forms of the problem are equivalent: for every $C\\ge 0$ there is a strictly increasing sequence $n_i$ with $g_{n_i}/\\log n_i\\to C$ (`Conjecture`) if and only if $S=[0,\\infty)$ (`ConjectureSet`).\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.isClosed_limitPointSet": {
+   "title": "The limit point set S is closed",
+   "statement": "The set $S$ of finite limit points of $g_n/\\log n$ is closed in $\\mathbb R$ (Weisenberg's remark on erdosproblems.com/5).\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.dense_iff_conjectureSet": {
+   "title": "Dense form of Erdős Problem 5",
+   "statement": "$[0,\\infty)\\subseteq\\overline{S}$ if and only if $S=[0,\\infty)$. Since $S$ is closed, the form in which Erdős asked the question (is $S$ dense in $[0,\\infty)$?) is the same as the set form.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.exists_primeGap_gt": {
+   "title": "A long run of composites gives a large prime gap",
+   "statement": "If $N\\ge 2$ and $N+1,\\dots,N+U$ are all composite, then $n=\\pi(N)-1$ satisfies $n\\le N$ and $g_n > U$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.exists_prod_primesBelow_le": {
+   "title": "Mertens-type product can be made small",
+   "statement": "For every $\\varepsilon>0$ there is $z$ with\n$$\\prod_{p\\le z}\\Bigl(1-\\frac1p\\Bigr)\\le\\varepsilon,$$\nbecause $\\sum_p 1/p$ diverges.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.eventually_primeCounting_le_two": {
+   "title": "Chebyshev upper bound for π(n)",
+   "statement": "For all large $n$,\n$$\\pi(n)\\le\\frac{2n}{\\log n}.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.eventually_le_primeCounting": {
+   "title": "Chebyshev lower bound for π(n)",
+   "statement": "For all large $n$,\n$$\\pi(n)\\ge\\frac{n}{2\\log n}.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.card_primes_Ioc": {
+   "title": "Number of primes in an interval",
+   "statement": "For $y\\le w$, the number of primes in $(y,w]$ is $\\pi(w)-\\pi(y)$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.eventually_sqrt_mul_log_le": {
+   "title": "√y log y is eventually small compared with y",
+   "statement": "For every constant $K$ and all large $y$,\n$$K\\sqrt y\\,\\log y\\le y.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.frequently_large_gap": {
+   "title": "Large prime gaps, quantitative form",
+   "statement": "For every integer $C\\ge 1$ there are infinitely many $n$ with\n$$C\\log n\\le 64\\,g_n.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.frequently_le_normalizedGap": {
+   "title": "Westzynthius (1931): normalised prime gaps are unbounded",
+   "statement": "For every real $A$ there are infinitely many $n$ with\n$$\\frac{p_{n+1}-p_n}{\\log n}\\ge A.$$\nThis is Westzynthius' theorem, proved by the covering argument of Erdős and Rankin.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.inftyMem": {
+   "title": "Infinity is a limit point of the normalised prime gaps",
+   "statement": "There is a strictly increasing sequence $n_i$ with\n$$\\frac{p_{n_i+1}-p_{n_i}}{\\log n_i}\\to\\infty$$\n(`InftyMem`, the statement `erdos_5.variants.westzynthius` of formal-conjectures).\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.SieveAux.prime_dvd_primorial_iff": {
+   "title": "A prime divides the primorial n# iff it is at most n",
+   "statement": "For a prime $p$, $p\\mid n\\#$ if and only if $p\\le n$.\n\n_Source:_ copied unchanged (apart from the namespace `Erdos5.SieveAux`) from PrimeNumberTheoremAnd, `Mathlib/NumberTheory/Sieve/SelbergBounds.lean` and `AuxResults.lean` (Apache 2.0, © Arend Mellendijk). It is uploaded because the Prove2Me bundle `Sieve_SelbergBounds_defs` leaves it out.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.SieveAux.prod_factors_sum_pow_compMult": {
+   "title": "Expanding a product of prime-power sums",
+   "statement": "For a completely multiplicative $f$, squarefree $d$ and $M\\ne 0$,\n$$\\prod_{p\\mid d}\\sum_{n=1}^{M}f(p^n)=\\sum_{m\\mid d^M,\\ d\\mid m}f(m).$$\n\n_Source:_ copied unchanged (apart from the namespace `Erdos5.SieveAux`) from PrimeNumberTheoremAnd, `Mathlib/NumberTheory/Sieve/SelbergBounds.lean` and `AuxResults.lean` (Apache 2.0, © Arend Mellendijk). It is uploaded because the Prove2Me bundle `Sieve_SelbergBounds_defs` leaves it out.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.SieveAux.selbergBoundingSum_ge_sum_div": {
+   "title": "Lower bound for the Selberg bounding sum",
+   "statement": "Let $s$ be a Selberg sieve with level $y$ whose $\\nu$ is completely multiplicative, nonnegative and below $1$ at the sifting primes, and suppose every prime $p\\le y$ divides the sifting product $P$. Then the Selberg bounding sum satisfies\n$$S\\ \\ge\\ \\sum_{m=1}^{\\lfloor\\sqrt y\\rfloor}\\nu(m).$$\n\n_Source:_ copied unchanged (apart from the namespace `Erdos5.SieveAux`) from PrimeNumberTheoremAnd, `Mathlib/NumberTheory/Sieve/SelbergBounds.lean` and `AuxResults.lean` (Apache 2.0, © Arend Mellendijk). It is uploaded because the Prove2Me bundle `Sieve_SelbergBounds_defs` leaves it out.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.abs_card_modEq_sub_le": {
+   "title": "Counting integers in a residue class",
+   "statement": "For $a>0$, the number of $n<x$ with $n\\equiv r\\pmod a$ is within $1$ of $x/a$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.abs_card_sub_le": {
+   "title": "Counting n in a residue class with p | n(n + d)",
+   "statement": "Let $s$ be a finite set of primes, $a>0$ coprime to all of them, and $e=\\#\\{p\\in s: p\\nmid d\\}$. Then\n$$\\Bigl|\\#\\{n<x: n\\equiv r\\ (a),\\ p\\mid n(n+d)\\ \\forall p\\in s\\} - \\frac{2^e x}{a\\prod_{p\\in s}p}\\Bigr|\\le 2^e.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.abs_card_dvd_sub_le": {
+   "title": "Counting n < x with m | n(n + d)",
+   "statement": "For squarefree $m$ and $\\rho=2^{\\#\\{p\\mid m:\\ p\\nmid d\\}}$,\n$$\\Bigl|\\#\\{n<x: m\\mid n(n+d)\\}-\\frac{\\rho x}{m}\\Bigr|\\le\\rho.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.rho_of_squarefree": {
+   "title": "The local density ρ_d on squarefree numbers",
+   "statement": "For squarefree $m$,\n$$\\rho_d(m)=2^{\\#\\{p\\mid m:\\ p\\nmid d\\}},$$\nwhere $\\rho_d$ is the completely multiplicative function with $\\rho_d(p)=1$ for $p\\mid d$ and $2$ otherwise (`rho`).\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.card_divisors_coprime_le": {
+   "title": "Divisors coprime to d are counted by ρ_d",
+   "statement": "For $d, m\\ne 0$, the number of divisors $b\\mid m$ divisible by no prime factor of $d$ is at most $\\rho_d(m)$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.six_pow_card_primeFactors_le": {
+   "title": "6 to the number of prime factors is at most m cubed",
+   "statement": "For squarefree $m$,\n$$6^{\\omega(m)}\\le m^3.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.card_prime_pairs_le_siftedSum": {
+   "title": "Prime pairs beyond Y survive the sieve",
+   "statement": "With $d$ even and $1\\le Y$, the number of $n<x$ with $n$ and $n+d$ prime is at most $Y+1$ plus the sifted sum of the sieve `twinSieve d x Y`, which sifts the numbers $n(n+d)$, $n<x$, by the primes $p\\le Y$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.sum_nu_ge": {
+   "title": "Lower bound for the sum of the sieve density ν",
+   "statement": "For $d\\ne 0$ and $V^2\\le W$,\n$$\\Bigl(\\sum_{a=1}^{V}\\frac1a\\Bigr)^2\\prod_{p\\mid d}\\Bigl(1-\\frac1p\\Bigr)\\le\\sum_{m=1}^{W}\\nu_d(m),$$\nwhere $\\nu_d(m)=\\rho_d(m)/m$ (`nu`).\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.card_prime_pairs_le": {
+   "title": "Selberg's sieve bound for prime pairs n, n + d",
+   "statement": "For even $d\\ne 0$, $1\\le Y$, $1\\le V$ and $V^4\\le Y$,\n$$\\#\\{n<x: n,\\ n+d\\text{ prime}\\}\\le Y+1+Y^4+\\frac{x\\prod_{p\\mid d}(1-1/p)^{-1}}{\\bigl(\\sum_{a=1}^{V}1/a\\bigr)^2}.$$\nThe Selberg sieve itself is the Prove2Me theorem `SelbergSieve.selberg_bound_simple`.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.card_prime_pairs_odd": {
+   "title": "Prime pairs with an odd difference",
+   "statement": "For odd $g$ there is at most one $n<x$ with $n$ and $n+g$ both prime (namely $n=2$).\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.card_prime_pairs_le_explicit": {
+   "title": "Explicit upper bound for prime pairs n, n + g (Brun, Selberg)",
+   "statement": "For $x\\ge 2^{64}$ and every $g\\ge 1$,\n$$\\#\\{n<x: n,\\ n+g\\text{ prime}\\}\\le 1+2\\sqrt x+4096\\prod_{p\\mid g}\\Bigl(1-\\frac1p\\Bigr)^{-1}\\frac{x}{\\log^2 x}.$$\nThe constant is not optimised.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.card_primeGap_eq_le": {
+   "title": "Gaps of a given size are bounded by prime pairs",
+   "statement": "The number of indices $n<\\pi(x)-1$ with $g_n=g$ is at most the number of $n<x$ with $n$ and $n+g$ both prime.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.sum_primeGap_le": {
+   "title": "The prime gaps below x sum to at most x",
+   "statement": "$$\\sum_{n<\\pi(x)-1}g_n\\le x.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.eventually_sqrt_mul_log_sq_le": {
+   "title": "√x log² x is eventually small compared with x",
+   "statement": "For every constant $K$ and all large $x$,\n$$K\\sqrt x\\,\\log^2 x\\le x.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.frequently_normalizedGap_mem_Icc": {
+   "title": "Infinitely many normalised gaps lie in [1/98304, 16]",
+   "statement": "There are infinitely many $n$ with\n$$\\frac{1}{98304}\\le\\frac{g_n}{\\log n}\\le 16.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.exists_mem_limitPointSet_Icc": {
+   "title": "A positive finite limit point of the normalised prime gaps",
+   "statement": "$S$ meets $[1/98304, 16]$: there is $c\\in S$ with\n$$\\frac{1}{98304}\\le c\\le 16.$$\nThis is the first half of the Erdős–Ricci argument.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.sum_prod_primeFactors_one_add_le": {
+   "title": "Average of a multiplicative weight over d ≤ D",
+   "statement": "Let $w\\ge 0$ and $c\\ge 0$ with $w_n/n\\le c/(n(n-1))$ for all $n$. Then\n$$\\sum_{d=1}^{D}\\prod_{p\\mid d}(1+w_p)\\le e^{c}D.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.sum_sq_prod_primeFactors_inv_le": {
+   "title": "The second moment of d/φ(d) is at most 729 D",
+   "statement": "For every $D$,\n$$\\sum_{d=1}^{D}\\Bigl(\\prod_{p\\mid d}\\Bigl(1-\\frac1p\\Bigr)^{-1}\\Bigr)^2\\le 729D.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.card_gap_mem_le": {
+   "title": "Gaps with sizes in a finite set",
+   "statement": "Let $x\\ge 2^{64}$, $E$ a finite set of positive integers, and $T$ a set of gap indices below $x$ (`gapIndices x`, the $n<\\pi(x)-1$) with $g_n\\in E$ for $n\\in T$. Then\n$$|T|\\le|E|(1+2\\sqrt x)+4096\\,\\frac{x}{\\log^2x}\\sum_{g\\in E}\\frac{g}{\\varphi(g)}.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.eventually_le_card_goodIndices": {
+   "title": "Many good gaps below x",
+   "statement": "For large $x$, at least $x/(8\\log x)$ of the indices below $x$ are good (`goodIndices x`): $n\\ge x/\\log^2x$ and\n$$\\tfrac{1}{393216}\\log x<g_n\\le 32\\log x.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.eventually_le_card_image_primeGap": {
+   "title": "Many distinct prime gap sizes (Erdős–Ricci core)",
+   "statement": "For large $x$, the good gaps below $x$ take at least\n$$\\frac{\\log x}{32\\cdot 1769472^2}$$\ndistinct values. This is the combinatorial core of the Erdős–Ricci theorem.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.frequently_prime_gap_le_246": {
+   "title": "Bounded gaps: p(n+1) − p(n) ≤ 246 infinitely often",
+   "statement": "For infinitely many $n$,\n$$p_{n+1}-p_n\\le 246.$$\nThis is deduced from the Prove2Me theorem `BoundedPrimeGap.bounded_prime_gap_246_v2` (Polymath 8b): infinitely many primes $p$ have a prime in $(p, p+246]$.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.frequently_normalizedGap_lt": {
+   "title": "Normalised prime gaps are infinitely often small",
+   "statement": "For every $\\varepsilon>0$ there are infinitely many $n$ with\n$$\\frac{p_{n+1}-p_n}{\\log n}<\\varepsilon.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.zero_mem_limitPointSet": {
+   "title": "Zero is a limit point of the normalised prime gaps",
+   "statement": "$$0\\in S.$$\nGoldston, Pintz and Yıldırım (2009); here it follows from bounded gaps.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.exists_seq_tendsto_zero": {
+   "title": "Normalised prime gaps tend to 0 along a subsequence",
+   "statement": "There is a strictly increasing sequence $n_i$ with\n$$\\frac{p_{n_i+1}-p_{n_i}}{\\log n_i}\\to 0.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.eventually_mem_thickening": {
+   "title": "Normalised gaps in the window are near limit points",
+   "statement": "For every $\\rho>0$ and all large $n$: if $g_n/\\log n\\in[1/393216, 64]$, then $g_n/\\log n$ is within distance $\\rho$ of $S\\cap[1/393216,64]$ (`limitPointsWindow`).\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.ofReal_le_volume_cthickening": {
+   "title": "Neighbourhoods of the limit window have measure at least c",
+   "statement": "For every $\\rho>0$, the closed $3\\rho$-neighbourhood of $S\\cap[1/393216,64]$ has Lebesgue measure at least\n$$c=\\frac{1}{32\\cdot1769472^2}.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.ofReal_le_volume_limitPointSet_inter": {
+   "title": "Erdős–Ricci, explicit: S ∩ [1/393216, 64] has measure ≥ 1/(32·1769472²)",
+   "statement": "$$\\lambda\\bigl(S\\cap[\\tfrac{1}{393216},64]\\bigr)\\ge\\frac{1}{32\\cdot1769472^2},$$\nwhere $\\lambda$ is Lebesgue measure.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.volume_limitPointSet_pos": {
+   "title": "Erdős (1955), Ricci (1956): S has positive Lebesgue measure",
+   "statement": "The set $S$ of finite limit points of $(p_{n+1}-p_n)/\\log n$ has positive Lebesgue measure:\n$$\\lambda(S)>0.$$\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.erdos_5.variants.westzynthius": {
+   "title": "Erdős Problem 5, Westzynthius variant: ∞ ∈ S",
+   "statement": "There is a strictly increasing sequence $n_i$ with\n$$\\frac{p_{n_i+1}-p_{n_i}}{\\log n_i}\\to\\infty.$$\nThis is `erdos_5.variants.westzynthius` of formal-conjectures, proved.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.erdos_5.variants.goldston_pintz_yildirim": {
+   "title": "Erdős Problem 5, Goldston–Pintz–Yıldırım variant: 0 ∈ S",
+   "statement": "$$0\\in S.$$\nThis is `erdos_5.variants.goldston_pintz_yildirim` of formal-conjectures, proved here from bounded gaps.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  },
+  "Erdos5.erdos_5.variants.erdos_ricci": {
+   "title": "Erdős Problem 5, Erdős–Ricci variant: S has positive measure",
+   "statement": "$$\\lambda(S)>0.$$\nThis is `erdos_5.variants.erdos_ricci` of formal-conjectures, proved.\n\n_Role:_ part of a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5), on the exact definitions of the formal-conjectures statement. Here $p_n$ is the $n$-th prime (0-indexed, $p_0 = 2$), $g_n = p_{n+1} - p_n$ is the prime gap (`primeGap n`), $g_n/\\log n$ the normalised gap (`normalizedGap n`), and $S$ (`limitPointSet`) the set of finite limit points of the normalised gaps. Erdős asked whether $S = [0,\\infty]$; that question stays open. The precise statement is the Lean statement."
+  }
+ },
+ "definitions": {
+  "E5_Defs": {
+   "title": "Erdős Problem 5: prime gaps, normalised gaps and their limit points",
+   "statement": "The prime gap `primeGap n` $=p_{n+1}-p_n$ (0-indexed), the normalised gap `normalizedGap n` $=g_n/\\log n$, the set $S$ of its finite limit points (`limitPointSet`), and the statements `Conjecture` (every $C\\ge0$ is a limit along a sequence), `ConjectureSet` ($S=[0,\\infty)$) and `InftyMem` (normalised gaps tend to $\\infty$ along a sequence). Copied from google-deepmind/formal-conjectures (Apache 2.0).\n\n_Role:_ definitions for a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5). Each is stated in Lean exactly as in the source repository."
+  },
+  "E5_Covering": {
+   "title": "Integers with no prime factor in (z, y]",
+   "statement": "`unsifted U z y`: the integers in $[1,U]$ with no prime factor $p$ with $z<p\\le y$.\n\n_Role:_ definitions for a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5). Each is stated in Lean exactly as in the source repository."
+  },
+  "E5_SieveAux": {
+   "title": "Completely multiplicative functions are multiplicative",
+   "statement": "The lemma `CompletelyMultiplicative.isMultiplicative`: a completely multiplicative arithmetic function (in the sense of the Prove2Me bundle `Sieve_SelbergBounds_defs`) is multiplicative. Copied from PrimeNumberTheoremAnd (Apache 2.0, © Arend Mellendijk).\n\n_Role:_ definitions for a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5). Each is stated in Lean exactly as in the source repository."
+  },
+  "E5_Rho": {
+   "title": "The local density ρ_d of n(n + d)",
+   "statement": "`rho d m`: the completely multiplicative function with $\\rho_d(p)=1$ for $p\\mid d$ and $\\rho_d(p)=2$ otherwise, with the lemmas `rho_one`, `rho_mul`, `rho_prime`.\n\n_Role:_ definitions for a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5). Each is stated in Lean exactly as in the source repository."
+  },
+  "E5_TwinSieve": {
+   "title": "The Selberg sieve for prime pairs n, n + d",
+   "statement": "`nu d` $=\\rho_d(m)/m$ as an arithmetic function, its basic lemmas, and `twinSieve d x Y`: the Selberg sieve (Prove2Me bundle `Sieve_Selberg_defs`) that sifts $n(n+d)$, $n<x$, by the primes $p\\le Y$ at level $Y$.\n\n_Role:_ definitions for a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5). Each is stated in Lean exactly as in the source repository."
+  },
+  "E5_DistinctGaps": {
+   "title": "Gap indices and good gap indices below x",
+   "statement": "`gapIndices x`: the indices $n<\\pi(x)-1$ of the gaps between primes below $x$. `goodIndices x`: those with $n\\ge x/\\log^2x$ and $\\frac{1}{393216}\\log x<g_n\\le32\\log x$.\n\n_Role:_ definitions for a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5). Each is stated in Lean exactly as in the source repository."
+  },
+  "E5_PositiveMeasure": {
+   "title": "The window S ∩ [1/393216, 64]",
+   "statement": "`limitPointsWindow` $=S\\cap[1/393216,64]$, the compact part of the limit point set used in the Erdős–Ricci measure bound.\n\n_Role:_ definitions for a complete formal proof of the known partial results on Erdős Problem 5 (erdosproblems.com/5). Each is stated in Lean exactly as in the source repository."
+  }
+ }
+}
