@@ -129,7 +129,8 @@ def mathlib_imports(mods):
     for m in mods:
         for x in proj_closure(m):
             s |= {i for i in imports_of(x) if not is_proj(i)}
-    if 'Mathlib' in s: return ['Mathlib']
+    # Prove2Me modules (Definitions.*, Theorems.*) that the source imports are kept next to Mathlib
+    if 'Mathlib' in s: return ['Mathlib'] + sorted(i for i in s if i.split('.')[0] in ('Definitions', 'Theorems'))
     return sorted(s)
 
 ALLMODS = sorted({r['module'] for r in D.values()})
