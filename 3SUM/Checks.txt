@@ -1,0 +1,10 @@
+'strictRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'strictImprovement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rebalance' does not depend on any axioms
+'belowTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Row cost      9.07037859849061e-8
+Joint saving  7.08499384560778e-7
+RAM rate      1.81898960990255340315
+New exponent  1.8189896099025534031474071491133305736802
+Old exponent  1.81898961151617361092
+Improvement   1.61362020777008e-9

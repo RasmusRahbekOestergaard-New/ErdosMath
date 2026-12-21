@@ -1,0 +1,30 @@
+Local verification of the integer 3SUM exponent, 21 December 2026
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Incremental Lean build using -DautoImplicit=false. Of 941 modules including the entry point, 890 used unchanged source and import closures from the prior checkpoint. 51 were compiled in this run. No external leaderboard review is claimed.
+4291e3f05781cea42f9d672ff73ceac1f6d1a0c3021038e94372fa8f7e1ad987  Submission/EndStatement.lean
+
+'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boost.Joint.Rounding.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.belowTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Race.bound :
+  EndStatement.ThreeSum.SolvedInTime
+    (7531388806440092185778196555765646833421 / 4140424313277722594926116369851841948924)
+Race.belowTarget :
+  7531388806440092185778196555765646833421 / 4140424313277722594926116369851841948924 < 181898961 / 100000000
+'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.belowTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'strictRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'strictImprovement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rebalance' does not depend on any axioms
+'belowTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Row cost      9.07037859849061e-8
+Joint saving  7.08499384560778e-7
+RAM rate      1.81898960990255340315
+New exponent  1.8189896099025534031474071491133305736802
+Old exponent  1.81898961151617361092
+Improvement   1.61362020777008e-9

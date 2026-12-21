@@ -1,13 +1,20 @@
-# Integer 3SUM on the word RAM
+# Integer 3SUM below 1.81898961
 
-[Submission.lean](Submission.lean) proves the deterministic time bound **O(n^1.81898961234)**. [CheckMission.lean](CheckMission.lean) derives the exact campaign target of 1.818989613926173611 and checks the ribbon rank statement.
+Locally Lean-checked exponent **1.8189896099025534031474071491133305736802…**
 
-See [3SUM.md](3SUM.md) for the argument, attribution and full build instructions. After building `Submission`, run the campaign checks from this directory.
+The statement is Race.bound in Submission.lean. See BREAK.md for the argument and Checks.txt for the arithmetic audit. Race.belowTarget compares the exact fraction to 181898961/100000000. The full entry point compiled locally using an incremental build. VerifyTarget.lean independently imports Submission and checks both theorem types. See Verification.txt for the verification scope and axiom output. External leaderboard verification is separate.
+
+## Reproduction
+
+Use Lean 4.33.1 with the pinned Mathlib version and Python 3.11 or newer.
 
 ```sh
-lake env lean CheckMission.lean
+lean -DautoImplicit=false CheckNumbers.lean
+python3 audit.py
+lake exe cache get
+LEAN_NUM_THREADS=2 lake build Submission
+lake env lean Submission.lean
+lake env lean VerifyTarget.lean
 ```
 
-[Big O Speedrun verification request #408](https://github.com/bigospeedrun/verifier/issues/408) uses the [original submission commit](https://github.com/RasmusRahbekOestergaard-New/ErdosMath/tree/c345a5166cf39ccabab6dec28f836e85bc44b93d), where the verifier can find the proof at the repository root.
-
-The 3SUM sources are covered by [LICENSE-3SUM](LICENSE-3SUM) and [NOTICE](NOTICE).
+The full build includes the original large polynomial certificates. No precompiled Lean objects are distributed in this source archive. See LICENSE, NOTICE and Chen-README.md for the upstream attribution.

@@ -1,0 +1,2 @@
+'Boost.Turn.Tilt.TwoSided.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boost.Turn.Tilt.TwoSided.familyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
