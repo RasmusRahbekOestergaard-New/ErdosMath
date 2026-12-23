@@ -22,3 +22,7 @@ lake env lean VerifyTarget.lean
 ```
 
 The numerical checks alone do not establish the running time. VerifyTarget checks the exact type of Race.bound and the decimal enclosure. Inspect the printed axioms. The inherited search scripts, verification logs and design notes describe earlier work. See LICENSE, NOTICE and UPSTREAM.md for attribution.
+
+## Standalone geometry checks
+
+Run `sh check.sh` with the pinned Lean and Python. It extracts the polynomial coefficients and rational rectangle tree from this branch and kernel-checks them independently of Mathlib. The generated CheckCones.lean and CheckTree.lean files are temporary. These checks complement the full build.
