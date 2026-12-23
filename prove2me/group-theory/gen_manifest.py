@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cut GroupTheory/GroupTheory/{CyclicNumbers,OrderTwoP}.lean into Prove2Me items and write upload_manifest.json.
+"""Cut GroupTheory/GroupTheory/{CyclicNumbers,OrderTwoP,Frobenius}.lean into Prove2Me items and write upload_manifest.json.
 
 No definition bundle is needed: every statement uses Mathlib only. Each public theorem gets a statement
 file and a self-contained solution: its whole source file with every declaration made private, and a
@@ -16,7 +16,7 @@ def body_of(fname):
     src = open(os.path.join(SRC_DIR, fname), encoding='utf-8').read()
     assert 'sorry' not in src and 'native_decide' not in src
     src = re.sub(r'^(@\[simp\] )?theorem ', lambda m: (m.group(1) or '') + 'private theorem ', src, flags=re.M)
-    src = re.sub(r'^def ', 'private def ', src, flags=re.M)
+    src = re.sub(r'^(noncomputable )?def ', lambda m: 'private ' + (m.group(1) or '') + 'def ', src, flags=re.M)
     return src.rstrip() + '\n'
 
 T = {}  # name -> (file, title, signature, call args, nl, explanation, target)
@@ -44,6 +44,15 @@ T['isCyclic_or_nonempty_mulEquiv_dihedralGroup'] = ('OrderTwoP.lean', 'Groups of
   "{G : Type*} [Group G] [Finite G] {p : ℕ} (hp : p.Prime)\n    (hp2 : p ≠ 2) (hG : Nat.card G = 2 * p) :\n    IsCyclic G ∨ Nonempty (G ≃* DihedralGroup p)", ' hp hp2 hG',
   r"For an odd prime $p$, every group of order $2p$ is cyclic or isomorphic to the dihedral group $D_p$ of order $2p$.",
   r"Cauchy gives $a$ of order $p$ and $b$ of order $2$. $\langle a \rangle$ has index 2, so it is normal and $b \notin \langle a \rangle$; write $bab^{-1} = a^k$. Conjugating twice gives $a^{k^2} = a$, so $k^2 \equiv 1 \pmod p$ and $k \equiv \pm 1$. If $k \equiv 1$, $a$ and $b$ commute and $ab$ has order $2p$. If $k \equiv -1$, the relations $a^p = b^2 = 1$, $bab = a^{-1}$ define a homomorphism $D_p \to G$ ($r_i \mapsto a^i$, $sr_i \mapsto ba^i$), injective because $a$ has order $p$ and $b \notin \langle a\rangle$, hence bijective as both groups have order $2p$.", True)
+
+T['frobenius'] = ('Frobenius.lean', "Frobenius's theorem on solutions of x^n = 1",
+  "{G : Type*} [Group G] [Finite G] {n : ℕ} (hn : n ∣ Nat.card G) :\n    n ∣ Nat.card {x : G // x ^ n = 1}", ' hn',
+  r"**Frobenius (1895).** If $n$ divides the order of a finite group $G$, then $n$ divides the number of solutions of $x^n = 1$ in $G$.",
+  r"Strong induction on $|G|$ and, for fixed $G$, downward induction on the divisor $n$ ($n = |G|$ is trivial). Take a prime $p$ with $pn \mid |G|$, write $n = p^\alpha m$ with $p \nmid m$, and let $A(k)$ count solutions of $x^k = 1$. Splitting each solution into its $p$-part $y$ and its $p'$-part $z \in C(y)$ gives $A(pn) - A(n) = \sum A(C(y), m)$ over the $y$ of order exactly $p^{\alpha+1}$. The sum is divisible by $p^\alpha$: elements generating the same cyclic group come in blocks of $\varphi(p^{\alpha+1}) = p^\alpha(p-1)$ with equal centralizers. It is divisible by $m$: a conjugacy class contributes $|G : C(y)| \cdot A(C(y), m)$; if $C(y) < G$, induction gives $\gcd(m, |C(y)|) \mid A(C(y), m)$, and $m \mid |G:C(y)| \gcd(m, |C(y)|)$ because $m \mid |G|$; if $y$ is central, $A(G, m) = A(G/\langle y \rangle, m)$ (the $m$-th power map is bijective on $\langle y\rangle$) and induction applies to $G/\langle y\rangle$. Since $pn \mid A(pn)$ by the downward induction, $n \mid A(n)$.", True)
+T['frobenius_gcd'] = ('Frobenius.lean', "Frobenius's theorem, gcd form",
+  "{G : Type*} [Group G] [Finite G] (n : ℕ) :\n    n.gcd (Nat.card G) ∣ Nat.card {x : G // x ^ n = 1}", ' n',
+  r"For every finite group $G$ and every $n \ge 0$, $\gcd(n, |G|)$ divides the number of solutions of $x^n = 1$ in $G$.",
+  r"Every element has order dividing $|G|$, so $x^n = 1$ if and only if $x^{\gcd(n, |G|)} = 1$; apply Frobenius's theorem to the divisor $\gcd(n, |G|)$ of $|G|$. (The proof of Frobenius's theorem is included: strong induction on $|G|$ and downward induction on $n$, splitting solutions into $p$-parts and $p'$-parts and counting by cyclic subgroups and by conjugacy classes.)", False)
 
 for d in ('Theorems', 'Solutions'): os.makedirs(os.path.join(S, d), exist_ok=True)
 man = {'tag': 'group-theory', 'environment': {'lean': 'leanprover/lean4:v4.33.1', 'mathlib_rev': ENV},

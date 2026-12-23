@@ -95,6 +95,36 @@
    "private": false,
    "statement_draft": false,
    "is_target": true
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.frobenius",
+   "theorem_title": "Frobenius's theorem on solutions of x^n = 1",
+   "preamble": "import Mathlib\n\n",
+   "formal_statement": "theorem GroupTheoryExtra.frobenius {G : Type*} [Group G] [Finite G] {n : ℕ} (hn : n ∣ Nat.card G) :\n    n ∣ Nat.card {x : G // x ^ n = 1} := by sorry",
+   "natural_language_statement": "**Frobenius (1895).** If $n$ divides the order of a finite group $G$, then $n$ divides the number of solutions of $x^n = 1$ in $G$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (GroupTheory folder), 2026",
+   "tags": [
+    "group-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.frobenius_gcd",
+   "theorem_title": "Frobenius's theorem, gcd form",
+   "preamble": "import Mathlib\n\n",
+   "formal_statement": "theorem GroupTheoryExtra.frobenius_gcd {G : Type*} [Group G] [Finite G] (n : ℕ) :\n    n.gcd (Nat.card G) ∣ Nat.card {x : G // x ^ n = 1} := by sorry",
+   "natural_language_statement": "For every finite group $G$ and every $n \\ge 0$, $\\gcd(n, |G|)$ divides the number of solutions of $x^n = 1$ in $G$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (GroupTheory folder), 2026",
+   "tags": [
+    "group-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
   }
  ],
  "solutions": [
@@ -138,6 +168,20 @@
    "file": "Solutions/Sol_GroupTheoryExtra_isCyclic_or_nonempty_mulEquiv_dihedralGroup.lean",
    "proof_type": "prove",
    "explanation": "Cauchy gives $a$ of order $p$ and $b$ of order $2$. $\\langle a \\rangle$ has index 2, so it is normal and $b \\notin \\langle a \\rangle$; write $bab^{-1} = a^k$. Conjugating twice gives $a^{k^2} = a$, so $k^2 \\equiv 1 \\pmod p$ and $k \\equiv \\pm 1$. If $k \\equiv 1$, $a$ and $b$ commute and $ab$ has order $2p$. If $k \\equiv -1$, the relations $a^p = b^2 = 1$, $bab = a^{-1}$ define a homomorphism $D_p \\to G$ ($r_i \\mapsto a^i$, $sr_i \\mapsto ba^i$), injective because $a$ has order $p$ and $b \\notin \\langle a\\rangle$, hence bijective as both groups have order $2p$. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.frobenius",
+   "file": "Solutions/Sol_GroupTheoryExtra_frobenius.lean",
+   "proof_type": "prove",
+   "explanation": "Strong induction on $|G|$ and, for fixed $G$, downward induction on the divisor $n$ ($n = |G|$ is trivial). Take a prime $p$ with $pn \\mid |G|$, write $n = p^\\alpha m$ with $p \\nmid m$, and let $A(k)$ count solutions of $x^k = 1$. Splitting each solution into its $p$-part $y$ and its $p'$-part $z \\in C(y)$ gives $A(pn) - A(n) = \\sum A(C(y), m)$ over the $y$ of order exactly $p^{\\alpha+1}$. The sum is divisible by $p^\\alpha$: elements generating the same cyclic group come in blocks of $\\varphi(p^{\\alpha+1}) = p^\\alpha(p-1)$ with equal centralizers. It is divisible by $m$: a conjugacy class contributes $|G : C(y)| \\cdot A(C(y), m)$; if $C(y) < G$, induction gives $\\gcd(m, |C(y)|) \\mid A(C(y), m)$, and $m \\mid |G:C(y)| \\gcd(m, |C(y)|)$ because $m \\mid |G|$; if $y$ is central, $A(G, m) = A(G/\\langle y \\rangle, m)$ (the $m$-th power map is bijective on $\\langle y\\rangle$) and induction applies to $G/\\langle y\\rangle$. Since $pn \\mid A(pn)$ by the downward induction, $n \\mid A(n)$. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.frobenius_gcd",
+   "file": "Solutions/Sol_GroupTheoryExtra_frobenius_gcd.lean",
+   "proof_type": "prove",
+   "explanation": "Every element has order dividing $|G|$, so $x^n = 1$ if and only if $x^{\\gcd(n, |G|)} = 1$; apply Frobenius's theorem to the divisor $\\gcd(n, |G|)$ of $|G|$. (The proof of Frobenius's theorem is included: strong induction on $|G|$ and downward induction on $n$, splitting solutions into $p$-parts and $p'$-parts and counting by cyclic subgroups and by conjugacy classes.) The solution uses only propext, Classical.choice and Quot.sound.",
    "imports_theorems": []
   }
  ]
