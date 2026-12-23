@@ -1,2 +1,3 @@
 import GroupTheory.CyclicNumbers
+import GroupTheory.Frobenius
 import GroupTheory.OrderTwoP

@@ -1,0 +1,188 @@
+{
+ "tag": "group-theory",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [],
+ "theorems": [
+  {
+   "theorem_name": "GroupTheoryExtra.isCyclic_of_coprime_totient",
+   "theorem_title": "Szele's theorem: gcd(n, φ(n)) = 1 forces cyclic",
+   "preamble": "import Mathlib\n\n",
+   "formal_statement": "theorem GroupTheoryExtra.isCyclic_of_coprime_totient {G : Type*} [Group G] [Finite G]\n    (h : (Nat.card G).Coprime (Nat.totient (Nat.card G))) : IsCyclic G := by sorry",
+   "natural_language_statement": "A finite group $G$ whose order $n$ satisfies $\\gcd(n, \\varphi(n)) = 1$ is cyclic.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (GroupTheory folder), 2026",
+   "tags": [
+    "group-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.exists_not_isCyclic_of_not_coprime_totient",
+   "theorem_title": "Szele's theorem: a non-cyclic group when gcd(n, φ(n)) > 1",
+   "preamble": "import Mathlib\n\n",
+   "formal_statement": "theorem GroupTheoryExtra.exists_not_isCyclic_of_not_coprime_totient {n : ℕ} (hn : 0 < n) (h : ¬ n.Coprime (Nat.totient n)) :\n    ∃ (G : Type) (_ : Group G) (_ : Finite G), Nat.card G = n ∧ ¬ IsCyclic G := by sorry",
+   "natural_language_statement": "If $n > 0$ and $\\gcd(n, \\varphi(n)) \\ne 1$, there is a finite group of order $n$ that is not cyclic.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (GroupTheory folder), 2026",
+   "tags": [
+    "group-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.forall_isCyclic_iff_coprime_totient",
+   "theorem_title": "Szele's theorem on cyclic numbers",
+   "preamble": "import Mathlib\n\n",
+   "formal_statement": "theorem GroupTheoryExtra.forall_isCyclic_iff_coprime_totient {n : ℕ} (hn : 0 < n) :\n    (∀ (G : Type) [Group G] [Finite G], Nat.card G = n → IsCyclic G) ↔ n.Coprime (Nat.totient n) := by sorry",
+   "natural_language_statement": "**Szele (1947).** For $n > 0$, every group of order $n$ is cyclic if and only if $\\gcd(n, \\varphi(n)) = 1$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (GroupTheory folder), 2026",
+   "tags": [
+    "group-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.isCyclic_of_card_eq_prime_mul_prime",
+   "theorem_title": "Groups of order pq with p ∤ q − 1 are cyclic",
+   "preamble": "import Mathlib\n\n",
+   "formal_statement": "theorem GroupTheoryExtra.isCyclic_of_card_eq_prime_mul_prime {G : Type*} [Group G] [Finite G] {p q : ℕ}\n    (hp : p.Prime) (hq : q.Prime) (hpq : p < q) (h : ¬ p ∣ q - 1) (hG : Nat.card G = p * q) :\n    IsCyclic G := by sorry",
+   "natural_language_statement": "If $p < q$ are primes with $p \\nmid q - 1$, every group of order $pq$ is cyclic.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (GroupTheory folder), 2026",
+   "tags": [
+    "group-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.exists_not_isCyclic_card_eq_prime_mul_prime",
+   "theorem_title": "A non-cyclic group of order pq when p ∣ q − 1",
+   "preamble": "import Mathlib\n\n",
+   "formal_statement": "theorem GroupTheoryExtra.exists_not_isCyclic_card_eq_prime_mul_prime {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (h : p ∣ q - 1) :\n    ∃ (G : Type) (_ : Group G) (_ : Finite G), Nat.card G = p * q ∧ ¬ IsCyclic G := by sorry",
+   "natural_language_statement": "If $p$, $q$ are primes with $p \\mid q - 1$, there is a non-cyclic group of order $pq$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (GroupTheory folder), 2026",
+   "tags": [
+    "group-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.isCyclic_or_nonempty_mulEquiv_dihedralGroup",
+   "theorem_title": "Groups of order 2p are cyclic or dihedral",
+   "preamble": "import Mathlib\n\n",
+   "formal_statement": "theorem GroupTheoryExtra.isCyclic_or_nonempty_mulEquiv_dihedralGroup {G : Type*} [Group G] [Finite G] {p : ℕ} (hp : p.Prime)\n    (hp2 : p ≠ 2) (hG : Nat.card G = 2 * p) :\n    IsCyclic G ∨ Nonempty (G ≃* DihedralGroup p) := by sorry",
+   "natural_language_statement": "For an odd prime $p$, every group of order $2p$ is cyclic or isomorphic to the dihedral group $D_p$ of order $2p$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (GroupTheory folder), 2026",
+   "tags": [
+    "group-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.frobenius",
+   "theorem_title": "Frobenius's theorem on solutions of x^n = 1",
+   "preamble": "import Mathlib\n\n",
+   "formal_statement": "theorem GroupTheoryExtra.frobenius {G : Type*} [Group G] [Finite G] {n : ℕ} (hn : n ∣ Nat.card G) :\n    n ∣ Nat.card {x : G // x ^ n = 1} := by sorry",
+   "natural_language_statement": "**Frobenius (1895).** If $n$ divides the order of a finite group $G$, then $n$ divides the number of solutions of $x^n = 1$ in $G$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (GroupTheory folder), 2026",
+   "tags": [
+    "group-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.frobenius_gcd",
+   "theorem_title": "Frobenius's theorem, gcd form",
+   "preamble": "import Mathlib\n\n",
+   "formal_statement": "theorem GroupTheoryExtra.frobenius_gcd {G : Type*} [Group G] [Finite G] (n : ℕ) :\n    n.gcd (Nat.card G) ∣ Nat.card {x : G // x ^ n = 1} := by sorry",
+   "natural_language_statement": "For every finite group $G$ and every $n \\ge 0$, $\\gcd(n, |G|)$ divides the number of solutions of $x^n = 1$ in $G$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (GroupTheory folder), 2026",
+   "tags": [
+    "group-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "GroupTheoryExtra.isCyclic_of_coprime_totient",
+   "file": "Solutions/Sol_GroupTheoryExtra_isCyclic_of_coprime_totient.lean",
+   "proof_type": "prove",
+   "explanation": "If $p^2 \\mid n$ then $p \\mid \\varphi(n)$, so $n$ is squarefree and $G$ is a Z-group (all Sylow subgroups cyclic). By Mathlib's classification, $G \\cong N \\rtimes_\\psi H$ with $N$, $H$ cyclic. For $x \\in H$ the order of $\\psi(x)$ divides $|H|$, which divides $n$, and $|\\mathrm{Aut}\\,N| = \\varphi(|N|)$, which divides $\\varphi(n)$; so $\\psi$ is trivial and $G$ is abelian. An abelian Z-group has exponent $|G|$, hence is cyclic. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.exists_not_isCyclic_of_not_coprime_totient",
+   "file": "Solutions/Sol_GroupTheoryExtra_exists_not_isCyclic_of_not_coprime_totient.lean",
+   "proof_type": "prove",
+   "explanation": "Take a prime $p$ dividing $n$ and $\\varphi(n) = \\prod_{q^k \\| n} q^{k-1}(q-1)$. Either $p^2 \\mid n$, and $C_p \\times C_p \\times C_{n/p^2}$ has exponent dividing $n/p < n$; or $p \\mid q - 1$ for a prime $q \\mid n$, and $(C_q \\rtimes C_p) \\times C_{n/pq}$ is non-abelian, where $C_p$ is the subgroup of $\\mathrm{Aut}(C_q) \\cong (\\mathbb{Z}/q)^\\times$ generated by an element of order $p$ (Cauchy). The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.forall_isCyclic_iff_coprime_totient",
+   "file": "Solutions/Sol_GroupTheoryExtra_forall_isCyclic_iff_coprime_totient.lean",
+   "proof_type": "prove",
+   "explanation": "Sufficiency: a group of order $n$ with $\\gcd(n,\\varphi(n)) = 1$ is a Z-group, hence a semidirect product $N \\rtimes H$ of cyclic groups; the action has order dividing both $|H|$ and $\\varphi(|N|)$, so it is trivial and the group is abelian of exponent $n$, hence cyclic. Necessity: a common prime $p$ of $n$ and $\\varphi(n)$ gives either $p^2 \\mid n$ (use $C_p \\times C_p \\times C_{n/p^2}$) or a prime $q \\mid n$ with $p \\mid q-1$ (use the non-abelian $(C_q \\rtimes C_p) \\times C_{n/pq}$). The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.isCyclic_of_card_eq_prime_mul_prime",
+   "file": "Solutions/Sol_GroupTheoryExtra_isCyclic_of_card_eq_prime_mul_prime.lean",
+   "proof_type": "prove",
+   "explanation": "$\\varphi(pq) = (p-1)(q-1)$, and neither $p$ nor $q$ divides it ($p \\nmid p - 1$, $p \\nmid q - 1$ by hypothesis, and $q > p - 1, q - 1$). So $\\gcd(pq, \\varphi(pq)) = 1$ and Szele's criterion applies. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.exists_not_isCyclic_card_eq_prime_mul_prime",
+   "file": "Solutions/Sol_GroupTheoryExtra_exists_not_isCyclic_card_eq_prime_mul_prime.lean",
+   "proof_type": "prove",
+   "explanation": "$\\mathrm{Aut}(C_q)$ has order $q - 1$, so by Cauchy it has an element $\\sigma$ of order $p$. The semidirect product $C_q \\rtimes \\langle\\sigma\\rangle$ has order $pq$ and is non-abelian, since $\\sigma$ moves some $x \\in C_q$ and then $x$ and $\\sigma$ do not commute. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.isCyclic_or_nonempty_mulEquiv_dihedralGroup",
+   "file": "Solutions/Sol_GroupTheoryExtra_isCyclic_or_nonempty_mulEquiv_dihedralGroup.lean",
+   "proof_type": "prove",
+   "explanation": "Cauchy gives $a$ of order $p$ and $b$ of order $2$. $\\langle a \\rangle$ has index 2, so it is normal and $b \\notin \\langle a \\rangle$; write $bab^{-1} = a^k$. Conjugating twice gives $a^{k^2} = a$, so $k^2 \\equiv 1 \\pmod p$ and $k \\equiv \\pm 1$. If $k \\equiv 1$, $a$ and $b$ commute and $ab$ has order $2p$. If $k \\equiv -1$, the relations $a^p = b^2 = 1$, $bab = a^{-1}$ define a homomorphism $D_p \\to G$ ($r_i \\mapsto a^i$, $sr_i \\mapsto ba^i$), injective because $a$ has order $p$ and $b \\notin \\langle a\\rangle$, hence bijective as both groups have order $2p$. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.frobenius",
+   "file": "Solutions/Sol_GroupTheoryExtra_frobenius.lean",
+   "proof_type": "prove",
+   "explanation": "Strong induction on $|G|$ and, for fixed $G$, downward induction on the divisor $n$ ($n = |G|$ is trivial). Take a prime $p$ with $pn \\mid |G|$, write $n = p^\\alpha m$ with $p \\nmid m$, and let $A(k)$ count solutions of $x^k = 1$. Splitting each solution into its $p$-part $y$ and its $p'$-part $z \\in C(y)$ gives $A(pn) - A(n) = \\sum A(C(y), m)$ over the $y$ of order exactly $p^{\\alpha+1}$. The sum is divisible by $p^\\alpha$: elements generating the same cyclic group come in blocks of $\\varphi(p^{\\alpha+1}) = p^\\alpha(p-1)$ with equal centralizers. It is divisible by $m$: a conjugacy class contributes $|G : C(y)| \\cdot A(C(y), m)$; if $C(y) < G$, induction gives $\\gcd(m, |C(y)|) \\mid A(C(y), m)$, and $m \\mid |G:C(y)| \\gcd(m, |C(y)|)$ because $m \\mid |G|$; if $y$ is central, $A(G, m) = A(G/\\langle y \\rangle, m)$ (the $m$-th power map is bijective on $\\langle y\\rangle$) and induction applies to $G/\\langle y\\rangle$. Since $pn \\mid A(pn)$ by the downward induction, $n \\mid A(n)$. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "GroupTheoryExtra.frobenius_gcd",
+   "file": "Solutions/Sol_GroupTheoryExtra_frobenius_gcd.lean",
+   "proof_type": "prove",
+   "explanation": "Every element has order dividing $|G|$, so $x^n = 1$ if and only if $x^{\\gcd(n, |G|)} = 1$; apply Frobenius's theorem to the divisor $\\gcd(n, |G|)$ of $|G|$. (The proof of Frobenius's theorem is included: strong induction on $|G|$ and downward induction on $n$, splitting solutions into $p$-parts and $p'$-parts and counting by cyclic subgroups and by conjugacy classes.) The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  }
+ ]
+}
