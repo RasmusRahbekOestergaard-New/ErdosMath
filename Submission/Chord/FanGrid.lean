@@ -132,6 +132,7 @@ theorem above14 {u v w h : ℚ} (e : (511/500) ≤ u ∧ v ≤ (1027/1000) ∧ 3
   obtain ⟨ht,z,hz,hn⟩ := below
   have ec : (511/500) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (1027/1000) ∧ 363936661000*(v:ℝ) + 359237049153 ≤ 5000000000000*(w:ℝ) := by exact_mod_cast e
   obtain ⟨e₁,e₂,e₃⟩ := ec
+  exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
   have b := mul_le_mul_of_nonneg_right (r.trans e₂) hz.le
@@ -168,6 +169,7 @@ theorem above13 {u v w h : ℚ} (e : (203/200) ≤ u ∧ v ≤ (511/500) ∧ 284
   obtain ⟨ht,z,hz,hn⟩ := below
   have ec : (203/200) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (511/500) ∧ 284066126000*(v:ℝ) + 733336862601 ≤ 7000000000000*(w:ℝ) := by exact_mod_cast e
   obtain ⟨e₁,e₂,e₃⟩ := ec
+  exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
   have b := mul_le_mul_of_nonneg_right (r.trans e₂) hz.le
@@ -204,6 +206,7 @@ theorem above12 {u v w h : ℚ} (e : (10051/10000) ≤ u ∧ v ≤ (203/200) ∧
   obtain ⟨ht,z,hz,hn⟩ := below
   have ec : (10051/10000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (203/200) ∧ 7110721850000*(v:ℝ) + 7231865046337 ≤ 99000000000000*(w:ℝ) := by exact_mod_cast e
   obtain ⟨e₁,e₂,e₃⟩ := ec
+  exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
   have b := mul_le_mul_of_nonneg_right (r.trans e₂) hz.le
@@ -240,6 +243,7 @@ theorem above11 {u v w h : ℚ} (e : (10003/10000) ≤ u ∧ v ≤ (10051/10000)
   obtain ⟨ht,z,hz,hn⟩ := below
   have ec : (10003/10000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (10051/10000) ∧ 102460166000*(v:ℝ) + 71306397187 ≤ 1200000000000*(w:ℝ) := by exact_mod_cast e
   obtain ⟨e₁,e₂,e₃⟩ := ec
+  exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
   have b := mul_le_mul_of_nonneg_right (r.trans e₂) hz.le
@@ -276,6 +280,7 @@ theorem above10 {u v w h : ℚ} (e : (24963/25000) ≤ u ∧ v ≤ (10003/10000)
   obtain ⟨ht,z,hz,hn⟩ := below
   have ec : (24963/25000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (10003/10000) ∧ 8143344850000*(v:ℝ) + 4744178654941 ≤ 89000000000000*(w:ℝ) := by exact_mod_cast e
   obtain ⟨e₁,e₂,e₃⟩ := ec
+  exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
   have b := mul_le_mul_of_nonneg_right (r.trans e₂) hz.le
@@ -312,6 +317,7 @@ theorem above9 {u v w h : ℚ} (e : (99787/100000) ≤ u ∧ v ≤ (24963/25000)
   obtain ⟨ht,z,hz,hn⟩ := below
   have ec : (99787/100000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (24963/25000) ∧ 6095224400000*(v:ℝ) + 3317230667467 ≤ 65000000000000*(w:ℝ) := by exact_mod_cast e
   obtain ⟨e₁,e₂,e₃⟩ := ec
+  exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
   have b := mul_le_mul_of_nonneg_right (r.trans e₂) hz.le
@@ -348,6 +354,7 @@ theorem above8 {u v w h : ℚ} (e : (49881/50000) ≤ u ∧ v ≤ (99787/100000)
   obtain ⟨ht,z,hz,hn⟩ := below
   have ec : (49881/50000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (99787/100000) ∧ 473089200000*(v:ℝ) + 250954806111 ≤ 5000000000000*(w:ℝ) := by exact_mod_cast e
   obtain ⟨e₁,e₂,e₃⟩ := ec
+  exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
   have b := mul_le_mul_of_nonneg_right (r.trans e₂) hz.le
@@ -384,6 +391,7 @@ theorem above7 {u v w h : ℚ} (e : (399/400) ≤ u ∧ v ≤ (49881/50000) ∧ 
   obtain ⟨ht,z,hz,hn⟩ := below
   have ec : (399/400) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (49881/50000) ∧ 284897300000*(v:ℝ) + 149531587863 ≤ 3000000000000*(w:ℝ) := by exact_mod_cast e
   obtain ⟨e₁,e₂,e₃⟩ := ec
+  exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
   have b := mul_le_mul_of_nonneg_right (r.trans e₂) hz.le
@@ -420,6 +428,7 @@ theorem above6 {u v w h : ℚ} (e : (3989/4000) ≤ u ∧ v ≤ (399/400) ∧ 95
   obtain ⟨ht,z,hz,hn⟩ := below
   have ec : (3989/4000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (399/400) ∧ 95313976000*(v:ℝ) + 49496523811 ≤ 1000000000000*(w:ℝ) := by exact_mod_cast e
   obtain ⟨e₁,e₂,e₃⟩ := ec
+  exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
   have b := mul_le_mul_of_nonneg_right (r.trans e₂) hz.le
@@ -456,6 +465,7 @@ theorem above5 {u v w h : ℚ} (e : (4983/5000) ≤ u ∧ v ≤ (3989/4000) ∧ 
   obtain ⟨ht,z,hz,hn⟩ := below
   have ec : (4983/5000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (3989/4000) ∧ 96162200000*(v:ℝ) + 48650632427 ≤ 1000000000000*(w:ℝ) := by exact_mod_cast e
   obtain ⟨e₁,e₂,e₃⟩ := ec
+  exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
   have b := mul_le_mul_of_nonneg_right (r.trans e₂) hz.le
@@ -492,6 +502,7 @@ theorem above4 {u v w h : ℚ} (e : (2487/2500) ≤ u ∧ v ≤ (4983/5000) ∧ 
   obtain ⟨ht,z,hz,hn⟩ := below
   have ec : (2487/2500) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (4983/5000) ∧ 221581321250*(v:ℝ) + 104265287373 ≤ 2250000000000*(w:ℝ) := by exact_mod_cast e
   obtain ⟨e₁,e₂,e₃⟩ := ec
+  exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
   have b := mul_le_mul_of_nonneg_right (r.trans e₂) hz.le
@@ -528,6 +539,7 @@ theorem above3 {u v w h : ℚ} (e : (99/100) ≤ u ∧ v ≤ (2487/2500) ∧ 157
   obtain ⟨ht,z,hz,hn⟩ := below
   have ec : (99/100) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (2487/2500) ∧ 157208630000*(v:ℝ) + 60071778711 ≤ 1500000000000*(w:ℝ) := by exact_mod_cast e
   obtain ⟨e₁,e₂,e₃⟩ := ec
+  exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
   have b := mul_le_mul_of_nonneg_right (r.trans e₂) hz.le
@@ -564,6 +576,7 @@ theorem above2 {u v w h : ℚ} (e : (977/1000) ≤ u ∧ v ≤ (99/100) ∧ 3988
   obtain ⟨ht,z,hz,hn⟩ := below
   have ec : (977/1000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (99/100) ∧ 398848358250*(v:ℝ) + 72508157223 ≤ 3250000000000*(w:ℝ) := by exact_mod_cast e
   obtain ⟨e₁,e₂,e₃⟩ := ec
+  exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
   have b := mul_le_mul_of_nonneg_right (r.trans e₂) hz.le
@@ -600,6 +613,7 @@ theorem above1 {u v w h : ℚ} (e : (951/1000) ≤ u ∧ v ≤ (977/1000) ∧ 44
   obtain ⟨ht,z,hz,hn⟩ := below
   have ec : (951/1000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (977/1000) ∧ 4457110625000*(v:ℝ) - 657133054759 ≤ 26000000000000*(w:ℝ) := by exact_mod_cast e
   obtain ⟨e₁,e₂,e₃⟩ := ec
+  exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
   have b := mul_le_mul_of_nonneg_right (r.trans e₂) hz.le
@@ -636,6 +650,7 @@ theorem above0 {u v w h : ℚ} (e : (2283/2500) ≤ u ∧ v ≤ (951/1000) ∧ 3
   obtain ⟨ht,z,hz,hn⟩ := below
   have ec : (2283/2500) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (951/1000) ∧ 390760902500*(v:ℝ) - 139155356163 ≤ 1687500000000*(w:ℝ) := by exact_mod_cast e
   obtain ⟨e₁,e₂,e₃⟩ := ec
+  exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
   have b := mul_le_mul_of_nonneg_right (r.trans e₂) hz.le
