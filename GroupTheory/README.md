@@ -1,6 +1,6 @@
 # Theorems from finite group theory
 
-Not an Erdős problem. Lean formalisations of classical results on small finite groups that, as far
+Not an Erdős problem. Lean formalisations of classical results on finite groups that, as far
 as we could find, are not in Mathlib. They build on Mathlib's Sylow theory, its Z-groups
 (`IsZGroup`, all Sylow subgroups cyclic) and Schur–Zassenhaus.
 
@@ -38,3 +38,21 @@ dividing `n` and `φ(n) = ∏ q^(k−1)(q − 1)` gives either `p² ∣ n`, and 
 Proof: Cauchy gives `a` of order `p` and `b` of order 2. `⟨a⟩` has index 2, so it is normal and
 `b a b⁻¹ = a^k` with `k² ≡ 1 (mod p)`, so `k ≡ ±1`. If `k ≡ 1`, `ab` has order `2p`; if `k ≡ −1`,
 `dihedralLift` is an injective map between groups of the same order.
+
+## Frobenius's theorem (`Frobenius.lean`)
+
+| Result | Declaration | Content |
+|---|---|---|
+| **Frobenius (1895)** | `frobenius` | if `n` divides `|G|`, then `n` divides the number of solutions of `xⁿ = 1` in `G` |
+| general form | `frobenius_gcd` | for every `n`, `gcd(n, |G|)` divides the number of solutions of `xⁿ = 1` |
+| splitting | `solCount_mul` | for coprime `s`, `t`: `#{x : x^(st) = 1} = ∑_{y^s = 1} #{z ∈ C(y) : z^t = 1}` |
+| — | `solCount_quotient_central` | quotienting by a central `⟨z⟩` of order prime to `m` keeps `#{x : x^m = 1}` |
+
+Proof (in the style of P. Hall): strong induction on `|G|`, and for fixed `G` downward induction on
+the divisor `n` (the case `n = |G|` is trivial). Take a prime `p` with `pn ∣ |G|` and write
+`n = p^α m`, `p ∤ m`. By `solCount_mul`, `A(pn) − A(n) = ∑ A(C(y), m)` over the `y` of order
+exactly `p^(α+1)`. The sum is divisible by `p^α`, since the `y` generating the same cyclic group
+come in blocks of `φ(p^(α+1)) = p^α(p − 1)` with the same centralizer, and by `m`, since a
+conjugacy class contributes `|G : C(y)| · A(C(y), m)`: if `C(y) < G`, induction gives
+`gcd(m, |C(y)|) ∣ A(C(y), m)`, and if `y` is central, `A(G, m) = A(G/⟨y⟩, m)` and induction applies
+to `G/⟨y⟩`. As `pn ∣ A(pn)` by the downward induction, `n ∣ A(n)`.
