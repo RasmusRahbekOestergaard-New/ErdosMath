@@ -260,6 +260,96 @@
    "private": false,
    "statement_draft": false,
    "is_target": true
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.eq_of_tendsto_div",
+   "theorem_title": "An entire function with f(z)/z → 0 is constant",
+   "preamble": "import Mathlib.Analysis.Complex.RemovableSingularity\nimport Mathlib.Analysis.Complex.Liouville\nimport Mathlib.Analysis.Complex.TaylorSeries\nimport Mathlib.Analysis.Complex.OpenMapping\nimport Mathlib.Analysis.Complex.Polynomial.Basic\nimport Mathlib.Analysis.Meromorphic.Basic\nimport Mathlib.Analysis.SpecialFunctions.Complex.Analytic\nimport Mathlib.RingTheory.RootsOfUnity.Complex\nimport Mathlib.Analysis.Complex.Schwarz\nimport Mathlib.Analysis.Complex.AbsMax\nimport Mathlib.Analysis.Complex.HasPrimitives\nimport Mathlib.Analysis.Meromorphic.Order\nimport Mathlib.Analysis.SpecialFunctions.Pow.Deriv\nimport Mathlib.Algebra.Polynomial.Reverse\n\nopen Complex Filter Topology Metric Set Function\nopen scoped ComplexConjugate\n\n",
+   "formal_statement": "theorem ComplexAnalysisExtra.eq_of_tendsto_div {f : ℂ → ℂ} (hf : Differentiable ℂ f)\n    (h : Tendsto (fun z => f z / z) (Bornology.cobounded ℂ) (𝓝 0)) (z w : ℂ) : f z = f w := by sorry",
+   "natural_language_statement": "If $f : \\mathbb{C} \\to \\mathbb{C}$ is entire and $f(z)/z \\to 0$ as $|z| \\to \\infty$ (sublinear growth), then $f$ is constant: $f(z) = f(w)$ for all $z, w$.\n\nLean source: `ComplexAnalysis/ComplexAnalysis/Further.lean` in the ErdosMath repository (Rasmus Østergaard, written with Claude). Uses only Mathlib and the axioms propext, Classical.choice, Quot.sound.",
+   "source": "Classical refinement of Liouville's theorem; see e.g. J. B. Conway, Functions of One Complex Variable I, Ch. IV",
+   "tags": [
+    "complex-analysis"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.eq_of_forall_ne_add_mul",
+   "theorem_title": "An entire function omitting a ray is constant",
+   "preamble": "import Mathlib.Analysis.Complex.RemovableSingularity\nimport Mathlib.Analysis.Complex.Liouville\nimport Mathlib.Analysis.Complex.TaylorSeries\nimport Mathlib.Analysis.Complex.OpenMapping\nimport Mathlib.Analysis.Complex.Polynomial.Basic\nimport Mathlib.Analysis.Meromorphic.Basic\nimport Mathlib.Analysis.SpecialFunctions.Complex.Analytic\nimport Mathlib.RingTheory.RootsOfUnity.Complex\nimport Mathlib.Analysis.Complex.Schwarz\nimport Mathlib.Analysis.Complex.AbsMax\nimport Mathlib.Analysis.Complex.HasPrimitives\nimport Mathlib.Analysis.Meromorphic.Order\nimport Mathlib.Analysis.SpecialFunctions.Pow.Deriv\nimport Mathlib.Algebra.Polynomial.Reverse\n\nopen Complex Filter Topology Metric Set Function\nopen scoped ComplexConjugate\n\n",
+   "formal_statement": "theorem ComplexAnalysisExtra.eq_of_forall_ne_add_mul {f : ℂ → ℂ} (hf : Differentiable ℂ f) {a b : ℂ} (hb : b ≠ 0)\n    (h : ∀ z, ∀ t : ℝ, 0 ≤ t → f z ≠ a + t * b) (z w : ℂ) : f z = f w := by sorry",
+   "natural_language_statement": "Let $a, b \\in \\mathbb{C}$ with $b \\ne 0$. If $f$ is entire and never takes a value on the closed ray $\\{a + tb : t \\ge 0\\}$, then $f$ is constant.\n\nLean source: `ComplexAnalysis/ComplexAnalysis/Further.lean` in the ErdosMath repository (Rasmus Østergaard, written with Claude). Uses only Mathlib and the axioms propext, Classical.choice, Quot.sound.",
+   "source": "Classical exercise; a special case of the little Picard theorem",
+   "tags": [
+    "complex-analysis"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.const_or_id_of_comp_self",
+   "theorem_title": "Holomorphic idempotents f ∘ f = f are constant or the identity",
+   "preamble": "import Mathlib.Analysis.Complex.RemovableSingularity\nimport Mathlib.Analysis.Complex.Liouville\nimport Mathlib.Analysis.Complex.TaylorSeries\nimport Mathlib.Analysis.Complex.OpenMapping\nimport Mathlib.Analysis.Complex.Polynomial.Basic\nimport Mathlib.Analysis.Meromorphic.Basic\nimport Mathlib.Analysis.SpecialFunctions.Complex.Analytic\nimport Mathlib.RingTheory.RootsOfUnity.Complex\nimport Mathlib.Analysis.Complex.Schwarz\nimport Mathlib.Analysis.Complex.AbsMax\nimport Mathlib.Analysis.Complex.HasPrimitives\nimport Mathlib.Analysis.Meromorphic.Order\nimport Mathlib.Analysis.SpecialFunctions.Pow.Deriv\nimport Mathlib.Algebra.Polynomial.Reverse\n\nopen Complex Filter Topology Metric Set Function\nopen scoped ComplexConjugate\n\n",
+   "formal_statement": "theorem ComplexAnalysisExtra.const_or_id_of_comp_self {f : ℂ → ℂ} {U : Set ℂ} (ho : IsOpen U) (hc : IsPreconnected U)\n    (hd : DifferentiableOn ℂ f U) (hmaps : MapsTo f U U) (hidem : ∀ z ∈ U, f (f z) = f z) :\n    (∃ c, ∀ z ∈ U, f z = c) ∨ ∀ z ∈ U, f z = z := by sorry",
+   "natural_language_statement": "Let $U \\subseteq \\mathbb{C}$ be open and connected, and let $f$ be holomorphic on $U$ with $f(U) \\subseteq U$ and $f(f(z)) = f(z)$ for all $z \\in U$. Then $f$ is constant on $U$ or $f(z) = z$ for all $z \\in U$.\n\nLean source: `ComplexAnalysis/ComplexAnalysis/Further.lean` in the ErdosMath repository (Rasmus Østergaard, written with Claude). Uses only Mathlib and the axioms propext, Classical.choice, Quot.sound.",
+   "source": "Classical exercise",
+   "tags": [
+    "complex-analysis"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.entire_involutive",
+   "theorem_title": "Entire involutions are z ↦ z and z ↦ b − z",
+   "preamble": "import Mathlib.Analysis.Complex.RemovableSingularity\nimport Mathlib.Analysis.Complex.Liouville\nimport Mathlib.Analysis.Complex.TaylorSeries\nimport Mathlib.Analysis.Complex.OpenMapping\nimport Mathlib.Analysis.Complex.Polynomial.Basic\nimport Mathlib.Analysis.Meromorphic.Basic\nimport Mathlib.Analysis.SpecialFunctions.Complex.Analytic\nimport Mathlib.RingTheory.RootsOfUnity.Complex\nimport Mathlib.Analysis.Complex.Schwarz\nimport Mathlib.Analysis.Complex.AbsMax\nimport Mathlib.Analysis.Complex.HasPrimitives\nimport Mathlib.Analysis.Meromorphic.Order\nimport Mathlib.Analysis.SpecialFunctions.Pow.Deriv\nimport Mathlib.Algebra.Polynomial.Reverse\n\nopen Complex Filter Topology Metric Set Function\nopen scoped ComplexConjugate\n\n",
+   "formal_statement": "theorem ComplexAnalysisExtra.entire_involutive {f : ℂ → ℂ} (hf : Differentiable ℂ f) (h : ∀ z, f (f z) = z) :\n    (∀ z, f z = z) ∨ ∃ b, ∀ z, f z = -z + b := by sorry",
+   "natural_language_statement": "If $f$ is entire and $f(f(z)) = z$ for all $z \\in \\mathbb{C}$, then either $f(z) = z$ for all $z$, or there is $b \\in \\mathbb{C}$ with $f(z) = b - z$ for all $z$.\n\nLean source: `ComplexAnalysis/ComplexAnalysis/Further.lean` in the ErdosMath repository (Rasmus Østergaard, written with Claude). Uses only Mathlib and the axioms propext, Classical.choice, Quot.sound.",
+   "source": "Classical exercise",
+   "tags": [
+    "complex-analysis"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.exists_norm_eq_one_leadingCoeff_le",
+   "theorem_title": "A polynomial is at least its leading coefficient somewhere on the unit circle",
+   "preamble": "import Mathlib.Analysis.Complex.RemovableSingularity\nimport Mathlib.Analysis.Complex.Liouville\nimport Mathlib.Analysis.Complex.TaylorSeries\nimport Mathlib.Analysis.Complex.OpenMapping\nimport Mathlib.Analysis.Complex.Polynomial.Basic\nimport Mathlib.Analysis.Meromorphic.Basic\nimport Mathlib.Analysis.SpecialFunctions.Complex.Analytic\nimport Mathlib.RingTheory.RootsOfUnity.Complex\nimport Mathlib.Analysis.Complex.Schwarz\nimport Mathlib.Analysis.Complex.AbsMax\nimport Mathlib.Analysis.Complex.HasPrimitives\nimport Mathlib.Analysis.Meromorphic.Order\nimport Mathlib.Analysis.SpecialFunctions.Pow.Deriv\nimport Mathlib.Algebra.Polynomial.Reverse\n\nopen Complex Filter Topology Metric Set Function\nopen scoped ComplexConjugate\n\n",
+   "formal_statement": "theorem ComplexAnalysisExtra.exists_norm_eq_one_leadingCoeff_le (p : Polynomial ℂ) :\n    ∃ z : ℂ, ‖z‖ = 1 ∧ ‖p.leadingCoeff‖ ≤ ‖p.eval z‖ := by sorry",
+   "natural_language_statement": "For every complex polynomial $p$ there is $z$ with $|z| = 1$ and $|p(z)| \\ge |a_n|$, where $a_n$ is the leading coefficient of $p$. In particular a monic polynomial has $\\max_{|z|=1} |p(z)| \\ge 1$.\n\nLean source: `ComplexAnalysis/ComplexAnalysis/Further.lean` in the ErdosMath repository (Rasmus Østergaard, written with Claude). Uses only Mathlib and the axioms propext, Classical.choice, Quot.sound.",
+   "source": "Classical; a consequence of the maximum modulus principle",
+   "tags": [
+    "complex-analysis"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.norm_deriv_mul_le",
+   "theorem_title": "Schwarz–Pick lemma, derivative form",
+   "preamble": "import Mathlib.Analysis.Complex.RemovableSingularity\nimport Mathlib.Analysis.Complex.Liouville\nimport Mathlib.Analysis.Complex.TaylorSeries\nimport Mathlib.Analysis.Complex.OpenMapping\nimport Mathlib.Analysis.Complex.Polynomial.Basic\nimport Mathlib.Analysis.Meromorphic.Basic\nimport Mathlib.Analysis.SpecialFunctions.Complex.Analytic\nimport Mathlib.RingTheory.RootsOfUnity.Complex\nimport Mathlib.Analysis.Complex.Schwarz\nimport Mathlib.Analysis.Complex.AbsMax\nimport Mathlib.Analysis.Complex.HasPrimitives\nimport Mathlib.Analysis.Meromorphic.Order\nimport Mathlib.Analysis.SpecialFunctions.Pow.Deriv\nimport Mathlib.Algebra.Polynomial.Reverse\n\nopen Complex Filter Topology Metric Set Function\nopen scoped ComplexConjugate\n\n",
+   "formal_statement": "theorem ComplexAnalysisExtra.norm_deriv_mul_le {f : ℂ → ℂ} (hd : DifferentiableOn ℂ f (ball 0 1))\n    (hf : MapsTo f (ball 0 1) (ball 0 1)) {z : ℂ} (hz : ‖z‖ < 1) :\n    ‖deriv f z‖ * (1 - ‖z‖ ^ 2) ≤ 1 - ‖f z‖ ^ 2 := by sorry",
+   "natural_language_statement": "If $f$ is holomorphic on the unit disc $\\mathbb{D}$ with $f(\\mathbb{D}) \\subseteq \\mathbb{D}$, then for every $z \\in \\mathbb{D}$: $|f'(z)|\\,(1 - |z|^2) \\le 1 - |f(z)|^2$.\n\nLean source: `ComplexAnalysis/ComplexAnalysis/Further.lean` in the ErdosMath repository (Rasmus Østergaard, written with Claude). Uses only Mathlib and the axioms propext, Classical.choice, Quot.sound.",
+   "source": "G. Pick (1915); see L. V. Ahlfors, Conformal Invariants, Ch. 1",
+   "tags": [
+    "complex-analysis"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
   }
  ],
  "solutions": [
@@ -391,6 +481,62 @@
    "proof_type": "prove",
    "explanation": "If $g$ vanishes on an open set, then $g \\equiv 0$ by the identity theorem, so $f \\equiv 0$. Otherwise the zeros of $g$ are isolated. The quotient $f/g$ is holomorphic off the zeros of $g$ and bounded by $1$, so each zero is a removable singularity (Mathlib's `differentiableOn_update_limUnder_of_bddAbove`). The extension $H$ is entire with $|H| \\le 1$ (also at the zeros, by continuity), so it is a constant $c$ by Liouville. Then $f = c g$ off the zeros of $g$, and at a zero $|f| \\le |g| = 0$.",
    "imports_theorems": []
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.eq_of_tendsto_div",
+   "file": "Solutions/Sol_ComplexAnalysisExtra_eq_of_tendsto_div.lean",
+   "proof_type": "prove",
+   "explanation": "Let $g = $ `dslope f 0`, i.e. $g(z) = (f(z) - f(0))/z$ for $z \\ne 0$ and $g(0) = f'(0)$; it is entire (Mathlib's `differentiableOn_dslope`). For $z \\ne 0$, $g(z) = f(z)/z - f(0)/z \\to 0$ as $|z| \\to \\infty$. An entire function with a limit at infinity is constant equal to that limit (Mathlib's `Differentiable.apply_eq_of_tendsto_cocompact`), so $g \\equiv 0$ and $f(z) = f(0)$ for every $z \\ne 0$, hence for all $z$.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.eq_of_forall_ne_add_mul",
+   "file": "Solutions/Sol_ComplexAnalysisExtra_eq_of_forall_ne_add_mul.lean",
+   "proof_type": "prove",
+   "explanation": "Put $u = -(f - a)/b$. Since $f$ omits the ray, $u$ omits $(-\\infty, 0]$, so $u$ takes values in the slit plane, where the principal square root $\\sqrt{\\cdot} = (\\cdot)^{1/2}$ is holomorphic. Then $g = u^{1/2}$ is entire with $\\operatorname{Re} g \\ge 0$, i.e. $\\operatorname{Re}(-g) \\le 0$, so $g$ is constant by `ComplexAnalysisExtra.eq_of_re_mul_le` (an entire function whose real part, after a rotation, is bounded above is constant). Hence $u = g^2$ is constant and so is $f = a - bu$.",
+   "imports_theorems": [
+    "ComplexAnalysisExtra.eq_of_re_mul_le"
+   ]
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.const_or_id_of_comp_self",
+   "file": "Solutions/Sol_ComplexAnalysisExtra_const_or_id_of_comp_self.lean",
+   "proof_type": "prove",
+   "explanation": "By the open mapping theorem (Mathlib's `AnalyticOnNhd.is_constant_or_isOpen`), either $f$ is constant on $U$ or $f(U)$ is open. In the second case $f$ equals the identity on the non-empty open set $f(U) \\subseteq U$, because $f(f(x)) = f(x)$. By the identity theorem (`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`) $f$ is the identity on all of $U$.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.entire_involutive",
+   "file": "Solutions/Sol_ComplexAnalysisExtra_entire_involutive.lean",
+   "proof_type": "prove",
+   "explanation": "An involution is injective, so by `ComplexAnalysisExtra.injective_entire_iff_affine` $f(z) = az + b$ with $a \\ne 0$. Then $f(f(z)) = a^2 z + ab + b = z$; at $z = 0$ and $z = 1$ this gives $a^2 = 1$ and $(a+1)b = 0$. If $a = 1$ then $b = 0$ and $f$ is the identity; if $a = -1$ then $f(z) = b - z$.",
+   "imports_theorems": [
+    "ComplexAnalysisExtra.injective_entire_iff_affine"
+   ]
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.exists_norm_eq_one_leadingCoeff_le",
+   "file": "Solutions/Sol_ComplexAnalysisExtra_exists_norm_eq_one_leadingCoeff_le.lean",
+   "proof_type": "prove",
+   "explanation": "Let $q$ be the reversed polynomial (`Polynomial.reverse`), so $q(0) = a_n$ (`Polynomial.coeff_zero_reverse`) and $q(w)\\,w^{n} = p(1/w)$ for $w \\ne 0$ (`Polynomial.eval₂_reverse_mul_pow`). By the maximum modulus principle (Mathlib's `Complex.exists_mem_frontier_isMaxOn_norm` on the unit disc) there is $w$ with $|w| = 1$ and $|q(w)| \\ge |q(0)| = |a_n|$. Then $z = 1/w$ has $|z| = 1$ and $|p(z)| = |q(w)|\\,|w|^n = |q(w)| \\ge |a_n|$.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.norm_deriv_mul_le",
+   "file": "Solutions/Sol_ComplexAnalysisExtra_norm_deriv_mul_le.lean",
+   "proof_type": "prove",
+   "explanation": "Let $\\varphi_a(z) = (z - a)/(1 - \\bar a z)$, a holomorphic self-map of $\\mathbb{D}$ with $\\varphi_a'(x) = (1 - |a|^2)/(1 - \\bar a x)^2$ (helpers copied into the solution). Fix $z$, put $w = f(z)$ and $g = \\varphi_w \\circ f \\circ \\varphi_{-z}$. Then $g$ maps $\\mathbb{D}$ into $\\mathbb{D}$ and $g(0) = 0$, so $|g'(0)| \\le 1$ by the Schwarz lemma (Mathlib's `norm_deriv_le_div_of_mapsTo_ball`). By the chain rule $g'(0) = \\varphi_w'(w)\\,f'(z)\\,\\varphi_{-z}'(0) = f'(z)(1 - |z|^2)/(1 - |w|^2)$, which gives the inequality.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "QubitFreqSensing.theorem_5_4",
+   "file": "Solutions/Sol_QubitFreqSensing_theorem_5_4.lean",
+   "theorem_id": "6223994b-250e-4273-a23f-d13a44f2e0b6",
+   "proof_type": "prove",
+   "explanation": "Put $h_s = f + s g$ for $s \\in [0,1]$. On the circle $|h_s| \\ge |f| - s|g| > 0$. By the argument principle on a disc (the Prove2Me theorem `Complex.circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt`, imported, with weight $G = 1$ and value $t = 0$) $\\oint h_s'/h_s = 2\\pi i\\,N(s)$, where $N(s) = \\sum_{|z - z_0|<r} \\operatorname{ord}_z h_s \\in \\mathbb{N}$. Writing the circle integral as $\\int_0^{2\\pi}$ and using $h_s' = f' + s g'$ on the circle, the integrand is jointly continuous in $(s, \\theta)$ (the parameter is clamped to $[0,1]$ with `projIcc`), so $s \\mapsto \\oint h_s'/h_s$ is continuous (`intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'`). Hence $N$ is a continuous $\\mathbb{N}$-valued function on the connected set $[0,1]$, so it is constant (`IsPreconnected.constant`), and $N(0) = N(1)$ is the claim.",
+   "imports_theorems": [
+    "Complex.circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt"
+   ]
   }
  ]
 }
