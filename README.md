@@ -1,28 +1,19 @@
-# Integer 3SUM • five-cone verification candidate
+# Integer 3SUM • 15-cone verification branch
 
-**Pending full verification.** This branch tests a proposed word-RAM exponent of
+Candidate for the deterministic word-RAM benchmark. Check the Actions result for this commit before citing the bound. The exact target is
 
-    7664170733726644347023833224375176731134 / 4213421949238103282808948853233199893911
+    5726955390640006145986048697141582583517 / 3148426670490754304737137110053917138137
 
-Its upward-rounded 18-place decimal is **1.818989606562553404**. The comparison in Race.improves is with [the prior RowTilt result](https://github.com/RasmusRahbekOestergaard-New/ErdosMath/tree/fb6d84a3147fb216980159cda25cd110622cfda7). This is a proposed improvement of approximately 3 × 10⁻¹².
+The upward-rounded decimal is 1.818989606560323404. Race.improves compares the fraction with the five-cone result at 6f4dcb978063164ceafb5fbc86b76bfc19cba97e. The schedule delta is −3342230 in units of 10⁻¹⁵.
 
-The candidate keeps the row distributions and changes the schedule by 3000 units of 10⁻¹⁵. In Submission/Chord/Adaptive.lean the diagonal now ends at (10180,1466,10000). For A = (9132,1363,10000) and B = (10180,1466,10000), split along A+B, A+2B, A+3B and A+4B. The remaining transfer uses 1681 terminal rectangles. The benchmark definition is unchanged.
+Submission/Chord/FanGrid.lean handles the piecewise-linear boundary and the real-valued transfer estimates. Each sector uses three homogeneous coordinates and a kernel-checked polynomial. The FanPart modules certify rational rectangles. Adaptive joins their roots over 15 strips and the right tail. Retune uses this cover for the central cell. The probability distributions and benchmark are unchanged.
 
-## Check this candidate
+Run with Lean 4.33.1 and the pinned Mathlib dependency.
 
-Use the pinned Lean and Mathlib versions and Python 3.11 or newer.
+    sha256sum --quiet -c SourceSHA256.txt
+    python3 audit.py
+    lake exe cache get
+    lake build Submission
+    lake env lean VerifyTarget.lean
 
-```sh
-sha256sum --quiet -c SourceSHA256.txt
-python3 audit.py
-lean -DautoImplicit=false CheckNumbers.lean
-lake exe cache get
-LEAN_NUM_THREADS=2 lake build Submission
-lake env lean VerifyTarget.lean
-```
-
-The numerical checks alone do not establish the running time. VerifyTarget checks the exact type of Race.bound and the decimal enclosure. Inspect the printed axioms. The inherited search scripts, verification logs and design notes describe earlier work. See LICENSE, NOTICE and UPSTREAM.md for attribution.
-
-## Standalone geometry checks
-
-Run `sh check.sh` with the pinned Lean and Python. It extracts the polynomial coefficients and rational rectangle tree from this branch and kernel-checks them independently of Mathlib. The generated CheckCones.lean and CheckTree.lean files are temporary. These checks complement the full build.
+The final two commands check the algorithm theorem and its exact type and axiom dependencies. Arithmetic checks alone do not establish this result. The previous five-cone scripts and logs are historical material. See NOTICE, UPSTREAM.md, and PROOF.md for attribution and background.

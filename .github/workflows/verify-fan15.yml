@@ -1,0 +1,35 @@
+name: Check 15-cone 3SUM candidate
+on:
+  push:
+    branches: [verify-3sum-fan15-606560323404]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check integrity and arithmetic
+        run: |
+          sha256sum --quiet -c SourceSHA256.txt
+          python3 audit.py
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Check boundary coverage
+        run: lake build Submission.Chord.FanGrid
+      - name: Check all 15 strips and the right tail
+        run: lake build Submission.Chord.Adaptive
+      - name: Full Lean build
+        run: lake build Submission
+      - name: Verify the exact target and axioms
+        run: lake env lean VerifyTarget.lean
