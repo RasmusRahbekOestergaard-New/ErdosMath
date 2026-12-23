@@ -1,26 +1,24 @@
-# Integer 3SUM with row-specific probabilities
+# Integer 3SUM • five-cone verification candidate
 
-The exact exponent in `Race.bound` is
+**Pending full verification.** This branch tests a proposed word-RAM exponent of
 
-    790593980636948474884085622536244246007 / 434633588770017397027958389031276486478
+    7664170733726644347023833224375176731134 / 4213421949238103282808948853233199893911
 
-Its decimal expansion begins **1.8189896065655534031474071491133305736802…**. For a strict upper bound with 18 decimal places use **1.818989606565553404**. The first 18 digits alone round down.
+Its upward-rounded 18-place decimal is **1.818989606562553404**. The comparison in Race.improves is with [the prior RowTilt result](https://github.com/RasmusRahbekOestergaard-New/ErdosMath/tree/fb6d84a3147fb216980159cda25cd110622cfda7). This is a proposed improvement of approximately 3 × 10⁻¹².
 
-`Submission.lean` proves the benchmark theorem and `Race.improves`, the strict comparison with the previous 220 ppm exponent of 1.818989606568553403…. `VerifyTarget.lean` checks the exact type and both decimal inequalities. `Race.below60657` proves that the exponent is strictly below 1.81898960657. The local verification used an incremental build. See Verification.txt for scope and axiom checks. External verification is separate.
+The candidate keeps the row distributions and changes the schedule by 3000 units of 10⁻¹⁵. In Submission/Chord/Adaptive.lean the diagonal now ends at (10180,1466,10000). For A = (9132,1363,10000) and B = (10180,1466,10000), split along A+B, A+2B, A+3B and A+4B. The remaining transfer uses 1681 terminal rectangles. The benchmark definition is unchanged.
 
-## Reproduce the proof
+## Check this candidate
 
-Use Lean 4.33.1 with the pinned Mathlib dependency and Python 3.11 or newer. From the extracted project root run
+Use the pinned Lean and Mathlib versions and Python 3.11 or newer.
 
 ```sh
-sha256sum -c --quiet SourceSHA256.txt
-lean -DautoImplicit=false CheckNumbers.lean
+sha256sum --quiet -c SourceSHA256.txt
 python3 audit.py
+lean -DautoImplicit=false CheckNumbers.lean
 lake exe cache get
 LEAN_NUM_THREADS=2 lake build Submission
 lake env lean VerifyTarget.lean
 ```
 
-The Python audit checks the tables, the benchmark file hash and the rate comparisons. The full Lean build is required to verify the algorithmic theorem. The source archive excludes compiled objects. The separate checkpoint includes them for local reuse.
-
-See SEARCH.md for the adaptive proof and reproduction of the search. BREAK.md, UPDATE.md and other earlier notes describe previous versions. See NOTICE, LICENSE, UPSTREAM.md and Chen-README.md for attribution.
+The numerical checks alone do not establish the running time. VerifyTarget checks the exact type of Race.bound and the decimal enclosure. Inspect the printed axioms. The inherited search scripts, verification logs and design notes describe earlier work. See LICENSE, NOTICE and UPSTREAM.md for attribution.

@@ -1,0 +1,37 @@
+name: Check five-cone 3SUM candidate
+on:
+  push:
+    branches: [verify-3sum-five-cones-606562553404]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check source integrity and numerical schedule
+        run: |
+          sha256sum --quiet -c SourceSHA256.txt
+          python3 audit.py
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Full Lean build from source
+        run: |
+          lean --version
+          lean -DautoImplicit=false CheckNumbers.lean
+          lake build Submission
+      - name: Check benchmark statement and axiom dependencies
+        run: |
+          set -eo pipefail
+          lake env lean VerifyTarget.lean | tee verify-output.txt
+          grep -F "'Race.bound' depends on axioms:" verify-output.txt
+          ! grep -E 'sorryAx|admit|native_decide|ofReduceBool' verify-output.txt
