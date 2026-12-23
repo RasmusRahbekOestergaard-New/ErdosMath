@@ -1,0 +1,125 @@
+{
+ "tag": "complex-analysis",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [],
+ "theorems": [
+  {
+   "theorem_name": "ComplexAnalysisExtra.casorati_weierstrass",
+   "theorem_title": "Casorati–Weierstrass theorem",
+   "preamble": "import Mathlib.Analysis.Complex.RemovableSingularity\nimport Mathlib.Analysis.Complex.Liouville\nimport Mathlib.Analysis.Complex.TaylorSeries\nimport Mathlib.Analysis.Complex.OpenMapping\nimport Mathlib.Analysis.Complex.Polynomial.Basic\nimport Mathlib.Analysis.Meromorphic.Basic\nimport Mathlib.Analysis.SpecialFunctions.Complex.Analytic\nimport Mathlib.RingTheory.RootsOfUnity.Complex\n\nopen Complex Filter Topology Metric Set Function\n\n",
+   "formal_statement": "theorem ComplexAnalysisExtra.casorati_weierstrass {f : ℂ → ℂ} {c : ℂ}\n    (hf : ∀ᶠ z in 𝓝[≠] c, DifferentiableAt ℂ f z) (hc : ¬ MeromorphicAt f c) :\n    ∀ U ∈ 𝓝 c, Dense (f '' (U \\ {c})) := by sorry",
+   "natural_language_statement": "Let $f$ be holomorphic on a punctured neighbourhood of $c \\in \\mathbb{C}$ and suppose $f$ is not meromorphic at $c$, i.e. $c$ is an essential singularity. Then for every neighbourhood $U$ of $c$ the image $f(U \\setminus \\{c\\})$ is dense in $\\mathbb{C}$.\n\nLean source: `ComplexAnalysis/ComplexAnalysis/Holomorphic.lean` in the ErdosMath repository (Rasmus Østergaard, written with Claude). Uses only Mathlib and the axioms propext, Classical.choice, Quot.sound.",
+   "source": "F. Casorati (1868), K. Weierstrass (1876); see L. V. Ahlfors, Complex Analysis, 3rd ed., Ch. 4, §3.3",
+   "tags": [
+    "complex-analysis"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.dense_range_of_ne",
+   "theorem_title": "A non-constant entire function has dense image",
+   "preamble": "import Mathlib.Analysis.Complex.RemovableSingularity\nimport Mathlib.Analysis.Complex.Liouville\nimport Mathlib.Analysis.Complex.TaylorSeries\nimport Mathlib.Analysis.Complex.OpenMapping\nimport Mathlib.Analysis.Complex.Polynomial.Basic\nimport Mathlib.Analysis.Meromorphic.Basic\nimport Mathlib.Analysis.SpecialFunctions.Complex.Analytic\nimport Mathlib.RingTheory.RootsOfUnity.Complex\n\nopen Complex Filter Topology Metric Set Function\n\n",
+   "formal_statement": "theorem ComplexAnalysisExtra.dense_range_of_ne {f : ℂ → ℂ} (hf : Differentiable ℂ f) (hnc : ∃ z w, f z ≠ f w) :\n    Dense (range f) := by sorry",
+   "natural_language_statement": "If $f : \\mathbb{C} \\to \\mathbb{C}$ is entire and not constant, then $f(\\mathbb{C})$ is dense in $\\mathbb{C}$.\n\nLean source: `ComplexAnalysis/ComplexAnalysis/Holomorphic.lean` in the ErdosMath repository (Rasmus Østergaard, written with Claude). Uses only Mathlib and the axioms propext, Classical.choice, Quot.sound.",
+   "source": "Classical corollary of Liouville's theorem",
+   "tags": [
+    "complex-analysis"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.polynomial_eval_injective",
+   "theorem_title": "Injective complex polynomials have degree one",
+   "preamble": "import Mathlib.Analysis.Complex.RemovableSingularity\nimport Mathlib.Analysis.Complex.Liouville\nimport Mathlib.Analysis.Complex.TaylorSeries\nimport Mathlib.Analysis.Complex.OpenMapping\nimport Mathlib.Analysis.Complex.Polynomial.Basic\nimport Mathlib.Analysis.Meromorphic.Basic\nimport Mathlib.Analysis.SpecialFunctions.Complex.Analytic\nimport Mathlib.RingTheory.RootsOfUnity.Complex\n\nopen Complex Filter Topology Metric Set Function\n\n",
+   "formal_statement": "theorem ComplexAnalysisExtra.polynomial_eval_injective {p : Polynomial ℂ} (hp : Injective p.eval) :\n    ∃ a b : ℂ, a ≠ 0 ∧ ∀ z, p.eval z = a * z + b := by sorry",
+   "natural_language_statement": "If $p \\in \\mathbb{C}[X]$ and $z \\mapsto p(z)$ is injective on $\\mathbb{C}$, then $p(z) = az + b$ for some $a \\neq 0$.\n\nLean source: `ComplexAnalysis/ComplexAnalysis/Holomorphic.lean` in the ErdosMath repository (Rasmus Østergaard, written with Claude). Uses only Mathlib and the axioms propext, Classical.choice, Quot.sound.",
+   "source": "Classical",
+   "tags": [
+    "complex-analysis"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.injective_entire_iff_affine",
+   "theorem_title": "Injective entire functions are affine",
+   "preamble": "import Mathlib.Analysis.Complex.RemovableSingularity\nimport Mathlib.Analysis.Complex.Liouville\nimport Mathlib.Analysis.Complex.TaylorSeries\nimport Mathlib.Analysis.Complex.OpenMapping\nimport Mathlib.Analysis.Complex.Polynomial.Basic\nimport Mathlib.Analysis.Meromorphic.Basic\nimport Mathlib.Analysis.SpecialFunctions.Complex.Analytic\nimport Mathlib.RingTheory.RootsOfUnity.Complex\n\nopen Complex Filter Topology Metric Set Function\n\n",
+   "formal_statement": "theorem ComplexAnalysisExtra.injective_entire_iff_affine {f : ℂ → ℂ} (hf : Differentiable ℂ f) :\n    Injective f ↔ ∃ a b : ℂ, a ≠ 0 ∧ ∀ z, f z = a * z + b := by sorry",
+   "natural_language_statement": "An entire function $f : \\mathbb{C} \\to \\mathbb{C}$ is injective if and only if $f(z) = az + b$ for some $a, b \\in \\mathbb{C}$ with $a \\neq 0$. In other words, the injective entire functions (equivalently, the biholomorphic self-maps of $\\mathbb{C}$) are exactly the non-constant affine maps.\n\nLean source: `ComplexAnalysis/ComplexAnalysis/Holomorphic.lean` in the ErdosMath repository (Rasmus Østergaard, written with Claude). Uses only Mathlib and the axioms propext, Classical.choice, Quot.sound.",
+   "source": "Classical; see e.g. J. B. Conway, Functions of One Complex Variable I, Ch. V, §1, Exercise",
+   "tags": [
+    "complex-analysis"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.holomorphic_implies_everything",
+   "theorem_title": "Holomorphic implies analytic, smooth, with convergent Taylor series",
+   "preamble": "import Mathlib.Analysis.Complex.RemovableSingularity\nimport Mathlib.Analysis.Complex.Liouville\nimport Mathlib.Analysis.Complex.TaylorSeries\nimport Mathlib.Analysis.Complex.OpenMapping\nimport Mathlib.Analysis.Complex.Polynomial.Basic\nimport Mathlib.Analysis.Meromorphic.Basic\nimport Mathlib.Analysis.SpecialFunctions.Complex.Analytic\nimport Mathlib.RingTheory.RootsOfUnity.Complex\n\nopen Complex Filter Topology Metric Set Function\n\n",
+   "formal_statement": "theorem ComplexAnalysisExtra.holomorphic_implies_everything {f : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)\n    (hf : DifferentiableOn ℂ f U) :\n    AnalyticOnNhd ℂ f U ∧ ContDiffOn ℂ ⊤ f U ∧ (∀ n, DifferentiableOn ℂ (iteratedDeriv n f) U) ∧\n      ∀ c r, ball c r ⊆ U → ∀ z ∈ ball c r,\n        HasSum (fun n => (n.factorial : ℂ)⁻¹ * iteratedDeriv n f c * (z - c) ^ n) (f z) := by sorry",
+   "natural_language_statement": "Let $f$ be complex differentiable on an open set $U \\subseteq \\mathbb{C}$. Then $f$ is analytic at every point of $U$, it is infinitely differentiable on $U$, every derivative $f^{(n)}$ is again holomorphic on $U$, and on every disc $B(c,r) \\subseteq U$ it is the sum of its Taylor series: $f(z) = \\sum_{n\\ge0} \\frac{f^{(n)}(c)}{n!}(z-c)^n$ for $z \\in B(c,r)$.\n\n_Role:_ the classical slogan that one complex derivative gives all of them. These facts are in Mathlib; this item collects them into one statement.\n\nLean source: `ComplexAnalysis/ComplexAnalysis/Holomorphic.lean` in the ErdosMath repository (Rasmus Østergaard, written with Claude). Uses only Mathlib and the axioms propext, Classical.choice, Quot.sound.",
+   "source": "Cauchy–Goursat theory; Mathlib (Analysis.Complex.CauchyIntegral, Analysis.Complex.TaylorSeries)",
+   "tags": [
+    "complex-analysis"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "ComplexAnalysisExtra.casorati_weierstrass",
+   "file": "Solutions/Sol_ComplexAnalysisExtra_casorati_weierstrass.lean",
+   "proof_type": "prove",
+   "explanation": "Suppose $f(U\\setminus\\{c\\})$ misses a disc $B(w,\\varepsilon)$. Shrink $U$ to a disc $B(c,r)$ on which $f$ is holomorphic away from $c$. Then $h = 1/(f - w)$ is holomorphic on $B(c,r)\\setminus\\{c\\}$ and bounded by $1/\\varepsilon$, so by Riemann's removable singularity theorem (Mathlib's `differentiableOn_update_limUnder_of_bddAbove`) it extends to a function $H$ analytic at $c$. Hence $w + H^{-1}$ is meromorphic at $c$, and it agrees with $f$ on a punctured neighbourhood of $c$, so $f$ is meromorphic at $c$: a contradiction.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.dense_range_of_ne",
+   "file": "Solutions/Sol_ComplexAnalysisExtra_dense_range_of_ne.lean",
+   "proof_type": "prove",
+   "explanation": "If $f(\\mathbb{C})$ misses a disc $B(w,\\varepsilon)$, then $1/(f - w)$ is entire and bounded by $1/\\varepsilon$, so it is constant by Liouville's theorem (Mathlib's `Differentiable.apply_eq_apply_of_bounded`), and therefore so is $f = w + (1/(f-w))^{-1}$.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.polynomial_eval_injective",
+   "file": "Solutions/Sol_ComplexAnalysisExtra_polynomial_eval_injective.lean",
+   "proof_type": "prove",
+   "explanation": "Put $q = p - p(0)$. Since $p$ is injective, $0$ is the only root of $q$, and $q \\ne 0$. As $\\mathbb{C}$ is algebraically closed, $q$ splits, so $q = a X^m$ with $a$ the leading coefficient and $m = \\deg q$. $m = 0$ would make $p$ constant. If $m \\ge 2$, the primitive $m$-th root of unity $\\zeta = e^{2\\pi i/m} \\ne 1$ has $p(\\zeta) = a + p(0) = p(1)$, contradicting injectivity. So $m = 1$.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.injective_entire_iff_affine",
+   "file": "Solutions/Sol_ComplexAnalysisExtra_injective_entire_iff_affine.lean",
+   "proof_type": "prove",
+   "explanation": "The converse direction is immediate. For the main direction, an injective entire $f$ is not constant, so it is an open map (Mathlib's open mapping theorem). Let $g(w) = f(1/w)$, holomorphic on $\\mathbb{C}\\setminus\\{0\\}$. If $g$ were not meromorphic at $0$, then by Casorati–Weierstrass (`ComplexAnalysisExtra.casorati_weierstrass`) the set $g(B(0,1)\\setminus\\{0\\}) = f(\\{|z|>1\\})$ would be dense, so it would meet the non-empty open set $f(B(0,1))$, giving $f(z) = f(z')$ with $|z| < 1 < |z'|$, contrary to injectivity. So $g$ is meromorphic at $0$: $w^n g(w)$ is analytic, hence bounded near $0$, which gives $|f(z)| \\le M|z|^n$ for large $|z|$; together with a bound on a closed disc, $|f(z)| \\le C(1+|z|)^n$ everywhere. By Liouville's theorem with polynomial growth (proved inside the solution from Cauchy's estimates and the Taylor expansion of an entire function; the same statement is on Prove2Me as `GlobalTheory.entire_exists_polynomial_of_poly_bound`) $f$ is a polynomial, and an injective polynomial has degree one (`ComplexAnalysisExtra.polynomial_eval_injective`).",
+   "imports_theorems": [
+    "ComplexAnalysisExtra.casorati_weierstrass",
+    "ComplexAnalysisExtra.polynomial_eval_injective"
+   ]
+  },
+  {
+   "theorem_name": "ComplexAnalysisExtra.holomorphic_implies_everything",
+   "file": "Solutions/Sol_ComplexAnalysisExtra_holomorphic_implies_everything.lean",
+   "proof_type": "prove",
+   "explanation": "Each conjunct is a Mathlib theorem: `DifferentiableOn.analyticOnNhd` (via the Cauchy integral formula), `DifferentiableOn.contDiffOn`, `AnalyticOnNhd.iterated_deriv` for the derivatives, and `Complex.hasSum_taylorSeries_on_ball` for the Taylor expansion on a disc.",
+   "imports_theorems": []
+  }
+ ]
+}
