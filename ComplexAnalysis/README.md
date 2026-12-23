@@ -8,7 +8,7 @@ are not in Mathlib.
 No `sorry` and no `native_decide`; every theorem uses only the axioms `propext`,
 `Classical.choice` and `Quot.sound`. Build with `lake exe cache get && lake build`
 (Lean 4.33.1, the same Mathlib commit as the other folders). All declarations are in
-`ComplexAnalysis/Holomorphic.lean`, namespace `ComplexAnalysisExtra`.
+`ComplexAnalysis/Holomorphic.lean` and `ComplexAnalysis/Classical.lean`, namespace `ComplexAnalysisExtra`.
 
 | Result | Declaration | Content |
 |---|---|---|
@@ -19,6 +19,29 @@ No `sorry` and no `native_decide`; every theorem uses only the axioms `propext`,
 | — | `polynomial_eval_injective` | a complex polynomial that is injective on `ℂ` is `az + b` with `a ≠ 0` |
 | **injective entire functions** | `injective_entire_iff_affine` | an entire `f` is injective iff `f z = a z + b` with `a ≠ 0` |
 | injective ⇒ `f' ≠ 0` | `deriv_ne_zero_of_injOn` | a holomorphic function injective on an open set has nonvanishing derivative there |
+
+`Classical.lean`:
+
+| Result | Declaration | Content |
+|---|---|---|
+| **Schwarz–Pick** | `schwarz_pick` | a holomorphic `f : 𝔻 → 𝔻` satisfies `‖(f z − f w)/(1 − conj (f w) f z)‖ ≤ ‖(z − w)/(1 − conj w z)‖` |
+| two fixed points | `eqOn_id_of_two_fixed_points` | a holomorphic `f : 𝔻 → 𝔻` fixing two distinct points is the identity |
+| **Carathéodory's inequality** | `norm_deriv_le_two_mul_re` | `Re f > 0` on `𝔻` ⇒ `‖f'(0)‖ ≤ 2 Re f(0)` |
+| **minimum modulus principle** | `eqOn_of_isMinOn_norm` | zero-free holomorphic `f` on a connected open `U` with `‖f‖` minimal at a point of `U` is constant |
+| — (boundary form) | `exists_mem_frontier_isMinOn_norm` | on a bounded `U`, a zero-free `f` (holomorphic, continuous on the closure) has its minimum modulus on `∂U` |
+| half-plane Liouville | `eq_of_re_mul_le`, `eq_of_re_le` | an entire function with values in a half-plane (e.g. `Re f ≤ b`) is constant |
+| poles | `meromorphicAt_of_tendsto_cobounded` | an isolated singularity with `‖f‖ → ∞` is a pole (meromorphic, negative order) |
+| polynomials at `∞` | `exists_polynomial_of_meromorphicAt_inv` | an entire `f` with `f(1/w)` meromorphic at `0` is a polynomial |
+| proper entire maps | `exists_polynomial_of_tendsto_cobounded` | an entire `f` with `‖f z‖ → ∞` as `‖z‖ → ∞` is a polynomial |
+| `f² + g² = 1` | `exists_cos_sin_of_sq_add_sq` | entire `f, g` with `f² + g² = 1` are `cos h, sin h` for an entire `h` |
+| `‖f‖ ≤ ‖g‖` | `exists_eq_const_mul_of_norm_le` | entire `f, g` with `‖f‖ ≤ ‖g‖` satisfy `f = c g` |
+| (helpers) | `exists_hasDerivAt_of_differentiable`, `exists_eq_exp_of_ne_zero` | entire functions have primitives; zero-free entire functions have entire logarithms |
+
+Schwarz–Pick and the fixed-point theorem conjugate by the disc automorphisms
+`mob a z = (z − a)/(1 − conj a z)`, using `|1 − ā z|² − |z − a|² = (1 − |a|²)(1 − |z|²)` and Mathlib's
+Schwarz lemma (and, for fixed points, the maximum modulus principle on `g(u)/u`). The pole and
+proper-map results reduce to Casorati–Weierstrass.
+
 
 Proofs in brief.
 
