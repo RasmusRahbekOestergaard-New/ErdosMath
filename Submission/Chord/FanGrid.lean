@@ -148,7 +148,7 @@ theorem above14 {u v w h : ℚ} (e : (511/500) ≤ u ∧ v ≤ (1027/1000) ∧ 3
   apply sector14 hz
   · linarith only [c]
   · linarith only [b]
-  · linarith only [a,c,hz]
+  · linarith only [a,f,g,k,hz]
   · linarith only [f,g,k]
 
 private theorem wedge13 : cone newDims 0 ⟨1015000000000,145951997213,1000000000000⟩ ⟨1022000000000,146236063339,1000000000000⟩ ⟨9132,1466,10000⟩ :=
@@ -190,7 +190,7 @@ theorem above13 {u v w h : ℚ} (e : (203/200) ≤ u ∧ v ≤ (511/500) ∧ 284
   apply sector13 hz
   · linarith only [c]
   · linarith only [b]
-  · linarith only [a,c,hz]
+  · linarith only [a,f,g,k,hz]
   · linarith only [f,g,k]
 
 private theorem wedge12 : cone newDims 0 ⟨251275000000,36310231257,250000000000⟩ ⟨1015000000000,145951997213,1000000000000⟩ ⟨9132,1466,10000⟩ :=
@@ -232,7 +232,7 @@ theorem above12 {u v w h : ℚ} (e : (10051/10000) ≤ u ∧ v ≤ (203/200) ∧
   apply sector12 hz
   · linarith only [c]
   · linarith only [b]
-  · linarith only [a,c,hz]
+  · linarith only [a,f,g,k,hz]
   · linarith only [f,g,k]
 
 private theorem wedge11 : cone newDims 0 ⟨250075000000,36207771091,250000000000⟩ ⟨251275000000,36310231257,250000000000⟩ ⟨9132,1466,10000⟩ :=
@@ -274,7 +274,7 @@ theorem above11 {u v w h : ℚ} (e : (10003/10000) ≤ u ∧ v ≤ (10051/10000)
   apply sector11 hz
   · linarith only [c]
   · linarith only [b]
-  · linarith only [a,c,hz]
+  · linarith only [a,f,g,k,hz]
   · linarith only [f,g,k]
 
 private theorem wedge10 : cone newDims 0 ⟨998520000000,144668217467,1000000000000⟩ ⟨250075000000,36207771091,250000000000⟩ ⟨9132,1466,10000⟩ :=
@@ -316,7 +316,7 @@ theorem above10 {u v w h : ℚ} (e : (24963/25000) ≤ u ∧ v ≤ (10003/10000)
   apply sector10 hz
   · linarith only [c]
   · linarith only [b]
-  · linarith only [a,c,hz]
+  · linarith only [a,f,g,k,hz]
   · linarith only [f,g,k]
 
 private theorem wedge9 : cone newDims 0 ⟨997870000000,144607265223,1000000000000⟩ ⟨998520000000,144668217467,1000000000000⟩ ⟨9132,1466,10000⟩ :=
@@ -358,7 +358,7 @@ theorem above9 {u v w h : ℚ} (e : (99787/100000) ≤ u ∧ v ≤ (24963/25000)
   apply sector9 hz
   · linarith only [c]
   · linarith only [b]
-  · linarith only [a,c,hz]
+  · linarith only [a,f,g,k,hz]
   · linarith only [f,g,k]
 
 private theorem wedge8 : cone newDims 0 ⟨997620000000,144583610763,1000000000000⟩ ⟨997870000000,144607265223,1000000000000⟩ ⟨9132,1466,10000⟩ :=
@@ -400,7 +400,7 @@ theorem above8 {u v w h : ℚ} (e : (49881/50000) ≤ u ∧ v ≤ (99787/100000)
   apply sector8 hz
   · linarith only [c]
   · linarith only [b]
-  · linarith only [a,c,hz]
+  · linarith only [a,f,g,k,hz]
   · linarith only [f,g,k]
 
 private theorem wedge7 : cone newDims 0 ⟨997500000000,144572214871,1000000000000⟩ ⟨997620000000,144583610763,1000000000000⟩ ⟨9132,1466,10000⟩ :=
@@ -442,7 +442,7 @@ theorem above7 {u v w h : ℚ} (e : (399/400) ≤ u ∧ v ≤ (49881/50000) ∧ 
   apply sector7 hz
   · linarith only [c]
   · linarith only [b]
-  · linarith only [a,c,hz]
+  · linarith only [a,f,g,k,hz]
   · linarith only [f,g,k]
 
 private theorem wedge6 : cone newDims 0 ⟨997250000000,144548386377,1000000000000⟩ ⟨997500000000,144572214871,1000000000000⟩ ⟨9132,1466,10000⟩ :=
@@ -484,7 +484,7 @@ theorem above6 {u v w h : ℚ} (e : (3989/4000) ≤ u ∧ v ≤ (399/400) ∧ 95
   apply sector6 hz
   · linarith only [c]
   · linarith only [b]
-  · linarith only [a,c,hz]
+  · linarith only [a,f,g,k,hz]
   · linarith only [f,g,k]
 
 private theorem wedge5 : cone newDims 0 ⟨996600000000,144485880947,1000000000000⟩ ⟨997250000000,144548386377,1000000000000⟩ ⟨9132,1466,10000⟩ :=
@@ -526,7 +526,7 @@ theorem above5 {u v w h : ℚ} (e : (4983/5000) ≤ u ∧ v ≤ (3989/4000) ∧ 
   apply sector5 hz
   · linarith only [c]
   · linarith only [b]
-  · linarith only [a,c,hz]
+  · linarith only [a,f,g,k,hz]
   · linarith only [f,g,k]
 
 private theorem wedge4 : cone newDims 0 ⟨99480000000,14430861589,100000000000⟩ ⟨996600000000,144485880947,1000000000000⟩ ⟨9132,1466,10000⟩ :=
@@ -568,7 +568,7 @@ theorem above4 {u v w h : ℚ} (e : (2487/2500) ≤ u ∧ v ≤ (4983/5000) ∧ 
   apply sector4 hz
   · linarith only [c]
   · linarith only [b]
-  · linarith only [a,c,hz]
+  · linarith only [a,f,g,k,hz]
   · linarith only [f,g,k]
 
 private theorem wedge3 : cone newDims 0 ⟨495000000000,71902774137,500000000000⟩ ⟨99480000000,14430861589,100000000000⟩ ⟨9132,1466,10000⟩ :=
@@ -610,7 +610,7 @@ theorem above3 {u v w h : ℚ} (e : (99/100) ≤ u ∧ v ≤ (2487/2500) ∧ 157
   apply sector3 hz
   · linarith only [c]
   · linarith only [b]
-  · linarith only [a,c,hz]
+  · linarith only [a,f,g,k,hz]
   · linarith only [f,g,k]
 
 private theorem wedge2 : cone newDims 0 ⟨977000000000,142210154841,1000000000000⟩ ⟨495000000000,71902774137,500000000000⟩ ⟨9132,1466,10000⟩ :=
@@ -652,7 +652,7 @@ theorem above2 {u v w h : ℚ} (e : (977/1000) ≤ u ∧ v ≤ (99/100) ∧ 3988
   apply sector2 hz
   · linarith only [c]
   · linarith only [b]
-  · linarith only [a,c,hz]
+  · linarith only [a,f,g,k,hz]
   · linarith only [f,g,k]
 
 private theorem wedge1 : cone newDims 0 ⟨118875000000,17219130527,125000000000⟩ ⟨977000000000,142210154841,1000000000000⟩ ⟨9132,1466,10000⟩ :=
@@ -694,7 +694,7 @@ theorem above1 {u v w h : ℚ} (e : (951/1000) ≤ u ∧ v ≤ (977/1000) ∧ 44
   apply sector1 hz
   · linarith only [c]
   · linarith only [b]
-  · linarith only [a,c,hz]
+  · linarith only [a,f,g,k,hz]
   · linarith only [f,g,k]
 
 private theorem wedge0 : cone newDims 0 ⟨4566,645,5000⟩ ⟨118875000000,17219130527,125000000000⟩ ⟨9132,1466,10000⟩ :=
@@ -736,7 +736,7 @@ theorem above0 {u v w h : ℚ} (e : (2283/2500) ≤ u ∧ v ≤ (951/1000) ∧ 3
   apply sector0 hz
   · linarith only [c]
   · linarith only [b]
-  · linarith only [a,c,hz]
+  · linarith only [a,f,g,k,hz]
   · linarith only [f,g,k]
 
 end Boost.Chord.Mirror
