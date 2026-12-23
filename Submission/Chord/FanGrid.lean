@@ -130,8 +130,13 @@ private theorem sector14 {x y z : ℝ} (hz : 0 < z) (ht : 10000*y ≤ 1466*z)
 theorem above14 {u v w h : ℚ} (e : (511/500) ≤ u ∧ v ≤ (1027/1000) ∧ 363936661000*v + 359237049153 ≤ 5000000000000*w) : Rect u v w h := by
   intro x y l r d _ below
   obtain ⟨ht,z,hz,hn⟩ := below
-  have ec : (511/500) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (1027/1000) ∧ 363936661000*(v:ℝ) + 359237049153 ≤ 5000000000000*(w:ℝ) := by exact_mod_cast e
-  obtain ⟨e₁,e₂,e₃⟩ := ec
+  have liftRat : ∀ a b : ℚ, a ≤ b → (a : ℝ) ≤ (b : ℝ) := by
+    intro a b hab
+    exact_mod_cast hab
+  have e₁ := liftRat _ _ e.1
+  have e₂ := liftRat _ _ e.2.1
+  have e₃ := liftRat _ _ e.2.2
+  push_cast at e₁ e₂ e₃
   exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
@@ -167,8 +172,13 @@ private theorem sector13 {x y z : ℝ} (hz : 0 < z) (ht : 10000*y ≤ 1466*z)
 theorem above13 {u v w h : ℚ} (e : (203/200) ≤ u ∧ v ≤ (511/500) ∧ 284066126000*v + 733336862601 ≤ 7000000000000*w) : Rect u v w h := by
   intro x y l r d _ below
   obtain ⟨ht,z,hz,hn⟩ := below
-  have ec : (203/200) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (511/500) ∧ 284066126000*(v:ℝ) + 733336862601 ≤ 7000000000000*(w:ℝ) := by exact_mod_cast e
-  obtain ⟨e₁,e₂,e₃⟩ := ec
+  have liftRat : ∀ a b : ℚ, a ≤ b → (a : ℝ) ≤ (b : ℝ) := by
+    intro a b hab
+    exact_mod_cast hab
+  have e₁ := liftRat _ _ e.1
+  have e₂ := liftRat _ _ e.2.1
+  have e₃ := liftRat _ _ e.2.2
+  push_cast at e₁ e₂ e₃
   exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
@@ -204,8 +214,13 @@ private theorem sector12 {x y z : ℝ} (hz : 0 < z) (ht : 10000*y ≤ 1466*z)
 theorem above12 {u v w h : ℚ} (e : (10051/10000) ≤ u ∧ v ≤ (203/200) ∧ 7110721850000*v + 7231865046337 ≤ 99000000000000*w) : Rect u v w h := by
   intro x y l r d _ below
   obtain ⟨ht,z,hz,hn⟩ := below
-  have ec : (10051/10000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (203/200) ∧ 7110721850000*(v:ℝ) + 7231865046337 ≤ 99000000000000*(w:ℝ) := by exact_mod_cast e
-  obtain ⟨e₁,e₂,e₃⟩ := ec
+  have liftRat : ∀ a b : ℚ, a ≤ b → (a : ℝ) ≤ (b : ℝ) := by
+    intro a b hab
+    exact_mod_cast hab
+  have e₁ := liftRat _ _ e.1
+  have e₂ := liftRat _ _ e.2.1
+  have e₃ := liftRat _ _ e.2.2
+  push_cast at e₁ e₂ e₃
   exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
@@ -241,8 +256,13 @@ private theorem sector11 {x y z : ℝ} (hz : 0 < z) (ht : 10000*y ≤ 1466*z)
 theorem above11 {u v w h : ℚ} (e : (10003/10000) ≤ u ∧ v ≤ (10051/10000) ∧ 102460166000*v + 71306397187 ≤ 1200000000000*w) : Rect u v w h := by
   intro x y l r d _ below
   obtain ⟨ht,z,hz,hn⟩ := below
-  have ec : (10003/10000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (10051/10000) ∧ 102460166000*(v:ℝ) + 71306397187 ≤ 1200000000000*(w:ℝ) := by exact_mod_cast e
-  obtain ⟨e₁,e₂,e₃⟩ := ec
+  have liftRat : ∀ a b : ℚ, a ≤ b → (a : ℝ) ≤ (b : ℝ) := by
+    intro a b hab
+    exact_mod_cast hab
+  have e₁ := liftRat _ _ e.1
+  have e₂ := liftRat _ _ e.2.1
+  have e₃ := liftRat _ _ e.2.2
+  push_cast at e₁ e₂ e₃
   exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
@@ -278,8 +298,13 @@ private theorem sector10 {x y z : ℝ} (hz : 0 < z) (ht : 10000*y ≤ 1466*z)
 theorem above10 {u v w h : ℚ} (e : (24963/25000) ≤ u ∧ v ≤ (10003/10000) ∧ 8143344850000*v + 4744178654941 ≤ 89000000000000*w) : Rect u v w h := by
   intro x y l r d _ below
   obtain ⟨ht,z,hz,hn⟩ := below
-  have ec : (24963/25000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (10003/10000) ∧ 8143344850000*(v:ℝ) + 4744178654941 ≤ 89000000000000*(w:ℝ) := by exact_mod_cast e
-  obtain ⟨e₁,e₂,e₃⟩ := ec
+  have liftRat : ∀ a b : ℚ, a ≤ b → (a : ℝ) ≤ (b : ℝ) := by
+    intro a b hab
+    exact_mod_cast hab
+  have e₁ := liftRat _ _ e.1
+  have e₂ := liftRat _ _ e.2.1
+  have e₃ := liftRat _ _ e.2.2
+  push_cast at e₁ e₂ e₃
   exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
@@ -315,8 +340,13 @@ private theorem sector9 {x y z : ℝ} (hz : 0 < z) (ht : 10000*y ≤ 1466*z)
 theorem above9 {u v w h : ℚ} (e : (99787/100000) ≤ u ∧ v ≤ (24963/25000) ∧ 6095224400000*v + 3317230667467 ≤ 65000000000000*w) : Rect u v w h := by
   intro x y l r d _ below
   obtain ⟨ht,z,hz,hn⟩ := below
-  have ec : (99787/100000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (24963/25000) ∧ 6095224400000*(v:ℝ) + 3317230667467 ≤ 65000000000000*(w:ℝ) := by exact_mod_cast e
-  obtain ⟨e₁,e₂,e₃⟩ := ec
+  have liftRat : ∀ a b : ℚ, a ≤ b → (a : ℝ) ≤ (b : ℝ) := by
+    intro a b hab
+    exact_mod_cast hab
+  have e₁ := liftRat _ _ e.1
+  have e₂ := liftRat _ _ e.2.1
+  have e₃ := liftRat _ _ e.2.2
+  push_cast at e₁ e₂ e₃
   exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
@@ -352,8 +382,13 @@ private theorem sector8 {x y z : ℝ} (hz : 0 < z) (ht : 10000*y ≤ 1466*z)
 theorem above8 {u v w h : ℚ} (e : (49881/50000) ≤ u ∧ v ≤ (99787/100000) ∧ 473089200000*v + 250954806111 ≤ 5000000000000*w) : Rect u v w h := by
   intro x y l r d _ below
   obtain ⟨ht,z,hz,hn⟩ := below
-  have ec : (49881/50000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (99787/100000) ∧ 473089200000*(v:ℝ) + 250954806111 ≤ 5000000000000*(w:ℝ) := by exact_mod_cast e
-  obtain ⟨e₁,e₂,e₃⟩ := ec
+  have liftRat : ∀ a b : ℚ, a ≤ b → (a : ℝ) ≤ (b : ℝ) := by
+    intro a b hab
+    exact_mod_cast hab
+  have e₁ := liftRat _ _ e.1
+  have e₂ := liftRat _ _ e.2.1
+  have e₃ := liftRat _ _ e.2.2
+  push_cast at e₁ e₂ e₃
   exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
@@ -389,8 +424,13 @@ private theorem sector7 {x y z : ℝ} (hz : 0 < z) (ht : 10000*y ≤ 1466*z)
 theorem above7 {u v w h : ℚ} (e : (399/400) ≤ u ∧ v ≤ (49881/50000) ∧ 284897300000*v + 149531587863 ≤ 3000000000000*w) : Rect u v w h := by
   intro x y l r d _ below
   obtain ⟨ht,z,hz,hn⟩ := below
-  have ec : (399/400) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (49881/50000) ∧ 284897300000*(v:ℝ) + 149531587863 ≤ 3000000000000*(w:ℝ) := by exact_mod_cast e
-  obtain ⟨e₁,e₂,e₃⟩ := ec
+  have liftRat : ∀ a b : ℚ, a ≤ b → (a : ℝ) ≤ (b : ℝ) := by
+    intro a b hab
+    exact_mod_cast hab
+  have e₁ := liftRat _ _ e.1
+  have e₂ := liftRat _ _ e.2.1
+  have e₃ := liftRat _ _ e.2.2
+  push_cast at e₁ e₂ e₃
   exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
@@ -426,8 +466,13 @@ private theorem sector6 {x y z : ℝ} (hz : 0 < z) (ht : 10000*y ≤ 1466*z)
 theorem above6 {u v w h : ℚ} (e : (3989/4000) ≤ u ∧ v ≤ (399/400) ∧ 95313976000*v + 49496523811 ≤ 1000000000000*w) : Rect u v w h := by
   intro x y l r d _ below
   obtain ⟨ht,z,hz,hn⟩ := below
-  have ec : (3989/4000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (399/400) ∧ 95313976000*(v:ℝ) + 49496523811 ≤ 1000000000000*(w:ℝ) := by exact_mod_cast e
-  obtain ⟨e₁,e₂,e₃⟩ := ec
+  have liftRat : ∀ a b : ℚ, a ≤ b → (a : ℝ) ≤ (b : ℝ) := by
+    intro a b hab
+    exact_mod_cast hab
+  have e₁ := liftRat _ _ e.1
+  have e₂ := liftRat _ _ e.2.1
+  have e₃ := liftRat _ _ e.2.2
+  push_cast at e₁ e₂ e₃
   exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
@@ -463,8 +508,13 @@ private theorem sector5 {x y z : ℝ} (hz : 0 < z) (ht : 10000*y ≤ 1466*z)
 theorem above5 {u v w h : ℚ} (e : (4983/5000) ≤ u ∧ v ≤ (3989/4000) ∧ 96162200000*v + 48650632427 ≤ 1000000000000*w) : Rect u v w h := by
   intro x y l r d _ below
   obtain ⟨ht,z,hz,hn⟩ := below
-  have ec : (4983/5000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (3989/4000) ∧ 96162200000*(v:ℝ) + 48650632427 ≤ 1000000000000*(w:ℝ) := by exact_mod_cast e
-  obtain ⟨e₁,e₂,e₃⟩ := ec
+  have liftRat : ∀ a b : ℚ, a ≤ b → (a : ℝ) ≤ (b : ℝ) := by
+    intro a b hab
+    exact_mod_cast hab
+  have e₁ := liftRat _ _ e.1
+  have e₂ := liftRat _ _ e.2.1
+  have e₃ := liftRat _ _ e.2.2
+  push_cast at e₁ e₂ e₃
   exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
@@ -500,8 +550,13 @@ private theorem sector4 {x y z : ℝ} (hz : 0 < z) (ht : 10000*y ≤ 1466*z)
 theorem above4 {u v w h : ℚ} (e : (2487/2500) ≤ u ∧ v ≤ (4983/5000) ∧ 221581321250*v + 104265287373 ≤ 2250000000000*w) : Rect u v w h := by
   intro x y l r d _ below
   obtain ⟨ht,z,hz,hn⟩ := below
-  have ec : (2487/2500) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (4983/5000) ∧ 221581321250*(v:ℝ) + 104265287373 ≤ 2250000000000*(w:ℝ) := by exact_mod_cast e
-  obtain ⟨e₁,e₂,e₃⟩ := ec
+  have liftRat : ∀ a b : ℚ, a ≤ b → (a : ℝ) ≤ (b : ℝ) := by
+    intro a b hab
+    exact_mod_cast hab
+  have e₁ := liftRat _ _ e.1
+  have e₂ := liftRat _ _ e.2.1
+  have e₃ := liftRat _ _ e.2.2
+  push_cast at e₁ e₂ e₃
   exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
@@ -537,8 +592,13 @@ private theorem sector3 {x y z : ℝ} (hz : 0 < z) (ht : 10000*y ≤ 1466*z)
 theorem above3 {u v w h : ℚ} (e : (99/100) ≤ u ∧ v ≤ (2487/2500) ∧ 157208630000*v + 60071778711 ≤ 1500000000000*w) : Rect u v w h := by
   intro x y l r d _ below
   obtain ⟨ht,z,hz,hn⟩ := below
-  have ec : (99/100) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (2487/2500) ∧ 157208630000*(v:ℝ) + 60071778711 ≤ 1500000000000*(w:ℝ) := by exact_mod_cast e
-  obtain ⟨e₁,e₂,e₃⟩ := ec
+  have liftRat : ∀ a b : ℚ, a ≤ b → (a : ℝ) ≤ (b : ℝ) := by
+    intro a b hab
+    exact_mod_cast hab
+  have e₁ := liftRat _ _ e.1
+  have e₂ := liftRat _ _ e.2.1
+  have e₃ := liftRat _ _ e.2.2
+  push_cast at e₁ e₂ e₃
   exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
@@ -574,8 +634,13 @@ private theorem sector2 {x y z : ℝ} (hz : 0 < z) (ht : 10000*y ≤ 1466*z)
 theorem above2 {u v w h : ℚ} (e : (977/1000) ≤ u ∧ v ≤ (99/100) ∧ 398848358250*v + 72508157223 ≤ 3250000000000*w) : Rect u v w h := by
   intro x y l r d _ below
   obtain ⟨ht,z,hz,hn⟩ := below
-  have ec : (977/1000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (99/100) ∧ 398848358250*(v:ℝ) + 72508157223 ≤ 3250000000000*(w:ℝ) := by exact_mod_cast e
-  obtain ⟨e₁,e₂,e₃⟩ := ec
+  have liftRat : ∀ a b : ℚ, a ≤ b → (a : ℝ) ≤ (b : ℝ) := by
+    intro a b hab
+    exact_mod_cast hab
+  have e₁ := liftRat _ _ e.1
+  have e₂ := liftRat _ _ e.2.1
+  have e₃ := liftRat _ _ e.2.2
+  push_cast at e₁ e₂ e₃
   exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
@@ -611,8 +676,13 @@ private theorem sector1 {x y z : ℝ} (hz : 0 < z) (ht : 10000*y ≤ 1466*z)
 theorem above1 {u v w h : ℚ} (e : (951/1000) ≤ u ∧ v ≤ (977/1000) ∧ 4457110625000*v - 657133054759 ≤ 26000000000000*w) : Rect u v w h := by
   intro x y l r d _ below
   obtain ⟨ht,z,hz,hn⟩ := below
-  have ec : (951/1000) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (977/1000) ∧ 4457110625000*(v:ℝ) - 657133054759 ≤ 26000000000000*(w:ℝ) := by exact_mod_cast e
-  obtain ⟨e₁,e₂,e₃⟩ := ec
+  have liftRat : ∀ a b : ℚ, a ≤ b → (a : ℝ) ≤ (b : ℝ) := by
+    intro a b hab
+    exact_mod_cast hab
+  have e₁ := liftRat _ _ e.1
+  have e₂ := liftRat _ _ e.2.1
+  have e₃ := liftRat _ _ e.2.2
+  push_cast at e₁ e₂ e₃
   exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
@@ -648,8 +718,13 @@ private theorem sector0 {x y z : ℝ} (hz : 0 < z) (ht : 10000*y ≤ 1466*z)
 theorem above0 {u v w h : ℚ} (e : (2283/2500) ≤ u ∧ v ≤ (951/1000) ∧ 390760902500*v - 139155356163 ≤ 1687500000000*w) : Rect u v w h := by
   intro x y l r d _ below
   obtain ⟨ht,z,hz,hn⟩ := below
-  have ec : (2283/2500) ≤ (u:ℝ) ∧ (v:ℝ) ≤ (951/1000) ∧ 390760902500*(v:ℝ) - 139155356163 ≤ 1687500000000*(w:ℝ) := by exact_mod_cast e
-  obtain ⟨e₁,e₂,e₃⟩ := ec
+  have liftRat : ∀ a b : ℚ, a ≤ b → (a : ℝ) ≤ (b : ℝ) := by
+    intro a b hab
+    exact_mod_cast hab
+  have e₁ := liftRat _ _ e.1
+  have e₂ := liftRat _ _ e.2.1
+  have e₃ := liftRat _ _ e.2.2
+  push_cast at e₁ e₂ e₃
   exfalso
   apply hn
   have a := mul_le_mul_of_nonneg_right (e₁.trans l) hz.le
