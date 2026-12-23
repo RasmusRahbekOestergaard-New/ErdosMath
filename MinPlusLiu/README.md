@@ -1,0 +1,70 @@
+# Min-plus products via sparse modular listing (Liu, 13 Dec 2026): Lean formalisation
+
+Lean 4.33.1, Mathlib `0df444a` (the pins used elsewhere in this repository). Everything below
+compiles with no `sorry` and depends only on `propext`, `Classical.choice`, `Quot.sound`
+(`lake env lean Axioms.lean` prints the list).
+
+```sh
+cd MinPlusLiu
+lake exe cache get
+lake build
+lake env lean Axioms.lean
+```
+
+## What is formalised
+
+The paper's main result is a running time, O(n^2.8543) on a word RAM. That bound rests on
+Theorem 3.1 (sparse modular listing), whose proof uses the rectangular matrix multiplication
+bound of [6], the spectral price estimates of [7] and Appendix A's fifteen address constructions,
+checked numerically by the paper's verifier. None of that is in Lean here. What is here:
+
+1. **The statement** (`Statement.lean`): Theorem 1.1, integer row, and Corollary 10.1, integer row,
+   on the same word RAM as `Submission/EndStatement.lean` (machine, `BigO` and `SolvedInTime`
+   copied unchanged). The min-plus problem asks for a witness index at every entry, as Theorem 1.1
+   does. The real-input rows need the real-register machine of Appendix G and are not stated.
+2. **Every self-contained exact step** of the integer algorithm and of the recovery machinery,
+   proved in full.
+
+| Paper | Lean | File |
+|---|---|---|
+| §1 definitions | `minPlus`, `IsWitness`, `minPlus_eq_iff` | `Basic.lean` |
+| Prop 4.2 / end of §4: `nA + k` and `nB`; Euclidean division returns the minimum and the least witness, also for negative minima | `minPlus_encode`, `minPlus_encode_ediv`, `minPlus_encode_emod` | `Basic.lean` |
+| Prop 4.2, recurrence (3): `C' = 2C + min_{k : X+Y=C} (a + b)` | `minPlus_bit_step` | `Basic.lean` |
+| Prop 4.2, carry witness (4): `x + y = z ⇔ c₀ = 0 ∧ xᵢ + yᵢ + cᵢ = zᵢ + 2cᵢ₊₁`, `cᵢ = xᵢ ⊕ yᵢ ⊕ zᵢ` | `add_eq_iff_carry` | `Carry.lean` |
+| Prop 4.2: a false pass violates a pattern at one or two neighbouring positions | `false_pass_local` | `Carry.lean` |
+| Lemma 4.1: `4^Q ≤ (2Q+1)(2Q)^{π(2Q)}` (Ω(Q/log Q) primes) | `four_pow_le_primes` | `Filter.lean` |
+| Lemma 4.1: a nonzero residual below `3·2^H` has ≤ `H + 2` prime divisors | `card_primeFactors_le` | `Filter.lean` |
+| Lemma 4.1: rounding hash `h(x) = ⌊g(bx mod r)/r⌋`, `h(X)+h(Y)−h(Z) ∈ {0,−1} (mod g)` | `roundHash_sum`, `roundHash_sum_mod` | `Filter.lean` |
+| §4 «Packing the tests»: carry-free mixed radices turn t tests into one congruence | `packed_add_iff` | `Filter.lean` |
+| Lemma 2.3: irreducible `E` of degree `d` over `F_q` | `exists_monic_irreducible` | `Buckets.lean` |
+| Lemma 2.3: `M₀M₂ − M₁² = Σ_{k<ℓ} c_k c_ℓ (u_k − u_ℓ)²` | `moment_identity` | `Buckets.lean` |
+| Lemma 2.3: singleton test, `c_k = M₀`, `u_k = M₁/M₀` | `singleton_of_moments` | `Buckets.lean` |
+| Lemma 2.3: expansion above `qs/2` gives a singleton bucket | `exists_singleton_of_expansion`, `exists_singleton_bucket` | `Buckets.lean` |
+| Lemma 2.3: the peeling queue recovers the whole support | `peel` | `Buckets.lean` |
+| Lemma 2.2: bounded digits are determined by `Σ tᵣ μᵣ` for separated forms | `digits_unique`, `digits_unique_of_separated` | `Decoding.lean` |
+| §5.1, (6): `|2ᵗFₜ − F₀| ≤ Σ_ℓ 2^ℓ Σ_groups E_{ℓ,g}` | `halving_bound`, `halving_bound_groups` | `Decoding.lean` |
+| Cor 10.1: `s` squarings give least weights of walks with ≤ `2^s` steps (zero loops) | `sqPow_spec` | `Squaring.lean` |
+| Cor 10.1: without negative cycles, walks shorten to < `n` steps | `exists_short_walk` | `Squaring.lean` |
+| Cor 10.1: replacement weight `8nW`; a value ≤ `nW` iff reachable, and then it is the distance | `apsp_by_squaring` | `Squaring.lean` |
+| Thm 1.1 / Prop 4.2 rate comparisons: `3 − p < σ < 2.8543`, `9/4 + 4p/3 < 3 − p`, filter rates `2p/3, p/3` | `rate_chain`, `filter_rates`, `filter_stage_rates` | `Rates.lean` |
+
+## Not formalised
+
+* **Theorem 3.1** (listing at rate σ = 2.85429, τ = 2.85485) and Appendix A, B, D, F: depends on
+  the rectangular multiplication bound (1) from [6], the spectral duality of [7], and the numerical
+  verifier. This is the core of the running time.
+* **Lemma 2.1** (implementation of complete products): the cost model of bilinear algorithms.
+* **Lemma 2.3, expansion**: the Guruswami–Umans–Vadhan argument that `s ≤ K` names occupy more than
+  `qs/2` seed–bucket pairs. The combinatorial consequences (singleton, peeling) are proved; the
+  algebraic expansion bound itself is the natural next target.
+* **Lemma 4.1, averaging and greedy covering**, and the `O(n^{1−p})` false-pass bound.
+* **Sections 5–10** (real inputs): reference sets, the energy bound of Lemma 6.1, fitting (Lemma 7.2),
+  occupied scales (Lemma 8.1), the Las Vegas algorithm. Only the halving identity (6) is proved.
+* **The word-RAM program.** `Theorem_1_1_integer` and `Corollary_10_1_integer` are stated, not proved.
+
+## Credit
+
+Mathematics: Yilin Liu, *Min-plus products via sparse modular listing*, 13 December 2026.
+The word-RAM definitions in `Statement.lean` are copied from `Submission/EndStatement.lean`
+(Apache 2.0, see `LICENSE-3SUM` and `NOTICE` at the repository root). Lean formalisation directed by
+Rasmus Østergaard and written with Claude.
