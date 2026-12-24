@@ -12,3 +12,7 @@ import MinPlusLiu.LasVegas
 import MinPlusLiu.Covering
 import MinPlusLiu.Bands
 import MinPlusLiu.Energy
+import MinPlusLiu.HashCount
+import MinPlusLiu.Gaps
+import MinPlusLiu.Appendix
+import MinPlusLiu.Tail
