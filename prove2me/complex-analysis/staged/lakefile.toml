@@ -13,3 +13,7 @@ globs = ["Theorems.+"]
 [[lean_lib]]
 name = "Solutions"
 globs = ["Solutions.+"]
+
+[[lean_lib]]
+name = "Definitions"
+globs = ["Definitions.+"]

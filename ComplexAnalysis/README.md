@@ -5,12 +5,14 @@ everything": one complex derivative on an open set already forces analyticity, a
 gives strong global consequences. As far as we could find, the results below other than the first
 are not in Mathlib.
 
-No `native_decide`. Every theorem in `Holomorphic.lean`, `Classical.lean` and `Further.lean` has no
-`sorry` and uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. The one `sorry` in
-the folder is `ArgumentPrinciple.lean`, which restates the argument principle on a disc that is
-already proved on Prove2Me by another author
-([`Complex.circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt`](https://prove2.me/theorems/ce9dc355-fa99-5c5e-af90-5119e18d13b5));
-`Rouche.lean` builds on it, exactly as its Prove2Me solution imports that theorem.
+No `native_decide`. Every theorem in `Holomorphic.lean`, `Classical.lean`, `Further.lean` and `Reflection.lean` has no
+`sorry` and uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. The two `sorry`s in
+the folder restate theorems already proved on Prove2Me by other authors: `ArgumentPrinciple.lean`,
+the argument principle on a disc
+([`Complex.circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt`](https://prove2.me/theorems/ce9dc355-fa99-5c5e-af90-5119e18d13b5)),
+used by `Rouche.lean`; and `Schottky.lean`, Schottky's theorem
+([`MilnorDynamics.schottky_bound`](https://prove2.me/theorems/ad33741e-481a-4525-99b8-e0a869d94af0)),
+used by `Picard.lean`. This mirrors how the Prove2Me solutions import those theorems.
 Build with `lake exe cache get && lake build` (Lean 4.33.1, the same Mathlib commit as the other
 folders). All declarations are in namespace `ComplexAnalysisExtra`.
 
@@ -52,6 +54,23 @@ folders). All declarations are in namespace `ComplexAnalysisExtra`.
 | idempotents | `const_or_id_of_comp_self` | a holomorphic self-map of a connected open set with `f ∘ f = f` is constant or the identity |
 | involutions | `entire_involutive` | an entire `f` with `f ∘ f = id` is `z ↦ z` or `z ↦ b − z` |
 | polynomials on the circle | `exists_norm_eq_one_leadingCoeff_le` | every complex polynomial has `‖p(z)‖ ≥ ‖leading coefficient‖` at some `‖z‖ = 1` |
+
+`Picard.lean` and `Reflection.lean`:
+
+| Result | Declaration | Content |
+|---|---|---|
+| **little Picard theorem** | `little_picard` | an entire function omitting two distinct values is constant |
+| — | `exp_add_exp_eq_one` | entire `f, g` with `e^f + e^g = 1` are constant |
+| **great Picard theorem** | `great_picard` | `f` holomorphic on a punctured neighbourhood of `c` and omitting two values there is meromorphic at `c` |
+| — (value form) | `great_picard_frequently` | near an essential singularity every value but at most one is taken at points accumulating at `c` |
+| **Schwarz reflection principle** | `schwarz_reflection` | `f` continuous on `U ∩ {Im ≥ 0}`, holomorphic on `U ∩ {Im > 0}`, real on `ℝ` (with `U` conjugation-symmetric) extends to a holomorphic `F` on `U` with `F(z̄) = conj (F z)` |
+
+Both Picard theorems come from Schottky's theorem. Little Picard: apply it to `u ↦ g(Ru)` for
+`g = (f − a)/(b − a)` and every `R`, so `g` is bounded. Great Picard: through `z = c + exp ζ`,
+Schottky bounds `f` on a whole circle `|z − c| = e^t` once `|f(c + e^t)| ≤ 1`; either `f` or `1/f`
+has this at radii tending to `0`, the maximum modulus principle on the annuli in between bounds it
+on a punctured disc, and the singularity is removable. Schwarz reflection glues `f` with
+`conj ∘ f ∘ conj` and applies Morera: rectangles crossing the real axis are cut along it.
 
 Rouché is proved by a homotopy: for `h_s = f + s g` (`0 ≤ s ≤ 1`) the argument principle gives
 `∮ h_s'/h_s = 2πi N(s)` with `N(s)` the number of zeros, the integral is continuous in `s`, and a

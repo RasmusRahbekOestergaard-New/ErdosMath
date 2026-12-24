@@ -1,6 +1,6 @@
 # Classical theorems of complex analysis
 
-[`ComplexAnalysis/`](../../ComplexAnalysis) (`Holomorphic.lean`, `Classical.lean`, `Further.lean`, `Rouche.lean`) cut into Prove2Me items by `cut.py` (statements and
+[`ComplexAnalysis/`](../../ComplexAnalysis) (`Holomorphic.lean`, `Classical.lean`, `Further.lean`, `Rouche.lean`, `Picard.lean`, `Reflection.lean`) cut into Prove2Me items by `cut.py` (statements and
 solutions are made from the source file by deleting and renaming, never by retyping). No definitions
 are needed.
 
@@ -10,7 +10,7 @@ python3 cut.py && python3 gen_manifest.py     # writes staged/ and upload_manife
 ../tools/upload.py . --live                   # needs PROVE2ME_API_KEY
 ```
 
-Uploaded on 23 December 2026 in three batches (public, tag `complex-analysis`); all 23 theorems show as Proved.
+Uploaded on 23 and 24 December 2026 in four batches (public, tag `complex-analysis`); all 28 theorems show as Proved.
 
 | Theorem | Prove2Me |
 |---|---|
@@ -37,6 +37,11 @@ Uploaded on 23 December 2026 in three batches (public, tag `complex-analysis`); 
 | `ComplexAnalysisExtra.entire_involutive` | [56979c45](https://prove2.me/theorems/56979c45-b3f6-5cf8-8f82-8f152755837a) |
 | `ComplexAnalysisExtra.exists_norm_eq_one_leadingCoeff_le` | [c702c275](https://prove2.me/theorems/c702c275-bf0e-5b15-b9c8-2a366503a97a) |
 | `ComplexAnalysisExtra.norm_deriv_mul_le` | [3a96e95c](https://prove2.me/theorems/3a96e95c-fa21-55bb-a48d-51711bfb2897) |
+| `ComplexAnalysisExtra.little_picard` | [cfd57931](https://prove2.me/theorems/cfd57931-6196-54dc-b1e4-5128e82df049) |
+| `ComplexAnalysisExtra.exp_add_exp_eq_one` | [684b060b](https://prove2.me/theorems/684b060b-0098-54e2-a953-9ec1a6caeea9) |
+| `ComplexAnalysisExtra.great_picard` | [b6b4ad63](https://prove2.me/theorems/b6b4ad63-7583-5acc-959a-3adfff580551) |
+| `ComplexAnalysisExtra.great_picard_frequently` | [32176196](https://prove2.me/theorems/32176196-d2c6-56ed-ae54-f3b5abade2c9) |
+| `ComplexAnalysisExtra.schwarz_reflection` | [10a05140](https://prove2.me/theorems/10a05140-9ef6-52ed-b265-360737835869) |
 
 The solution of `injective_entire_iff_affine` imports the first two items it uses
 (`casorati_weierstrass`, `polynomial_eval_injective`) and carries the polynomial-growth Liouville
@@ -62,3 +67,11 @@ Its solution (`OPEN` in `cut.py` and `gen_manifest.py`) carries Rouché for any 
 The statements of these two theorems by other authors are copied from Prove2Me into `staged/Theorems/`
 so that the package builds; they are not uploaded. `tools/upload.py` takes a solution's `theorem_id`
 from the manifest when given, since the server search failed for `theorem_5_4`.
+
+Fourth batch: `little_picard` and `great_picard` import Schottky's theorem,
+[`MilnorDynamics.schottky_bound`](https://prove2.me/theorems/ad33741e-481a-4525-99b8-e0a869d94af0),
+proved on Prove2Me by another author (its statement and its definitions module
+`Def_MilnorDynamics_NormalFamilies` are copied into `staged/` so the package builds; they are not
+uploaded). `great_picard` carries the circle estimate and the punctured-disc core as helpers;
+`exp_add_exp_eq_one` imports `little_picard` and `great_picard_frequently` imports `great_picard`.
+`schwarz_reflection` uses only Mathlib (Morera's theorem via `isConservativeOn_and_continuousOn_iff_isDifferentiableOn`).
