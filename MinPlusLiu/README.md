@@ -69,6 +69,10 @@ checked numerically by the paper's verifier. None of that is in Lean here. What 
 | Lemma 7.2: rounded cut-row multipliers are within 2 of `Z_a h_f`; the cut form satisfies `n²⁰⁰a < |W_aξ| < a'/n²⁰⁰` | `floor_multiplier_close`, `cut_form_window` | `Fitting.lean` |
 | Lemma 7.2: inserting the form at a cut lengthens the longest separated sequence | `insert_at_cut` | `Fitting.lean` |
 | Lemma 7.2, small residual: nearest rounding moves a row by ≤ half its coefficient mass; `k` lower approximations give relative error ≤ `kδ`; `S(w_f)/2 ≤ D_f ≤ 4S(w_f)` | `round_row_error`, `prod_rel_error`, `denominator_bounds` | `Fitting.lean` |
+| Prop 4.2 / end of §4: shifting both operands moves the minimum by `α + β` and keeps the witnesses | `minPlus_add_const` | `Iterate.lean` |
+| Thm 1.1, integer part: `L` refinements by (3) from `C = 0` give `A ⋆ B` (the outer bit loop) | `minPlus_prefix_iterate` | `Iterate.lean` |
+| Lemma 4.1: false sums of `H` bits are caught by at most `(H + 2) F` prime–index pairs | `sum_card_prime_dvd_le` | `Iterate.lean` |
+| Lemma 4.1: `F_{j+1} ≤ c(1 + F_j/g_j)` gives `F_t ≤ c^t (t + F_0/∏ g_j)` over the filter stages | `stage_bound_iter` | `Iterate.lean` |
 | Thm 1.1 / Prop 4.2 rate comparisons: `3 − p < σ < 2.8543`, `9/4 + 4p/3 < 3 − p`, filter rates `2p/3, p/3` | `rate_chain`, `filter_rates`, `filter_stage_rates` | `Rates.lean` |
 
 ## Not formalised
