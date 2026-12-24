@@ -41,6 +41,9 @@ checked numerically by the paper's verifier. None of that is in Lean here. What 
 | Lemma 2.3: singleton test, `c_k = M₀`, `u_k = M₁/M₀` | `singleton_of_moments` | `Buckets.lean` |
 | Lemma 2.3: expansion above `qs/2` gives a singleton bucket | `exists_singleton_of_expansion`, `exists_singleton_bucket` | `Buckets.lean` |
 | Lemma 2.3: the peeling queue recovers the whole support | `peel` | `Buckets.lean` |
+| Lemma 2.3, expansion: `s ≤ h^m` names occupy ≥ `D·s` seed–bucket pairs when `D + m(h−1)(d−1) ≤ q` (polynomial method) | `pv_expansion` | `Expansion.lean` |
+| Lemma 2.3: more than `qs/2` pairs occupied when `2m(h−1)(d−1) < q` | `pv_expansion_half` | `Expansion.lean` |
+| Lemma 2.3: some name is alone in its bucket; peeling recovers every set of ≤ `h^m` names | `pv_exists_singleton`, `pv_peel` | `Expansion.lean` |
 | Lemma 2.2: bounded digits are determined by `Σ tᵣ μᵣ` for separated forms | `digits_unique`, `digits_unique_of_separated` | `Decoding.lean` |
 | §5.1, (6): `|2ᵗFₜ − F₀| ≤ Σ_ℓ 2^ℓ Σ_groups E_{ℓ,g}` | `halving_bound`, `halving_bound_groups` | `Decoding.lean` |
 | Cor 10.1: `s` squarings give least weights of walks with ≤ `2^s` steps (zero loops) | `sqPow_spec` | `Squaring.lean` |
@@ -54,9 +57,9 @@ checked numerically by the paper's verifier. None of that is in Lean here. What 
   the rectangular multiplication bound (1) from [6], the spectral duality of [7], and the numerical
   verifier. This is the core of the running time.
 * **Lemma 2.1** (implementation of complete products): the cost model of bilinear algorithms.
-* **Lemma 2.3, expansion**: the Guruswami–Umans–Vadhan argument that `s ≤ K` names occupy more than
-  `qs/2` seed–bucket pairs. The combinatorial consequences (singleton, peeling) are proved; the
-  algebraic expansion bound itself is the natural next target.
+* **Lemma 2.3, sizes and running time**: the expansion bound and full recovery are proved for the
+  Parvaresh–Vardy buckets (`Expansion.lean`); the choice of `q, h, m` and the `Õ(n^ε K)` time bound
+  are not.
 * **Lemma 4.1, averaging and greedy covering**, and the `O(n^{1−p})` false-pass bound.
 * **Sections 5–10** (real inputs): reference sets, the energy bound of Lemma 6.1, fitting (Lemma 7.2),
   occupied scales (Lemma 8.1), the Las Vegas algorithm. Only the halving identity (6) is proved.

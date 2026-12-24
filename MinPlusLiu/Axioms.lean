@@ -21,3 +21,7 @@ open MinPlusLiu
 #print axioms apsp_by_squaring
 #print axioms rate_chain
 #print axioms filter_rates
+#print axioms pv_expansion
+#print axioms pv_expansion_half
+#print axioms pv_exists_singleton
+#print axioms pv_peel
