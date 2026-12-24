@@ -4,9 +4,9 @@ Every file is made from the source text by deleting and renaming, never by retyp
 import os, re
 here = os.path.dirname(os.path.abspath(__file__))
 SRCDIR = os.path.join(here, '../../ComplexAnalysis/ComplexAnalysis')
-FILES = ['Holomorphic.lean', 'Classical.lean', 'Further.lean', 'Rouche.lean']
+FILES = ['Holomorphic.lean', 'Classical.lean', 'Further.lean', 'Rouche.lean', 'Picard.lean', 'Reflection.lean']
 # files whose Prove2Me header is just `import Mathlib` plus their own `open` lines, not the running header
-STANDALONE = {'Rouche.lean'}
+STANDALONE = {'Rouche.lean', 'Picard.lean', 'Reflection.lean'}
 S = os.path.join(here, 'staged')
 NS = 'ComplexAnalysisExtra'
 imports, opens, decls, origin, header = [], [], {}, {}, {}
@@ -58,9 +58,18 @@ UPLOAD = {
     'entire_involutive': (['injective_entire_iff_affine'], []),
     'exists_norm_eq_one_leadingCoeff_le': ([], []),
     'norm_deriv_mul_le': ([], MOB + ['hasDerivAt_mob']),
+    # fourth batch (Picard.lean, Reflection.lean)
+    'little_picard': ([], []),
+    'exp_add_exp_eq_one': (['little_picard'], []),
+    'great_picard': ([], ['norm_le_on_sphere_of_omits', 'meromorphicAt_of_omits_zero_one']),
+    'great_picard_frequently': (['great_picard'], []),
+    'schwarz_reflection': ([], []),
 }
 # theorem -> Prove2Me theorems by other authors that its solution imports (module slug)
-EXTERNAL = {}
+EXTERNAL = {
+    'little_picard': ['MilnorDynamics_schottky_bound'],
+    'great_picard': ['MilnorDynamics_schottky_bound'],
+}
 for d in ('Theorems', 'Solutions'): os.makedirs(os.path.join(S, d), exist_ok=True)
 for name, (imps, helpers) in UPLOAD.items():
     imports, opens = header[origin[name]]  # files cut from Holomorphic.lean keep their first-batch header

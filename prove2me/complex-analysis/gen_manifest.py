@@ -143,6 +143,30 @@ ITEMS = [
   expl=r"Let $\varphi_a(z) = (z - a)/(1 - \bar a z)$, a holomorphic self-map of $\mathbb{D}$ with $\varphi_a'(x) = (1 - |a|^2)/(1 - \bar a x)^2$ (helpers copied into the solution). Fix $z$, put $w = f(z)$ and $g = \varphi_w \circ f \circ \varphi_{-z}$. "
        r"Then $g$ maps $\mathbb{D}$ into $\mathbb{D}$ and $g(0) = 0$, so $|g'(0)| \le 1$ by the Schwarz lemma (Mathlib's `norm_deriv_le_div_of_mapsTo_ball`). By the chain rule "
        r"$g'(0) = \varphi_w'(w)\,f'(z)\,\varphi_{-z}'(0) = f'(z)(1 - |z|^2)/(1 - |w|^2)$, which gives the inequality."),
+ dict(name='little_picard', file='Picard.lean', title='Little Picard theorem',
+  source='É. Picard (1879); proof via Schottky\'s theorem, see L. V. Ahlfors, Complex Analysis, 3rd ed., Ch. 8, §3, or J. B. Conway, Functions of One Complex Variable I, Ch. XII',
+  nl=r"If $f : \mathbb{C} \to \mathbb{C}$ is entire and omits two distinct values $a \neq b$ (i.e. $f(z) \ne a$ and $f(z) \ne b$ for all $z$), then $f$ is constant: $f(z) = f(w)$ for all $z, w$.",
+  expl=r"Put $g = (f - a)/(b - a)$, an entire function omitting $0$ and $1$. Schottky's theorem (the Prove2Me theorem `MilnorDynamics.schottky_bound`, imported, with $r = 1/2$ and $M = |g(0)|$) gives $C$ such that every $h$ holomorphic on the unit disc, omitting $0$ and $1$, with $|h(0)| \le |g(0)|$, satisfies $|h| \le C$ on $|z| \le 1/2$. "
+       r"For any $w$ apply it to $h(u) = g(Ru)$ with $R = 2|w| + 1$ at $u = w/R$: $|g(w)| \le C$. So $g$ is bounded, hence constant by Liouville's theorem, and so is $f = a + (b-a)g$."),
+ dict(name='exp_add_exp_eq_one', file='Picard.lean', title='Entire solutions of e^f + e^g = 1 are constant',
+  source='Classical application of the little Picard theorem',
+  nl=r"If $f$ and $g$ are entire and $e^{f(z)} + e^{g(z)} = 1$ for all $z$, then $f$ and $g$ are constant.",
+  expl=r"$e^f$ never vanishes, and $e^f = 1 - e^g \ne 1$. So $e^f$ is an entire function omitting $0$ and $1$, and it is constant by the little Picard theorem (`ComplexAnalysisExtra.little_picard`, imported). Then $0 = (e^f)' = e^f f'$ gives $f' = 0$, so $f$ is constant (`is_const_of_deriv_eq_zero`). The same argument applies to $g$."),
+ dict(name='great_picard', file='Picard.lean', title='Great Picard theorem',
+  source='É. Picard (1880); proof via Schottky\'s theorem, see J. B. Conway, Functions of One Complex Variable I, Ch. XII, §4',
+  nl=r"Let $f$ be holomorphic on a punctured neighbourhood of $c \in \mathbb{C}$ and suppose that, on some punctured neighbourhood of $c$, $f$ omits two distinct values $a \neq b$. Then $f$ is meromorphic at $c$; that is, $c$ is a removable singularity or a pole, not an essential singularity.",
+  expl=r"Normalise to $g = (f-a)/(b-a)$, holomorphic on $0 < |z - c| < \rho$ and omitting $0, 1$. Let $C$ be the constant of Schottky's theorem (the Prove2Me theorem `MilnorDynamics.schottky_bound`, imported) for $r = 1/2$, $M = 1$. "
+       r"Circle step: if $t + 2\pi \le \log\rho$ and $|g(c + e^t)| \le 1$, apply Schottky to $u \mapsto g(c + \exp(t + Ru))$ with $R = \log\rho - t \ge 2\pi$ (holomorphic on the unit disc, omitting $0, 1$); a point $z$ with $|z - c| = e^t$ is $c + \exp(t + Ru)$ for $u = i\arg(z-c)/R$, $|u| \le \pi/R \le 1/2$, so $|g| \le C$ on the whole circle $|z - c| = e^t$. "
+       r"With $T = \log\rho - 2\pi$ and $t_n = T - n$: for each $n$, $|g(c + e^{t_n})| \le 1$ or $|1/g(c + e^{t_n})| < 1$, and $1/g$ also omits $0$ and $1$. So $h = g$ or $h = 1/g$ has $|h(c + e^{t_n})| \le 1$ for arbitrarily large $n$. Then $|h| \le C$ on circles of radius $e^{t_n} \to 0$, by the maximum modulus principle on the annuli between them $|h| \le C$ on a punctured disc, and Riemann's removable singularity theorem makes $h$ analytic at $c$ after redefinition at $c$. Hence $g$, and $f = a + (b-a)g$, are meromorphic at $c$."),
+ dict(name='great_picard_frequently', file='Picard.lean', title='Great Picard theorem: every value but one is taken infinitely often near an essential singularity',
+  source='É. Picard (1880)',
+  nl=r"Let $f$ be holomorphic on a punctured neighbourhood of $c$, and suppose $c$ is an essential singularity (i.e. $f$ is not meromorphic at $c$). Then for any two distinct values $a \ne b$, at least one of them is taken by $f$ at points accumulating at $c$ (in every punctured neighbourhood of $c$). Hence $f$ takes every complex value, with at most one exception, infinitely often near $c$.",
+  expl=r"If neither $a$ nor $b$ were taken frequently near $c$, then $f \ne a$ and $f \ne b$ on some punctured neighbourhood of $c$, and the great Picard theorem (`ComplexAnalysisExtra.great_picard`, imported) would make $f$ meromorphic at $c$."),
+ dict(name='schwarz_reflection', file='Reflection.lean', title='Schwarz reflection principle',
+  source='H. A. Schwarz (1870); see L. V. Ahlfors, Complex Analysis, 3rd ed., Ch. 4, §6.5',
+  nl=r"Let $U \subseteq \mathbb{C}$ be open and symmetric under complex conjugation. Let $f$ be continuous on $U \cap \{\operatorname{Im} z \ge 0\}$, holomorphic on $U \cap \{\operatorname{Im} z > 0\}$, and real-valued on $U \cap \mathbb{R}$. Then there is a function $F$, holomorphic on $U$, which agrees with $f$ on $U \cap \{\operatorname{Im} z \ge 0\}$ and satisfies $F(\bar z) = \overline{F(z)}$ for $z \in U$.",
+  expl=r"Define $F = f$ on $\operatorname{Im} z \ge 0$ and $F(z) = \overline{f(\bar z)}$ on $\operatorname{Im} z < 0$. Because $f$ is real on the axis the two formulas agree there, so $F$ is continuous on $U$ (gluing along the closed half-planes); it is holomorphic off the axis (below the axis by `DifferentiableAt.conj_conj`). "
+       r"By Morera's theorem in Mathlib's form `isConservativeOn_and_continuousOn_iff_isDifferentiableOn` it suffices that the integral of $F$ around every rectangle in $U$ vanishes. A rectangle not crossing the axis has $F$ continuous on it and holomorphic inside, so its integral is $0$ (`integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn`). A rectangle crossing the axis is cut along the axis into two such rectangles; the two integrals along the common edge cancel and the vertical integrals add up (`intervalIntegral.integral_add_adjacent_intervals`)."),
 ]
 man = {'tag': TAGS[0], 'environment': {'lean': 'leanprover/lean4:v4.33.1', 'mathlib_rev': ENV},
        'definitions': [], 'theorems': [], 'solutions': []}
@@ -151,7 +175,11 @@ IMPORTS = {'injective_entire_iff_affine': ['casorati_weierstrass', 'polynomial_e
            'meromorphicAt_of_tendsto_cobounded': ['casorati_weierstrass'],
            'exists_polynomial_of_tendsto_cobounded': ['meromorphicAt_of_tendsto_cobounded', 'exists_polynomial_of_meromorphicAt_inv'],
            'eq_of_forall_ne_add_mul': ['eq_of_re_mul_le'],
-           'entire_involutive': ['injective_entire_iff_affine']}
+           'entire_involutive': ['injective_entire_iff_affine'],
+           'exp_add_exp_eq_one': ['little_picard'],
+           'great_picard_frequently': ['great_picard']}
+# imports of Prove2Me theorems by other authors (full names; recorded in the manifest only)
+EXTERNAL = {'little_picard': ['MilnorDynamics.schottky_bound'], 'great_picard': ['MilnorDynamics.schottky_bound']}
 for it in ITEMS:
     full = f'{NS}.{it["name"]}'; slug = full.replace('.', '_')
     txt = read(f'Theorems/Thm_{slug}.lean')
@@ -161,7 +189,7 @@ for it in ITEMS:
         'natural_language_statement': it['nl'] + '\n\n' + repo(it.get('file', 'Holomorphic.lean')), 'source': it['source'], 'tags': TAGS, 'env': ENV,
         'private': False, 'statement_draft': False, 'is_target': True})
     man['solutions'].append({'theorem_name': full, 'file': f'Solutions/Sol_{slug}.lean', 'proof_type': 'prove',
-        'explanation': it['expl'], 'imports_theorems': [f'{NS}.{i}' for i in IMPORTS.get(it['name'], [])]})
+        'explanation': it['expl'], 'imports_theorems': [f'{NS}.{i}' for i in IMPORTS.get(it['name'], [])] + EXTERNAL.get(it['name'], [])})
 # Solutions of open Prove2Me theorems by other authors.
 # QubitFreqSensing.theorem_5_4 is Rouché's theorem on the disc |z| < r; its solution carries Rouché for any centre
 # (`ComplexAnalysisExtra.rouche` in Rouche.lean) as a helper and imports the argument principle.
