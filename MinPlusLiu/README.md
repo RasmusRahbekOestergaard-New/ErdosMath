@@ -49,6 +49,15 @@ checked numerically by the paper's verifier. None of that is in Lean here. What 
 | Cor 10.1: `s` squarings give least weights of walks with ≤ `2^s` steps (zero loops) | `sqPow_spec` | `Squaring.lean` |
 | Cor 10.1: without negative cycles, walks shorten to < `n` steps | `exists_short_walk` | `Squaring.lean` |
 | Cor 10.1: replacement weight `8nW`; a value ≤ `nW` iff reachable, and then it is the distance | `apsp_by_squaring` | `Squaring.lean` |
+| Lemma 4.1: nonnegative extras of mean ≤ `E` are ≤ `2E` for half the primes; a qualifying count is within `3E` | `markov_half`, `qualify_within` | `Covering.lean` |
+| Lemma 4.1 / §5.1: averaging gives a candidate covering a `k/m` fraction; `j` greedy rounds leave ≤ `(1 − k/m)ʲ`; `⌊log₂ #O⌋ + 1` primes cover all outputs | `exists_good_candidate`, `greedy_cover_fraction`, `greedy_cover_log` | `Covering.lean` |
+| §6: band starts are separated, form a longest separated sequence, and every value lies in a band `[g, Ng]` | `bandStarts_separated`, `bandStarts_longest`, `bandStarts_cover` | `Bands.lean` |
+| Lemma 6.1: successive signs give `∑ ε_g ε_h K_{gh} ≤ ∑ K_{gg}`, also from an approximate matrix | `sign_choice`, `sign_choice_approx` | `Bands.lean` |
+| Lemma 6.1: `E_λ = ∑ ε_g ε_h (1 − |S_g − S_h|/λ)₊ ≥ 0`, via `λE_λ = ∫ (∑ ε_g 1_{[S_g, S_g+λ]})²` | `energy_eq_integral`, `energy_nonneg` | `Energy.lean` |
+| §7.2, (8): `S` increases, `c = S/d` does not increase, `c` changes only at cuts | `auxScale_mono`, `auxRatio_anti`, `auxRatio_succ_of_not_cut` | `Scales.lean` |
+| Lemma 7.2, large residual: summation by parts over the cuts; some cut has a large partial sum | `sum_by_parts_levels`, `sum_by_parts_cuts`, `exists_large_cut` | `Scales.lean` |
+| §8: `|V_{k,t} − V_k/t| < 2`; a hit `4 ≤ V_{k,t}` gives `V_k > 2t` | `scaledFloor_sub_lt`, `hit_implies_gt` | `Scales.lean` |
+| §10: `2ᵗ C(a,t) ≤ C(a+b,t)` for `a ≤ b`; at most a `2⁻ᵗ` fraction of placements of the new names make `t` fixed positions all new | `two_pow_mul_choose_le`, `card_superset`, `two_pow_mul_card_superset_le` | `LasVegas.lean` |
 | Thm 1.1 / Prop 4.2 rate comparisons: `3 − p < σ < 2.8543`, `9/4 + 4p/3 < 3 − p`, filter rates `2p/3, p/3` | `rate_chain`, `filter_rates`, `filter_stage_rates` | `Rates.lean` |
 
 ## Not formalised
@@ -60,9 +69,12 @@ checked numerically by the paper's verifier. None of that is in Lean here. What 
 * **Lemma 2.3, sizes and running time**: the expansion bound and full recovery are proved for the
   Parvaresh–Vardy buckets (`Expansion.lean`); the choice of `q, h, m` and the `Õ(n^ε K)` time bound
   are not.
-* **Lemma 4.1, averaging and greedy covering**, and the `O(n^{1−p})` false-pass bound.
-* **Sections 5–10** (real inputs): reference sets, the energy bound of Lemma 6.1, fitting (Lemma 7.2),
-  occupied scales (Lemma 8.1), the Las Vegas algorithm. Only the halving identity (6) is proved.
+* **Lemma 4.1**: the `6/g` multiplier bound for the rounding hash and the `O(n^{1−p})` false-pass bound
+  (averaging and greedy covering are proved in `Covering.lean`).
+* **Sections 5–10** (real inputs): reference sets and Proposition 5.1, the prefix bound of Lemma 6.1 from the
+  energy, activation (Lemma 7.1), the least-squares fit of Lemma 7.2, the scale argument of Lemma 8.1 and
+  the Las Vegas expectation. Proved: the halving identity (6), the band, sign and energy steps of §6,
+  the scale (8) and summation by parts of §7.2, the rounding bound of §8 and the `2⁻ᵗ` bound of §10.
 * **The word-RAM program.** `Theorem_1_1_integer` and `Corollary_10_1_integer` are stated, not proved.
 
 ## Credit
