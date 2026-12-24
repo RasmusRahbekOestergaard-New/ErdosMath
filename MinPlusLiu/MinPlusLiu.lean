@@ -6,3 +6,4 @@ import MinPlusLiu.Decoding
 import MinPlusLiu.Squaring
 import MinPlusLiu.Statement
 import MinPlusLiu.Rates
+import MinPlusLiu.Expansion
