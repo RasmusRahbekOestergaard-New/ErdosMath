@@ -7,3 +7,8 @@ import MinPlusLiu.Squaring
 import MinPlusLiu.Statement
 import MinPlusLiu.Rates
 import MinPlusLiu.Expansion
+import MinPlusLiu.Scales
+import MinPlusLiu.LasVegas
+import MinPlusLiu.Covering
+import MinPlusLiu.Bands
+import MinPlusLiu.Energy
