@@ -50,4 +50,11 @@ the platform.
 
 ## On Prove2Me
 
-See the table added after upload.
+Uploaded on 24 December 2026 (public, tags `asymptotic-spectrum`, `strassen-duality`); both proofs accepted.
+
+| Theorem | Prove2Me | |
+|---|---|---|
+| `AsymSpecConn.flatRank_mem_spectrum` | [6530ee01](https://prove2.me/theorems/6530ee01-b6dd-4acd-9511-2c21be19b8b5) | was open (Vrana–Zuiddam campaign); now Proved |
+| `StrassenSpectrum.flatteningRank_add` | [72bcc789](https://prove2.me/theorems/72bcc789-1ee9-59fd-89af-a6c4f27d79a5) | new statement |
+
+`flatRank_kron` was not uploaded: multiplicativity along any split is already on Prove2Me as `GraphTensorCP_flatteningRank_kron`.
