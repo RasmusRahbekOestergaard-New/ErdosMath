@@ -73,6 +73,8 @@ checked numerically by the paper's verifier. None of that is in Lean here. What 
 | Thm 1.1, integer part: `L` refinements by (3) from `C = 0` give `A ⋆ B` (the outer bit loop) | `minPlus_prefix_iterate` | `Iterate.lean` |
 | Lemma 4.1: false sums of `H` bits are caught by at most `(H + 2) F` prime–index pairs | `sum_card_prime_dvd_le` | `Iterate.lean` |
 | Lemma 4.1: `F_{j+1} ≤ c(1 + F_j/g_j)` gives `F_t ≤ c^t (t + F_0/∏ g_j)` over the filter stages | `stage_bound_iter` | `Iterate.lean` |
+| Lemma 4.1: `π(2Q)(⌊log₂ 2Q⌋+1) + ⌊log₂(2Q+1)⌋ + 1 > 2Q` (Ω(Q/log Q) primes) | `primeCounting_lower` | `Iterate.lean` |
+| Prop 4.2: the least bit sum with positive class count gives the increment in (3) | `least_positive_class` | `Iterate.lean` |
 | Thm 1.1 / Prop 4.2 rate comparisons: `3 − p < σ < 2.8543`, `9/4 + 4p/3 < 3 − p`, filter rates `2p/3, p/3` | `rate_chain`, `filter_rates`, `filter_stage_rates` | `Rates.lean` |
 
 ## Not formalised
