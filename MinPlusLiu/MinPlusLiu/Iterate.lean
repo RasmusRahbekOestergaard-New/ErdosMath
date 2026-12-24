@@ -147,4 +147,40 @@ theorem stage_bound_iter (F g : ℕ → ℝ) (c : ℝ) (hc : 1 ≤ c) (hg : ∀ 
           apply mul_le_mul_of_nonneg_left _ hc0.le; linarith
       _ = c ^ t * c * (t + 1 + F 0 / (G * g t)) := by ring
 
+/-- Lemma 4.1: `π(2Q)(⌊log₂ 2Q⌋ + 1) + ⌊log₂(2Q+1)⌋ + 1 > 2Q`, the logarithm of `four_pow_le_primes`. -/
+theorem primeCounting_lower (Q : ℕ) (hQ : 1 ≤ Q) :
+    2 * Q < Nat.primeCounting (2 * Q) * (Nat.log 2 (2 * Q) + 1) + (Nat.log 2 (2 * Q + 1) + 1) := by
+  have h := four_pow_le_primes Q hQ
+  set π := Nat.primeCounting (2 * Q)
+  set l1 := Nat.log 2 (2 * Q + 1)
+  set l2 := Nat.log 2 (2 * Q)
+  have a1 : 2 * Q + 1 < 2 ^ (l1 + 1) := Nat.lt_pow_succ_log_self (by norm_num) _
+  have a2 : 2 * Q < 2 ^ (l2 + 1) := Nat.lt_pow_succ_log_self (by norm_num) _
+  have b2 : (2 * Q) ^ π ≤ (2 ^ (l2 + 1)) ^ π := Nat.pow_le_pow_left a2.le _
+  have : 2 ^ (2 * Q) < 2 ^ (π * (l2 + 1) + (l1 + 1)) := by
+    calc 2 ^ (2 * Q) = 4 ^ Q := by rw [pow_mul]; norm_num
+      _ ≤ (2 * Q + 1) * (2 * Q) ^ π := h
+      _ < 2 ^ (l1 + 1) * (2 ^ (l2 + 1)) ^ π := by
+          apply Nat.mul_lt_mul_of_lt_of_le a1 b2 (by positivity)
+      _ = 2 ^ (π * (l2 + 1) + (l1 + 1)) := by rw [← pow_mul, ← pow_add]; ring_nf
+  exact (Nat.pow_lt_pow_iff_right (by norm_num)).mp this
+
+/-- Proposition 4.2: the least bit sum with a positive class count is the minimum over the witnesses. -/
+theorem least_positive_class {κ : Type*} [Fintype κ] [DecidableEq κ] (W : Finset κ) (a b : κ → Fin 2)
+    (hW : W.Nonempty) (cnt : Fin 2 → Fin 2 → ℕ)
+    (hcnt : ∀ α β, cnt α β = (W.filter fun k => a k = α ∧ b k = β).card) :
+    (∃ α β : Fin 2, 0 < cnt α β ∧ ∃ k ∈ W, a k = α ∧ b k = β ∧
+        ((a k : ℕ) + b k = W.inf' hW fun k => (a k : ℕ) + b k)) ∧
+      ∀ α β : Fin 2, 0 < cnt α β → (W.inf' hW fun k => (a k : ℕ) + b k) ≤ (α : ℕ) + β := by
+  constructor
+  · obtain ⟨k, hk, hmin⟩ := exists_mem_eq_inf' hW fun k => (a k : ℕ) + b k
+    refine ⟨a k, b k, ?_, k, hk, rfl, rfl, hmin.symm⟩
+    rw [hcnt, card_pos]; exact ⟨k, by simp [hk]⟩
+  · intro α β h
+    rw [hcnt, card_pos] at h
+    obtain ⟨k, hk⟩ := h
+    simp only [mem_filter] at hk
+    obtain ⟨hkW, rfl, rfl⟩ := hk
+    exact inf'_le _ hkW
+
 end MinPlusLiu
