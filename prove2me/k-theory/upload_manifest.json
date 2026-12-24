@@ -1,0 +1,342 @@
+{
+ "tag": "k-theory",
+ "environment": {
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+ },
+ "definitions": [],
+ "theorems": [
+  {
+   "theorem_name": "KTheoryExtra.commutator_eq_ker_det",
+   "theorem_title": "The commutator subgroup of GLₙ(F) is SLₙ(F)",
+   "preamble": "import Mathlib\n\nopen Matrix\n\n",
+   "formal_statement": "theorem KTheoryExtra.commutator_eq_ker_det {ι : Type*} [Fintype ι] [DecidableEq ι] {F : Type*} [Field F]\n    (H : Fintype.card ι ≠ 2 ∨ ∃ u : F, u ≠ 0 ∧ u ≠ 1) :\n    commutator (GL ι F) = (GeneralLinearGroup.det : GL ι F →* Fˣ).ker := by sorry",
+   "natural_language_statement": "Let $F$ be a field and $\\iota$ a finite index set. Unless $|\\iota| = 2$ and $F = \\mathbb{F}_2$, the commutator subgroup of $\\mathrm{GL}_\\iota(F)$ equals the kernel of the determinant, $\\mathrm{SL}_\\iota(F)$. Equivalently $SK_1$ vanishes at every finite level: every matrix of determinant $1$ is a product of commutators.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (KTheory folder), 2026",
+   "tags": [
+    "k-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "KTheoryExtra.exists_abelianization_mulEquiv_units",
+   "theorem_title": "K₁ of a field: GLₙ(F)ᵃᵇ ≅ Fˣ via the determinant",
+   "preamble": "import Mathlib\n\nopen Matrix\n\n",
+   "formal_statement": "theorem KTheoryExtra.exists_abelianization_mulEquiv_units {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι] {F : Type*} [Field F]\n    (H : Fintype.card ι ≠ 2 ∨ ∃ u : F, u ≠ 0 ∧ u ≠ 1) :\n    ∃ e : Abelianization (GL ι F) ≃* Fˣ,\n      ∀ g : GL ι F, e (Abelianization.of g) = GeneralLinearGroup.det g := by sorry",
+   "natural_language_statement": "For a field $F$ and a nonempty finite index set $\\iota$, except for $|\\iota| = 2$, $F = \\mathbb{F}_2$, the determinant induces an isomorphism $\\mathrm{GL}_\\iota(F)^{\\mathrm{ab}} \\cong F^\\times$. This is the finite-level form of $K_1(F) \\cong F^\\times$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (KTheory folder), 2026",
+   "tags": [
+    "k-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "KTheoryExtra.commutator_GL_two_zmod_two_ne_ker_det",
+   "theorem_title": "The exception: in GL₂(𝔽₂) the commutator subgroup is not SL₂",
+   "preamble": "import Mathlib\n\nopen Matrix\n\n",
+   "formal_statement": "theorem KTheoryExtra.commutator_GL_two_zmod_two_ne_ker_det :\n    commutator (GL (Fin 2) (ZMod 2)) ≠ (GeneralLinearGroup.det : GL (Fin 2) (ZMod 2) →* _).ker := by sorry",
+   "natural_language_statement": "The exception in $[\\mathrm{GL}_n(F), \\mathrm{GL}_n(F)] = \\mathrm{SL}_n(F)$ is genuine: for $\\mathrm{GL}_2(\\mathbb{F}_2) \\cong S_3$ the commutator subgroup is not the kernel of the determinant (which is the whole group).",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (KTheory folder), 2026",
+   "tags": [
+    "k-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "KTheoryExtra.exists_not_isSquare_and_not_isSquare_one_sub",
+   "theorem_title": "In a finite field of odd characteristic, u and 1 − u can both be non-squares",
+   "preamble": "import Mathlib\n\n",
+   "formal_statement": "theorem KTheoryExtra.exists_not_isSquare_and_not_isSquare_one_sub {F : Type*} [Field F] [Fintype F] (hF : ringChar F ≠ 2) :\n    ∃ u : F, ¬IsSquare u ∧ ¬IsSquare (1 - u) := by sorry",
+   "natural_language_statement": "In a finite field $F$ of odd characteristic there is an element $u$ such that neither $u$ nor $1 - u$ is a square.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (KTheory folder), 2026",
+   "tags": [
+    "k-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "KTheoryExtra.steinberg_symbol_eq_zero_of_finite",
+   "theorem_title": "Steinberg symbols on a finite field are trivial",
+   "preamble": "import Mathlib\n\n",
+   "formal_statement": "theorem KTheoryExtra.steinberg_symbol_eq_zero_of_finite {F : Type*} [Field F] [Finite F] {A : Type*} [AddCommGroup A] (B : Fˣ → Fˣ → A)\n    (hl : ∀ x y z, B (x * y) z = B x z + B y z) (hr : ∀ x y z, B x (y * z) = B x y + B x z)\n    (hs : ∀ x y : Fˣ, (x : F) + y = 1 → B x y = 0) (x y : Fˣ) : B x y = 0 := by sorry",
+   "natural_language_statement": "**Steinberg.** Let $F$ be a finite field and $A$ an abelian group. Every Steinberg symbol $B : F^\\times \\times F^\\times \\to A$ (multiplicative in each variable, with $B(x, y) = 0$ whenever $x + y = 1$) is identically zero. In particular $K_2(\\mathbb{F}_q) = 0$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (KTheory folder), 2026",
+   "tags": [
+    "k-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "KTheoryExtra.symbol_update_mul",
+   "theorem_title": "Milnor symbols are multiplicative in each slot",
+   "preamble": "import Mathlib\nimport Definitions.Def_MilnorConjecture_MilnorK\n\nopen MilnorConjecture\n\n",
+   "formal_statement": "theorem KTheoryExtra.symbol_update_mul {F : Type} [Field F] {n : ℕ} (a : Fin n → Fˣ) (i : Fin n) (x y : Fˣ) :\n    symbol (Function.update a i (x * y)) =\n      symbol (Function.update a i x) + symbol (Function.update a i y) := by sorry",
+   "natural_language_statement": "In the Milnor K-group $K^M_n(F)$, symbols are multiplicative in each slot: $\\{a_1, \\dots, xy, \\dots, a_n\\} = \\{a_1, \\dots, x, \\dots, a_n\\} + \\{a_1, \\dots, y, \\dots, a_n\\}$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (KTheory folder), 2026",
+   "tags": [
+    "k-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "KTheoryExtra.symbol_eq_zero",
+   "theorem_title": "The Steinberg relation for Milnor symbols",
+   "preamble": "import Mathlib\nimport Definitions.Def_MilnorConjecture_MilnorK\n\nopen MilnorConjecture\n\n",
+   "formal_statement": "theorem KTheoryExtra.symbol_eq_zero {F : Type} [Field F] {n : ℕ} (a : Fin n → Fˣ) (i j : Fin n) (hij : (i : ℕ) + 1 = j)\n    (h : (a i : F) + (a j : F) = 1) : symbol a = 0 := by sorry",
+   "natural_language_statement": "A Milnor symbol $\\{a_1, \\dots, a_n\\}$ vanishes when two adjacent entries satisfy $a_i + a_{i+1} = 1$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (KTheory folder), 2026",
+   "tags": [
+    "k-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "KTheoryExtra.symbol_neg_right",
+   "theorem_title": "{x, −x} = 0 in Milnor K₂",
+   "preamble": "import Mathlib\nimport Definitions.Def_MilnorConjecture_MilnorK\n\nopen MilnorConjecture\n\n",
+   "formal_statement": "theorem KTheoryExtra.symbol_neg_right {F : Type} [Field F] (x : Fˣ) : (symbol ![x, -x] : MilnorK F 2) = 0 := by sorry",
+   "natural_language_statement": "For every unit $x$ of a field $F$, $\\{x, -x\\} = 0$ in $K^M_2(F)$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (KTheory folder), 2026",
+   "tags": [
+    "k-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "KTheoryExtra.symbol_antisymm",
+   "theorem_title": "Milnor K₂ symbols are antisymmetric",
+   "preamble": "import Mathlib\nimport Definitions.Def_MilnorConjecture_MilnorK\n\nopen MilnorConjecture\n\n",
+   "formal_statement": "theorem KTheoryExtra.symbol_antisymm {F : Type} [Field F] (x y : Fˣ) : (symbol ![x, y] : MilnorK F 2) = -symbol ![y, x] := by sorry",
+   "natural_language_statement": "For units $x, y$ of a field $F$, $\\{x, y\\} = -\\{y, x\\}$ in $K^M_2(F)$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (KTheory folder), 2026",
+   "tags": [
+    "k-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "KTheoryExtra.symbol_self",
+   "theorem_title": "{x, x} = {x, −1} in Milnor K₂",
+   "preamble": "import Mathlib\nimport Definitions.Def_MilnorConjecture_MilnorK\n\nopen MilnorConjecture\n\n",
+   "formal_statement": "theorem KTheoryExtra.symbol_self {F : Type} [Field F] (x : Fˣ) : (symbol ![x, x] : MilnorK F 2) = symbol ![x, -1] := by sorry",
+   "natural_language_statement": "For every unit $x$ of a field $F$, $\\{x, x\\} = \\{x, -1\\}$ in $K^M_2(F)$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (KTheory folder), 2026",
+   "tags": [
+    "k-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "KTheoryExtra.two_nsmul_symbol_self",
+   "theorem_title": "{x, x} is 2-torsion in Milnor K₂",
+   "preamble": "import Mathlib\nimport Definitions.Def_MilnorConjecture_MilnorK\n\nopen MilnorConjecture\n\n",
+   "formal_statement": "theorem KTheoryExtra.two_nsmul_symbol_self {F : Type} [Field F] (x : Fˣ) : 2 • (symbol ![x, x] : MilnorK F 2) = 0 := by sorry",
+   "natural_language_statement": "For every unit $x$ of a field $F$, $2\\{x, x\\} = 0$ in $K^M_2(F)$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (KTheory folder), 2026",
+   "tags": [
+    "k-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "KTheoryExtra.closure_range_symbol",
+   "theorem_title": "Symbols generate the Milnor K-groups",
+   "preamble": "import Mathlib\nimport Definitions.Def_MilnorConjecture_MilnorK\n\nopen MilnorConjecture\n\n",
+   "formal_statement": "theorem KTheoryExtra.closure_range_symbol {F : Type} [Field F] (n : ℕ) :\n    AddSubgroup.closure (Set.range (symbol : (Fin n → Fˣ) → MilnorK F n)) = ⊤ := by sorry",
+   "natural_language_statement": "For every field $F$ and $n \\ge 0$, the symbols $\\{a_1, \\dots, a_n\\}$ generate $K^M_n(F)$ as an abelian group.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (KTheory folder), 2026",
+   "tags": [
+    "k-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "KTheoryExtra.milnorK_eq_zero_of_finite",
+   "theorem_title": "Milnor K-theory of a finite field vanishes in degrees ≥ 2",
+   "preamble": "import Mathlib\nimport Definitions.Def_MilnorConjecture_MilnorK\n\nopen MilnorConjecture\n\n",
+   "formal_statement": "theorem KTheoryExtra.milnorK_eq_zero_of_finite {F : Type} [Field F] [Finite F] {n : ℕ} (hn : 2 ≤ n) (z : MilnorK F n) : z = 0 := by sorry",
+   "natural_language_statement": "**Steinberg, Milnor.** For a finite field $F$ and $n \\ge 2$, $K^M_n(F) = 0$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (KTheory folder), 2026",
+   "tags": [
+    "k-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": true
+  },
+  {
+   "theorem_name": "KTheoryExtra.exists_milnorK_zero_equiv",
+   "theorem_title": "K₀ᴹ(F) ≅ ℤ",
+   "preamble": "import Mathlib\nimport Definitions.Def_MilnorConjecture_MilnorK\n\nopen MilnorConjecture\n\n",
+   "formal_statement": "theorem KTheoryExtra.exists_milnorK_zero_equiv {F : Type} [Field F] :\n    ∃ e : MilnorK F 0 ≃+ ℤ, e (symbol ![]) = 1 := by sorry",
+   "natural_language_statement": "For every field $F$, $K^M_0(F) \\cong \\mathbb{Z}$, with the empty symbol corresponding to $1$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (KTheory folder), 2026",
+   "tags": [
+    "k-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  },
+  {
+   "theorem_name": "KTheoryExtra.exists_milnorK_one_equiv",
+   "theorem_title": "K₁ᴹ(F) ≅ Fˣ",
+   "preamble": "import Mathlib\nimport Definitions.Def_MilnorConjecture_MilnorK\n\nopen MilnorConjecture\n\n",
+   "formal_statement": "theorem KTheoryExtra.exists_milnorK_one_equiv {F : Type} [Field F] :\n    ∃ e : MilnorK F 1 ≃+ Additive Fˣ, ∀ x : Fˣ, e (symbol ![x]) = Additive.ofMul x := by sorry",
+   "natural_language_statement": "For every field $F$, $K^M_1(F) \\cong F^\\times$ (written additively), with $\\{x\\}$ corresponding to $x$.",
+   "source": "Rasmus Østergaard and contributors, erdosmath repository (KTheory folder), 2026",
+   "tags": [
+    "k-theory"
+   ],
+   "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "private": false,
+   "statement_draft": false,
+   "is_target": false
+  }
+ ],
+ "solutions": [
+  {
+   "theorem_name": "KTheoryExtra.commutator_eq_ker_det",
+   "file": "Solutions/Sol_KTheoryExtra_commutator_eq_ker_det.lean",
+   "proof_type": "prove",
+   "explanation": "$[\\mathrm{GL}, \\mathrm{GL}] \\subseteq \\ker \\det$ because $F^\\times$ is abelian. Conversely, by Mathlib's row reduction every $M \\in \\mathrm{SL}_\\iota(F)$ is a product of transvections $t_{ij}(a) = 1 + aE_{ij}$ and matrices $\\mathrm{diag}(c \\text{ at } i,\\ c^{-1} \\text{ at } j)$, so it suffices that these are commutators in $\\mathrm{GL}_\\iota(F)$. If some $k \\ne i, j$ exists, $t_{ij}(a) = [t_{ik}(a), t_{kj}(1)]$. Otherwise $|\\iota| = 2$ and by hypothesis there is $u \\ne 0, 1$ in $F$; with $D = \\mathrm{diag}(u \\text{ at } i)$, $D\\,t_{ij}(b)\\,D^{-1} = t_{ij}(ub)$, so $[D, t_{ij}(b)] = t_{ij}((u-1)b)$, and $b = a/(u-1)$ gives $t_{ij}(a)$. Finally, with $P$ the permutation matrix of the transposition $(i\\,j)$ and $D' = \\mathrm{diag}(c^{-1} \\text{ at } i)$, $P D' P^{-1} = \\mathrm{diag}(c^{-1} \\text{ at } j)$, so $[P, D'] = \\mathrm{diag}(c \\text{ at } i,\\ c^{-1} \\text{ at } j)$. If $|\\iota| \\le 1$, a determinant-one matrix is the identity. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "KTheoryExtra.exists_abelianization_mulEquiv_units",
+   "file": "Solutions/Sol_KTheoryExtra_exists_abelianization_mulEquiv_units.lean",
+   "proof_type": "prove",
+   "explanation": "The determinant $\\mathrm{GL}_\\iota(F) \\to F^\\times$ is surjective ($\\mathrm{diag}(u \\text{ at } i_0)$ has determinant $u$), and its kernel is the commutator subgroup by the theorem that $[\\mathrm{GL}_\\iota(F), \\mathrm{GL}_\\iota(F)] = \\mathrm{SL}_\\iota(F)$ (proved in the same file: transvections and two-entry diagonal matrices of determinant $1$ are commutators). The first isomorphism theorem gives $\\mathrm{GL}_\\iota(F)/[\\mathrm{GL},\\mathrm{GL}] \\cong F^\\times$, and the isomorphism sends the class of $g$ to $\\det g$. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "KTheoryExtra.commutator_GL_two_zmod_two_ne_ker_det",
+   "file": "Solutions/Sol_KTheoryExtra_commutator_GL_two_zmod_two_ne_ker_det.lean",
+   "proof_type": "prove",
+   "explanation": "Every element of $\\mathbb{F}_2^\\times$ is $1$, so the kernel of the determinant is everything. $\\mathrm{GL}_2(\\mathbb{F}_2)$ permutes the four vectors of $\\mathbb{F}_2^2$; composing with the sign of a permutation gives a homomorphism to the abelian group $\\{\\pm 1\\}$, which kills all commutators. The matrix swapping the two coordinates fixes $(0,0)$ and $(1,1)$ and swaps $(1,0)$ and $(0,1)$, so its sign is $-1$ (checked by `decide`), and it is not in the commutator subgroup. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "KTheoryExtra.exists_not_isSquare_and_not_isSquare_one_sub",
+   "file": "Solutions/Sol_KTheoryExtra_exists_not_isSquare_and_not_isSquare_one_sub.lean",
+   "proof_type": "prove",
+   "explanation": "Suppose not: $1 - u$ is a square whenever $u$ is a non-square. Fix a non-square $\\nu$ (it exists in odd characteristic). Let $S$ be the set of nonzero squares. For $s \\in S$, $\\nu s$ is a non-square, so $1 - \\nu s$ is a square; it is nonzero (else $\\nu s = 1$ would be a square) and different from $1$ (as $\\nu s \\ne 0$). So $s \\mapsto 1 - \\nu s$ maps $S$ injectively into $S \\setminus \\{1\\}$, which is impossible since $1 \\in S$ and $S$ is finite. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "KTheoryExtra.steinberg_symbol_eq_zero_of_finite",
+   "file": "Solutions/Sol_KTheoryExtra_steinberg_symbol_eq_zero_of_finite.lean",
+   "proof_type": "prove",
+   "explanation": "From the axioms: $B(1, y) = B(x, 1) = 0$, $B(x^{-1}, y) = -B(x, y)$, and $B(x, -x) = 0$ (for $x \\ne 1$ write $-x = (1 - x)(1 - x^{-1})^{-1}$ and use $B(x, 1 - x) = 0 = B(x^{-1}, 1 - x^{-1})$). Hence $B(x, x) = B(x, -1)$, and $2B(x, -1) = B(x, 1) = 0$. $F^\\times$ is cyclic, say generated by $g$, so $B(g^a, g^b) = ab\\,B(g, g)$ and it suffices that $B(g, g) = 0$. In characteristic $2$, $-1 = 1$ and $B(g, g) = B(g, 1) = 0$. In odd characteristic choose $u$ with $u$ and $1 - u$ non-squares; then $u = g^m$, $1 - u = g^k$ with $m, k$ odd, and $0 = B(u, 1 - u) = mk\\,B(g, g) = B(g, g)$ because $2B(g, g) = 0$. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "KTheoryExtra.symbol_update_mul",
+   "file": "Solutions/Sol_KTheoryExtra_symbol_update_mul.lean",
+   "proof_type": "prove",
+   "explanation": "In $F^\\times$ written additively, $xy$ becomes $[x] + [y]$; the pure tensor is additive in each slot (multilinearity of `PiTensorProduct.tprod`), and the quotient map is additive. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "KTheoryExtra.symbol_eq_zero",
+   "file": "Solutions/Sol_KTheoryExtra_symbol_eq_zero.lean",
+   "proof_type": "prove",
+   "explanation": "The pure tensor $[a_1] \\otimes \\cdots \\otimes [a_n]$ is one of the generators of the subgroup of Steinberg relations, so its class in the quotient is zero. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "KTheoryExtra.symbol_neg_right",
+   "file": "Solutions/Sol_KTheoryExtra_symbol_neg_right.lean",
+   "proof_type": "prove",
+   "explanation": "The symbol $(x, y) \\mapsto \\{x, y\\}$ is bimultiplicative (slot-wise multiplicativity) and satisfies the Steinberg relation. If $x = 1$, $\\{1, -1\\} = 0$ by multiplicativity. Otherwise $-x = (1 - x)(1 - x^{-1})^{-1}$, so $\\{x, -x\\} = \\{x, 1 - x\\} - \\{x, 1 - x^{-1}\\} = 0 + \\{x^{-1}, 1 - x^{-1}\\} = 0$. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "KTheoryExtra.symbol_antisymm",
+   "file": "Solutions/Sol_KTheoryExtra_symbol_antisymm.lean",
+   "proof_type": "prove",
+   "explanation": "Expand $0 = \\{xy, -xy\\}$ by bimultiplicativity, writing $-xy = (-x)y$ in the first part and $x(-y)$ in the second: $0 = \\{x, -x\\} + \\{x, y\\} + \\{y, x\\} + \\{y, -y\\} = \\{x, y\\} + \\{y, x\\}$, using $\\{z, -z\\} = 0$. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "KTheoryExtra.symbol_self",
+   "file": "Solutions/Sol_KTheoryExtra_symbol_self.lean",
+   "proof_type": "prove",
+   "explanation": "$0 = \\{x, -x\\} = \\{x, -1\\} + \\{x, x\\}$, so $\\{x, x\\} = -\\{x, -1\\} = \\{x, (-1)^{-1}\\} = \\{x, -1\\}$. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "KTheoryExtra.two_nsmul_symbol_self",
+   "file": "Solutions/Sol_KTheoryExtra_two_nsmul_symbol_self.lean",
+   "proof_type": "prove",
+   "explanation": "$\\{x, x\\} = \\{x, -1\\}$ and $2\\{x, -1\\} = \\{x, (-1)^2\\} = \\{x, 1\\} = 0$. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "KTheoryExtra.closure_range_symbol",
+   "file": "Solutions/Sol_KTheoryExtra_closure_range_symbol.lean",
+   "proof_type": "prove",
+   "explanation": "Every element of $K^M_n(F)$ is the image of an element of the tensor power, which is a sum of integer multiples of pure tensors $[a_1] \\otimes \\cdots \\otimes [a_n]$ (induction on `PiTensorProduct`); their images are symbols. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "KTheoryExtra.milnorK_eq_zero_of_finite",
+   "file": "Solutions/Sol_KTheoryExtra_milnorK_eq_zero_of_finite.lean",
+   "proof_type": "prove",
+   "explanation": "$K^M_n(F)$ is generated by symbols. For fixed $a$, the map $(x, y) \\mapsto \\{x, y, a_3, \\dots, a_n\\}$ (the first two slots) is a Steinberg symbol: bimultiplicative by slot-wise multiplicativity and zero when $x + y = 1$ by the Steinberg relation in slots $1, 2$. Steinberg symbols on finite fields vanish (proved in the same file: they reduce to $B(g,g)$ for a generator $g$ of the cyclic group $F^\\times$, which is $2$-torsion and, in odd characteristic, equals $B(u, 1 - u) = 0$ for $u$ and $1 - u$ non-squares), so every symbol is $0$. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "KTheoryExtra.exists_milnorK_zero_equiv",
+   "file": "Solutions/Sol_KTheoryExtra_exists_milnorK_zero_equiv.lean",
+   "proof_type": "prove",
+   "explanation": "In degree $0$ there are no adjacent pairs, so the Steinberg subgroup is $0$ and $K^M_0(F)$ is the empty tensor power, which is $\\mathbb{Z}$ (`PiTensorProduct.isEmptyEquiv`), sending the empty pure tensor to $1$. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  },
+  {
+   "theorem_name": "KTheoryExtra.exists_milnorK_one_equiv",
+   "file": "Solutions/Sol_KTheoryExtra_exists_milnorK_one_equiv.lean",
+   "proof_type": "prove",
+   "explanation": "In degree $1$ there are no adjacent pairs, so the Steinberg subgroup is $0$ and $K^M_1(F)$ is the one-fold tensor power of $F^\\times$, which is $F^\\times$ itself (`PiTensorProduct.subsingletonEquiv`), sending $[x]$ to $x$. The solution uses only propext, Classical.choice and Quot.sound.",
+   "imports_theorems": []
+  }
+ ]
+}
