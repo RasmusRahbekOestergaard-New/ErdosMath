@@ -180,7 +180,7 @@ for wave in waves(list(sols), lambda n: sols[n]['imports_theorems']):
         text = open(os.path.join(pkg, 'staged', s['file']), encoding='utf-8').read()
         jobs.append(('solutions', n, f"{s['file']}",
                      lambda s=s, text=text: verify(s['theorem_name'], {
-                         'theorem_id': theorem_id(s['theorem_name']), 'file': (os.path.basename(s['file']), text),
+                         'theorem_id': s.get('theorem_id') or theorem_id(s['theorem_name']), 'file': (os.path.basename(s['file']), text),
                          'proof_type': s['proof_type'], 'explanation': s['explanation']}).get('status')))
     run_wave(jobs)
 

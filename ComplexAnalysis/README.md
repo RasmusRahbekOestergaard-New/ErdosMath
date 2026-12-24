@@ -5,10 +5,14 @@ everything": one complex derivative on an open set already forces analyticity, a
 gives strong global consequences. As far as we could find, the results below other than the first
 are not in Mathlib.
 
-No `sorry` and no `native_decide`; every theorem uses only the axioms `propext`,
-`Classical.choice` and `Quot.sound`. Build with `lake exe cache get && lake build`
-(Lean 4.33.1, the same Mathlib commit as the other folders). All declarations are in
-`ComplexAnalysis/Holomorphic.lean` and `ComplexAnalysis/Classical.lean`, namespace `ComplexAnalysisExtra`.
+No `native_decide`. Every theorem in `Holomorphic.lean`, `Classical.lean` and `Further.lean` has no
+`sorry` and uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. The one `sorry` in
+the folder is `ArgumentPrinciple.lean`, which restates the argument principle on a disc that is
+already proved on Prove2Me by another author
+([`Complex.circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt`](https://prove2.me/theorems/ce9dc355-fa99-5c5e-af90-5119e18d13b5));
+`Rouche.lean` builds on it, exactly as its Prove2Me solution imports that theorem.
+Build with `lake exe cache get && lake build` (Lean 4.33.1, the same Mathlib commit as the other
+folders). All declarations are in namespace `ComplexAnalysisExtra`.
 
 | Result | Declaration | Content |
 |---|---|---|
@@ -36,6 +40,22 @@ No `sorry` and no `native_decide`; every theorem uses only the axioms `propext`,
 | `f² + g² = 1` | `exists_cos_sin_of_sq_add_sq` | entire `f, g` with `f² + g² = 1` are `cos h, sin h` for an entire `h` |
 | `‖f‖ ≤ ‖g‖` | `exists_eq_const_mul_of_norm_le` | entire `f, g` with `‖f‖ ≤ ‖g‖` satisfy `f = c g` |
 | (helpers) | `exists_hasDerivAt_of_differentiable`, `exists_eq_exp_of_ne_zero` | entire functions have primitives; zero-free entire functions have entire logarithms |
+
+`Further.lean` and `Rouche.lean`:
+
+| Result | Declaration | Content |
+|---|---|---|
+| **Rouché's theorem** | `rouche` | `f, g` analytic near `‖z − z₀‖ ≤ r` with `‖g‖ < ‖f‖` on the circle ⇒ `f` and `f + g` have the same number of zeros in the open disc, with multiplicity |
+| **Schwarz–Pick, derivative form** | `norm_deriv_mul_le` | a holomorphic `f : 𝔻 → 𝔻` satisfies `‖f'(z)‖ (1 − ‖z‖²) ≤ 1 − ‖f z‖²` |
+| sublinear Liouville | `eq_of_tendsto_div` | an entire `f` with `f(z)/z → 0` as `z → ∞` is constant |
+| omitted ray | `eq_of_forall_ne_add_mul` | an entire function omitting a closed ray `{a + t b : t ≥ 0}` is constant |
+| idempotents | `const_or_id_of_comp_self` | a holomorphic self-map of a connected open set with `f ∘ f = f` is constant or the identity |
+| involutions | `entire_involutive` | an entire `f` with `f ∘ f = id` is `z ↦ z` or `z ↦ b − z` |
+| polynomials on the circle | `exists_norm_eq_one_leadingCoeff_le` | every complex polynomial has `‖p(z)‖ ≥ ‖leading coefficient‖` at some `‖z‖ = 1` |
+
+Rouché is proved by a homotopy: for `h_s = f + s g` (`0 ≤ s ≤ 1`) the argument principle gives
+`∮ h_s'/h_s = 2πi N(s)` with `N(s)` the number of zeros, the integral is continuous in `s`, and a
+continuous `ℕ`-valued function on `[0, 1]` is constant.
 
 Schwarz–Pick and the fixed-point theorem conjugate by the disc automorphisms
 `mob a z = (z − a)/(1 − conj a z)`, using `|1 − ā z|² − |z − a|² = (1 − |a|²)(1 − |z|²)` and Mathlib's

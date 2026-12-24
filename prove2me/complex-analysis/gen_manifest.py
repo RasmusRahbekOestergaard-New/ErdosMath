@@ -110,13 +110,48 @@ ITEMS = [
   nl=r"If $f$ and $g$ are entire and $|f(z)| \le |g(z)|$ for all $z \in \mathbb{C}$, then $f = c\,g$ for some constant $c \in \mathbb{C}$.",
   expl=r"If $g$ vanishes on an open set, then $g \equiv 0$ by the identity theorem, so $f \equiv 0$. Otherwise the zeros of $g$ are isolated. The quotient $f/g$ is holomorphic off the zeros of $g$ and bounded by $1$, so each zero is a removable singularity "
        r"(Mathlib's `differentiableOn_update_limUnder_of_bddAbove`). The extension $H$ is entire with $|H| \le 1$ (also at the zeros, by continuity), so it is a constant $c$ by Liouville. Then $f = c g$ off the zeros of $g$, and at a zero $|f| \le |g| = 0$."),
+ dict(name='eq_of_tendsto_div', file='Further.lean', title='An entire function with f(z)/z → 0 is constant',
+  source='Classical refinement of Liouville\'s theorem; see e.g. J. B. Conway, Functions of One Complex Variable I, Ch. IV',
+  nl=r"If $f : \mathbb{C} \to \mathbb{C}$ is entire and $f(z)/z \to 0$ as $|z| \to \infty$ (sublinear growth), then $f$ is constant: $f(z) = f(w)$ for all $z, w$.",
+  expl=r"Let $g = $ `dslope f 0`, i.e. $g(z) = (f(z) - f(0))/z$ for $z \ne 0$ and $g(0) = f'(0)$; it is entire (Mathlib's `differentiableOn_dslope`). "
+       r"For $z \ne 0$, $g(z) = f(z)/z - f(0)/z \to 0$ as $|z| \to \infty$. An entire function with a limit at infinity is constant equal to that limit "
+       r"(Mathlib's `Differentiable.apply_eq_of_tendsto_cocompact`), so $g \equiv 0$ and $f(z) = f(0)$ for every $z \ne 0$, hence for all $z$."),
+ dict(name='eq_of_forall_ne_add_mul', file='Further.lean', title='An entire function omitting a ray is constant',
+  source='Classical exercise; a special case of the little Picard theorem',
+  nl=r"Let $a, b \in \mathbb{C}$ with $b \ne 0$. If $f$ is entire and never takes a value on the closed ray $\{a + tb : t \ge 0\}$, then $f$ is constant.",
+  expl=r"Put $u = -(f - a)/b$. Since $f$ omits the ray, $u$ omits $(-\infty, 0]$, so $u$ takes values in the slit plane, where the principal square root $\sqrt{\cdot} = (\cdot)^{1/2}$ is holomorphic. "
+       r"Then $g = u^{1/2}$ is entire with $\operatorname{Re} g \ge 0$, i.e. $\operatorname{Re}(-g) \le 0$, so $g$ is constant by `ComplexAnalysisExtra.eq_of_re_mul_le` (an entire function whose real part, after a rotation, is bounded above is constant). "
+       r"Hence $u = g^2$ is constant and so is $f = a - bu$."),
+ dict(name='const_or_id_of_comp_self', file='Further.lean', title='Holomorphic idempotents f ∘ f = f are constant or the identity',
+  source='Classical exercise',
+  nl=r"Let $U \subseteq \mathbb{C}$ be open and connected, and let $f$ be holomorphic on $U$ with $f(U) \subseteq U$ and $f(f(z)) = f(z)$ for all $z \in U$. Then $f$ is constant on $U$ or $f(z) = z$ for all $z \in U$.",
+  expl=r"By the open mapping theorem (Mathlib's `AnalyticOnNhd.is_constant_or_isOpen`), either $f$ is constant on $U$ or $f(U)$ is open. In the second case $f$ equals the identity on the non-empty open set $f(U) \subseteq U$, because $f(f(x)) = f(x)$. "
+       r"By the identity theorem (`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`) $f$ is the identity on all of $U$."),
+ dict(name='entire_involutive', file='Further.lean', title='Entire involutions are z ↦ z and z ↦ b − z',
+  source='Classical exercise',
+  nl=r"If $f$ is entire and $f(f(z)) = z$ for all $z \in \mathbb{C}$, then either $f(z) = z$ for all $z$, or there is $b \in \mathbb{C}$ with $f(z) = b - z$ for all $z$.",
+  expl=r"An involution is injective, so by `ComplexAnalysisExtra.injective_entire_iff_affine` $f(z) = az + b$ with $a \ne 0$. Then $f(f(z)) = a^2 z + ab + b = z$; at $z = 0$ and $z = 1$ this gives $a^2 = 1$ and $(a+1)b = 0$. "
+       r"If $a = 1$ then $b = 0$ and $f$ is the identity; if $a = -1$ then $f(z) = b - z$."),
+ dict(name='exists_norm_eq_one_leadingCoeff_le', file='Further.lean', title='A polynomial is at least its leading coefficient somewhere on the unit circle',
+  source='Classical; a consequence of the maximum modulus principle',
+  nl=r"For every complex polynomial $p$ there is $z$ with $|z| = 1$ and $|p(z)| \ge |a_n|$, where $a_n$ is the leading coefficient of $p$. In particular a monic polynomial has $\max_{|z|=1} |p(z)| \ge 1$.",
+  expl=r"Let $q$ be the reversed polynomial (`Polynomial.reverse`), so $q(0) = a_n$ (`Polynomial.coeff_zero_reverse`) and $q(w)\,w^{n} = p(1/w)$ for $w \ne 0$ (`Polynomial.eval₂_reverse_mul_pow`). "
+       r"By the maximum modulus principle (Mathlib's `Complex.exists_mem_frontier_isMaxOn_norm` on the unit disc) there is $w$ with $|w| = 1$ and $|q(w)| \ge |q(0)| = |a_n|$. Then $z = 1/w$ has $|z| = 1$ and $|p(z)| = |q(w)|\,|w|^n = |q(w)| \ge |a_n|$."),
+ dict(name='norm_deriv_mul_le', file='Further.lean', title='Schwarz–Pick lemma, derivative form',
+  source='G. Pick (1915); see L. V. Ahlfors, Conformal Invariants, Ch. 1',
+  nl=r"If $f$ is holomorphic on the unit disc $\mathbb{D}$ with $f(\mathbb{D}) \subseteq \mathbb{D}$, then for every $z \in \mathbb{D}$: $|f'(z)|\,(1 - |z|^2) \le 1 - |f(z)|^2$.",
+  expl=r"Let $\varphi_a(z) = (z - a)/(1 - \bar a z)$, a holomorphic self-map of $\mathbb{D}$ with $\varphi_a'(x) = (1 - |a|^2)/(1 - \bar a x)^2$ (helpers copied into the solution). Fix $z$, put $w = f(z)$ and $g = \varphi_w \circ f \circ \varphi_{-z}$. "
+       r"Then $g$ maps $\mathbb{D}$ into $\mathbb{D}$ and $g(0) = 0$, so $|g'(0)| \le 1$ by the Schwarz lemma (Mathlib's `norm_deriv_le_div_of_mapsTo_ball`). By the chain rule "
+       r"$g'(0) = \varphi_w'(w)\,f'(z)\,\varphi_{-z}'(0) = f'(z)(1 - |z|^2)/(1 - |w|^2)$, which gives the inequality."),
 ]
 man = {'tag': TAGS[0], 'environment': {'lean': 'leanprover/lean4:v4.33.1', 'mathlib_rev': ENV},
        'definitions': [], 'theorems': [], 'solutions': []}
 IMPORTS = {'injective_entire_iff_affine': ['casorati_weierstrass', 'polynomial_eval_injective'],
            'eq_of_re_le': ['eq_of_re_mul_le'],
            'meromorphicAt_of_tendsto_cobounded': ['casorati_weierstrass'],
-           'exists_polynomial_of_tendsto_cobounded': ['meromorphicAt_of_tendsto_cobounded', 'exists_polynomial_of_meromorphicAt_inv']}
+           'exists_polynomial_of_tendsto_cobounded': ['meromorphicAt_of_tendsto_cobounded', 'exists_polynomial_of_meromorphicAt_inv'],
+           'eq_of_forall_ne_add_mul': ['eq_of_re_mul_le'],
+           'entire_involutive': ['injective_entire_iff_affine']}
 for it in ITEMS:
     full = f'{NS}.{it["name"]}'; slug = full.replace('.', '_')
     txt = read(f'Theorems/Thm_{slug}.lean')
@@ -127,5 +162,17 @@ for it in ITEMS:
         'private': False, 'statement_draft': False, 'is_target': True})
     man['solutions'].append({'theorem_name': full, 'file': f'Solutions/Sol_{slug}.lean', 'proof_type': 'prove',
         'explanation': it['expl'], 'imports_theorems': [f'{NS}.{i}' for i in IMPORTS.get(it['name'], [])]})
+# Solutions of open Prove2Me theorems by other authors.
+# QubitFreqSensing.theorem_5_4 is Rouché's theorem on the disc |z| < r; its solution carries Rouché for any centre
+# (`ComplexAnalysisExtra.rouche` in Rouche.lean) as a helper and imports the argument principle.
+OPEN = [dict(theorem='QubitFreqSensing.theorem_5_4', theorem_id='6223994b-250e-4273-a23f-d13a44f2e0b6',
+  imports=['Complex.circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt'],
+  expl=r"Put $h_s = f + s g$ for $s \in [0,1]$. On the circle $|h_s| \ge |f| - s|g| > 0$. By the argument principle on a disc (the Prove2Me theorem `Complex.circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt`, imported, with weight $G = 1$ and value $t = 0$) "
+       r"$\oint h_s'/h_s = 2\pi i\,N(s)$, where $N(s) = \sum_{|z - z_0|<r} \operatorname{ord}_z h_s \in \mathbb{N}$. "
+       r"Writing the circle integral as $\int_0^{2\pi}$ and using $h_s' = f' + s g'$ on the circle, the integrand is jointly continuous in $(s, \theta)$ (the parameter is clamped to $[0,1]$ with `projIcc`), so $s \mapsto \oint h_s'/h_s$ is continuous "
+       r"(`intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'`). Hence $N$ is a continuous $\mathbb{N}$-valued function on the connected set $[0,1]$, so it is constant (`IsPreconnected.constant`), and $N(0) = N(1)$ is the claim.")]
+for o in OPEN:
+    man['solutions'].append({'theorem_name': o['theorem'], 'file': f"Solutions/Sol_{o['theorem'].replace('.', '_')}.lean",
+        'theorem_id': o['theorem_id'], 'proof_type': 'prove', 'explanation': o['expl'], 'imports_theorems': o['imports']})
 json.dump(man, open(os.path.join(here, 'upload_manifest.json'), 'w'), indent=1, ensure_ascii=False)
 print('ok', len(man['theorems']))
