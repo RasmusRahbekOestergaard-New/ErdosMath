@@ -65,6 +65,10 @@ checked numerically by the paper's verifier. None of that is in Lean here. What 
 | Lemma 8.1: a step `d' ≤ Kd` has `c(max(G,d'))d' ≤ K c(max(G,d))d` and `S(max(G,d')) ≤ K S(max(G,d))` | `other_step_bound` | `Gaps.lean` |
 | App. E: block inverse `[[P + PEQCP, −PEQ], [−QCP, Q]]` with `Q = (F − CPE)⁻¹` (both sides); ball growing gives `2^⌊R/N⌋ ≤ V` | `mul_block_inverse`, `block_inverse_mul`, `ball_radius` | `Appendix.lean` |
 | §10: a `2⁻ᵗ` tail gives `E[X] ≤ 1`; union bound `n² n³⁸ ≤ 2^{40⌈log₂ n⌉}` | `sum_le_card_of_tail`, `union_bound_clog` | `Tail.lean` |
+| Lemma 7.2, large residual: least squares gives `Uᵀr = 0`, `hᵀJξ = 0`, `hᵀy = ‖r‖²` for `h = Vᵀr` | `lsq_orthogonal` | `Fitting.lean` |
+| Lemma 7.2: rounded cut-row multipliers are within 2 of `Z_a h_f`; the cut form satisfies `n²⁰⁰a < |W_aξ| < a'/n²⁰⁰` | `floor_multiplier_close`, `cut_form_window` | `Fitting.lean` |
+| Lemma 7.2: inserting the form at a cut lengthens the longest separated sequence | `insert_at_cut` | `Fitting.lean` |
+| Lemma 7.2, small residual: nearest rounding moves a row by ≤ half its coefficient mass; `k` lower approximations give relative error ≤ `kδ`; `S(w_f)/2 ≤ D_f ≤ 4S(w_f)` | `round_row_error`, `prod_rel_error`, `denominator_bounds` | `Fitting.lean` |
 | Thm 1.1 / Prop 4.2 rate comparisons: `3 − p < σ < 2.8543`, `9/4 + 4p/3 < 3 − p`, filter rates `2p/3, p/3` | `rate_chain`, `filter_rates`, `filter_stage_rates` | `Rates.lean` |
 
 ## Not formalised
@@ -79,7 +83,8 @@ checked numerically by the paper's verifier. None of that is in Lean here. What 
 * **Lemma 4.1**: the prime-stage count and the assembled `O(n^{1−p})` false-pass bound (averaging, greedy
   covering and the multiplier stage are proved in `Covering.lean` and `HashCount.lean`).
 * **Sections 5–10** (real inputs): reference sets and Proposition 5.1, the prefix bound of Lemma 6.1 from the
-  energy, activation (Lemma 7.1), the least-squares fit of Lemma 7.2, the scale argument of Lemma 8.1 and
+  energy, activation (Lemma 7.1), the cycle basis and solve of Lemma 7.2 / Appendix E (its exact steps are in
+  `Fitting.lean`), the scale argument of Lemma 8.1 and
   the Las Vegas expectation. Proved: the halving identity (6), the band, sign and energy steps of §6,
   the scale (8) and summation by parts of §7.2, the rounding bound of §8 and the `2⁻ᵗ` bound of §10.
 * **The word-RAM program.** `Theorem_1_1_integer` and `Corollary_10_1_integer` are stated, not proved.
