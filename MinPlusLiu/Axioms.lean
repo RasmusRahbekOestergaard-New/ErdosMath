@@ -48,3 +48,16 @@ open MinPlusLiu
 #print axioms sign_choice_approx
 #print axioms energy_eq_integral
 #print axioms energy_nonneg
+#print axioms pass_window
+#print axioms card_window_le
+#print axioms card_pass_le
+#print axioms gap_split
+#print axioms exists_dyadic_scale
+#print axioms card_roots_le
+#print axioms other_step_bound
+#print axioms toom_unique
+#print axioms mul_block_inverse
+#print axioms block_inverse_mul
+#print axioms ball_radius
+#print axioms sum_le_card_of_tail
+#print axioms union_bound_clog

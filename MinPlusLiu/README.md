@@ -58,6 +58,13 @@ checked numerically by the paper's verifier. None of that is in Lean here. What 
 | Lemma 7.2, large residual: summation by parts over the cuts; some cut has a large partial sum | `sum_by_parts_levels`, `sum_by_parts_cuts`, `exists_large_cut` | `Scales.lean` |
 | §8: `|V_{k,t} − V_k/t| < 2`; a hit `4 ≤ V_{k,t}` gives `V_k > 2t` | `scaledFloor_sub_lt`, `hit_implies_gt` | `Scales.lean` |
 | §10: `2ᵗ C(a,t) ≤ C(a+b,t)` for `a ≤ b`; at most a `2⁻ᵗ` fraction of placements of the new names make `t` fixed positions all new | `two_pow_mul_choose_le`, `card_superset`, `two_pow_mul_card_superset_le` | `LasVegas.lean` |
+| Lemma 2.1: values at `2b − 1` points determine the product of two polynomials of degree `< b` | `toom_unique` | `Appendix.lean` |
+| Lemma 4.1, multiplier stage: a false congruence passes the rounding hash for at most `4r/g + 1` of the `r` multipliers | `pass_window`, `card_window_le`, `card_pass_le` | `HashCount.lean` |
+| §6: a split at a largest gap `w` separates pairs at distance in `[w, Lw]`; dyadic scales `2ʲ b` cover `[b, 2ᴶ b]` | `gap_split`, `exists_dyadic_scale` | `Gaps.lean` |
+| Lemma 7.1: disjoint sets of ≥ `L₀` vertices number at most `n / L₀` (roots) | `card_roots_le` | `Gaps.lean` |
+| Lemma 8.1: a step `d' ≤ Kd` has `c(max(G,d'))d' ≤ K c(max(G,d))d` and `S(max(G,d')) ≤ K S(max(G,d))` | `other_step_bound` | `Gaps.lean` |
+| App. E: block inverse `[[P + PEQCP, −PEQ], [−QCP, Q]]` with `Q = (F − CPE)⁻¹` (both sides); ball growing gives `2^⌊R/N⌋ ≤ V` | `mul_block_inverse`, `block_inverse_mul`, `ball_radius` | `Appendix.lean` |
+| §10: a `2⁻ᵗ` tail gives `E[X] ≤ 1`; union bound `n² n³⁸ ≤ 2^{40⌈log₂ n⌉}` | `sum_le_card_of_tail`, `union_bound_clog` | `Tail.lean` |
 | Thm 1.1 / Prop 4.2 rate comparisons: `3 − p < σ < 2.8543`, `9/4 + 4p/3 < 3 − p`, filter rates `2p/3, p/3` | `rate_chain`, `filter_rates`, `filter_stage_rates` | `Rates.lean` |
 
 ## Not formalised
@@ -69,8 +76,8 @@ checked numerically by the paper's verifier. None of that is in Lean here. What 
 * **Lemma 2.3, sizes and running time**: the expansion bound and full recovery are proved for the
   Parvaresh–Vardy buckets (`Expansion.lean`); the choice of `q, h, m` and the `Õ(n^ε K)` time bound
   are not.
-* **Lemma 4.1**: the `6/g` multiplier bound for the rounding hash and the `O(n^{1−p})` false-pass bound
-  (averaging and greedy covering are proved in `Covering.lean`).
+* **Lemma 4.1**: the prime-stage count and the assembled `O(n^{1−p})` false-pass bound (averaging, greedy
+  covering and the multiplier stage are proved in `Covering.lean` and `HashCount.lean`).
 * **Sections 5–10** (real inputs): reference sets and Proposition 5.1, the prefix bound of Lemma 6.1 from the
   energy, activation (Lemma 7.1), the least-squares fit of Lemma 7.2, the scale argument of Lemma 8.1 and
   the Las Vegas expectation. Proved: the halving identity (6), the band, sign and energy steps of §6,
