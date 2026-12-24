@@ -21,6 +21,20 @@ namespace `GroupCohomologyExtra`. Cocycles use Mathlib's `groupCohomology.IsCocy
 | **Conjugacy of complements is `H¹`** | `conj_complement_iff` | two such complements are conjugate iff `f₂ g = a * f₁ g * (φ g a)⁻¹` for some `a : N` (for abelian `N`: iff `f₁`, `f₂` have the same class in `H¹(G, N)`) |
 | **Cocycles on free groups** | `existsUnique_cocycle_freeGroup` | for any action of `FreeGroup α` on an abelian group `A` and any `v : α → A` there is exactly one 1-cocycle `f` with `f (of a) = v a`, so `Z¹(F(α), A) ≅ A^α` |
 
+## On Prove2Me
+
+Uploaded on 24 December 2026 (public, tag `group-cohomology`); all seven solutions accepted. `isZero_groupCohomology_succ` was not uploaded, because the same statement is already on Prove2Me as `GroundTheory.ProfCoh.isZero_groupCohomology`.
+
+| Theorem | Prove2Me |
+|---|---|
+| `GroupCohomologyExtra.additive_hilbert90` | [9ca8b567](https://prove2.me/theorems/9ca8b567-af55-55c1-8a3e-39a8a06c856b) |
+| `GroupCohomologyExtra.trace_eq_zero_iff_exists_sub` | [e963a6c9](https://prove2.me/theorems/e963a6c9-9934-538a-8ab4-a6e2561daf83) |
+| `GroupCohomologyExtra.artin_schreier` | [be29c09b](https://prove2.me/theorems/be29c09b-472e-59d1-a62b-a6b304fd3066) |
+| `GroupCohomologyExtra.exists_complement_of_crossedHom` | [82234b38](https://prove2.me/theorems/82234b38-4f46-5bdc-b4ed-a4d2ea221d38) |
+| `GroupCohomologyExtra.existsUnique_crossedHom_of_complement` | [31b6bae9](https://prove2.me/theorems/31b6bae9-020a-5f65-b7aa-16ed466f9f57) |
+| `GroupCohomologyExtra.conj_complement_iff` | [e78c8913](https://prove2.me/theorems/e78c8913-fbd6-5c60-b023-6bd6eaf8e341) |
+| `GroupCohomologyExtra.existsUnique_cocycle_freeGroup` | [c39fa3fd](https://prove2.me/theorems/c39fa3fd-8191-5b3a-b36b-659c4d982748) |
+
 ## Proofs
 
 * **Additive Hilbert 90** (`AdditiveHilbert90.lean`): by Dedekind's independence of characters
