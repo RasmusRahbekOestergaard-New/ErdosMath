@@ -61,3 +61,10 @@ open MinPlusLiu
 #print axioms ball_radius
 #print axioms sum_le_card_of_tail
 #print axioms union_bound_clog
+#print axioms lsq_orthogonal
+#print axioms floor_multiplier_close
+#print axioms cut_form_window
+#print axioms insert_at_cut
+#print axioms round_row_error
+#print axioms prod_rel_error
+#print axioms denominator_bounds

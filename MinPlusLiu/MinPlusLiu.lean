@@ -16,3 +16,4 @@ import MinPlusLiu.HashCount
 import MinPlusLiu.Gaps
 import MinPlusLiu.Appendix
 import MinPlusLiu.Tail
+import MinPlusLiu.Fitting
