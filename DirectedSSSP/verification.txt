@@ -1,0 +1,21 @@
+Rebuilt from source on 27 Dec 2026 (ErdosMath thread), Lean 4.34.1 (commit 5045d0056413266e57c625dcd7c365b10e377c52),
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612, Frontier/Spec.lean and Frontier/CostModel.lean from
+bigospeedrun/c-hd-proof at 98c53accb47a505482a1781597ae14bf67e81cec.
+
+Checks:
+- Submission/ is identical to github.com/CubeJerry/directed-sssp at 9485bd0c46bd960550907b6193b8364e22e7563a (diff -r).
+- Submission/Statement.lean is identical to bigospeedrun/verifier challenges/directed-sssp/VerifierStatement.lean.
+- lake build Submission: Build completed successfully (2266 jobs), about 2 minutes on 4 cores.
+
+== rows/log2.lean
+'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== rows/log3.lean
+'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== rows/log4.lean
+'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== rows/log5.lean
+'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== rows/log6.lean
+'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Submission.lean
+'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]

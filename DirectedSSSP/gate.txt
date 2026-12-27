@@ -1,0 +1,7 @@
+Verifier 144d7126f290bd5a06bc4b21ccec89454a8702f2
+Board SHA256 3604d87d61677147ce327aa289368c014e482a932b39e4760c00a04602efe413
+n log^2 ; n log^2 matches target and passes gate: True
+n log^3 ; n log^3 matches target and passes gate: True
+n log^4 ; n log^4 matches target and passes gate: True
+n log^5 ; n log^5 matches target and passes gate: True
+n log^6 ; n log^6 matches target and passes gate: True
