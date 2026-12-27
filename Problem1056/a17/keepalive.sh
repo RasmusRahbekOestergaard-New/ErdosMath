@@ -15,7 +15,7 @@ while [ $(( $(date +%s) - T0 )) -lt 6900 ]; do
   fi
   n=$(wc -l < "done_w$W.txt")
   if [ "$n" -gt "$seen" ]; then seen=$n; ./push_progress.sh "$W" >/dev/null 2>&1 || echo "push failed (will retry)"; fi
-  grep -q "18+ equal" "worker$W.log" && { echo "*** CANDIDATE FOR a(17): see hits_w$W.txt ***"; ./push_progress.sh "$W" >/dev/null 2>&1; break; }
+  grep -q "18+ equal" "worker$W.log" && { echo "*** CANDIDATE FOR a(17) (kept local, NOT pushed): $(cat candidates_w$W.txt 2>/dev/null) ***"; ./push_progress.sh "$W" >/dev/null 2>&1; break; }
 done
-echo "STATUS worker $W: $(wc -l < "done_w$W.txt") blocks done, last: $(tail -1 "done_w$W.txt"); hits: $(wc -l < "hits_w$W.txt")"
+echo "STATUS worker $W: $(wc -l < "done_w$W.txt") blocks done, last: $(tail -1 "done_w$W.txt"); 17-hits: $(wc -l < "hits_w$W.txt"); a(17) candidates (local only): $(cat candidates_w$W.txt 2>/dev/null | wc -l)"
 tail -1 "hits_w$W.txt" 2>/dev/null

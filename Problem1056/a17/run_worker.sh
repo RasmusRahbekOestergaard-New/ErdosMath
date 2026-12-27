@@ -35,7 +35,11 @@ while :; do
     echo "$(date -u '+%F %T') worker $W scanning [$lo, $hi)"
     out=$($BIN $lo $hi $REPORT 2>/dev/null); rc=$?
     if [ $rc -ne 0 ]; then echo "program failed (rc=$rc) on [$lo, $hi)"; exit 1; fi
-    [ -n "$out" ] && echo "$out" | tee -a "$HITS"
+    # 17-hits go to the (pushed) hits file; 18+ (a(17) candidates) only to the local, gitignored candidates file
+    if [ -n "$out" ]; then
+      echo "$out" | grep -vE "count=(1[89]|[2-9][0-9])" | tee -a "$HITS"
+      echo "$out" | grep -E "count=(1[89]|[2-9][0-9])" | tee -a "candidates_w$W.txt"
+    fi
     echo "$lo $hi" >> "$DONE"
     LAST=$(( $(date +%s) - now )); echo "$(date -u '+%F %T') worker $W done [$lo, $hi) in ${LAST}s"
     echo "$out" | grep -qE "count=(1[89]|[2-9][0-9])" && echo "*** 18+ equal factorials found: candidate for a(17) ***"
