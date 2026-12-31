@@ -46,3 +46,14 @@ Checks against version 1 on this machine (AVX-512 IFMA, 4 cores):
 - all 84 primes in [1073740000, 2^30): identical (report 1)
 - the 9 known primes with 16 equal factorials (a(15) and data/a16_hits.txt): all found with the right value
 Speed, 1030 primes in [232416012,232436012), report 17: v1 0.451/0.448 ns/step, v2 0.419/0.432 ns/step (about 5%).
+
+## Version 3 (31 Dec 2026): folded residues, unrolled 6x8 IFMA loop, AVX2 path (uploaded package A060427-Wilson-v3)
+v2 kept as a060427_v2.c. Checks on this machine (Xeon 2.10 GHz, AVX-512 IFMA, 4 threads):
+- package's own test: PASS, 1242 primes, 11178 comparisons (1320 positive), 7 synthetic tests
+- self-tests a(15), a(16): pass
+- all four known 17-hits (319688543, 382939439, 428486237, 428907793) and the eight 16-hits in data/a16_hits.txt found with the right values
+- identical to v2 at report 6, 8, 10 on all 6676 primes in [3000000, 3100000), and on all 84 primes in [1073740000, 2^30)
+Speed, 493 primes in [500000000, 500010000), report 17 (v2 / v3 seconds): 117.8/81.5, 129.6/98.8, 120.2/76.0 (IFMA, ~30% less time);
+FMA build (-DNO_IFMA), [500010000, 500014000): 51.3/32.0, 50.0/33.4 (~35% less time).
+Workers pick it up via a17/upgrade_binary.sh (called by push_progress.sh after each push): build to a temporary file,
+self-test on a(15) and a(16), then swap; the running block finishes on the old binary.
