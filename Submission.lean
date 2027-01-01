@@ -30,5 +30,7 @@ theorem paid : Tariff := by
 end Close.Shape.Shared
 
 theorem Race.bound :
-    EndStatement.ThreeSum.SolvedInTime ((1814636116 : Rat) / 1000000000) :=
-  Race.bound_of_tariff Close.Shape.Shared.paid
+    EndStatement.ThreeSum.SolvedInTime ((453659029 : Rat) / 250000000) := by
+  rw [show (453659029 : Rat) / 250000000 = (1814636116 : Rat) / 1000000000 by decide +kernel]
+  exact Race.bound_of_tariff Close.Shape.Shared.paid
+#print axioms Race.bound
