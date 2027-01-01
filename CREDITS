@@ -1,0 +1,7 @@
+3SUM 363081/200000 — @luce442, with OpenAI Codex assistance in formalization and verification.
+The Close, Face and Trial developments and their integration adapt earlier work. Local module paths and imports were relocated under Submission for the verifier.
+Submission/BOne, Word3 and OAI are from Chang Xu (LamKappa)'s Lean 4.33.1 port
+https://github.com/LamKappa/3sum-word-ram-speedrun/tree/58aadcbcb28a2ff72d33ae28bf82279ec9942396
+including adaptations of OpenAI Math d8a83e95f2784780115951f4e26343f0de305676. See licenses/ for retained notices.
+Submission/Boost is inherited via Joseph Bebel's 3sum-egret-transfer dbba2b556222d784632faf652b020c89a65c78e5, building on work by Sam Williams, Tao He, Max Petersen and earlier contributors. See NOTICE and source headers.
+Submission/EndStatement.lean is the Anthropic statement from formal-math e1a4e6508154ea59f030480661590a9fe3018011.
